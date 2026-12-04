@@ -57,7 +57,8 @@ wheat, winter wheat. First two cards to verify: **carrot** and **winter wheat**.
   names and notes are never translated.
 - Ivory `#FAF8EF` background, dark green `#20382D` text, `#315C40` primary buttons, muted ochre and
   terracotta for crops on the plan; every place also has a text label.
-- DM Sans for UI, Source Serif for guide titles; both bundled under OFL.
+- Atkinson Hyperlegible Next for UI text, Alegreya for display and headline styles; both bundled under
+  OFL. Colours come from the chosen palette (spring, summer, autumn) in light or dark.
 - Large text, TalkBack, touch targets ≥ 48 dp.
 
 ### Out of scope for v1
@@ -150,12 +151,12 @@ fence, when it was sown and how much was harvested.
 
 ### Themes and look (owner request, 2026-12-04)
 
-- [ ] Brightness: light, dark, follow system (default)
-- [ ] Header and bottom dock separated from content by colour, floating with a soft shadow (tonal
+- [x] Brightness: light, dark, follow system (default)
+- [x] Header and bottom dock separated from content by colour, floating with a soft shadow (tonal
       elevation in dark), content scrolls underneath
-- [ ] Seasonal palettes chosen on first launch and changeable in settings: spring (flowers), summer
+- [x] Seasonal palettes chosen on first launch and changeable in settings: spring (flowers), summer
       (green meadow with cows, sheep and pigs in the background), autumn (golden grain)
-- [ ] Detailed vector illustrations per palette drawn in code (`CustomPainter`), no third-party art
+- [x] Detailed vector illustrations per palette drawn in code (`CustomPainter`), no third-party art
 - [x] `preferences` gains palette and brightness; together with plot sizes this is schema 1 → 2 and
       backup format 2, which still imports format 1
 
@@ -174,8 +175,8 @@ fence, when it was sown and how much was harvested.
       sowing per place, recent work
 - [ ] Crop tips, recommended fertiliser types for organic growing and for growing focused on disease
       and pest resistance, and the main pests of each crop; all sourced like the other guide facts
-- [ ] Bottom navigation: the selected item's highlight covers icon and label with proper padding
-- [ ] When destinations do not fit (narrow screen, large text), the dock shows a "More" item that slides
+- [x] Bottom navigation: the selected item's highlight covers icon and label with proper padding
+- [x] When destinations do not fit (narrow screen, large text), the dock shows a "More" item that slides
       out a side panel with the rest
 
 ### Visual identification (owner request, 2026-12-04)
@@ -187,13 +188,19 @@ fence, when it was sown and how much was harvested.
 
 ### UI fixes from the screenshot review
 
+- [ ] A tapped item can scroll under the floating top bar; consider a scroll offset or hiding bars on
+      scroll
+- [ ] Owner phone check: dock and "More" drawer with TalkBack (tab and selected announcements), back
+      gesture closes the drawer
+- [ ] Check how many tabs fit on a 360 dp phone once the overview tab lands
+
 - [ ] Every screen follows the system font size up to 200% without clipping (owner request)
 - [ ] Whole UI reviewed against Material 3 and accessibility guidelines: hierarchy, spacing, contrast,
       touch targets, states, TalkBack (owner request)
 
 - [ ] Map labels clipped at 200% text and on 360 dp phones; long Polish crop names truncated at 100%
 - [ ] Guide at 200% on 360 dp: crop names break mid-word, search hint truncated
-- [ ] Season chip "▾" glyph missing in DM Sans; use an icon
+- [x] Season chip "▾" glyph missing in DM Sans; use an icon
 - [ ] Landscape: header takes two thirds of the height; consider a navigation rail
 - [ ] Tablet: content capped at 720 dp and the map still scrolls; labels too small on large beds
 - [ ] Foldable book posture: plan ignores the hinge
