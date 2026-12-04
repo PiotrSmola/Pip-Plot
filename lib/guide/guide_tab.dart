@@ -2,7 +2,7 @@
 // sourced facts, a 12-month bar for sowing and harvest windows, the sources used and "Add to a place".
 import 'dart:math' as math;
 
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/strings.dart';
@@ -115,98 +115,128 @@ class _CropCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Strings.of(context)!;
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final language = Localizations.localeOf(context).languageCode;
-    final field = crop.group == CropGroup.field;
     final scaler = MediaQuery.textScalerOf(context);
-    final scaled = scaler.scale(76).clamp(76.0, 104.0);
+    final scaled = scaler.scale(91).clamp(91.0, 125.0);
     final largeText = scaler.scale(10) > 13;
-    final texts = Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(crop.name(language), style: theme.textTheme.headlineSmall),
-        Text(crop.latin, style: const TextStyle(fontStyle: FontStyle.italic)),
-        if (!crop.isVerified)
-          Text(
-            t.guideDraftBadge,
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: colors.onSurfaceVariant,
-            ),
-          ),
-      ],
-    );
     return Card(
       clipBehavior: Clip.antiAlias,
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final tile = math.min(scaled, box.maxWidth * .2);
-          return MergeSemantics(
-            child: Stack(
+      child: RepaintBoundary(
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final tile = math.min(scaled, box.maxWidth * .24);
+            final texts = Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: tile),
-                  child: IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        ColoredBox(
-                          color: field
-                              ? colors.tertiaryContainer
-                              : colors.secondaryContainer,
-                          child: SizedBox(
-                            width: tile,
-                            child: Center(
-                              child: CropIcon(crop.id, size: tile - 14),
+                SceneText(
+                  crop.name(language),
+                  cropId: crop.id,
+                  style: _fitWords(
+                    crop.name(language),
+                    theme.textTheme.headlineSmall!,
+                    scaler,
+                    Directionality.of(context),
+                    box.maxWidth - tile - (largeText ? 18 : 46),
+                  ),
+                ),
+                SceneText(
+                  crop.latin,
+                  cropId: crop.id,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontStyle: FontStyle.italic,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                if (!crop.isVerified)
+                  SceneText(
+                    t.guideDraftBadge,
+                    cropId: crop.id,
+                    style: theme.textTheme.labelMedium,
+                  ),
+              ],
+            );
+            return MergeSemantics(
+              child: Stack(
+                children: [
+                  ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: tile),
+                    child: IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          CropIconTile(crop.id, width: tile),
+                          Expanded(
+                            child: Stack(
+                              children: [
+                                Positioned.fill(child: CropBackdrop(crop.id)),
+                                Padding(
+                                  padding: EdgeInsets.fromLTRB(
+                                    largeText ? 10 : 14,
+                                    8,
+                                    8,
+                                    8,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Expanded(child: texts),
+                                      if (!largeText)
+                                        DecoratedBox(
+                                          decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: cropTone(crop.id).deep
+                                                .withValues(alpha: .55),
+                                          ),
+                                          child: const Icon(
+                                            Icons.chevron_right,
+                                            color: sceneText,
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        ),
-                        Expanded(
-                          child: Stack(
-                            children: [
-                              Positioned.fill(
-                                child: CropBackdrop(
-                                  crop.id,
-                                  scrimColor:
-                                      theme.cardTheme.color ??
-                                      colors.surfaceContainerLow,
-                                ),
-                              ),
-                              Padding(
-                                padding: EdgeInsets.fromLTRB(
-                                  largeText ? 10 : 14,
-                                  8,
-                                  8,
-                                  8,
-                                ),
-                                child: Row(
-                                  children: [
-                                    Expanded(child: texts),
-                                    if (!largeText)
-                                      const Icon(Icons.chevron_right),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
-                ),
-                Positioned.fill(
-                  child: Material(
-                    type: MaterialType.transparency,
-                    child: InkWell(onTap: onTap),
+                  Positioned.fill(
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: InkWell(onTap: onTap),
+                    ),
                   ),
-                ),
-              ],
-            ),
-          );
-        },
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
+}
+
+TextStyle _fitWords(
+  String text,
+  TextStyle style,
+  TextScaler scaler,
+  TextDirection direction,
+  double width,
+) {
+  var widest = 0.0;
+  for (final word in text.split(' ')) {
+    final painter = TextPainter(
+      text: TextSpan(text: word, style: style),
+      textDirection: direction,
+      textScaler: scaler,
+    )..layout();
+    widest = math.max(widest, painter.width);
+    painter.dispose();
+  }
+  if (widest <= width || width <= 0) return style;
+  return style.copyWith(fontSize: style.fontSize! * width / widest * .98);
 }
 
 class _CropDetails extends StatelessWidget {
