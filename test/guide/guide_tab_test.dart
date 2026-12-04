@@ -1,6 +1,6 @@
-// Widget tests for the crop guide tab: search, group filter, detail sheet facts, month bar
-// semantics, care sections (fertilising, pests and diseases, tips), draft cards, the
-// "Add to a place" callback and Polish texts.
+// Widget tests for the crop guide tab: search, the scrollable group chips (also at 200% text),
+// detail sheet facts, month bar semantics, care and calendar sections (planting, pruning,
+// mowing, protection), draft cards, the "Add to a place" callback and Polish texts.
 import 'dart:io';
 
 import 'package:cupertino_ui/cupertino_ui.dart'
@@ -18,6 +18,7 @@ late CropGuide guide;
 Future<void> pumpGuide(
   WidgetTester tester, {
   String locale = 'en',
+  double textScale = 1,
   void Function(String cropId)? onAdd,
 }) async {
   tester.view.physicalSize = const Size(412, 915);
@@ -33,6 +34,11 @@ Future<void> pumpGuide(
         GlobalCupertinoLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
       ],
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(textScale)),
+        child: child!,
+      ),
       home: Scaffold(
         body: ListView(
           children: [GuideTab(guide: guide, onAddToPlace: onAdd ?? (_) {})],
@@ -84,12 +90,14 @@ void main() {
 
   testWidgets('group chips filter vegetables and field crops', (tester) async {
     await pumpGuide(tester);
+    await tester.ensureVisible(find.text('Field crops'));
     await tester.tap(find.text('Field crops'));
     await tester.pump();
     expect(find.text('Winter wheat'), findsOneWidget);
     expect(find.text('Spring wheat'), findsOneWidget);
     expect(find.text('Carrot'), findsNothing);
 
+    await tester.ensureVisible(find.text('Vegetables'));
     await tester.tap(find.text('Vegetables'));
     await tester.pump();
     expect(find.text('Carrot'), findsOneWidget);
@@ -256,5 +264,27 @@ void main() {
       );
       expect(find.text(text), findsOneWidget, reason: text);
     }
+  });
+
+  Future<void> tapChip(WidgetTester tester, String label) async {
+    final chip = find.widgetWithText(ChoiceChip, label);
+    await tester.ensureVisible(chip);
+    await tester.pump();
+    await tester.tap(chip);
+    await tester.pump();
+  }
+
+  testWidgets('chips row scrolls at 200% text without overflow', (
+    tester,
+  ) async {
+    await pumpGuide(tester, locale: 'pl', textScale: 2);
+    expect(tester.takeException(), isNull);
+    await tapChip(tester, 'Łąki kwietne');
+    expect(tester.takeException(), isNull);
+    expect(find.text('Marchew'), findsNothing);
+    final chip = tester.getSize(
+      find.widgetWithText(ChoiceChip, 'Łąki kwietne'),
+    );
+    expect(chip.height, greaterThanOrEqualTo(48));
   });
 }

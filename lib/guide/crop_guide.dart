@@ -1,4 +1,4 @@
-// Typed, immutable model of the bundled crop guide (assets/guide/crops.json, format version 3),
+// Typed, immutable model of the bundled crop guide (assets/guide/crops.json, format version 4),
 // its validating parser and the Riverpod provider that loads it from the asset bundle.
 import 'dart:convert';
 
@@ -11,7 +11,7 @@ final cropGuideProvider = FutureProvider<CropGuide>(
   (ref) async => CropGuide.parse(await rootBundle.loadString(cropGuideAsset)),
 );
 
-enum CropGroup { vegetable, field }
+enum CropGroup { vegetable, field, fruitTree, fruitShrub, flower, meadow }
 
 enum CropStatus { verified, draft }
 
@@ -31,10 +31,24 @@ enum FactTopic {
   fertiliserOrganic,
   fertiliserConventional,
   pest,
-  tip;
+  tip,
+  planting,
+  pruning,
+  flowering,
+  mowing,
+  protection,
+  height;
 
-  bool get allowsMonths =>
-      this == sowing || this == coverSowing || this == harvest;
+  bool get allowsMonths => const {
+    sowing,
+    coverSowing,
+    harvest,
+    planting,
+    pruning,
+    flowering,
+    mowing,
+    protection,
+  }.contains(this);
 
   bool get requiresDuration => this == daysToHarvest;
 
@@ -54,9 +68,18 @@ const factUnits = {
   'years',
   'hours',
   '°C',
+  'm',
   'cm',
   'mm',
   'mm/day',
+  'mm/year',
+  'g/m²',
+  'g N/m²',
+  'times/year',
+  'times/month',
+  'time of day',
+  'shoots',
+  'buds',
   '%',
   'pH',
   'mg/dm³',
@@ -113,7 +136,7 @@ class GuideSource {
   final String id;
   final String title;
   final String publisher;
-  final int year;
+  final int? year;
   final String url;
   final LocalizedText licence;
 }
@@ -162,7 +185,7 @@ class CropProfile {
 
   final String id;
   final LocalizedText names;
-  final String latin;
+  final String? latin;
   final CropGroup group;
   final bool tracksGrainMoisture;
   final LocalizedText notes;
@@ -186,7 +209,7 @@ class CropGuide {
        _cropsById = {for (final crop in crops) crop.id: crop},
        _sourcesById = {for (final source in sources) source.id: source};
 
-  static const formatVersion = 3;
+  static const formatVersion = 4;
 
   static final _digit = RegExp(r'\d');
 
@@ -243,7 +266,9 @@ class CropGuide {
         id: _string(json['id'], '$path.id'),
         title: _string(json['title'], '$path.title'),
         publisher: _string(json['publisher'], '$path.publisher'),
-        year: _int(json['year'], '$path.year'),
+        year: json.containsKey('year')
+            ? _int(json['year'], '$path.year')
+            : null,
         url: _string(json['url'], '$path.url'),
         licence: _text(json['licence'], '$path.licence'),
       );
@@ -257,11 +282,20 @@ class CropGuide {
     if (tracks is! bool) {
       throw FormatException('$path.tracksGrainMoisture must be a boolean');
     }
+    final group = _enum(CropGroup.values, json['group'], '$path.group');
+    final hasLatin = json.containsKey('latin');
+    if (hasLatin == (group == CropGroup.meadow)) {
+      throw FormatException(
+        hasLatin
+            ? '$path.latin is not allowed for a ${group.name}'
+            : '$path.latin is required for a ${group.name}',
+      );
+    }
     return CropProfile(
       id: _string(json['id'], '$path.id'),
       names: _text(json['names'], '$path.names'),
-      latin: _string(json['latin'], '$path.latin'),
-      group: _enum(CropGroup.values, json['group'], '$path.group'),
+      latin: hasLatin ? _string(json['latin'], '$path.latin') : null,
+      group: group,
       tracksGrainMoisture: tracks,
       notes: _text(json['notes'], '$path.notes'),
       status: _enum(CropStatus.values, json['status'], '$path.status'),

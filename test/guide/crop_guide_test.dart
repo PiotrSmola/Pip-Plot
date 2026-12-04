@@ -1,4 +1,5 @@
-// Checks the bundled crop guide asset against the version 3 format and the parser's rejection of bad input.
+// Checks the bundled crop guide asset against the version 4 format (vegetables, field crops, fruit
+// trees, soft fruit, flowers and meadows) and the parser's rejection of bad input.
 import 'dart:convert';
 import 'dart:io';
 
@@ -20,8 +21,25 @@ const cropIds = [
   'spring_wheat',
 ];
 
+const fruitTreeIds = <String>[];
+
+const fruitShrubIds = <String>[];
+
+const perennialIds = [...fruitTreeIds, ...fruitShrubIds];
+
+const verifiedFlowerIds = <String>[];
+
+const flowerIds = [...verifiedFlowerIds];
+
+const verifiedIds = {
+  'carrot',
+  'winter_wheat',
+  ...perennialIds,
+  ...verifiedFlowerIds,
+};
+
 Map<String, Object?> minimalGuide() => {
-  'version': 3,
+  'version': 4,
   'sources': [
     {
       'id': 'src',
@@ -90,6 +108,8 @@ Map<String, Object?> daysFact() => careFact('daysToHarvest', {
   'duration': {'min': 280, 'max': 307, 'unit': 'days'},
 });
 
+const annualCropGroups = {CropGroup.vegetable, CropGroup.field};
+
 const careTopics = [
   FactTopic.fertiliserOrganic,
   FactTopic.fertiliserConventional,
@@ -104,16 +124,16 @@ void main() {
     guide = CropGuide.parse(File('assets/guide/crops.json').readAsStringSync());
   });
 
-  test('the asset holds exactly the twelve stable crop ids', () {
+  test('the asset holds exactly the stable crop ids', () {
     expect(guide.crops.map((crop) => crop.id), unorderedEquals(cropIds));
     for (final id in cropIds) {
       expect(guide.byId(id), isNotNull, reason: id);
     }
   });
 
-  test('only carrot and winter wheat are verified, drafts carry no facts', () {
+  test('only the reviewed cards are verified, drafts carry no facts', () {
     for (final crop in guide.crops) {
-      final verified = crop.id == 'carrot' || crop.id == 'winter_wheat';
+      final verified = verifiedIds.contains(crop.id);
       expect(crop.isVerified, verified, reason: crop.id);
       if (!verified) expect(crop.facts, isEmpty, reason: crop.id);
     }
@@ -131,8 +151,10 @@ void main() {
     expect(guide.byId('carrot')!.group, CropGroup.vegetable);
   });
 
-  test('verified cards cover sowing and harvest with resolvable sources', () {
-    for (final crop in guide.crops.where((crop) => crop.isVerified)) {
+  test('verified crops cover sowing and harvest with resolvable sources', () {
+    for (final crop in guide.crops.where(
+      (crop) => crop.isVerified && annualCropGroups.contains(crop.group),
+    )) {
       expect(crop.factsOf(FactTopic.sowing), isNotEmpty, reason: crop.id);
       expect(crop.factsOf(FactTopic.harvest), isNotEmpty, reason: crop.id);
       for (final fact in crop.facts) {
@@ -164,8 +186,10 @@ void main() {
     expect(guide.nameOf('quinoa', 'pl'), 'quinoa');
   });
 
-  test('verified cards carry fertilising, pests and tips with sources', () {
-    for (final crop in guide.crops.where((crop) => crop.isVerified)) {
+  test('verified crops carry fertilising, pests and tips with sources', () {
+    for (final crop in guide.crops.where(
+      (crop) => crop.isVerified && annualCropGroups.contains(crop.group),
+    )) {
       for (final topic in careTopics) {
         final facts = crop.factsOf(topic);
         expect(facts, isNotEmpty, reason: '${crop.id} ${topic.name}');
@@ -260,6 +284,161 @@ void main() {
     expect(parsed.byId('carrot')!.facts.single.months, [4]);
   });
 
+  test('new groups hold their crops', () {
+    final groups = {
+      CropGroup.fruitTree: fruitTreeIds,
+      CropGroup.fruitShrub: fruitShrubIds,
+      CropGroup.flower: flowerIds,
+      CropGroup.meadow: <String>[],
+    };
+    for (final MapEntry(key: group, value: ids) in groups.entries) {
+      expect(
+        guide.crops.where((crop) => crop.group == group).map((crop) => crop.id),
+        unorderedEquals(ids),
+        reason: group.name,
+      );
+    }
+    for (final crop in guide.crops) {
+      expect(
+        crop.latin == null,
+        crop.group == CropGroup.meadow,
+        reason: crop.id,
+      );
+    }
+  });
+
+  test('every verified fact has a unit, a source and a page', () {
+    for (final crop in guide.crops.where((crop) => crop.isVerified)) {
+      expect(crop.facts, isNotEmpty, reason: crop.id);
+      for (final fact in crop.facts) {
+        final where = '${crop.id} ${fact.topic.name} ${fact.label.en}';
+        expect(factUnits, contains(fact.unit), reason: where);
+        expect(guide.sourceById(fact.sourceId), isNotNull, reason: where);
+        expect(fact.page, matches(RegExp(r'\d')), reason: where);
+        if (fact.months.isNotEmpty) {
+          expect(fact.topic.allowsMonths, isTrue, reason: where);
+        }
+        if (fact.unit.endsWith('/ha')) {
+          expect(fact.context.en, contains('field scale'), reason: where);
+          expect(fact.context.pl, contains('skala polowa'), reason: where);
+        }
+      }
+    }
+  });
+
+  test('every crop and fact is written in Polish and English', () {
+    for (final crop in guide.crops) {
+      final texts = [
+        crop.names,
+        crop.notes,
+        for (final fact in crop.facts) ...[
+          fact.label,
+          fact.value,
+          fact.context,
+        ],
+      ];
+      for (final text in texts) {
+        expect(text.pl.trim(), isNotEmpty, reason: crop.id);
+        expect(text.en.trim(), isNotEmpty, reason: crop.id);
+      }
+    }
+    for (final source in guide.sources) {
+      expect(source.licence.pl.trim(), isNotEmpty, reason: source.id);
+      expect(source.licence.en.trim(), isNotEmpty, reason: source.id);
+    }
+  });
+
+  test('perennial cards give a planting or pruning calendar and care', () {
+    for (final id in perennialIds) {
+      final crop = guide.byId(id)!;
+      expect(crop.factsOf(FactTopic.planting), isNotEmpty, reason: id);
+      expect(
+        crop.factsOf(FactTopic.pruning).length +
+            crop.factsOf(FactTopic.mowing).length,
+        greaterThan(0),
+        reason: id,
+      );
+      expect(crop.factsOf(FactTopic.soil), isNotEmpty, reason: id);
+      expect(crop.factsOf(FactTopic.pest), isNotEmpty, reason: id);
+      expect(crop.factsOf(FactTopic.protection), isNotEmpty, reason: id);
+      expect(
+        crop.facts.where((fact) => fact.months.isNotEmpty),
+        isNotEmpty,
+        reason: id,
+      );
+    }
+    for (final id in verifiedFlowerIds) {
+      final crop = guide.byId(id)!;
+      expect(crop.factsOf(FactTopic.flowering).single.months, isNotEmpty);
+      expect(crop.factsOf(FactTopic.height).single.unit, 'cm');
+    }
+  });
+
+  test('protection facts give timing only and name no product', () {
+    final product = RegExp(
+      r'\b(fungicyd|insektycyd|herbicyd|fungicide|insecticide|herbicide)',
+      caseSensitive: false,
+    );
+    for (final crop in guide.crops) {
+      for (final fact in crop.factsOf(FactTopic.protection)) {
+        for (final text in [fact.label, fact.value, fact.context]) {
+          expect(text.pl, isNot(matches(product)), reason: crop.id);
+          expect(text.en, isNot(matches(product)), reason: crop.id);
+        }
+        expect(['l/ha', 'kg/ha', 'ml'], isNot(contains(fact.unit)));
+      }
+    }
+  });
+
+  test('new groups and calendar topics parse', () {
+    final doc = minimalGuide();
+    firstCrop(doc)
+      ..['group'] = 'fruitTree'
+      ..['facts'] = [
+        for (final topic in [
+          'planting',
+          'pruning',
+          'flowering',
+          'mowing',
+          'protection',
+        ])
+          careFact(topic, {
+            'unit': 'date',
+            'months': [3, 4],
+          }),
+        careFact('height', {
+          'value': {'pl': '20–90 cm', 'en': '20–90 cm'},
+          'unit': 'cm',
+        }),
+      ];
+    final crop = CropGuide.parse(jsonEncode(doc)).byId('carrot')!;
+    expect(crop.group, CropGroup.fruitTree);
+    for (final topic in [
+      FactTopic.planting,
+      FactTopic.pruning,
+      FactTopic.flowering,
+      FactTopic.mowing,
+      FactTopic.protection,
+    ]) {
+      expect(topic.allowsMonths, isTrue);
+      expect(crop.factsOf(topic).single.months, [3, 4]);
+    }
+    expect(FactTopic.height.allowsMonths, isFalse);
+    expect(crop.factsOf(FactTopic.height).single.unit, 'cm');
+  });
+
+  test('a meadow has no Latin name and a source may have no year', () {
+    final doc = minimalGuide();
+    firstCrop(doc)
+      ..['group'] = 'meadow'
+      ..remove('latin');
+    ((doc['sources'] as List).first as Map).remove('year');
+    final parsed = CropGuide.parse(jsonEncode(doc));
+    expect(parsed.byId('carrot')!.latin, isNull);
+    expect(parsed.byId('carrot')!.group, CropGroup.meadow);
+    expect(parsed.sources.single.year, isNull);
+  });
+
   group('parse rejects', () {
     void rejects(String reason, void Function(Map<String, Object?> doc) edit) {
       test(reason, () {
@@ -291,8 +470,22 @@ void main() {
     rejects('months on a non-calendar topic', (doc) {
       firstFact(doc)['topic'] = 'soil';
     });
-    rejects('an unknown topic', (doc) => firstFact(doc)['topic'] = 'pruning');
-    rejects('an unknown group', (doc) => firstCrop(doc)['group'] = 'tree');
+    rejects('an unknown topic', (doc) => firstFact(doc)['topic'] = 'grafting');
+    rejects('an unknown group', (doc) => firstCrop(doc)['group'] = 'orchard');
+    rejects('a crop without a Latin name', (doc) {
+      firstCrop(doc).remove('latin');
+    });
+    rejects('a meadow with a Latin name', (doc) {
+      firstCrop(doc)['group'] = 'meadow';
+    });
+    rejects('a source year that is not a number', (doc) {
+      ((doc['sources'] as List).first as Map)['year'] = '2023';
+    });
+    rejects('months on plant height', (doc) {
+      firstFact(doc)
+        ..['topic'] = 'height'
+        ..['unit'] = 'cm';
+    });
     rejects('an unknown status', (doc) => firstCrop(doc)['status'] = 'done');
     void rejectsFact(String reason, Map<String, Object?> fact) {
       test(reason, () {

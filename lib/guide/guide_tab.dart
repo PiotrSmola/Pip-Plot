@@ -1,13 +1,22 @@
-// The crop guide tab: searchable, filterable list of crop cards with a detail sheet that shows
-// sourced facts, a 12-month bar for sowing and harvest windows, care sections (fertilising, pests
-// and diseases, tips), the sources used and "Add to a place".
+// The crop guide tab: searchable list of crop cards with a scrollable row of group chips, and a
+// detail sheet that shows sourced facts, a 12-month bar for calendar topics (sowing, planting,
+// pruning, flowering, mowing, protection, harvest), care sections, the sources used and
+// "Add to a place".
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/strings.dart';
 import 'crop_guide.dart';
 
-enum _GroupFilter { all, vegetable, field }
+enum _GroupFilter {
+  all,
+  vegetable,
+  field,
+  fruitTree,
+  fruitShrub,
+  flower,
+  meadow,
+}
 
 class GuideTab extends StatefulWidget {
   const GuideTab({super.key, required this.guide, required this.onAddToPlace});
@@ -28,6 +37,10 @@ class _GuideTabState extends State<GuideTab> {
       _GroupFilter.all => true,
       _GroupFilter.vegetable => crop.group == CropGroup.vegetable,
       _GroupFilter.field => crop.group == CropGroup.field,
+      _GroupFilter.fruitTree => crop.group == CropGroup.fruitTree,
+      _GroupFilter.fruitShrub => crop.group == CropGroup.fruitShrub,
+      _GroupFilter.flower => crop.group == CropGroup.flower,
+      _GroupFilter.meadow => crop.group == CropGroup.meadow,
     };
     final query = _query.trim().toLowerCase();
     return groupOk &&
@@ -35,7 +48,7 @@ class _GuideTabState extends State<GuideTab> {
             [
               crop.names.pl,
               crop.names.en,
-              crop.latin,
+              ?crop.latin,
             ].any((name) => name.toLowerCase().contains(query)));
   }
 
@@ -54,21 +67,28 @@ class _GuideTabState extends State<GuideTab> {
           ),
         ),
         const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final filter in _GroupFilter.values)
-              ChoiceChip(
-                materialTapTargetSize: MaterialTapTargetSize.padded,
-                selected: _filter == filter,
-                onSelected: (_) => setState(() => _filter = filter),
-                label: Text(switch (filter) {
-                  _GroupFilter.all => t.guideFilterAll,
-                  _GroupFilter.vegetable => t.guideFilterVegetables,
-                  _GroupFilter.field => t.guideFilterField,
-                }),
-              ),
-          ],
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            spacing: 8,
+            children: [
+              for (final filter in _GroupFilter.values)
+                ChoiceChip(
+                  materialTapTargetSize: MaterialTapTargetSize.padded,
+                  selected: _filter == filter,
+                  onSelected: (_) => setState(() => _filter = filter),
+                  label: Text(switch (filter) {
+                    _GroupFilter.all => t.guideFilterAll,
+                    _GroupFilter.vegetable => t.guideFilterVegetables,
+                    _GroupFilter.field => t.guideFilterField,
+                    _GroupFilter.fruitTree => t.guideFilterFruitTrees,
+                    _GroupFilter.fruitShrub => t.guideFilterFruitShrubs,
+                    _GroupFilter.flower => t.guideFilterFlowers,
+                    _GroupFilter.meadow => t.guideFilterMeadows,
+                  }),
+                ),
+            ],
+          ),
         ),
         const SizedBox(height: 8),
         if (crops.isEmpty)
@@ -138,10 +158,8 @@ class _CropCard extends StatelessWidget {
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              crop.latin,
-              style: const TextStyle(fontStyle: FontStyle.italic),
-            ),
+            if (crop.latin case final latin?)
+              Text(latin, style: const TextStyle(fontStyle: FontStyle.italic)),
             if (!crop.isVerified)
               Text(
                 t.guideDraftBadge,
@@ -179,7 +197,8 @@ class _CropDetails extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
       children: [
         Text(crop.name(language), style: theme.textTheme.headlineSmall),
-        Text(crop.latin, style: const TextStyle(fontStyle: FontStyle.italic)),
+        if (crop.latin case final latin?)
+          Text(latin, style: const TextStyle(fontStyle: FontStyle.italic)),
         const Divider(height: 28),
         Text(t.guideNotes, style: theme.textTheme.titleLarge),
         const SizedBox(height: 4),
@@ -227,7 +246,12 @@ class _CropDetails extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(source.title, style: theme.textTheme.titleSmall),
-                  Text('${source.publisher}, ${source.year}'),
+                  Text(
+                    [
+                      source.publisher,
+                      if (source.year case final year?) '$year',
+                    ].join(', '),
+                  ),
                   SelectableText(source.url),
                   Text(
                     source.licence.of(language),
@@ -376,12 +400,17 @@ class MonthBar extends StatelessWidget {
 const _topicOrder = [
   FactTopic.sowing,
   FactTopic.coverSowing,
+  FactTopic.planting,
   FactTopic.sowingDepth,
   FactTopic.spacing,
   FactTopic.seedingRate,
   FactTopic.soil,
   FactTopic.sun,
   FactTopic.water,
+  FactTopic.height,
+  FactTopic.flowering,
+  FactTopic.pruning,
+  FactTopic.mowing,
   FactTopic.harvest,
   FactTopic.daysToHarvest,
   FactTopic.grainMoistureHarvest,
@@ -389,6 +418,7 @@ const _topicOrder = [
   FactTopic.fertiliserOrganic,
   FactTopic.fertiliserConventional,
   FactTopic.pest,
+  FactTopic.protection,
   FactTopic.tip,
 ];
 
@@ -409,12 +439,19 @@ String _topicLabel(Strings t, FactTopic topic) => switch (topic) {
   FactTopic.fertiliserConventional => t.guideTopicFertiliserConventional,
   FactTopic.pest => t.guideTopicPest,
   FactTopic.tip => t.guideTopicTip,
+  FactTopic.planting => t.guideTopicPlanting,
+  FactTopic.pruning => t.guideTopicPruning,
+  FactTopic.flowering => t.guideTopicFlowering,
+  FactTopic.mowing => t.guideTopicMowing,
+  FactTopic.protection => t.guideTopicProtection,
+  FactTopic.height => t.guideTopicHeight,
 };
 
 String? _topicNote(Strings t, FactTopic topic) => switch (topic) {
   FactTopic.fertiliserOrganic => t.guideNoteFertiliserOrganic,
   FactTopic.fertiliserConventional => t.guideNoteFertiliserConventional,
   FactTopic.pest => t.guideNotePest,
+  FactTopic.protection => t.guideNoteProtection,
   _ => null,
 };
 
