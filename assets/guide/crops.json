@@ -99,6 +99,17 @@
         "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
         "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
       }
+    },
+    {
+      "id": "fao56-1998",
+      "title": "Crop evapotranspiration: Guidelines for computing crop water requirements",
+      "publisher": "FAO Irrigation and Drainage Paper 56 · Allen, Pereira, Raes and Smith",
+      "year": 1998,
+      "url": "https://www.fao.org/4/X0490E/X0490E00.htm",
+      "licence": {
+        "pl": "FAO, 1998. Przytoczono parametry z tabel 12 i 22, bez kopiowania tekstu ani ilustracji.",
+        "en": "FAO, 1998. Only the values from tables 12 and 22 are cited, with descriptions in our own words."
+      }
     }
   ],
   "crops": [
@@ -2556,7 +2567,62 @@
         "en": "Track sowings in separate batches. Finish the crop after the last harvest to free the bed."
       },
       "status": "draft",
-      "facts": []
+      "facts": [
+        {
+          "topic": "height",
+          "label": {
+            "pl": "Wysokość w modelu FAO",
+            "en": "Height in the FAO model"
+          },
+          "value": {
+            "pl": "0,3 m",
+            "en": "0.3 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Uśredniona wysokość maksymalna w dobrze prowadzonych uprawach polowych bez stresu w warunkach podwilgotnych.",
+            "en": "Average maximum height in well-managed, unstressed field crops under subhumid reference conditions."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · radish"
+        },
+        {
+          "topic": "rootDepth",
+          "label": {
+            "pl": "Zasięg strefy korzeniowej",
+            "en": "Effective rooting depth"
+          },
+          "value": {
+            "pl": "0,3–0,5 m",
+            "en": "0.3–0.5 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Zakres efektywnego korzenienia w modelu nawadniania upraw polowych. Zwięzła gleba i płytka warstwa uprawna mogą ograniczyć zasięg korzeni.",
+            "en": "Effective rooting range used in the field irrigation model. Compaction and shallow soil can restrict rooting."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 22 · radishes"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Zużycie wody w pełni rozwoju",
+            "en": "Mid-season water use"
+          },
+          "value": {
+            "pl": "Kc = 0,90",
+            "en": "Kc = 0.90"
+          },
+          "unit": "ratio",
+          "context": {
+            "pl": "Współczynnik modelu FAO dla fazy pełnego rozwoju. Służy do szacowania ewapotranspiracji uprawy z danych pogodowych. Potrzeba nawadniania zależy też od opadów i gleby.",
+            "en": "The FAO mid-season coefficient estimates crop evapotranspiration from weather data. Irrigation also depends on rain and available soil water."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · radish"
+        }
+      ]
     },
     {
       "id": "lettuce",
@@ -2572,7 +2638,62 @@
         "en": "Count heads in pieces. Weigh loose leaves and record them in grams."
       },
       "status": "draft",
-      "facts": []
+      "facts": [
+        {
+          "topic": "height",
+          "label": {
+            "pl": "Wysokość w modelu FAO",
+            "en": "Height in the FAO model"
+          },
+          "value": {
+            "pl": "0,3 m",
+            "en": "0.3 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Uśredniona wysokość maksymalna w dobrze prowadzonych uprawach polowych bez stresu w warunkach podwilgotnych.",
+            "en": "Average maximum height in well-managed, unstressed field crops under subhumid reference conditions."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · lettuce"
+        },
+        {
+          "topic": "rootDepth",
+          "label": {
+            "pl": "Zasięg strefy korzeniowej",
+            "en": "Effective rooting depth"
+          },
+          "value": {
+            "pl": "0,3–0,5 m",
+            "en": "0.3–0.5 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Zakres efektywnego korzenienia w modelu nawadniania upraw polowych. Zwięzła gleba i płytka warstwa uprawna mogą ograniczyć zasięg korzeni.",
+            "en": "Effective rooting range used in the field irrigation model. Compaction and shallow soil can restrict rooting."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 22 · lettuce"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Zużycie wody w pełni rozwoju",
+            "en": "Mid-season water use"
+          },
+          "value": {
+            "pl": "Kc = 1,00",
+            "en": "Kc = 1.00"
+          },
+          "unit": "ratio",
+          "context": {
+            "pl": "Współczynnik modelu FAO dla fazy pełnego rozwoju. Służy do szacowania ewapotranspiracji uprawy z danych pogodowych. Potrzeba nawadniania zależy też od opadów i gleby.",
+            "en": "The FAO mid-season coefficient estimates crop evapotranspiration from weather data. Irrigation also depends on rain and available soil water."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · lettuce"
+        }
+      ]
     },
     {
       "id": "bush_bean",
@@ -2588,7 +2709,62 @@
         "en": "For green beans, record the weight of each picking separately."
       },
       "status": "draft",
-      "facts": []
+      "facts": [
+        {
+          "topic": "height",
+          "label": {
+            "pl": "Wysokość w modelu FAO",
+            "en": "Height in the FAO model"
+          },
+          "value": {
+            "pl": "0,4 m",
+            "en": "0.4 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Fasola zbierana na zielone strąki. Uśredniona wysokość maksymalna w dobrze prowadzonych uprawach polowych bez stresu w warunkach podwilgotnych.",
+            "en": "Beans harvested for green pods. Average maximum height in well-managed, unstressed field crops under subhumid reference conditions."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · beans green"
+        },
+        {
+          "topic": "rootDepth",
+          "label": {
+            "pl": "Zasięg strefy korzeniowej",
+            "en": "Effective rooting depth"
+          },
+          "value": {
+            "pl": "0,5–0,7 m",
+            "en": "0.5–0.7 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Fasola zbierana na zielone strąki. Zakres efektywnego korzenienia w modelu nawadniania upraw polowych. Zwięzła gleba i płytka warstwa uprawna mogą ograniczyć zasięg korzeni.",
+            "en": "Beans harvested for green pods. Effective rooting range used in the field irrigation model. Compaction and shallow soil can restrict rooting."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 22 · beans green"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Zużycie wody w pełni rozwoju",
+            "en": "Mid-season water use"
+          },
+          "value": {
+            "pl": "Kc = 1,05",
+            "en": "Kc = 1.05"
+          },
+          "unit": "ratio",
+          "context": {
+            "pl": "Fasola zbierana na zielone strąki. Współczynnik modelu FAO dla fazy pełnego rozwoju. Służy do szacowania ewapotranspiracji uprawy z danych pogodowych. Potrzeba nawadniania zależy też od opadów i gleby.",
+            "en": "Beans harvested for green pods. The FAO mid-season coefficient estimates crop evapotranspiration from weather data. Irrigation also depends on rain and available soil water."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · beans green"
+        }
+      ]
     },
     {
       "id": "pea",
@@ -2604,7 +2780,62 @@
         "en": "Note whether you weighed pods or shelled peas."
       },
       "status": "draft",
-      "facts": []
+      "facts": [
+        {
+          "topic": "height",
+          "label": {
+            "pl": "Wysokość w modelu FAO",
+            "en": "Height in the FAO model"
+          },
+          "value": {
+            "pl": "0,5 m",
+            "en": "0.5 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Groch zbierany na zielono. Uśredniona wysokość maksymalna w dobrze prowadzonych uprawach polowych bez stresu w warunkach podwilgotnych.",
+            "en": "Peas harvested fresh. Average maximum height in well-managed, unstressed field crops under subhumid reference conditions."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · peas fresh"
+        },
+        {
+          "topic": "rootDepth",
+          "label": {
+            "pl": "Zasięg strefy korzeniowej",
+            "en": "Effective rooting depth"
+          },
+          "value": {
+            "pl": "0,6–1,0 m",
+            "en": "0.6–1.0 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Groch zbierany na zielono. Zakres efektywnego korzenienia w modelu nawadniania upraw polowych. Zwięzła gleba i płytka warstwa uprawna mogą ograniczyć zasięg korzeni.",
+            "en": "Peas harvested fresh. Effective rooting range used in the field irrigation model. Compaction and shallow soil can restrict rooting."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 22 · peas fresh"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Zużycie wody w pełni rozwoju",
+            "en": "Mid-season water use"
+          },
+          "value": {
+            "pl": "Kc = 1,15",
+            "en": "Kc = 1.15"
+          },
+          "unit": "ratio",
+          "context": {
+            "pl": "Groch zbierany na zielono. Współczynnik modelu FAO dla fazy pełnego rozwoju. Służy do szacowania ewapotranspiracji uprawy z danych pogodowych. Potrzeba nawadniania zależy też od opadów i gleby.",
+            "en": "Peas harvested fresh. The FAO mid-season coefficient estimates crop evapotranspiration from weather data. Irrigation also depends on rain and available soil water."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · peas fresh"
+        }
+      ]
     },
     {
       "id": "beet",
@@ -2620,7 +2851,62 @@
         "en": "Weigh each lifting of roots. Use a harvest note to identify any leaf harvest."
       },
       "status": "draft",
-      "facts": []
+      "facts": [
+        {
+          "topic": "height",
+          "label": {
+            "pl": "Wysokość w modelu FAO",
+            "en": "Height in the FAO model"
+          },
+          "value": {
+            "pl": "0,4 m",
+            "en": "0.4 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Uśredniona wysokość maksymalna w dobrze prowadzonych uprawach polowych bez stresu w warunkach podwilgotnych.",
+            "en": "Average maximum height in well-managed, unstressed field crops under subhumid reference conditions."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · beets table"
+        },
+        {
+          "topic": "rootDepth",
+          "label": {
+            "pl": "Zasięg strefy korzeniowej",
+            "en": "Effective rooting depth"
+          },
+          "value": {
+            "pl": "0,6–1,0 m",
+            "en": "0.6–1.0 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Zakres efektywnego korzenienia w modelu nawadniania upraw polowych. Zwięzła gleba i płytka warstwa uprawna mogą ograniczyć zasięg korzeni.",
+            "en": "Effective rooting range used in the field irrigation model. Compaction and shallow soil can restrict rooting."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 22 · beets table"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Zużycie wody w pełni rozwoju",
+            "en": "Mid-season water use"
+          },
+          "value": {
+            "pl": "Kc = 1,05",
+            "en": "Kc = 1.05"
+          },
+          "unit": "ratio",
+          "context": {
+            "pl": "Współczynnik modelu FAO dla fazy pełnego rozwoju. Służy do szacowania ewapotranspiracji uprawy z danych pogodowych. Potrzeba nawadniania zależy też od opadów i gleby.",
+            "en": "The FAO mid-season coefficient estimates crop evapotranspiration from weather data. Irrigation also depends on rain and available soil water."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · beets table"
+        }
+      ]
     },
     {
       "id": "onion",
@@ -2636,7 +2922,62 @@
         "en": "Record the variety and lifting date."
       },
       "status": "draft",
-      "facts": []
+      "facts": [
+        {
+          "topic": "height",
+          "label": {
+            "pl": "Wysokość w modelu FAO",
+            "en": "Height in the FAO model"
+          },
+          "value": {
+            "pl": "0,4 m",
+            "en": "0.4 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Uprawa na suche cebule. Uśredniona wysokość maksymalna w dobrze prowadzonych uprawach polowych bez stresu w warunkach podwilgotnych.",
+            "en": "Crop grown for dry bulbs. Average maximum height in well-managed, unstressed field crops under subhumid reference conditions."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · onions dry"
+        },
+        {
+          "topic": "rootDepth",
+          "label": {
+            "pl": "Zasięg strefy korzeniowej",
+            "en": "Effective rooting depth"
+          },
+          "value": {
+            "pl": "0,3–0,6 m",
+            "en": "0.3–0.6 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Uprawa na suche cebule. Zakres efektywnego korzenienia w modelu nawadniania upraw polowych. Zwięzła gleba i płytka warstwa uprawna mogą ograniczyć zasięg korzeni.",
+            "en": "Crop grown for dry bulbs. Effective rooting range used in the field irrigation model. Compaction and shallow soil can restrict rooting."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 22 · onions dry"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Zużycie wody w pełni rozwoju",
+            "en": "Mid-season water use"
+          },
+          "value": {
+            "pl": "Kc = 1,05",
+            "en": "Kc = 1.05"
+          },
+          "unit": "ratio",
+          "context": {
+            "pl": "Uprawa na suche cebule. Współczynnik modelu FAO dla fazy pełnego rozwoju. Służy do szacowania ewapotranspiracji uprawy z danych pogodowych. Potrzeba nawadniania zależy też od opadów i gleby.",
+            "en": "Crop grown for dry bulbs. The FAO mid-season coefficient estimates crop evapotranspiration from weather data. Irrigation also depends on rain and available soil water."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · onions dry"
+        }
+      ]
     },
     {
       "id": "cucumber",
@@ -2652,7 +2993,62 @@
         "en": "Attach successive pickings from the same bed to one planting."
       },
       "status": "draft",
-      "facts": []
+      "facts": [
+        {
+          "topic": "height",
+          "label": {
+            "pl": "Wysokość w modelu FAO",
+            "en": "Height in the FAO model"
+          },
+          "value": {
+            "pl": "0,3 m",
+            "en": "0.3 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Ogórek na rynek świeży. Uśredniona wysokość maksymalna w dobrze prowadzonych uprawach polowych bez stresu w warunkach podwilgotnych.",
+            "en": "Cucumbers for the fresh market. Average maximum height in well-managed, unstressed field crops under subhumid reference conditions."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · cucumber fresh market"
+        },
+        {
+          "topic": "rootDepth",
+          "label": {
+            "pl": "Zasięg strefy korzeniowej",
+            "en": "Effective rooting depth"
+          },
+          "value": {
+            "pl": "0,7–1,2 m",
+            "en": "0.7–1.2 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Ogórek na rynek świeży. Zakres efektywnego korzenienia w modelu nawadniania upraw polowych. Zwięzła gleba i płytka warstwa uprawna mogą ograniczyć zasięg korzeni.",
+            "en": "Cucumbers for the fresh market. Effective rooting range used in the field irrigation model. Compaction and shallow soil can restrict rooting."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 22 · cucumber fresh market"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Zużycie wody w pełni rozwoju",
+            "en": "Mid-season water use"
+          },
+          "value": {
+            "pl": "Kc = 1,00",
+            "en": "Kc = 1.00"
+          },
+          "unit": "ratio",
+          "context": {
+            "pl": "Ogórek na rynek świeży. Współczynnik modelu FAO dla fazy pełnego rozwoju. Służy do szacowania ewapotranspiracji uprawy z danych pogodowych. Potrzeba nawadniania zależy też od opadów i gleby.",
+            "en": "Cucumbers for the fresh market. The FAO mid-season coefficient estimates crop evapotranspiration from weather data. Irrigation also depends on rain and available soil water."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · cucumber fresh market"
+        }
+      ]
     },
     {
       "id": "tomato",
@@ -2668,7 +3064,62 @@
         "en": "Track varieties separately to compare yields. Add a ripeness note to each picking."
       },
       "status": "draft",
-      "facts": []
+      "facts": [
+        {
+          "topic": "height",
+          "label": {
+            "pl": "Wysokość w modelu FAO",
+            "en": "Height in the FAO model"
+          },
+          "value": {
+            "pl": "0,6 m",
+            "en": "0.6 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Uśredniona wysokość maksymalna w dobrze prowadzonych uprawach polowych bez stresu w warunkach podwilgotnych.",
+            "en": "Average maximum height in well-managed, unstressed field crops under subhumid reference conditions."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · tomato"
+        },
+        {
+          "topic": "rootDepth",
+          "label": {
+            "pl": "Zasięg strefy korzeniowej",
+            "en": "Effective rooting depth"
+          },
+          "value": {
+            "pl": "0,7–1,5 m",
+            "en": "0.7–1.5 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Zakres efektywnego korzenienia w modelu nawadniania upraw polowych. Zwięzła gleba i płytka warstwa uprawna mogą ograniczyć zasięg korzeni.",
+            "en": "Effective rooting range used in the field irrigation model. Compaction and shallow soil can restrict rooting."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 22 · tomato"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Zużycie wody w pełni rozwoju",
+            "en": "Mid-season water use"
+          },
+          "value": {
+            "pl": "Kc = 1,15",
+            "en": "Kc = 1.15"
+          },
+          "unit": "ratio",
+          "context": {
+            "pl": "Współczynnik modelu FAO dla fazy pełnego rozwoju. Służy do szacowania ewapotranspiracji uprawy z danych pogodowych. Potrzeba nawadniania zależy też od opadów i gleby.",
+            "en": "The FAO mid-season coefficient estimates crop evapotranspiration from weather data. Irrigation also depends on rain and available soil water."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · tomato"
+        }
+      ]
     },
     {
       "id": "potato",
@@ -2684,7 +3135,62 @@
         "en": "Record the variety and planting date. Log a trial lifting as a partial harvest."
       },
       "status": "draft",
-      "facts": []
+      "facts": [
+        {
+          "topic": "height",
+          "label": {
+            "pl": "Wysokość w modelu FAO",
+            "en": "Height in the FAO model"
+          },
+          "value": {
+            "pl": "0,6 m",
+            "en": "0.6 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Uśredniona wysokość maksymalna w dobrze prowadzonych uprawach polowych bez stresu w warunkach podwilgotnych.",
+            "en": "Average maximum height in well-managed, unstressed field crops under subhumid reference conditions."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · potato"
+        },
+        {
+          "topic": "rootDepth",
+          "label": {
+            "pl": "Zasięg strefy korzeniowej",
+            "en": "Effective rooting depth"
+          },
+          "value": {
+            "pl": "0,4–0,6 m",
+            "en": "0.4–0.6 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Zakres efektywnego korzenienia w modelu nawadniania upraw polowych. Zwięzła gleba i płytka warstwa uprawna mogą ograniczyć zasięg korzeni.",
+            "en": "Effective rooting range used in the field irrigation model. Compaction and shallow soil can restrict rooting."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 22 · potato"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Zużycie wody w pełni rozwoju",
+            "en": "Mid-season water use"
+          },
+          "value": {
+            "pl": "Kc = 1,15",
+            "en": "Kc = 1.15"
+          },
+          "unit": "ratio",
+          "context": {
+            "pl": "Współczynnik modelu FAO dla fazy pełnego rozwoju. Służy do szacowania ewapotranspiracji uprawy z danych pogodowych. Potrzeba nawadniania zależy też od opadów i gleby.",
+            "en": "The FAO mid-season coefficient estimates crop evapotranspiration from weather data. Irrigation also depends on rain and available soil water."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · potato"
+        }
+      ]
     },
     {
       "id": "spring_wheat",
@@ -2700,7 +3206,62 @@
         "en": "Record the spring sowing date and variety. Attach grain moisture readings to the harvest where they were measured."
       },
       "status": "draft",
-      "facts": []
+      "facts": [
+        {
+          "topic": "height",
+          "label": {
+            "pl": "Wysokość w modelu FAO",
+            "en": "Height in the FAO model"
+          },
+          "value": {
+            "pl": "1 m",
+            "en": "1 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Uśredniona wysokość maksymalna w dobrze prowadzonych uprawach polowych bez stresu w warunkach podwilgotnych.",
+            "en": "Average maximum height in well-managed, unstressed field crops under subhumid reference conditions."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · spring wheat"
+        },
+        {
+          "topic": "rootDepth",
+          "label": {
+            "pl": "Zasięg strefy korzeniowej",
+            "en": "Effective rooting depth"
+          },
+          "value": {
+            "pl": "1,0–1,5 m",
+            "en": "1.0–1.5 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "Zakres efektywnego korzenienia w modelu nawadniania upraw polowych. Zwięzła gleba i płytka warstwa uprawna mogą ograniczyć zasięg korzeni.",
+            "en": "Effective rooting range used in the field irrigation model. Compaction and shallow soil can restrict rooting."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 22 · spring wheat"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Zużycie wody w pełni rozwoju",
+            "en": "Mid-season water use"
+          },
+          "value": {
+            "pl": "Kc = 1,15",
+            "en": "Kc = 1.15"
+          },
+          "unit": "ratio",
+          "context": {
+            "pl": "Współczynnik modelu FAO dla fazy pełnego rozwoju. Służy do szacowania ewapotranspiracji uprawy z danych pogodowych. Potrzeba nawadniania zależy też od opadów i gleby.",
+            "en": "The FAO mid-season coefficient estimates crop evapotranspiration from weather data. Irrigation also depends on rain and available soil water."
+          },
+          "sourceId": "fao56-1998",
+          "page": "Table 12 · spring wheat"
+        }
+      ]
     }
   ]
 }

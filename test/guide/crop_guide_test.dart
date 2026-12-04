@@ -111,11 +111,20 @@ void main() {
     }
   });
 
-  test('only carrot and winter wheat are verified, drafts carry no facts', () {
+  test('the ten partial cards contain sourced field reference facts', () {
     for (final crop in guide.crops) {
       final verified = crop.id == 'carrot' || crop.id == 'winter_wheat';
       expect(crop.isVerified, verified, reason: crop.id);
-      if (!verified) expect(crop.facts, isEmpty, reason: crop.id);
+      if (verified) continue;
+      expect(crop.facts.map((fact) => fact.topic), [
+        FactTopic.height,
+        FactTopic.rootDepth,
+        FactTopic.water,
+      ], reason: crop.id);
+      for (final fact in crop.facts) {
+        expect(guide.sourceById(fact.sourceId)?.id, 'fao56-1998');
+        expect(fact.months, isEmpty, reason: crop.id);
+      }
     }
   });
 
