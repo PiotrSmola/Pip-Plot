@@ -200,8 +200,8 @@ fence, when it was sown and how much was harvested.
       in PL and EN (`lib/ui/common/job_tools.dart`); general know-how, so no numbers, brands or sources
 - [ ] Tool lists for the planned kinds plough, lime, mow, prune and protect are ready in the catalogue
       under string ids; show them once the schema change adds those work kinds
-- [ ] Bottom navigation: the selected item's highlight covers icon and label with proper padding
-- [ ] When destinations do not fit (narrow screen, large text), the dock shows a "More" item that slides
+- [x] Bottom navigation: the selected item's highlight covers icon and label with proper padding
+- [x] When destinations do not fit (narrow screen, large text), the dock shows a "More" item that slides
       out a side panel with the rest
 
 ### Visual identification (owner request, 2026-12-04)
@@ -220,9 +220,9 @@ fence, when it was sown and how much was harvested.
 - [ ] Map labels clipped at 200% text and on 360 dp phones; long Polish crop names truncated at 100%
 - [ ] Guide at 200% on 360 dp: crop names break mid-word, search hint truncated
 - [x] Season chip "▾" glyph missing in DM Sans; use an icon
-- [ ] Landscape: header takes two thirds of the height; consider a navigation rail
+- [x] Landscape: the rail replaces the dock on short, wide screens
 - [ ] Tablet: content capped at 720 dp and the map still scrolls; labels too small on large beds
-- [ ] Foldable book posture: plan ignores the hinge
+- [x] Foldable book posture: the main layout stays within one pane and avoids the hinge
 - [ ] Place sheet: no gap between "Record harvest" and "Add work"
 - [ ] Same icon for "custom" and "feed" jobs; adjacent places can share a colour
 - [ ] Journal cards and page titles wrap badly at 200%
