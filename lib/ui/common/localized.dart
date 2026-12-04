@@ -34,6 +34,7 @@ String unitLabel(HarvestUnit unit, Strings t) => switch (unit) {
 String problemMessage(Object error, Strings t) => switch (error) {
   GardenException(problem: GardenProblem.layoutOccupied) => t.occupied,
   GardenException(problem: GardenProblem.hasHistory) => t.bedHasHistory,
+  GardenException(problem: GardenProblem.placeOccupied) => t.placeOccupied,
   _ => t.invalid,
 };
 

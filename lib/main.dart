@@ -28,11 +28,11 @@ class PipPlot extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final language = ref
-        .watch(snapshotProvider)
-        .valueOrNull
-        ?.preferences
-        .language;
+    final language = ref.watch(
+      snapshotProvider.select(
+        (value) => value.valueOrNull?.preferences.language,
+      ),
+    );
     return MaterialApp(
       title: 'Pip & Plot',
       debugShowCheckedModeBanner: false,

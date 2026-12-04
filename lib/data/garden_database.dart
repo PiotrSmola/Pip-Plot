@@ -16,7 +16,8 @@ enum HarvestUnit { g, kg, pcs }
 
 class Plots extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get name => text()();
+  TextColumn get name =>
+      text().check(const CustomExpression<bool>('length(trim(name)) > 0'))();
 }
 
 class Seasons extends Table {
@@ -24,7 +25,9 @@ class Seasons extends Table {
   @JsonKey('plot')
   IntColumn get plotId => integer().named('plot').references(Plots, #id)();
   @JsonKey('year')
-  IntColumn get harvestYear => integer().named('year')();
+  IntColumn get harvestYear => integer()
+      .named('year')
+      .check(const CustomExpression<bool>('year BETWEEN 1900 AND 2200'))();
 
   @override
   List<Set<Column>> get uniqueKeys => [
@@ -46,13 +49,16 @@ class Beds extends Table {
       integer().named('season').references(Seasons, #id)();
   @JsonKey('place')
   IntColumn get placeId => integer().named('place').references(Places, #id)();
-  TextColumn get name => text()();
-  IntColumn get x => integer()();
-  IntColumn get y => integer()();
+  TextColumn get name =>
+      text().check(const CustomExpression<bool>('length(trim(name)) > 0'))();
+  IntColumn get x => integer().check(const CustomExpression<bool>('x >= 0'))();
+  IntColumn get y => integer().check(const CustomExpression<bool>('y >= 0'))();
   @JsonKey('w')
-  IntColumn get width => integer().named('w')();
+  IntColumn get width =>
+      integer().named('w').check(const CustomExpression<bool>('w > 0'))();
   @JsonKey('h')
-  IntColumn get height => integer().named('h')();
+  IntColumn get height =>
+      integer().named('h').check(const CustomExpression<bool>('h > 0'))();
 
   @override
   List<Set<Column>> get uniqueKeys => [
@@ -71,12 +77,20 @@ class Plantings extends Table {
   @JsonKey('crop')
   TextColumn get cropId => text().named('crop').nullable()();
   @JsonKey('custom')
-  TextColumn get customName => text().named('custom').nullable()();
+  TextColumn get customName => text()
+      .named('custom')
+      .nullable()
+      .check(
+        const CustomExpression<bool>('(crop IS NULL) <> (custom IS NULL)'),
+      )();
   TextColumn get variety => text()();
   @JsonKey('start')
   TextColumn get startDay => text().named('start')();
   @JsonKey('end')
-  TextColumn get endDay => text().named('end').nullable()();
+  TextColumn get endDay => text()
+      .named('end')
+      .nullable()
+      .check(const CustomExpression<bool>('"end" IS NULL OR "end" >= start'))();
 }
 
 class Jobs extends Table {
@@ -111,9 +125,14 @@ class Harvests extends Table {
   IntColumn get plantingId =>
       integer().named('plant').references(Plantings, #id)();
   TextColumn get day => text()();
-  RealColumn get amount => real()();
+  RealColumn get amount =>
+      real().check(const CustomExpression<bool>('amount > 0'))();
   TextColumn get unit => textEnum<HarvestUnit>()();
-  RealColumn get moisture => real().nullable()();
+  RealColumn get moisture => real().nullable().check(
+    const CustomExpression<bool>(
+      'moisture IS NULL OR moisture BETWEEN 0 AND 100',
+    ),
+  )();
   TextColumn get note => text()();
 }
 
@@ -122,7 +141,11 @@ class Preferences extends Table {
   @JsonKey('season')
   IntColumn get seasonId =>
       integer().named('season').nullable().references(Seasons, #id)();
-  TextColumn get language => text().nullable()();
+  TextColumn get language => text().nullable().check(
+    const CustomExpression<bool>(
+      'language IS NULL OR language IN (\'en\', \'pl\')',
+    ),
+  )();
 
   @override
   Set<Column> get primaryKey => {id};
