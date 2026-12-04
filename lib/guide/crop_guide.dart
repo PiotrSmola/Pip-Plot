@@ -66,6 +66,7 @@ const factUnits = {
   'kg/ha',
   'kg N/ha',
   't/ha',
+  't CaO/ha',
   'leaves',
   'BBCH',
   'ratio',
@@ -142,10 +143,10 @@ class CropFact {
   final String sourceId;
   final String page;
   final DurationRange? duration;
-
-  bool get isDescriptive => unit == descriptiveUnit;
   final PestKind? pestKind;
   final String? latin;
+
+  bool get isDescriptive => unit == descriptiveUnit;
 }
 
 class CropProfile {
@@ -189,6 +190,42 @@ class CropGuide {
   static const formatVersion = 3;
 
   static final _digit = RegExp(r'\d');
+
+  static const _sourceKeys = {
+    'id',
+    'title',
+    'publisher',
+    'year',
+    'url',
+    'licence',
+  };
+
+  static const _cropKeys = {
+    'id',
+    'names',
+    'latin',
+    'group',
+    'tracksGrainMoisture',
+    'notes',
+    'status',
+    'facts',
+  };
+
+  static const _factKeys = {
+    'topic',
+    'label',
+    'value',
+    'unit',
+    'context',
+    'months',
+    'sourceId',
+    'page',
+    'duration',
+    'pestKind',
+    'latin',
+  };
+
+  static const _durationKeys = {'min', 'max', 'unit'};
 
   final List<CropProfile> crops;
   final List<GuideSource> sources;
@@ -238,21 +275,24 @@ class CropGuide {
     return CropGuide(crops: crops, sources: sources);
   }
 
-  static GuideSource _source(Map<String, Object?> json, String path) =>
-      GuideSource(
-        id: _string(json['id'], '$path.id'),
-        title: _string(json['title'], '$path.title'),
-        publisher: _string(json['publisher'], '$path.publisher'),
-        year: _int(json['year'], '$path.year'),
-        url: _string(json['url'], '$path.url'),
-        licence: _text(json['licence'], '$path.licence'),
-      );
+  static GuideSource _source(Map<String, Object?> json, String path) {
+    _knownKeys(json, _sourceKeys, path);
+    return GuideSource(
+      id: _string(json['id'], '$path.id'),
+      title: _string(json['title'], '$path.title'),
+      publisher: _string(json['publisher'], '$path.publisher'),
+      year: _int(json['year'], '$path.year'),
+      url: _string(json['url'], '$path.url'),
+      licence: _text(json['licence'], '$path.licence'),
+    );
+  }
 
   static CropProfile _crop(
     Map<String, Object?> json,
     String path,
     Set<String> sourceIds,
   ) {
+    _knownKeys(json, _cropKeys, path);
     final tracks = json['tracksGrainMoisture'];
     if (tracks is! bool) {
       throw FormatException('$path.tracksGrainMoisture must be a boolean');
@@ -281,6 +321,7 @@ class CropGuide {
     String path,
     Set<String> sourceIds,
   ) {
+    _knownKeys(json, _factKeys, path);
     final topic = _enum(FactTopic.values, json['topic'], '$path.topic');
     final months = [
       for (final (index, month) in _list(
@@ -357,6 +398,7 @@ class CropGuide {
 
   static DurationRange _duration(Object? value, String path) {
     final json = _map(value, path);
+    _knownKeys(json, _durationKeys, path);
     final min = _int(json['min'], '$path.min');
     final max = _int(json['max'], '$path.max');
     if (min < 1) throw FormatException('$path.min must be at least 1');
@@ -373,6 +415,18 @@ class CropGuide {
       throw FormatException('$path must be an object');
     }
     return value;
+  }
+
+  static void _knownKeys(
+    Map<String, Object?> json,
+    Set<String> allowed,
+    String path,
+  ) {
+    for (final key in json.keys) {
+      if (!allowed.contains(key)) {
+        throw FormatException('$path has unknown key "$key"');
+      }
+    }
   }
 
   static List<Object?> _list(Object? value, String path) {

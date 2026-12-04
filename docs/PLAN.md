@@ -177,6 +177,8 @@ fence, when it was sown and how much was harvested.
       (carrot and winter wheat; guide format 3)
 - [ ] Owner checks the new care facts against their pages; decide on the onion-before-carrot tip that
       warns against brassicas while MIP-M tab. 1 lists them as good preceding crops
+- [ ] Pest Latin names are italic, "spp."/"sp." not; the wireworm entry is the family Elateridae, which
+      zoological convention writes in roman: decide whether family names stay italic
 - [ ] MIP-P tab. 4 states 307 days to harvest but its phase durations add up to about 267–280 days; the
       card publishes the stated totals
 - [ ] Care topics for the 10 draft crops

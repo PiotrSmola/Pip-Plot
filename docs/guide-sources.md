@@ -21,14 +21,17 @@ the app. Card text is written in our own words. Research date: 2026-12-04.
 | `iung-wheat-organic-2016` | K. Jończyk, J. Kuś, B. Feledyn-Szewczyk, *Zboża w uprawie ekologicznej. Pszenica ozima*, IUNG-PIB, Puławy 2016 | printed page = PDF page |
 | `ior-wheat-organic-2010` | *Ochrona pszenicy ozimej przed szkodnikami, chorobami i chwastami w gospodarstwach ekologicznych*, IOR-PIB, Poznań 2010 (6-page leaflet) | no printed numbers; "s." = PDF page |
 
-None of the PDFs carries a licence statement. The gov.pl footer gives CC BY-SA 4.0 for site text, but it
+The MIP, MIO, IOR, IUNG-2018 and COBORU PDFs carry no licence statement; `io-carrot-organic-2024` and
+`iung-wheat-organic-2016` reserve all rights. The gov.pl footer gives CC BY-SA 4.0 for site text, but it
 is unclear whether it covers attachments, so the guide and this log cite facts, numbers and page
-references only and reuse no prose or figures (one MIO-P figure is © Bayer AG). Page numbers in the data are the printed page numbers.
+references only, in our own words, and reuse no prose or figures (one MIO-P figure is © Bayer AG). Page
+numbers in the data are the printed page numbers.
 
 ## Carrot (`carrot`, verified)
 
-All values are from `mip-carrot-2023`. The seeding densities come from commercial integrated production;
-they are kept because a density per m² does not depend on the size of the bed, and the context says so.
+All values in the table below are from `mip-carrot-2023`. The seeding densities come from commercial
+integrated production; they are kept because a density per m² does not depend on the size of the bed,
+and the context says so.
 
 | Topic | Fact (EN label) | Page |
 |---|---|---|
@@ -191,12 +194,12 @@ Rules applied to these topics:
 | fertiliserOrganic | Ploughed-in legume residues | kg N/ha | `iung-wheat-organic-2016` | s. 34 |
 | fertiliserOrganic | After oats, manure or compost | t/ha | `iung-wheat-organic-2016` | s. 28, s. 34 |
 | fertiliserOrganic | Liquid manure in spring | ratio | `iung-wheat-organic-2016` | s. 34 |
-| fertiliserOrganic | Liming in organic growing | t/ha | `iung-wheat-organic-2016` | s. 32 |
+| fertiliserOrganic | Liming in organic growing | t CaO/ha | `iung-wheat-organic-2016` | s. 32 |
 | fertiliserOrganic | Phosphorus and potassium in organic growing | % | `iung-wheat-organic-2016` | s. 33 |
 | fertiliserConventional | Fertilising by nutrient balance | descriptive | `mip-wheat-2023` | s. 30 |
 | fertiliserConventional | Soil pH and yield | % | `mip-wheat-2023` | s. 31–32 |
 | fertiliserConventional | Phosphorus before sowing | descriptive | `mip-wheat-2023` | s. 33 |
-| fertiliserConventional | Potassium and sulphur | descriptive | `mip-wheat-2023` | s. 33–34, s. 38 |
+| fertiliserConventional | Potassium and sulphur | descriptive | `mip-wheat-2023` | s. 33–34; s. 38, tab. 17 (zboża / cereals) |
 | fertiliserConventional | Nitrogen in split doses | kg N/ha | `mip-wheat-2023` | s. 34–36 |
 | fertiliserConventional | No excess nitrogen | descriptive | `mip-wheat-2023` | s. 49, s. 53 |
 | pest | Septoria tritici blotch (*Mycosphaerella graminicola*, disease) | descriptive | `mip-wheat-2023` | s. 47, s. 50, s. 52, s. 54 |
