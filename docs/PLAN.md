@@ -177,7 +177,7 @@ fence, when it was sown and how much was harvested.
   the bed corner. Off-screen beds keep their TalkBack buttons and the map offers scroll actions.
 - [ ] On large fields in edit mode the map takes up to 62% of the height; zoom buttons and "Add a place"
       scroll out of view
-- [ ] Numeric bed size in the bed form, for beds bigger than the viewport
+- [x] Numeric bed sizes in metres, with a snapped size preview and overlap validation
 - [x] Existing plots migrate as 12×12 cells of 0.5 m
 
 ### Overview screen (owner request, 2026-12-04)
