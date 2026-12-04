@@ -22,6 +22,12 @@ Future<void> showSeasonSheet(
 ) {
   final repository = ref.read(repositoryProvider);
   final selected = snapshot.selectedSeason;
+  final previous = selected == null
+      ? null
+      : snapshot
+            .seasonsOfPlot(selected.plotId)
+            .where((season) => season.harvestYear < selected.harvestYear)
+            .lastOrNull;
   return showSheet(
     context,
     context.t.seasons,
@@ -69,6 +75,15 @@ Future<void> showSeasonSheet(
               ],
             ),
           ],
+          if (previous != null)
+            OutlinedButton.icon(
+              onPressed: () async {
+                await repository.selectSeason(previous.id);
+                if (sheetContext.mounted) Navigator.pop(sheetContext);
+              },
+              icon: const Icon(Icons.history),
+              label: Text(context.t.previousSeason(previous.harvestYear)),
+            ),
           if (selected != null && selected.harvestYear < 2200)
             OutlinedButton.icon(
               onPressed: () async {

@@ -171,4 +171,60 @@ void main() {
       ('Ogród', 11, 12, 50),
     );
   });
+
+  testWidgets('A bed typed in metres rounds up and finds a free rectangle', (
+    tester,
+  ) async {
+    final db = await pumpGarden(
+      tester,
+      seed: (repository) async {
+        final season = await repository.addPlot('Za domem', 2026);
+        await repository.saveBed(
+          seasonId: season,
+          name: 'Existing bed',
+          rect: const GridRect(0, 0, 3, 2),
+        );
+      },
+    );
+    await tapText(tester, 'Add a place');
+    await typeInto(tester, 'Place name', 'New bed');
+    await typeInto(tester, 'Width (m)', '7');
+    await tapText(tester, 'Save');
+    expect(
+      find.text('This rectangle does not fit in the free space.'),
+      findsOneWidget,
+    );
+    await typeInto(tester, 'Width (m)', '2,1');
+    await typeInto(tester, 'Length (m)', '1,2');
+    expect(find.text('2.5 × 1.5 m, 3.75 m²'), findsOneWidget);
+    await tapText(tester, 'Save');
+    final beds = (await GardenRepository(db).loadSnapshot()).currentBeds;
+    expect(
+      beds.singleWhere((bed) => bed.name == 'New bed').rect,
+      const GridRect(3, 0, 5, 3),
+    );
+  });
+
+  testWidgets('The previous-season shortcut opens the prior saved layout', (
+    tester,
+  ) async {
+    final db = await pumpGarden(
+      tester,
+      seed: (repository) async {
+        final season = await repository.addPlot('Za domem', 2025);
+        await repository.saveBed(
+          seasonId: season,
+          name: 'Old bed',
+          rect: const GridRect(0, 0, 3, 2),
+        );
+        await repository.startNextSeason(season);
+      },
+    );
+    await tester.tap(find.byIcon(Icons.location_on_outlined));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Previous season (2025)');
+    final snapshot = await GardenRepository(db).loadSnapshot();
+    expect(snapshot.selectedSeason?.harvestYear, 2025);
+    expect(snapshot.currentBeds.single.name, 'Old bed');
+  });
 }

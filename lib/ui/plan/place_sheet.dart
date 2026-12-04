@@ -120,7 +120,7 @@ Future<void> showPlaceSheet(
             TextButton(
               onPressed: () =>
                   then(() => showBedForm(context, ref, snapshot, bed: bed)),
-              child: Text(context.t.rename),
+              child: Text(context.t.editBed),
             ),
             if (!snapshot.hasHistory(bed.id))
               TextButton(

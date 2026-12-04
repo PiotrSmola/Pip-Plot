@@ -213,14 +213,20 @@ Future<void> showPlotEditForm(BuildContext context, WidgetRef ref, Plot plot) {
   );
 }
 
-GridRect? firstFreeRect(GardenSnapshot snapshot, int seasonId) {
-  for (final (width, height) in [(3, 2), (2, 1), (1, 1)]) {
-    final plot = snapshot.plot(snapshot.season(seasonId)?.plotId);
-    if (plot == null) return null;
-    for (var y = 0; y < plot.gridRows; y++) {
-      for (var x = 0; x < plot.gridColumns; x++) {
+GridRect? firstFreeRect(
+  GardenSnapshot snapshot,
+  int seasonId, {
+  (int, int)? size,
+}) {
+  final plot = snapshot.plot(snapshot.season(seasonId)?.plotId);
+  if (plot == null) return null;
+  final beds = snapshot.bedsOfSeason(seasonId);
+  final sizes = size == null ? [(3, 2), (2, 1), (1, 1)] : [size];
+  for (final (width, height) in sizes) {
+    for (var y = 0; y + height <= plot.gridRows; y++) {
+      for (var x = 0; x + width <= plot.gridColumns; x++) {
         final rect = GridRect(x, y, width, height);
-        if (snapshot.fits(seasonId, rect)) return rect;
+        if (!beds.any((bed) => cellsOverlap(rect, bed.rect))) return rect;
       }
     }
   }
@@ -235,16 +241,40 @@ Future<void> showBedForm(
   GridRect? rect,
 }) {
   final seasonId = bed?.seasonId ?? snapshot.selectedSeason!.id;
-  final target = bed?.rect ?? rect ?? firstFreeRect(snapshot, seasonId);
-  if (target == null) {
+  final plot = snapshot.plot(snapshot.season(seasonId)?.plotId)!;
+  final anchor = bed?.rect ?? rect;
+  final initial = anchor ?? firstFreeRect(snapshot, seasonId);
+  if (initial == null) {
     showMessage(context, context.t.occupied);
     return Future.value();
   }
   var name = bed?.name ?? '';
-  final plot = snapshot.plot(snapshot.season(seasonId)?.plotId);
+  var width = editableMetres(context, initial.width * plot.cellCm);
+  var length = editableMetres(context, initial.height * plot.cellCm);
+
+  GridRect? placement(int columns, int rows) {
+    if (anchor == null) {
+      return firstFreeRect(snapshot, seasonId, size: (columns, rows));
+    }
+    final resized = GridRect(anchor.left, anchor.top, columns, rows);
+    return snapshot.fits(seasonId, resized, exceptBedId: bed?.id)
+        ? resized
+        : null;
+  }
+
+  GridRect? target() {
+    final widthCm = _PlotSize.centimetres(width);
+    final lengthCm = _PlotSize.centimetres(length);
+    if (widthCm == null || lengthCm == null) return null;
+    return placement(
+      cellsCovering(widthCm, plot.cellCm),
+      cellsCovering(lengthCm, plot.cellCm),
+    );
+  }
+
   return showFormSheet(
     context,
-    bed == null ? context.t.addBed : context.t.rename,
+    bed == null ? context.t.addBed : context.t.editBed,
     (context, setState) => [
       textInput(
         context,
@@ -253,10 +283,39 @@ Future<void> showBedForm(
         value: name,
         required: true,
       ),
-      if (plot != null) Text(bedSizeLabel(context, plot, target)),
+      _metresInput(
+        context,
+        context.t.plotWidth,
+        width,
+        plot.cellCm,
+        (value) => setState(() => width = value),
+      ),
+      _metresInput(
+        context,
+        context.t.plotLength,
+        length,
+        plot.cellCm,
+        (value) => setState(() => length = value),
+      ),
+      Text(context.t.bedGridHint(lengthLabel(context, plot.cellCm))),
+      if (target() case final planned?)
+        Semantics(
+          liveRegion: true,
+          child: Text(bedSizeLabel(context, plot, planned)),
+        ),
     ],
-    () => ref
-        .read(repositoryProvider)
-        .saveBed(seasonId: seasonId, name: name, rect: target, bedId: bed?.id),
+    () async {
+      final planned = target();
+      if (planned == null)
+        throw const GardenException(GardenProblem.layoutOccupied);
+      await ref
+          .read(repositoryProvider)
+          .saveBed(
+            seasonId: seasonId,
+            name: name,
+            rect: planned,
+            bedId: bed?.id,
+          );
+    },
   );
 }
