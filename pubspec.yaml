@@ -29,12 +29,14 @@ flutter:
   uses-material-design: true
   assets:
     - assets/guide/crops.json
-    - assets/fonts/DM-Sans-OFL.txt
-    - assets/fonts/Source-Serif-OFL.txt
+    - assets/fonts/AtkinsonHyperlegibleNext-OFL.txt
+    - assets/fonts/Alegreya-OFL.txt
   fonts:
-    - family: DM Sans
+    - family: Atkinson Hyperlegible Next
       fonts:
-        - asset: assets/fonts/DMSans.ttf
-    - family: Source Serif 3
+        - asset: assets/fonts/AtkinsonHyperlegibleNext.ttf
+        - asset: assets/fonts/AtkinsonHyperlegibleNext-Italic.ttf
+          style: italic
+    - family: Alegreya
       fonts:
-        - asset: assets/fonts/SourceSerif3.ttf
+        - asset: assets/fonts/Alegreya.ttf
