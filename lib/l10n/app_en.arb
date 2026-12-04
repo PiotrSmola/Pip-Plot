@@ -123,5 +123,89 @@
   "guideTopicHarvest": "Harvest",
   "guideTopicGrainMoistureHarvest": "Grain moisture at harvest",
   "guideTopicGrainMoistureStorage": "Grain moisture for storage",
-  "guideTopicSeedingRate": "Seeding rate"
+  "guideTopicSeedingRate": "Seeding rate",
+  "overview": "Overview",
+  "overviewToday": "Today, {date}",
+  "@overviewToday": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewStatGrowing": "Growing",
+  "overviewStatReady": "May be ready",
+  "overviewStatFree": "Free places",
+  "overviewStatLabel": "{label}: {count}",
+  "@overviewStatLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewHarvestTitle": "Ready to harvest?",
+  "overviewWindowOpen": "Harvest window open according to the guide:",
+  "overviewWindowNext": "Next harvest window according to the guide:",
+  "overviewMayBeReadyHint": "The crop may be ready. Check the plants before harvesting.",
+  "overviewNoGuideMonths": "The guide gives no harvest months for this crop yet.",
+  "overviewCustomCrop": "Custom crop: only the days since sowing are shown.",
+  "overviewDaysSinceSowing": "{count, plural, =0{Sown today} =1{1 day since sowing} other{{count} days since sowing}}",
+  "@overviewDaysSinceSowing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewHarvestCount": "{count, plural, =1{1 harvest recorded} other{{count} harvests recorded}}",
+  "@overviewHarvestCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewSowingsTitle": "Since the last sowing",
+  "overviewNeverSown": "Nothing sown here yet",
+  "overviewNoJobs": "No work recorded this season yet.",
+  "overviewMonthTitle": "This month in the guide",
+  "overviewSowingOpen": "Sowing window open this month:",
+  "overviewGrowingNow": "Already growing in your garden",
+  "overviewNotGrowing": "Not on your plan this season",
+  "overviewNotesTitle": "Crop notes",
+  "overviewTips": "Tips",
+  "overviewFertiliserOrganic": "Organic fertilising",
+  "overviewFertiliserIntegrated": "Fertilising for healthy, resistant plants",
+  "overviewPests": "Pests",
+  "overviewFact": "{label}: {value}",
+  "@overviewFact": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewFactWithContext": "{label}: {value} ({context})",
+  "@overviewFactWithContext": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "context": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewNoBeds": "Add a place on the plan, then your season summary appears here.",
+  "overviewNothingGrowing": "Nothing is growing yet. Record your first sowing to follow it here."
 }
