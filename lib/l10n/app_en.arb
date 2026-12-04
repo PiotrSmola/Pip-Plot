@@ -135,6 +135,7 @@
   },
   "overviewWindowOpen": "Harvest window open according to the guide:",
   "overviewWindowNext": "Next harvest window according to the guide:",
+  "overviewWindowPassed": "Harvest window according to the guide has passed:",
   "overviewNoGuideMonths": "No harvest months in the guide.",
   "overviewCustomCrop": "Custom crop, no guide data.",
   "overviewDaysSinceSowing": "{count, plural, =0{Sown today} =1{1 day since sowing} other{{count} days since sowing}}",
@@ -158,7 +159,7 @@
   "overviewNotesTitle": "Crop notes",
   "overviewTips": "tips",
   "overviewFertiliserOrganic": "organic fertilising",
-  "overviewFertiliserIntegrated": "fertilising for resistance",
+  "overviewFertiliserConventional": "fertilising for resistance",
   "overviewPests": "pests",
   "overviewFactWithContext": "{label}: {value} ({context})",
   "@overviewFactWithContext": {
@@ -222,10 +223,45 @@
   "overviewReadyTitle": "May be ready to harvest",
   "overviewGrowingTitle": "Growing",
   "overviewFreeTitle": "Free places",
-  "overviewHarvestFrom": "harvest from {month}",
+  "overviewHarvestFrom": "guide window from {month}",
   "@overviewHarvestFrom": {
     "placeholders": {
       "month": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewHarvestFromYear": "guide window from {month} {year}",
+  "@overviewHarvestFromYear": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewHarvestPassed": "guide window has passed ({months})",
+  "@overviewHarvestPassed": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "sowNextSeasonText": "Sown now, this crop is harvested in {year}, so it belongs to the {year} season.",
+  "@sowNextSeasonText": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "sowInSeason": "Sow in the {year} season",
+  "@sowInSeason": {
+    "placeholders": {
+      "year": {
         "type": "String"
       }
     }

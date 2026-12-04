@@ -1,13 +1,16 @@
-// Pure summary of the selected season for the overview tab: harvest windows
-// of active plantings, days since the last sowing per place, the season's
-// work, guide sowing windows open this month per crop and crop notes.
+// Pure summary of the selected season for the overview tab: the guide harvest
+// window that follows each active sowing, days since the last sowing per
+// place, the season's work, guide sowing windows open this month per crop and
+// crop notes.
 import '../../data/calendar_day.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../guide/crop_guide.dart';
 import 'overview_content.dart';
 
-enum HarvestWindow { open, upcoming, noGuideMonths, customCrop }
+enum HarvestWindow { open, upcoming, passed, noGuideMonths, customCrop }
+
+typedef MonthSpan = ({DateTime start, DateTime end});
 
 class HarvestOutlook {
   const HarvestOutlook({
@@ -17,7 +20,7 @@ class HarvestOutlook {
     required this.daysSinceSowing,
     required this.window,
     required this.facts,
-    required this.nextWindow,
+    required this.span,
     required this.harvestCount,
   });
 
@@ -27,7 +30,7 @@ class HarvestOutlook {
   final int daysSinceSowing;
   final HarvestWindow window;
   final List<CropFact> facts;
-  final DateTime? nextWindow;
+  final MonthSpan? span;
   final int harvestCount;
 
   bool get mayBeReady => window == HarvestWindow.open;
@@ -94,7 +97,8 @@ class OverviewModel {
   int get growingCount => ready.length + growing.length;
   List<SowingAge> get freePlaces =>
       sowings.where((item) => item.active == null).toList();
-  Job? get lastJob => jobs.firstOrNull;
+  Job? get lastJob =>
+      jobs.where((job) => job.day.compareTo(today) <= 0).firstOrNull;
 }
 
 int daysBetween(String from, String to) =>
@@ -107,19 +111,35 @@ DateTime _utcDay(String day) {
 
 int _previousMonth(int month) => month == 1 ? 12 : month - 1;
 
-bool harvestWindowOpen(List<int> months, String sownDay, String today) {
+int _monthIndex(DateTime day) => day.year * 12 + day.month - 1;
+
+DateTime _monthStart(int index) => DateTime.utc(index ~/ 12, index % 12 + 1);
+
+MonthSpan? harvestWindowAfter(List<int> months, String sownDay) {
   final set = months.toSet();
-  final now = _utcDay(today);
-  if (!set.contains(now.month)) return false;
-  final sown = _utcDay(sownDay);
-  if (set.length == 12) return !sown.isAfter(now);
-  var month = now.month;
-  var year = now.year;
-  while (set.contains(_previousMonth(month))) {
-    if (month == 1) year--;
-    month = _previousMonth(month);
+  if (set.isEmpty) return null;
+  final sown = _monthIndex(_utcDay(sownDay));
+  if (set.length == 12) {
+    return (start: _monthStart(sown), end: _monthStart(sown + 11));
   }
-  return sown.isBefore(DateTime.utc(year, month));
+  int? bestStart;
+  var bestLength = 0;
+  for (final month in set.where((m) => !set.contains(_previousMonth(m)))) {
+    var length = 1;
+    while (set.contains((month - 1 + length) % 12 + 1)) {
+      length++;
+    }
+    var start = sown - (sown - (month - 1)) % 12;
+    if (sown > start + length - 1) start += 12;
+    if (bestStart == null || start < bestStart) {
+      bestStart = start;
+      bestLength = length;
+    }
+  }
+  return (
+    start: _monthStart(bestStart!),
+    end: _monthStart(bestStart + bestLength - 1),
+  );
 }
 
 List<int> monthRun(Iterable<int> months, int month) {
@@ -131,20 +151,6 @@ List<int> monthRun(Iterable<int> months, int month) {
     start = _previousMonth(start);
   }
   return [for (var m = start; set.contains(m); m = m % 12 + 1) m];
-}
-
-DateTime? nextWindowStart(List<int> months, String today) {
-  final set = months.toSet();
-  if (set.isEmpty || set.length == 12) return null;
-  final now = _utcDay(today);
-  for (var offset = 1; offset <= 12; offset++) {
-    final start = DateTime.utc(now.year, now.month + offset);
-    if (set.contains(start.month) &&
-        !set.contains(_previousMonth(start.month))) {
-      return start;
-    }
-  }
-  return null;
 }
 
 OverviewModel buildOverview(
@@ -225,49 +231,75 @@ HarvestOutlook _outlook(
   String today,
 ) {
   final crop = planting.cropId == null ? null : guide.byId(planting.cropId!);
-  final windows = [
+  final spans = [
     for (final fact in crop?.factsOf(FactTopic.harvest) ?? <CropFact>[])
-      if (fact.months.isNotEmpty) fact,
+      if (harvestWindowAfter(fact.months, planting.startDay) case final span?)
+        (fact: fact, span: span),
   ];
+  final now = _monthIndex(_utcDay(today));
   final open = [
-    for (final fact in windows)
-      if (harvestWindowOpen(fact.months, planting.startDay, today)) fact,
+    for (final item in spans)
+      if (_monthIndex(item.span.start) <= now &&
+          _monthIndex(item.span.end) >= now)
+        item,
   ];
-  DateTime? next;
-  final upcoming = <CropFact>[];
-  for (final fact in windows) {
-    final start = nextWindowStart(fact.months, today);
-    if (start == null) continue;
-    if (next == null || start.isBefore(next)) {
-      next = start;
-      upcoming
-        ..clear()
-        ..add(fact);
-    } else if (start == next) {
-      upcoming.add(fact);
-    }
-  }
+  final upcoming = [
+    for (final item in spans)
+      if (_monthIndex(item.span.start) > now) item,
+  ];
+  final passed = [
+    for (final item in spans)
+      if (_monthIndex(item.span.end) < now) item,
+  ];
   final window = crop == null
       ? HarvestWindow.customCrop
       : open.isNotEmpty
       ? HarvestWindow.open
       : upcoming.isNotEmpty
       ? HarvestWindow.upcoming
+      : passed.isNotEmpty
+      ? HarvestWindow.passed
       : HarvestWindow.noGuideMonths;
+  final shown = switch (window) {
+    HarvestWindow.open => open,
+    HarvestWindow.upcoming => _sameEdge(upcoming, latest: false),
+    HarvestWindow.passed => _sameEdge(passed, latest: true),
+    _ => const <({CropFact fact, MonthSpan span})>[],
+  };
   return HarvestOutlook(
     planting: planting,
     bed: bed,
     crop: crop,
     daysSinceSowing: daysBetween(planting.startDay, today),
     window: window,
-    nextWindow: next,
-    facts: switch (window) {
-      HarvestWindow.open => open,
-      HarvestWindow.upcoming => upcoming,
-      _ => const [],
-    },
+    facts: [for (final item in shown) item.fact],
+    span: shown.isEmpty
+        ? null
+        : (
+            start: shown
+                .map((item) => item.span.start)
+                .reduce((a, b) => a.isBefore(b) ? a : b),
+            end: shown
+                .map((item) => item.span.end)
+                .reduce((a, b) => a.isAfter(b) ? a : b),
+          ),
     harvestCount: snapshot.harvestsOfPlanting(planting.id).length,
   );
+}
+
+List<({CropFact fact, MonthSpan span})> _sameEdge(
+  List<({CropFact fact, MonthSpan span})> items, {
+  required bool latest,
+}) {
+  DateTime edge(({CropFact fact, MonthSpan span}) item) =>
+      latest ? item.span.end : item.span.start;
+  final target = items
+      .map(edge)
+      .reduce((a, b) => (latest ? a.isAfter(b) : a.isBefore(b)) ? a : b);
+  return [
+    for (final item in items)
+      if (edge(item) == target) item,
+  ];
 }
 
 SowingAge _sowingAge(GardenSnapshot snapshot, Bed bed, String today) {

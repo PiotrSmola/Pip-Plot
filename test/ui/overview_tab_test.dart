@@ -1,7 +1,9 @@
 // Widget tests of the overview tab on an in-memory database: it is the
 // default tab with a one-line summary and short lists, details and sources
-// open on tap, lists collapse to three rows, chips open the crop card and
-// notes, Polish texts and the first steps of an empty garden.
+// open on tap, lists collapse to three rows, the day follows resume and
+// midnight, sowing chips open the crop card and send winter wheat to its
+// harvest season, 200% text on a small phone fits with TalkBack labels,
+// Polish texts and the first steps of an empty garden.
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -85,8 +87,10 @@ Future<GardenDatabase> pumpOverview(
   bool seeded = true,
   String? language,
   int extraJobs = 0,
+  String Function()? today,
+  Size size = const Size(412, 915),
 }) async {
-  tester.view.physicalSize = const Size(412, 915);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final db = GardenDatabase(NativeDatabase.memory());
@@ -103,7 +107,9 @@ Future<GardenDatabase> pumpOverview(
       overrides: [
         databaseProvider.overrideWithValue(db),
         cropGuideProvider.overrideWith((ref) async => guide),
-        overviewTodayProvider.overrideWithValue('2026-09-10'),
+        overviewTodayProvider.overrideWith(
+          (ref) => today == null ? '2026-09-10' : today(),
+        ),
       ],
       child: const PipPlot(),
     ),
@@ -170,7 +176,8 @@ void main() {
     await tester.ensureVisible(
       find.text('Winter wheat: sowing September–October'),
     );
-    expect(find.text('Carrot: tips (4)'), findsOneWidget);
+    expect(find.text('Crop notes'), findsNothing);
+    expect(find.textContaining('Carrot: tips'), findsNothing);
     expect(find.textContaining('according to the guide'), findsNothing);
     expect(find.textContaining('Source:'), findsNothing);
   });
@@ -212,7 +219,7 @@ void main() {
     expect(find.text('Show less'), findsOneWidget);
   });
 
-  testWidgets('Chips open the crop card and the crop notes', (tester) async {
+  testWidgets('A sowing chip opens the crop card', (tester) async {
     await pumpOverview(tester);
     await tapVisible(
       tester,
@@ -220,13 +227,112 @@ void main() {
     );
     expect(inSheet(find.textContaining('Triticum aestivum')), findsOneWidget);
     await closeSheet(tester);
-    await tapVisible(tester, find.text('Carrot: tips (4)'));
-    expect(inSheet(find.text('Carrot: tips')), findsOneWidget);
+  });
+
+  testWidgets('Today follows the clock on resume and at midnight', (
+    tester,
+  ) async {
+    var day = '2026-09-10';
+    await pumpOverview(tester, today: () => day);
+    expect(find.text('Today, Thu, Sep 10'), findsOneWidget);
+    day = '2026-11-05';
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await settle(tester);
+    expect(find.text('Today, Thu, Nov 5'), findsOneWidget);
     expect(
-      inSheet(find.textContaining('Source: Metodyka Integrowanej')),
+      find.textContaining('guide window has passed (Aug–Oct)'),
       findsOneWidget,
     );
-    await closeSheet(tester);
+    day = '2027-01-10';
+    await tester.pump(const Duration(days: 1, seconds: 2));
+    await settle(tester);
+    expect(find.text('Today, Sun, Jan 10'), findsOneWidget);
+    expect(
+      find.textContaining('guide window has passed (Aug–Oct 2026)'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('Winter wheat from a sowing chip goes to its harvest season', (
+    tester,
+  ) async {
+    final db = await pumpOverview(tester);
+    Future<void> sowWheat() async {
+      await tapVisible(
+        tester,
+        find.text('Winter wheat: sowing September–October'),
+      );
+      await tester.scrollUntilVisible(
+        inSheet(find.text('Add to a place')),
+        400,
+        scrollable: inSheet(find.byType(Scrollable)).first,
+      );
+      await tapVisible(tester, inSheet(find.text('Add to a place')));
+    }
+
+    await sowWheat();
+    expect(
+      inSheet(
+        find.text(
+          'Sown now, this crop is harvested in 2027, so it belongs to the '
+          '2027 season.',
+        ),
+      ),
+      findsOneWidget,
+    );
+    expect(inSheet(find.text('Sow in the 2026 season')), findsOneWidget);
+    await tapVisible(tester, inSheet(find.text('Copy layout to next season')));
+    expect(inSheet(find.text('Za domem · 2027 · Przy płocie')), findsOneWidget);
+    await tapVisible(tester, inSheet(find.text('Save')));
+    await sowWheat();
+    expect(inSheet(find.text('Za domem · 2027 · Narożnik')), findsOneWidget);
+    await tapVisible(tester, inSheet(find.text('Save')));
+    final snapshot = await tester.runAsync(
+      () => GardenRepository(db).loadSnapshot(),
+    );
+    final wheat = snapshot!.plantings.where((p) => p.cropId == 'winter_wheat');
+    expect(wheat.map((p) => p.startDay), ['2026-09-10', '2026-09-10']);
+    expect(
+      wheat.map((p) => snapshot.season(snapshot.bed(p.bedId)!.seasonId)!),
+      everyElement(
+        isA<Season>().having((s) => s.harvestYear, 'harvestYear', 2027),
+      ),
+    );
+  });
+
+  testWidgets('Large text on a small phone fits and keeps TalkBack labels', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final semantics = tester.ensureSemantics();
+    await pumpOverview(tester, size: const Size(360, 640));
+    expect(tester.takeException(), isNull);
+    final row = find.text('Carrot · Przy płocie');
+    await tester.ensureVisible(row);
+    await settle(tester);
+    expect(
+      tester.getSemantics(row),
+      isSemantics(
+        label: 'Carrot · Przy płocie\n151 days since sowing',
+        isButton: true,
+        hasTapAction: true,
+      ),
+    );
+    final chip = find.text('Winter wheat: sowing September–October');
+    await tester.ensureVisible(chip);
+    await settle(tester);
+    expect(
+      tester.getSemantics(chip),
+      isSemantics(
+        label: 'Winter wheat: sowing September–October',
+        isButton: true,
+        hasTapAction: true,
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    semantics.dispose();
   });
 
   testWidgets('The plan stays one tap away', (tester) async {
@@ -252,6 +358,36 @@ void main() {
     expect(find.text('jeszcze bez siewu'), findsOneWidget);
     await tester.ensureVisible(
       find.text('Pszenica ozima: siew wrzesień–październik'),
+    );
+  });
+
+  testWidgets('Polish harvest windows use the genitive month and the year', (
+    tester,
+  ) async {
+    final db = await pumpOverview(
+      tester,
+      language: 'pl',
+      today: () => '2026-11-05',
+    );
+    await tester.runAsync(() async {
+      final repository = GardenRepository(db);
+      final snapshot = await repository.loadSnapshot();
+      await repository.sow(
+        bedId: snapshot.currentBeds.firstWhere((b) => b.name == 'Wolne').id,
+        cropId: 'carrot',
+        customName: null,
+        variety: '',
+        day: '2026-11-02',
+      );
+    });
+    await settle(tester);
+    expect(
+      find.text('3 dni od siewu · okno zbioru wg przewodnika od czerwca 2027'),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('okno zbioru wg przewodnika minęło (sie–paź)'),
+      findsOneWidget,
     );
   });
 

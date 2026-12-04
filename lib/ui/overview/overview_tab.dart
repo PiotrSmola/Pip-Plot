@@ -1,6 +1,9 @@
 // Overview tab: a one-line season summary, then short lists of crops that may
 // be ready, crops growing with days since sowing, free places and recent work,
-// chips for this month's sowing windows and crop notes, details on tap.
+// chips for this month's sowing windows and crop notes, details on tap. The
+// current day refreshes at local midnight and when the app resumes.
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,14 +28,53 @@ final overviewTodayProvider = Provider<String>((ref) => today());
 const _collapsedRows = 3;
 const _recentDays = 6;
 
-class OverviewTab extends ConsumerWidget {
+class OverviewTab extends ConsumerStatefulWidget {
   const OverviewTab({required this.snapshot, required this.guide, super.key});
 
   final GardenSnapshot snapshot;
   final CropGuide guide;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<OverviewTab> createState() => _OverviewTabState();
+}
+
+class _OverviewTabState extends ConsumerState<OverviewTab> {
+  late final AppLifecycleListener _lifecycle;
+  Timer? _midnight;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _refreshToday);
+    _scheduleMidnight();
+  }
+
+  @override
+  void dispose() {
+    _midnight?.cancel();
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  void _scheduleMidnight() {
+    _midnight?.cancel();
+    final now = DateTime.now();
+    final midnight = DateTime(now.year, now.month, now.day + 1);
+    _midnight = Timer(
+      midnight.difference(now) + const Duration(seconds: 1),
+      _refreshToday,
+    );
+  }
+
+  void _refreshToday() {
+    ref.invalidate(overviewTodayProvider);
+    _scheduleMidnight();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final snapshot = widget.snapshot;
+    final guide = widget.guide;
     final model = buildOverview(
       snapshot,
       guide,
@@ -41,8 +83,15 @@ class OverviewTab extends ConsumerWidget {
     final t = context.t;
     final theme = Theme.of(context);
     final today = model.today;
-    void sow({Bed? bed, String? cropId}) =>
-        showSowForm(context, ref, snapshot, guide, bed: bed, cropId: cropId);
+    void sow({Bed? bed, String? cropId}) => showSowForm(
+      context,
+      ref,
+      snapshot,
+      guide,
+      bed: bed,
+      cropId: cropId,
+      day: today,
+    );
     void openPlanting(HarvestOutlook item) =>
         _showPlantingSheet(context, ref, snapshot, guide, item, today);
     return Column(
@@ -79,6 +128,7 @@ class OverviewTab extends ConsumerWidget {
                   _PlantingRow(
                     item: item,
                     guide: guide,
+                    today: today,
                     onTap: () => openPlanting(item),
                   ),
               ],
@@ -91,6 +141,7 @@ class OverviewTab extends ConsumerWidget {
                   _PlantingRow(
                     item: item,
                     guide: guide,
+                    today: today,
                     onTap: () => openPlanting(item),
                   ),
               ],
@@ -169,8 +220,8 @@ class OverviewTab extends ConsumerWidget {
                     notes.content.fertiliserOrganic,
                   ),
                   (
-                    t.overviewFertiliserIntegrated,
-                    notes.content.fertiliserIntegrated,
+                    t.overviewFertiliserConventional,
+                    notes.content.fertiliserConventional,
                   ),
                   (t.overviewPests, notes.content.pests),
                 ])
@@ -227,6 +278,17 @@ String _monthSpan(BuildContext context, List<int> months) {
   return months.length == 1
       ? name(months.first)
       : '${name(months.first)}–${name(months.last)}';
+}
+
+String _monthOf(BuildContext context, DateTime month) =>
+    DateFormat.MMMM(context.lang).dateSymbols.MONTHS[month.month - 1];
+
+String _shortSpan(BuildContext context, MonthSpan span, int year) {
+  final names = DateFormat.LLL(context.lang);
+  final months = span.start == span.end
+      ? names.format(span.start)
+      : '${names.format(span.start)}–${names.format(span.end)}';
+  return span.end.year == year ? months : '$months ${span.end.year}';
 }
 
 String _jobLabel(Job job, Strings t, {bool lowercase = false}) {
@@ -302,9 +364,11 @@ void _showPlantingSheet(
                 child: _Badge(t.overviewReadyTitle),
               ),
             if (item.facts.isNotEmpty) ...[
-              Text(
-                item.mayBeReady ? t.overviewWindowOpen : t.overviewWindowNext,
-              ),
+              Text(switch (item.window) {
+                HarvestWindow.open => t.overviewWindowOpen,
+                HarvestWindow.passed => t.overviewWindowPassed,
+                _ => t.overviewWindowNext,
+              }),
               _Facts(guide: guide, facts: item.facts),
             ],
             if (item.window == HarvestWindow.noGuideMonths)
@@ -572,18 +636,21 @@ class _PlantingRow extends StatelessWidget {
   const _PlantingRow({
     required this.item,
     required this.guide,
+    required this.today,
     required this.onTap,
   });
 
   final HarvestOutlook item;
   final CropGuide guide;
+  final String today;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final t = context.t;
     final days = item.daysSinceSowing;
-    final next = item.nextWindow;
+    final span = item.span;
+    final year = parseDay(today).year;
     return _Row(
       icon: Icons.eco_outlined,
       highlighted: item.mayBeReady,
@@ -592,8 +659,15 @@ class _PlantingRow extends StatelessWidget {
           '${item.bed.name}',
       subtitle: [
         if (days >= 0) t.overviewDaysSinceSowing(days),
-        if (item.window == HarvestWindow.upcoming && next != null)
-          t.overviewHarvestFrom(DateFormat.MMMM(context.lang).format(next)),
+        if (span != null && item.window == HarvestWindow.upcoming)
+          span.start.year == year
+              ? t.overviewHarvestFrom(_monthOf(context, span.start))
+              : t.overviewHarvestFromYear(
+                  _monthOf(context, span.start),
+                  '${span.start.year}',
+                ),
+        if (span != null && item.window == HarvestWindow.passed)
+          t.overviewHarvestPassed(_shortSpan(context, span, year)),
       ].join(' · '),
       onTap: onTap,
     );

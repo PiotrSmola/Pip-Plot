@@ -43,20 +43,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 20,
-        title: const Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.spa_outlined, color: moss),
-            SizedBox(width: 8),
-            Text(
-              'Pip & Plot',
-              style: TextStyle(
-                fontFamily: serifFamily,
-                fontSize: 25,
-                color: ink,
+        title: const FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.spa_outlined, color: moss),
+              SizedBox(width: 8),
+              Text(
+                'Pip & Plot',
+                style: TextStyle(
+                  fontFamily: serifFamily,
+                  fontSize: 25,
+                  color: ink,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         actions: [
           IconButton(

@@ -1,30 +1,26 @@
 // Adapter that picks, for one guide crop, the sourced facts shown in the
-// overview's crop notes: tips, organic and integrated fertilising, and pests.
+// overview's crop notes: tips, organic and conventional fertilising, and
+// pests. The guide has no such topics yet, so every list is empty.
 import '../../guide/crop_guide.dart';
 
 class CropNotesContent {
   const CropNotesContent({
     this.tips = const [],
     this.fertiliserOrganic = const [],
-    this.fertiliserIntegrated = const [],
+    this.fertiliserConventional = const [],
     this.pests = const [],
   });
 
   final List<CropFact> tips;
   final List<CropFact> fertiliserOrganic;
-  final List<CropFact> fertiliserIntegrated;
+  final List<CropFact> fertiliserConventional;
   final List<CropFact> pests;
 
   bool get isEmpty =>
       tips.isEmpty &&
       fertiliserOrganic.isEmpty &&
-      fertiliserIntegrated.isEmpty &&
+      fertiliserConventional.isEmpty &&
       pests.isEmpty;
 }
 
-CropNotesContent cropNotesContent(CropProfile crop) => CropNotesContent(
-  tips: crop.factsOf(FactTopic.coverSowing),
-  fertiliserOrganic: const [],
-  fertiliserIntegrated: const [],
-  pests: const [],
-);
+CropNotesContent cropNotesContent(CropProfile crop) => const CropNotesContent();

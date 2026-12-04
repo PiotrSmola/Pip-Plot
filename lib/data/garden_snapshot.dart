@@ -1,13 +1,19 @@
 // Immutable, indexed view of all garden data at one moment, with the lookups
 // the screens need: selected season, beds of a season, active plantings and
-// the history of a place across seasons.
+// the history of a place across seasons; also which crops track grain
+// moisture and which are harvested the year after sowing.
 import 'garden_database.dart';
 import 'grid.dart';
 
 const grainMoistureCropIds = {'winter_wheat', 'spring_wheat'};
 
+const nextYearHarvestCropIds = {'winter_wheat'};
+
 bool tracksGrainMoisture(String? cropId) =>
     grainMoistureCropIds.contains(cropId);
+
+bool harvestedNextYear(String? cropId) =>
+    nextYearHarvestCropIds.contains(cropId);
 
 extension BedGeometry on Bed {
   GridRect get rect => GridRect(x, y, width, height);
@@ -63,6 +69,13 @@ class GardenSnapshot {
   List<Season> seasonsOfPlot(int plotId) =>
       seasons.where((season) => season.plotId == plotId).toList()
         ..sort((a, b) => a.harvestYear.compareTo(b.harvestYear));
+
+  Season? seasonOfYear(int plotId, int harvestYear) => seasons
+      .where(
+        (season) =>
+            season.plotId == plotId && season.harvestYear == harvestYear,
+      )
+      .firstOrNull;
 
   List<Bed> bedsOfSeason(int? seasonId) =>
       beds.where((bed) => bed.seasonId == seasonId).toList();

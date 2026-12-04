@@ -172,7 +172,16 @@ fence, when it was sown and how much was harvested.
 
 - [x] Start view summarising the selected season: what may be ready to harvest, days since the last
       sowing per place, recent work; one-line summary, short rows, details and sources on tap
-- [ ] Wire the overview notes adapter (`cropNotesContent`) to the care topics once they land
+- [x] "Today" refreshes at local midnight and when the app resumes
+- [x] Harvest windows follow the sowing: the first guide window starting in or after the sowing month
+      (within 12 months) counts, a passed window is shown as passed, other years carry the year
+- [x] Sowing chips for crops harvested the year after sowing (winter wheat) preselect a bed of the
+      harvest-year season or offer to start it
+- [x] 200% text on a 360 dp phone: no overflow on the overview; rows and chips expose labels and taps
+- [ ] Wire the tips, fertiliser (organic and conventional) and pest topics in `cropNotesContent` after
+      the guide-care PR merges; until then the crop notes section stays hidden
+- [ ] Use the shared crop and job icons on the overview after the icons PR merges
+- [ ] Consider `daysToHarvest` for "may be ready" instead of months only
 - [ ] "May be ready" uses months and the sowing date only; link each harvest window to its sowing window
       in the guide data; winter wheat has no sourced harvest months
 - [ ] At 200% text the summary line wraps to about five lines; consider one line per fact

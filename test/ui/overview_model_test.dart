@@ -1,13 +1,15 @@
-// Unit tests of the overview summary: harvest windows open, upcoming and
-// unknown, days since sowing across year and leap boundaries, custom crops,
-// finished plantings, winter wheat in its harvest-year season, sowing windows
-// grouped per crop, crop notes and the season's work.
+// Unit tests of the overview summary: the guide harvest window that follows a
+// sowing (open, upcoming, passed or unknown), days since sowing across year
+// and leap boundaries, custom crops, finished plantings, winter wheat in its
+// harvest-year season, sowing windows grouped per crop, empty crop notes and
+// the season's work without future-dated jobs.
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pip_plot/data/garden_database.dart';
 import 'package:pip_plot/data/garden_repository.dart';
 import 'package:pip_plot/guide/crop_guide.dart';
+import 'package:pip_plot/ui/overview/overview_content.dart';
 import 'package:pip_plot/ui/overview/overview_model.dart';
 
 import '../data/garden_test_setup.dart';
@@ -96,13 +98,33 @@ void main() {
     expect(monthRun(List.generate(12, (i) => i + 1), 3), hasLength(12));
   });
 
-  test('a window that wraps the new year opens only for earlier sowings', () {
+  test('the window after a sowing starts on or after its month', () {
     const winter = [11, 12, 1, 2];
-    expect(harvestWindowOpen(winter, '2026-10-20', '2027-01-10'), isTrue);
-    expect(harvestWindowOpen(winter, '2026-11-15', '2027-01-10'), isFalse);
-    expect(harvestWindowOpen(winter, '2026-10-20', '2027-03-10'), isFalse);
-    expect(nextWindowStart(winter, '2026-05-01'), DateTime.utc(2026, 11));
-    expect(nextWindowStart(winter, '2026-12-01'), DateTime.utc(2027, 11));
+    expect(harvestWindowAfter(winter, '2026-10-20'), (
+      start: DateTime.utc(2026, 11),
+      end: DateTime.utc(2027, 2),
+    ));
+    expect(harvestWindowAfter(winter, '2026-12-15'), (
+      start: DateTime.utc(2026, 11),
+      end: DateTime.utc(2027, 2),
+    ));
+    expect(harvestWindowAfter(winter, '2027-03-01'), (
+      start: DateTime.utc(2027, 11),
+      end: DateTime.utc(2028, 2),
+    ));
+    expect(harvestWindowAfter([6, 7], '2026-08-10'), (
+      start: DateTime.utc(2027, 6),
+      end: DateTime.utc(2027, 7),
+    ));
+    expect(harvestWindowAfter([11, 12, 1, 2, 5], '2026-03-01'), (
+      start: DateTime.utc(2026, 5),
+      end: DateTime.utc(2026, 5),
+    ));
+    expect(harvestWindowAfter(List.generate(12, (i) => i + 1), '2026-03-09'), (
+      start: DateTime.utc(2026, 3),
+      end: DateTime.utc(2027, 2),
+    ));
+    expect(harvestWindowAfter(const [], '2026-03-09'), isNull);
   });
 
   test(
@@ -116,7 +138,10 @@ void main() {
       expect(item.mayBeReady, isTrue);
       expect(item.facts.map((f) => f.label.en), ['Main harvest']);
       expect(item.daysSinceSowing, 130);
-      expect(item.nextWindow, DateTime.utc(2027, 6));
+      expect(item.span, (
+        start: DateTime.utc(2026, 8),
+        end: DateTime.utc(2026, 10),
+      ));
       expect(model.growingCount, 1);
       expect(model.freePlaces.map((s) => s.bed.id), [garden.fieldBed]);
     },
@@ -129,15 +154,46 @@ void main() {
     final item = model.growing.single;
     expect(item.window, HarvestWindow.upcoming);
     expect(item.mayBeReady, isFalse);
-    expect(item.nextWindow, DateTime.utc(2026, 6));
+    expect(item.span, (
+      start: DateTime.utc(2026, 6),
+      end: DateTime.utc(2026, 7),
+    ));
     expect(item.facts.map((f) => f.label.en), ['Early harvest']);
   });
 
-  test('a window that opened before the sowing does not count', () async {
-    await garden.sow(garden.fenceBed, 'carrot', '2026-08-10');
-    final item = (await overview('2026-08-20')).growing.single;
+  test('a sowing inside its window counts that window', () async {
+    await garden.sow(garden.fenceBed, 'carrot', '2026-06-15');
+    final june = (await overview('2026-06-20')).ready.single;
+    expect(june.window, HarvestWindow.open);
+    expect(june.facts.map((f) => f.label.en), ['Early harvest']);
+    expect(june.span, (
+      start: DateTime.utc(2026, 6),
+      end: DateTime.utc(2026, 7),
+    ));
+    final august = (await overview('2026-08-01')).ready.single;
+    expect(august.facts.map((f) => f.label.en), ['Main harvest']);
+  });
+
+  test('a window that already passed is reported with its months', () async {
+    await garden.sow(garden.fenceBed, 'carrot', '2026-04-12');
+    final model = await overview('2026-11-05');
+    expect(model.ready, isEmpty);
+    final item = model.growing.single;
+    expect(item.window, HarvestWindow.passed);
+    expect(item.mayBeReady, isFalse);
+    expect(item.facts.map((f) => f.label.en), ['Main harvest']);
+    expect(item.span, (
+      start: DateTime.utc(2026, 8),
+      end: DateTime.utc(2026, 10),
+    ));
+  });
+
+  test('a late sowing waits for the window of the next year', () async {
+    await garden.sow(garden.fenceBed, 'carrot', '2026-11-02');
+    final item = (await overview('2026-11-05')).growing.single;
     expect(item.window, HarvestWindow.upcoming);
-    expect(item.daysSinceSowing, 10);
+    expect(item.facts.map((f) => f.label.en), ['Early harvest']);
+    expect(item.span?.start, DateTime.utc(2027, 6));
   });
 
   test(
@@ -158,7 +214,7 @@ void main() {
       final radish = model.growing.firstWhere((h) => h.crop?.id == 'radish');
       expect(radish.window, HarvestWindow.noGuideMonths);
       expect(radish.daysSinceSowing, 35);
-      expect(radish.nextWindow, isNull);
+      expect(radish.span, isNull);
       expect(model.ready, isEmpty);
       expect(model.growing.map((h) => h.daysSinceSowing), [16, 35]);
     },
@@ -245,16 +301,12 @@ void main() {
     },
   );
 
-  test(
-    'crop notes come from the adapter only for growing guide crops',
-    () async {
-      await garden.sow(garden.fenceBed, 'carrot', '2026-04-12');
-      await garden.sow(garden.fieldBed, 'winter_wheat', '2025-10-01');
-      final notes = (await overview('2026-05-15')).cropNotes;
-      expect(notes.map((n) => n.crop.id), ['carrot']);
-      expect(notes.single.content.tips.map((f) => f.label.en), ['Fleece']);
-    },
-  );
+  test('crop notes stay empty until the guide has care topics', () async {
+    await garden.sow(garden.fenceBed, 'carrot', '2026-04-12');
+    await garden.sow(garden.fieldBed, 'winter_wheat', '2025-10-01');
+    expect((await overview('2026-05-15')).cropNotes, isEmpty);
+    expect(cropNotesContent(guide.byId('carrot')!).isEmpty, isTrue);
+  });
 
   test('jobs of the season come latest first', () async {
     for (var day = 1; day <= 7; day++) {
@@ -274,6 +326,22 @@ void main() {
       '2026-06-05',
     ]);
     expect(model.lastJob?.day, '2026-06-07');
+  });
+
+  test('the last work ignores jobs dated after today', () async {
+    for (final day in ['2026-06-03', '2026-06-10', '2026-06-20']) {
+      await garden.repository.saveJob(
+        seasonId: garden.season,
+        kind: WorkKind.water,
+        day: day,
+        note: '',
+        bedIds: [garden.fenceBed],
+      );
+    }
+    final model = await overview('2026-06-10');
+    expect(model.jobs.first.day, '2026-06-20');
+    expect(model.lastJob?.day, '2026-06-10');
+    expect((await overview('2026-06-09')).lastJob?.day, '2026-06-03');
   });
 
   test(
