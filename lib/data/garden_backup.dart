@@ -11,6 +11,7 @@ import 'garden_database.dart';
 import 'garden_exception.dart';
 import 'garden_repository.dart';
 import 'garden_snapshot.dart';
+import 'plot_size.dart';
 
 const backupFormatVersion = 2;
 
@@ -152,6 +153,7 @@ class GardenBackup {
       if (row.containsKey(key) && !isValidDay(row[key])) _reject('date');
     }
     if (row['end'] != null && !isValidDay(row['end'])) _reject('date');
+    if (table.actualTableName == 'plots') _checkPlotSize(row);
     return switch (table.actualTableName) {
       'plots' => Plot.fromJson(row),
       'seasons' => Season.fromJson(row),
@@ -164,6 +166,20 @@ class GardenBackup {
       'preferences' => Preference.fromJson(row),
       final name => _reject('table $name'),
     };
+  }
+
+  void _checkPlotSize(Map<String, dynamic> row) {
+    final [columns, rows, cellCm] = [
+      row['grid_columns'],
+      row['grid_rows'],
+      row['cell_cm'],
+    ];
+    if (columns is! int ||
+        rows is! int ||
+        cellCm is! int ||
+        !validPlotSize(columns, rows, cellCm)) {
+      _reject('plot size');
+    }
   }
 
   void _validate(GardenSnapshot snapshot) {
@@ -182,6 +198,8 @@ class GardenBackup {
       for (final place in snapshot.places) place.id: place.plotId,
     };
     for (final bed in snapshot.beds) {
+      final plot = snapshot.plot(snapshot.season(bed.seasonId)!.plotId)!;
+      if (!plot.contains(bed.rect)) _reject('bed outside plot');
       if (bed.name.trim().isEmpty ||
           snapshot.season(bed.seasonId)!.plotId != placePlots[bed.placeId] ||
           !snapshot.fits(bed.seasonId, bed.rect, exceptBedId: bed.id)) {

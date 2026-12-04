@@ -8,8 +8,11 @@ enum GardenProblem {
   hasHistory,
   invalidJob,
   invalidHarvest,
-  invalidGrid,
   invalidBackup,
+  invalidPlotSize,
+  plotTooSmall,
+  cellSizeMismatch,
+  unknownPlot,
 }
 
 class GardenException implements Exception {

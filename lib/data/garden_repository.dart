@@ -10,6 +10,7 @@ import 'garden_database.dart';
 import 'garden_exception.dart';
 import 'garden_snapshot.dart';
 import 'grid.dart';
+import 'plot_size.dart';
 
 class GardenRepository {
   GardenRepository(this.db);
@@ -107,6 +108,56 @@ class GardenRepository {
         );
     await selectSeason(seasonId);
     return seasonId;
+  });
+
+  Future<void> updatePlot(
+    int plotId, {
+    required String name,
+    required int columns,
+    required int rows,
+    required int cellCm,
+  }) => db.transaction(() async {
+    final trimmed = _requireName(name);
+    _requireGrid(columns, rows, cellCm);
+    final plot = await (db.select(
+      db.plots,
+    )..where((t) => t.id.equals(plotId))).getSingleOrNull();
+    if (plot == null) throw const GardenException(GardenProblem.unknownPlot);
+    final seasonIds = (await (db.select(
+      db.seasons,
+    )..where((t) => t.plotId.equals(plotId))).get()).map((season) => season.id);
+    final beds = await (db.select(
+      db.beds,
+    )..where((t) => t.seasonId.isIn(seasonIds))).get();
+    final moved = <Bed, GridRect>{};
+    for (final bed in beds) {
+      final rect = rescaledRect(bed.rect, plot.cellCm, cellCm);
+      if (rect == null) {
+        throw const GardenException(GardenProblem.cellSizeMismatch);
+      }
+      if (!insideGrid(rect, columns, rows)) {
+        throw const GardenException(GardenProblem.plotTooSmall);
+      }
+      if (rect != bed.rect) moved[bed] = rect;
+    }
+    await (db.update(db.plots)..where((t) => t.id.equals(plotId))).write(
+      PlotsCompanion(
+        name: Value(trimmed),
+        gridColumns: Value(columns),
+        gridRows: Value(rows),
+        cellCm: Value(cellCm),
+      ),
+    );
+    for (final MapEntry(key: bed, value: rect) in moved.entries) {
+      await (db.update(db.beds)..where((t) => t.id.equals(bed.id))).write(
+        BedsCompanion(
+          x: Value(rect.left),
+          y: Value(rect.top),
+          width: Value(rect.width),
+          height: Value(rect.height),
+        ),
+      );
+    }
   });
 
   Future<int> startNextSeason(int seasonId) => db.transaction(() async {
@@ -394,13 +445,8 @@ class GardenRepository {
   }
 
   void _requireGrid(int columns, int rows, int cellCm) {
-    if (columns < 1 ||
-        rows < 1 ||
-        columns > maxGridCells ||
-        rows > maxGridCells ||
-        cellCm < 1 ||
-        cellCm > maxCellCm) {
-      throw const GardenException(GardenProblem.invalidGrid);
+    if (!validPlotSize(columns, rows, cellCm)) {
+      throw const GardenException(GardenProblem.invalidPlotSize);
     }
   }
 
