@@ -174,6 +174,11 @@ fence, when it was sown and how much was harvested.
       sowing per place, recent work
 - [ ] Crop tips, recommended fertiliser types for organic growing and for growing focused on disease
       and pest resistance, and the main pests of each crop; all sourced like the other guide facts
+- [x] Useful tools for each kind of work: the job form has an expandable "Useful tools" section with
+      common hand tools for a home garden and, where relevant, a small field, each with a one-line use
+      in PL and EN (`lib/ui/common/job_tools.dart`); general know-how, so no numbers, brands or sources
+- [ ] Tool lists for the planned kinds plough, lime, mow, prune and protect are ready in the catalogue
+      under string ids; show them once the schema change adds those work kinds
 - [ ] Bottom navigation: the selected item's highlight covers icon and label with proper padding
 - [ ] When destinations do not fit (narrow screen, large text), the dock shows a "More" item that slides
       out a side panel with the rest

@@ -7,6 +7,8 @@ import '../../data/calendar_day.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
+import '../common/job_tools.dart';
+import '../common/job_tools_section.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 
@@ -38,6 +40,7 @@ Future<void> showJobForm(
         for (final option in WorkKind.values)
           option: workKindLabel(option, context.t),
       }, (v) => setState(() => kind = v)),
+      JobToolsSection(tools: toolsForWork(kind)),
       dayInput(context, day, (v) => setState(() => day = v)),
       textInput(
         context,
