@@ -170,8 +170,12 @@ fence, when it was sown and how much was harvested.
 
 ### Overview screen (owner request, 2026-12-04)
 
-- [ ] Start view summarising the selected season: what may be ready to harvest, days since the last
-      sowing per place, recent work
+- [x] Start view summarising the selected season: what may be ready to harvest, days since the last
+      sowing per place, recent work; one-line summary, short rows, details and sources on tap
+- [ ] Wire the overview notes adapter (`cropNotesContent`) to the care topics once they land
+- [ ] "May be ready" uses months and the sowing date only; link each harvest window to its sowing window
+      in the guide data; winter wheat has no sourced harvest months
+- [ ] At 200% text the summary line wraps to about five lines; consider one line per fact
 - [ ] Crop tips, recommended fertiliser types for organic growing and for growing focused on disease
       and pest resistance, and the main pests of each crop; all sourced like the other guide facts
 - [ ] Bottom navigation: the selected item's highlight covers icon and label with proper padding
