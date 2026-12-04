@@ -441,6 +441,24 @@ void main() {
     expect(crop.factsOf(FactTopic.height).single.unit, 'cm');
   });
 
+  test('format 3 crop objects parse unchanged once the version is 4', () {
+    final doc = minimalGuide();
+    firstCrop(doc)['facts'] = <Object?>[
+      ...firstCrop(doc)['facts'] as List,
+      pestFact(),
+      daysFact(),
+      careFact('tip', {}),
+    ];
+    final crop = CropGuide.parse(jsonEncode(doc)).byId('carrot')!;
+    expect(crop.latin, 'Daucus carota');
+    expect(crop.facts, hasLength(4));
+    doc['version'] = 3;
+    expect(
+      () => CropGuide.parse(jsonEncode(doc)),
+      throwsA(isA<FormatException>()),
+    );
+  });
+
   test('a meadow has no Latin name and a source may have no year', () {
     final doc = minimalGuide();
     firstCrop(doc)
