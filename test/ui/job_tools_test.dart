@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pip_plot/app/theme.dart';
 import 'package:pip_plot/data/garden_database.dart';
 import 'package:pip_plot/data/providers.dart';
 import 'package:pip_plot/guide/crop_guide.dart';
@@ -101,10 +102,13 @@ void main() {
     await tapText(tester, 'Watering');
     await tapText(tester, 'Weeding');
     expect(find.text('Watering can with a rose'), findsNothing);
+    expect(find.text('Draw hoe'), findsNothing);
+    await tapText(tester, 'Useful tools');
     expect(find.text('Draw hoe'), findsOneWidget);
     expect(find.text('Stirrup hoe'), findsOneWidget);
     await tapText(tester, 'Weeding');
     await tapText(tester, 'Other task');
+    await tapText(tester, 'Useful tools');
     expect(find.text('Gloves'), findsOneWidget);
     expect(find.text('Small field'), findsNothing);
   });
@@ -113,26 +117,31 @@ void main() {
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
-    await pumpJournal(tester, 'pl');
-    await tapText(tester, 'Dziennik');
-    await tapText(tester, 'Dodaj pracę');
-    await tapText(tester, 'Przydatne narzędzia');
-    expect(find.text('Konewka z sitkiem'), findsOneWidget);
-    expect(find.text('Linia kroplująca'), findsNWidgets(2));
-    await tapText(tester, 'Podlewanie');
-    await tapText(tester, 'Pielenie');
-    expect(find.text('Motyczka'), findsOneWidget);
-    expect(find.text('Pazurki'), findsOneWidget);
-    expect(find.text('Kultywator ręczny'), findsOneWidget);
-    expect(
-      find.bySemanticsLabel(RegExp(r'^Motyczka\nPodcina chwasty')),
-      findsOneWidget,
-    );
-    await tapText(tester, 'Pielenie');
-    await tapText(tester, 'Nawożenie');
-    expect(find.text('Rozsiewacz'), findsOneWidget);
-    expect(find.text('Taczka'), findsNWidgets(2));
-    semantics.dispose();
+    try {
+      await pumpJournal(tester, 'pl');
+      await tapText(tester, 'Dziennik');
+      await tapText(tester, 'Dodaj pracę');
+      await tapText(tester, 'Przydatne narzędzia');
+      expect(find.text('Konewka z sitkiem'), findsOneWidget);
+      expect(find.text('Linia kroplująca'), findsNWidgets(2));
+      await tapText(tester, 'Podlewanie');
+      await tapText(tester, 'Pielenie');
+      await tapText(tester, 'Przydatne narzędzia');
+      expect(find.text('Motyka'), findsOneWidget);
+      expect(find.text('Pazurki'), findsOneWidget);
+      expect(find.text('Kultywator z długim trzonkiem'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(RegExp(r'^Motyka\nPodcina chwasty')),
+        findsOneWidget,
+      );
+      await tapText(tester, 'Pielenie');
+      await tapText(tester, 'Nawożenie');
+      await tapText(tester, 'Przydatne narzędzia');
+      expect(find.text('Rozsiewacz'), findsOneWidget);
+      expect(find.text('Taczka'), findsNWidgets(2));
+    } finally {
+      semantics.dispose();
+    }
   });
 
   testWidgets('The tools section fits a narrow phone at 200% text', (
@@ -143,6 +152,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
+        theme: buildTheme(),
         locale: const Locale('pl'),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: supportedLanguages,
@@ -152,7 +162,7 @@ void main() {
           child: Scaffold(
             body: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 22),
-              child: JobToolsSection(tools: jobToolCatalogue['plough']!),
+              child: JobToolsSection(tools: toolsForWork(WorkKind.water)),
             ),
           ),
         ),
@@ -164,8 +174,10 @@ void main() {
     );
     await tester.tap(find.text('Przydatne narzędzia'));
     await tester.pumpAndSettle();
-    expect(find.text('Widły amerykańskie'), findsOneWidget);
-    expect(find.text('Glebogryzarka'), findsOneWidget);
+    expect(find.text('Ogród przydomowy'), findsOneWidget);
+    expect(find.text('Małe pole'), findsOneWidget);
+    expect(find.text('Wąż z pistoletem zraszającym'), findsOneWidget);
+    expect(find.text('Zraszacz'), findsOneWidget);
     expect(
       find.descendant(
         of: find.byType(JobToolsSection),

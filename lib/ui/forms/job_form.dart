@@ -40,7 +40,6 @@ Future<void> showJobForm(
         for (final option in WorkKind.values)
           option: workKindLabel(option, context.t),
       }, (v) => setState(() => kind = v)),
-      JobToolsSection(tools: toolsForWork(kind)),
       dayInput(context, day, (v) => setState(() => day = v)),
       textInput(
         context,
@@ -60,6 +59,7 @@ Future<void> showJobForm(
                 : selected.remove(bed.id),
           ),
         ),
+      JobToolsSection(key: ValueKey(kind), tools: toolsForWork(kind)),
     ],
     () => ref
         .read(repositoryProvider)
