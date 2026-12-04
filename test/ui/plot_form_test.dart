@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pip_plot/data/garden_database.dart';
 import 'package:pip_plot/data/garden_repository.dart';
+import 'package:pip_plot/data/garden_snapshot.dart';
 import 'package:pip_plot/data/grid.dart';
 import 'package:pip_plot/data/providers.dart';
 import 'package:pip_plot/guide/crop_guide.dart';
