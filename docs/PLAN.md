@@ -194,6 +194,11 @@ fence, when it was sown and how much was harvested.
 - [ ] MIP-P tab. 4 states 307 days to harvest but its phase durations add up to about 267–280 days; the
       card publishes the stated totals
 - [ ] Care topics for the 10 draft crops
+- [x] Useful tools for each kind of work: the job form has an expandable "Useful tools" section with
+      common hand tools for a home garden and, where relevant, a small field, each with a one-line use
+      in PL and EN (`lib/ui/common/job_tools.dart`); general know-how, so no numbers, brands or sources
+- [ ] Tool lists for the planned kinds plough, lime, mow, prune and protect are ready in the catalogue
+      under string ids; show them once the schema change adds those work kinds
 - [ ] Bottom navigation: the selected item's highlight covers icon and label with proper padding
 - [ ] When destinations do not fit (narrow screen, large text), the dock shows a "More" item that slides
       out a side panel with the rest

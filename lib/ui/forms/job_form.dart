@@ -7,6 +7,8 @@ import '../../data/calendar_day.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
+import '../common/job_tools.dart';
+import '../common/job_tools_section.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 
@@ -57,6 +59,7 @@ Future<void> showJobForm(
                 : selected.remove(bed.id),
           ),
         ),
+      JobToolsSection(key: ValueKey(kind), tools: toolsForWork(kind)),
     ],
     () => ref
         .read(repositoryProvider)
