@@ -176,8 +176,8 @@ void main() {
     await tester.ensureVisible(
       find.text('Winter wheat: sowing September–October'),
     );
-    expect(find.text('Crop notes'), findsNothing);
-    expect(find.textContaining('Carrot: tips'), findsNothing);
+    expect(find.text('Crop notes'), findsOneWidget);
+    expect(find.textContaining('Carrot: tips'), findsOneWidget);
     expect(find.textContaining('according to the guide'), findsNothing);
     expect(find.textContaining('Source:'), findsNothing);
   });

@@ -39,4 +39,33 @@ jobs:
             dart run build_runner build
           fi
       - run: flutter analyze --no-pub
-      - run: flutter test --no-pub --timeout 60s
+      - name: Tests
+        run: |
+          report="$(mktemp)"
+          if flutter test --no-pub --timeout 60s --machine > "$report"; then
+            exit 0
+          else
+            result=$?
+          fi
+          python3 - "$report" <<'PY'
+          import json
+          import sys
+
+          tests = {}
+          with open(sys.argv[1]) as report:
+              for line in report:
+                  try:
+                      event = json.loads(line)
+                  except json.JSONDecodeError:
+                      print(line.rstrip())
+                      continue
+                  if event["type"] == "testStart":
+                      test = event["test"]
+                      tests[test["id"]] = test["name"]
+                  elif event["type"] == "error":
+                      name = tests.get(event.get("testID"), "Test suite")
+                      detail = event["error"].strip()
+                      message = f"{name}: {detail}".replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+                      print(f"::error::{message}")
+          PY
+          exit "$result"
