@@ -32,3 +32,10 @@ Build an installable development package with `flutter build apk --debug`. The o
 User records live in a local Drift/SQLite database. The guide, translations and fonts are bundled with the app. Each crop profile includes reference height and rooting depth from FAO Irrigation and Drainage Paper 56, tables 12 and 22. These field-model values describe reference conditions. Polish regional sowing windows and grain storage thresholds await source verification.
 
 The widget tests exercise first launch, crop assignment and language support. Database tests cover crop succession, autumn sowing, multi-place work, mass conversion, preservation of earlier layouts and restoring a two-season backup into a fresh database. Physical-phone gesture and Android document-provider checks are part of release acceptance.
+
+## Android beta verification
+
+Run the **APK** workflow manually with **Run the offline beta smoke test on an Android emulator**.
+It installs the release APK in airplane mode, records a sowing, restarts the app, copies a season and
+exports through Android's file picker. It restores that backup into a clean database and checks that
+a malformed file leaves the saved garden intact. The tested APK is attached to a successful workflow.

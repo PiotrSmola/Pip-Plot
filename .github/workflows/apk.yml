@@ -11,6 +11,11 @@ on:
       - 'pubspec.lock'
       - '.github/workflows/**'
   workflow_dispatch:
+    inputs:
+      beta_smoke:
+        description: Run the offline beta smoke test on an Android emulator
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -44,6 +49,22 @@ jobs:
             dart run build_runner build
           fi
       - run: flutter build apk --release --no-pub
+      - name: Enable the Android emulator
+        if: inputs.beta_smoke
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Verify the release APK offline
+        if: inputs.beta_smoke
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 test/android/beta_smoke.py build/app/outputs/flutter-apk/app-release.apk
       - uses: actions/upload-artifact@v4
         with:
           name: pip-plot-apk
