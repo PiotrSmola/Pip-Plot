@@ -1,5 +1,5 @@
-// Bottom sheet for one bed: what grows there now, quick actions, recent work
-// and every planting the place has had across seasons.
+// Bottom sheet for one bed: what grows there now, its size in metres, quick
+// actions, recent work and every planting the place has had across seasons.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +7,7 @@ import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
 import '../common/localized.dart';
+import '../common/measures.dart';
 import '../common/sheets.dart';
 import '../forms/garden_forms.dart';
 import '../forms/job_form.dart';
@@ -47,6 +48,9 @@ Future<void> showPlaceSheet(
             ),
             if (active != null)
               Text('${context.t.sown} · ${context.dayLabel(active.startDay)}'),
+            if (snapshot.plot(snapshot.season(bed.seasonId)?.plotId)
+                case final plot?)
+              Text(bedSizeLabel(context, plot, bed.rect)),
             const SizedBox(height: 12),
             if (active == null)
               FilledButton.icon(

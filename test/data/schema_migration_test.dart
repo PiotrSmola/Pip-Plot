@@ -95,7 +95,7 @@ void main() {
         isA<GardenException>().having(
           (error) => error.problem,
           'problem',
-          GardenProblem.invalidGrid,
+          GardenProblem.invalidPlotSize,
         ),
       ),
     );

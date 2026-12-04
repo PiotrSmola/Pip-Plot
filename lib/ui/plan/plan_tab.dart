@@ -1,5 +1,5 @@
-// Plan tab: welcome for a new garden, then the season's grid plan or list of
-// beds, the edit-mode toggle and adding a bed.
+// Plan tab: welcome for a new garden, then the season's grid plan with zoom
+// buttons or list of beds, the edit-mode toggle and adding a bed.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,6 +28,7 @@ class PlanTab extends ConsumerStatefulWidget {
 class _PlanTabState extends ConsumerState<PlanTab> {
   bool showList = false;
   bool editing = false;
+  final mapController = GardenMapController();
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +82,8 @@ class _PlanTabState extends ConsumerState<PlanTab> {
           ),
         if (!showList)
           GardenMap(
-            key: ValueKey((snapshot.selectedSeason!.id, editing)),
+            key: ValueKey(snapshot.selectedSeason!.id),
+            controller: mapController,
             snapshot: snapshot,
             editing: editing,
             labelOf: (bed) => [
@@ -107,6 +109,27 @@ class _PlanTabState extends ConsumerState<PlanTab> {
                 }
               }
             },
+          ),
+        if (!showList)
+          Wrap(
+            alignment: WrapAlignment.end,
+            children: [
+              IconButton(
+                tooltip: context.t.zoomOut,
+                icon: const Icon(Icons.zoom_out),
+                onPressed: mapController.zoomOut,
+              ),
+              IconButton(
+                tooltip: context.t.zoomIn,
+                icon: const Icon(Icons.zoom_in),
+                onPressed: mapController.zoomIn,
+              ),
+              IconButton(
+                tooltip: context.t.zoomFit,
+                icon: const Icon(Icons.fit_screen_outlined),
+                onPressed: mapController.fit,
+              ),
+            ],
           )
         else
           for (final bed in beds)
