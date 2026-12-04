@@ -18,16 +18,17 @@ class _JournalState extends ConsumerState<Journal> {
   @override
   Widget build(BuildContext context) {
     final c = context, s = widget.state;
+    final selectedBed = s.beds.any((b) => b['id'] == bed) ? bed : 0;
     final jobs =
         s
             .where('jobs', 'season', s.season?['id'])
             .where(
               (j) =>
                   (kind == 'all' || kind == j['kind']) &&
-                  (bed == 0 ||
+                  (selectedBed == 0 ||
                       s
                           .where('targets', 'job', j['id'])
-                          .any((t) => t['bed'] == bed)),
+                          .any((t) => t['bed'] == selectedBed)),
             )
             .toList()
           ..sort((a, b) => (b['day'] as String).compareTo(a['day']));
@@ -40,7 +41,7 @@ class _JournalState extends ConsumerState<Journal> {
           label: Text(c.t.addJob),
         ),
         const SizedBox(height: 16),
-        choice(c.t.beds, bed, {
+        choice(c.t.beds, selectedBed, {
           0: c.t.allBeds,
           for (final b in s.beds) b['id'] as int: b['name'] as String,
         }, (v) => setState(() => bed = v)),

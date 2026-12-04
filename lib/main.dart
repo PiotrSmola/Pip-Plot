@@ -237,7 +237,7 @@ class _HomeState extends ConsumerState<Home> {
               ],
             ),
           ],
-          if (s.season != null)
+          if (s.season != null && s.season!['year'] < 2200)
             OutlinedButton.icon(
               onPressed: () async {
                 await ref.read(databaseProvider).nextSeason(s.season!['id']);

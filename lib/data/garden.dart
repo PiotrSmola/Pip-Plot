@@ -13,7 +13,10 @@ bool validDay(Object? text) {
     return false;
   }
   final parsed = DateTime.tryParse(text);
-  return parsed != null && dayKey(parsed) == text;
+  return parsed != null &&
+      parsed.year >= 1800 &&
+      parsed.year <= 2250 &&
+      dayKey(parsed) == text;
 }
 
 const columns = <String, List<String>>{
@@ -237,6 +240,8 @@ class GardenDb extends GeneratedDatabase {
   }) => transaction(() async {
     final s = await snapshot();
     if (!validDay(day) ||
+        (id != null && s.byId('jobs', id)?['season'] != season) ||
+        (kind == 'custom' && note.trim().isEmpty) ||
         beds.isEmpty ||
         beds.any((b) => s.byId('beds', b)?['season'] != season)) {
       throw const FormatException('job');
@@ -347,7 +352,9 @@ class GardenDb extends GeneratedDatabase {
             'plant',
             'job',
           }.contains(key)) {
-            if (v is! int) throw const FormatException('integer');
+            if (v is! int || (key == 'id' && v <= 0)) {
+              throw const FormatException('integer');
+            }
           } else if ({'amount', 'moisture'}.contains(key)) {
             if (v is! num || !v.isFinite) throw const FormatException('number');
           } else if (v is! String ||
