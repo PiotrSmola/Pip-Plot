@@ -1,5 +1,5 @@
-// Main scaffold with the four tabs (plan, journal, harvests, crop guide), the
-// selected plot and season, and the settings entry in the top bar.
+// Main scaffold with the five tabs (overview, plan, journal, harvests, crop
+// guide), the selected plot and season, and the settings entry in the top bar.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,6 +11,7 @@ import '../guide/crop_guide.dart';
 import '../guide/guide_tab.dart';
 import '../ui/harvests/harvests_tab.dart';
 import '../ui/journal/journal_tab.dart';
+import '../ui/overview/overview_tab.dart';
 import '../ui/plan/plan_tab.dart';
 import 'settings_sheets.dart';
 import 'theme.dart';
@@ -23,7 +24,7 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
-  static const guideTab = 3;
+  static const guideTab = 4;
   int tab = 0;
 
   @override
@@ -33,6 +34,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final snapshot = snapshotValue.valueOrNull;
     final guide = guideValue.valueOrNull;
     final titles = [
+      context.t.overview,
       context.t.gardenTitle,
       context.t.journal,
       context.t.harvests,
@@ -41,20 +43,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 20,
-        title: const Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.spa_outlined, color: moss),
-            SizedBox(width: 8),
-            Text(
-              'Pip & Plot',
-              style: TextStyle(
-                fontFamily: serifFamily,
-                fontSize: 25,
-                color: ink,
+        title: const FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.spa_outlined, color: moss),
+              SizedBox(width: 8),
+              Text(
+                'Pip & Plot',
+                style: TextStyle(
+                  fontFamily: serifFamily,
+                  fontSize: 25,
+                  color: ink,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         actions: [
           IconButton(
@@ -131,6 +137,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           onDestinationSelected: (value) => setState(() => tab = value),
           destinations: [
             NavigationDestination(
+              icon: const Icon(Icons.home_outlined),
+              label: context.t.overview,
+            ),
+            NavigationDestination(
               icon: const Icon(Icons.grid_view_outlined),
               label: context.t.plan,
             ),
@@ -155,9 +165,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget _tabBody(GardenSnapshot snapshot, CropGuide guide) {
     final season = ValueKey(snapshot.selectedSeason?.id);
     return switch (tab) {
-      0 => PlanTab(snapshot: snapshot, guide: guide, key: season),
-      1 => JournalTab(snapshot: snapshot, key: season),
-      2 => HarvestsTab(snapshot: snapshot, guide: guide),
+      0 => OverviewTab(snapshot: snapshot, guide: guide),
+      1 => PlanTab(snapshot: snapshot, guide: guide, key: season),
+      2 => JournalTab(snapshot: snapshot, key: season),
+      3 => HarvestsTab(snapshot: snapshot, guide: guide),
       _ => GuideTab(
         guide: guide,
         onAddToPlace: (cropId) =>

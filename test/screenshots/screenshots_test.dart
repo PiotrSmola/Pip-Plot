@@ -19,6 +19,7 @@ import 'package:pip_plot/data/grid.dart';
 import 'package:pip_plot/data/providers.dart';
 import 'package:pip_plot/main.dart';
 import 'package:pip_plot/guide/crop_guide.dart';
+import 'package:pip_plot/ui/overview/overview_tab.dart';
 
 final screenshotsEnabled = Platform.environment['SCREENSHOTS'] == '1';
 const outputDirectory = 'build/screenshots';
@@ -68,6 +69,7 @@ final foldableBook = Device(
 );
 
 enum Screen {
+  overview(Icons.home_outlined),
   plan(Icons.grid_view_outlined),
   journal(Icons.menu_book_outlined),
   harvests(Icons.shopping_basket_outlined),
@@ -119,7 +121,12 @@ final shots = [
   Shot(phone, 'en', Screen.journal, dark: true),
   Shot(phone, 'en', Screen.placeSheet, dark: true),
   for (final language in ['en', 'pl'])
-    for (final screen in [Screen.plan, Screen.journal, Screen.placeSheet])
+    for (final screen in [
+      Screen.overview,
+      Screen.plan,
+      Screen.journal,
+      Screen.placeSheet,
+    ])
       Shot(phone, language, screen, textScale: 2),
   for (final screen in [Screen.plan, Screen.journal, Screen.placeSheet])
     Shot(landscape, 'en', screen),
@@ -335,6 +342,7 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
         overrides: [
           databaseProvider.overrideWithValue(db),
           cropGuideProvider.overrideWith((ref) async => guide!),
+          overviewTodayProvider.overrideWithValue('2026-09-10'),
         ],
         child: const PipPlot(),
       ),
