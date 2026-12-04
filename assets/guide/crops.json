@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "sources": [
     {
       "id": "mip-carrot-2023",
@@ -66,6 +66,39 @@
         "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
         "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
       }
+    },
+    {
+      "id": "io-carrot-organic-2024",
+      "title": "Poradnik sygnalizatora ochrony marchwi w uprawie ekologicznej",
+      "publisher": "Instytut Ogrodnictwa – PIB, Skierniewice",
+      "year": 2024,
+      "url": "https://www.gov.pl/attachment/676dfe56-339a-44c6-b4e4-20cbf27d311e",
+      "licence": {
+        "pl": "Dokument zastrzega prawa autorskie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document reserves copyright. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "iung-wheat-organic-2016",
+      "title": "Zboża w uprawie ekologicznej. Pszenica ozima",
+      "publisher": "Instytut Uprawy Nawożenia i Gleboznawstwa – PIB, Puławy",
+      "year": 2016,
+      "url": "https://www.iung.pl/wp-content/uploads/2023/09/Broszura-pszenica-ozima-IUNG-2016.pdf",
+      "licence": {
+        "pl": "Dokument zastrzega prawa autorskie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document reserves copyright. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "ior-wheat-organic-2010",
+      "title": "Ochrona pszenicy ozimej przed szkodnikami, chorobami i chwastami w gospodarstwach ekologicznych",
+      "publisher": "Instytut Ochrony Roślin – PIB, Poznań",
+      "year": 2010,
+      "url": "https://www.ior.poznan.pl/plik,543,ochrona-pszenicy-ozimej-przed-szkodnikami-chorobami-w-chwastami-w-gospodarstwach-ekologicznych-pdf.pdf",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
     }
   ],
   "crops": [
@@ -94,6 +127,7 @@
             "pl": "koniec lutego – początek kwietnia",
             "en": "end of February – early April"
           },
+          "unit": "date",
           "context": {
             "pl": "marchew pęczkowa; korzenie o średnicy powyżej 1,5 cm",
             "en": "bunching carrot; roots over 1.5 cm across"
@@ -116,6 +150,7 @@
             "pl": "kwiecień – połowa lipca",
             "en": "April – mid July"
           },
+          "unit": "date",
           "context": {
             "pl": "marchew pęczkowa; przy najwcześniejszych i najpóźniejszych siewach tylko odmiany o krótkim okresie wegetacji",
             "en": "bunching carrot; for the earliest and latest sowings use only short-season varieties"
@@ -139,6 +174,7 @@
             "pl": "kwiecień – maj (do końca czerwca z nawadnianiem)",
             "en": "April – May (until end of June with irrigation)"
           },
+          "unit": "date",
           "context": {
             "pl": "marchew do bieżącego spożycia; najlepiej w kwietniu i maju, w czerwcu tylko przy nawadnianiu; bez nawadniania pewniejsze wschody dają wcześniejsze siewy, gdy gleba jest jeszcze wilgotna po zimie",
             "en": "carrot for fresh use; best in April and May, in June only with irrigation; without irrigation, earlier sowings emerge more reliably while the soil is still moist after winter"
@@ -160,6 +196,7 @@
             "pl": "maj",
             "en": "May"
           },
+          "unit": "date",
           "context": {
             "pl": "marchew przeznaczona do przechowywania przez zimę",
             "en": "carrot meant to be stored over winter"
@@ -180,6 +217,7 @@
             "pl": "od 5 °C",
             "en": "from 5 °C"
           },
+          "unit": "°C",
           "context": {
             "pl": "nasiona zaczynają kiełkować już w tej temperaturze",
             "en": "seeds already start to germinate at this temperature"
@@ -197,6 +235,7 @@
             "pl": "zbiór wcześniej o 7–14 dni",
             "en": "harvest 7–14 days earlier"
           },
+          "unit": "days",
           "context": {
             "pl": "marchew pęczkowa pod agrowłókniną, folią perforowaną lub w tunelu foliowym",
             "en": "bunching carrot under fleece, perforated film or a plastic tunnel"
@@ -214,6 +253,7 @@
             "pl": "przy wysokości roślin 5–8 cm",
             "en": "at a plant height of 5–8 cm"
           },
+          "unit": "cm",
           "context": {
             "pl": "folia położona płasko na zasiewie",
             "en": "film laid flat over the sown rows"
@@ -231,6 +271,7 @@
             "pl": "do wysokości roślin ok. 15–18 cm",
             "en": "up to a plant height of about 15–18 cm"
           },
+          "unit": "cm",
           "context": {
             "pl": "agrowłóknina może zostać dłużej niż folia",
             "en": "fleece can stay on longer than film"
@@ -248,6 +289,7 @@
             "pl": "zbiór już od kwietnia",
             "en": "harvest from April"
           },
+          "unit": "date",
           "context": {
             "pl": "odmiany o drobnych korzeniach i karotki; podczas mrozów dodatkowe okrycie agrowłókniną",
             "en": "small-rooted varieties and baby carrots; add fleece during frost"
@@ -265,6 +307,7 @@
             "pl": "1,5–2,5 cm",
             "en": "1.5–2.5 cm"
           },
+          "unit": "cm",
           "context": {
             "pl": "głębiej na glebach lżejszych, płycej na cięższych",
             "en": "deeper on lighter soils, shallower on heavier soils"
@@ -282,6 +325,7 @@
             "pl": "20 cm",
             "en": "20 cm"
           },
+          "unit": "cm",
           "context": {
             "pl": "przy węższych rzędach trudno pielić, także ręcznie",
             "en": "narrower rows make weeding hard, even by hand"
@@ -299,6 +343,7 @@
             "pl": "200–250 nasion/m²",
             "en": "200–250 seeds/m²"
           },
+          "unit": "seeds/m²",
           "context": {
             "pl": "marchew pęczkowa na zbiór do końca lipca; zbyt gęsty siew zniekształca korzenie; wartość z integrowanej produkcji towarowej, ale gęstość na m² przenosi się na grządkę każdej wielkości",
             "en": "bunching carrot for harvest by end of July; sowing too densely deforms roots; figure from commercial integrated production, but a density per m² applies to a bed of any size"
@@ -316,6 +361,7 @@
             "pl": "150–200 nasion/m²",
             "en": "150–200 seeds/m²"
           },
+          "unit": "seeds/m²",
           "context": {
             "pl": "marchew pęczkowa na zbiór od sierpnia; wartość z integrowanej produkcji towarowej, ale gęstość na m² przenosi się na grządkę każdej wielkości",
             "en": "bunching carrot for harvest from August; figure from commercial integrated production, but a density per m² applies to a bed of any size"
@@ -333,6 +379,7 @@
             "pl": "120–180 nasion/m²",
             "en": "120–180 seeds/m²"
           },
+          "unit": "seeds/m²",
           "context": {
             "pl": "marchew do bieżącego spożycia i do długiego przechowywania; wartość z integrowanej produkcji towarowej, ale gęstość na m² przenosi się na grządkę każdej wielkości",
             "en": "carrot for fresh use and for long-term storage; figure from commercial integrated production, but a density per m² applies to a bed of any size"
@@ -350,6 +397,7 @@
             "pl": "unikaj miejsc zacienionych",
             "en": "avoid shaded sites"
           },
+          "unit": "descriptive",
           "context": {
             "pl": "w cieniu drzew i krzewów rośnie ryzyko chorób i połyśnicy marchwianki, która lubi cień; źródło nie podaje liczby godzin słońca",
             "en": "near trees and shrubs the risk of diseases and of the shade-loving carrot fly rises; the source gives no hours of sun"
@@ -367,6 +415,7 @@
             "pl": "lekka lub średnio ciężka gleba piaszczysto-gliniasta, próchniczna, przepuszczalna",
             "en": "light or medium sandy loam, rich in humus, with a permeable subsoil"
           },
+          "unit": "descriptive",
           "context": {
             "pl": "na takiej glebie korzenie są najbardziej kształtne",
             "en": "roots grow best shaped in such soil"
@@ -384,6 +433,7 @@
             "pl": "bardzo ciężka, zaskorupiająca się, kamienista, zlewna, podmokła lub bardzo kwaśna",
             "en": "very heavy, crusting, stony, slaking, waterlogged or very acid"
           },
+          "unit": "descriptive",
           "context": {
             "pl": "na takich glebach marchwi się nie uprawia",
             "en": "carrot is not grown on such soils"
@@ -401,6 +451,7 @@
             "pl": "pH 6–7",
             "en": "pH 6–7"
           },
+          "unit": "pH",
           "context": {
             "pl": "gleba mineralna; świeżo wapnowana gleba nie sprzyja marchwi",
             "en": "mineral soil; carrot does poorly on freshly limed soil"
@@ -418,6 +469,7 @@
             "pl": "pH 5,5–6",
             "en": "pH 5.5–6"
           },
+          "unit": "pH",
           "context": {
             "pl": "gleba torfowa",
             "en": "peat soil"
@@ -435,6 +487,7 @@
             "pl": "nie w pierwszym roku po oborniku",
             "en": "not in the first year after manure"
           },
+          "unit": "descriptive",
           "context": {
             "pl": "świeży obornik sprzyja rozwidlaniu korzeni, połyśnicy i gromadzeniu azotanów",
             "en": "fresh manure leads to forked roots, carrot fly and nitrate build-up"
@@ -452,6 +505,7 @@
             "pl": "na tym samym miejscu nie częściej niż co 4 lata",
             "en": "in the same place no more often than every 4 years"
           },
+          "unit": "years",
           "context": {
             "pl": "wymóg integrowanej produkcji; nie siej po marchwi, pietruszce, selerze, buraku, pasternaku, ziemniaku, pomidorze ani papryce",
             "en": "an integrated production requirement; do not sow after carrot, parsley, celery, beet, parsnip, potato, tomato or pepper"
@@ -469,6 +523,7 @@
             "pl": "umiarkowane",
             "en": "moderate"
           },
+          "unit": "descriptive",
           "context": {
             "pl": "przez cały okres uprawy",
             "en": "over the whole growing period"
@@ -486,6 +541,7 @@
             "pl": "ok. 2 miesiące przed zbiorem",
             "en": "about 2 months before harvest"
           },
+          "unit": "months",
           "context": {
             "pl": "okres intensywnego przyrostu masy korzeni",
             "en": "the period of fast root growth"
@@ -503,6 +559,7 @@
             "pl": "okres wschodów",
             "en": "emergence"
           },
+          "unit": "descriptive",
           "context": {
             "pl": "brak wody w glebie szkodzi też młodym siewkom",
             "en": "lack of soil water also harms young seedlings"
@@ -520,6 +577,7 @@
             "pl": "nie znosi długiego zalania",
             "en": "does not tolerate long waterlogging"
           },
+          "unit": "descriptive",
           "context": {
             "pl": "korzenie są wtedy krótkie, rozwidlone i słabo wybarwione; nadmiar wilgoci pod koniec sezonu sprzyja pękaniu",
             "en": "roots then grow short, forked and pale; too much moisture late in the season causes cracking"
@@ -537,6 +595,7 @@
             "pl": "czerwiec – lipiec",
             "en": "June – July"
           },
+          "unit": "date",
           "context": {
             "pl": "po siewie od końca lutego do początku kwietnia",
             "en": "after sowing from end of February to early April"
@@ -558,6 +617,7 @@
             "pl": "sierpień – październik",
             "en": "August – October"
           },
+          "unit": "date",
           "context": {
             "pl": "po siewie od kwietnia do połowy lipca",
             "en": "after sowing from April to mid July"
@@ -580,6 +640,7 @@
             "pl": "sierpień – październik",
             "en": "August – October"
           },
+          "unit": "date",
           "context": {
             "pl": "po siewie od kwietnia do czerwca",
             "en": "after sowing from April to June"
@@ -602,6 +663,7 @@
             "pl": "druga połowa września – połowa października",
             "en": "second half of September – mid October"
           },
+          "unit": "date",
           "context": {
             "pl": "przed silniejszymi przymrozkami i w suchą pogodę; opóźniony zbiór skraca przechowywanie",
             "en": "before harder frosts and in dry weather; a late harvest shortens storage life"
@@ -623,12 +685,518 @@
             "pl": "0–1 °C, wilgotność powietrza 97–98%",
             "en": "0–1 °C, relative humidity 97–98%"
           },
+          "unit": "°C",
           "context": {
             "pl": "nie przechowuj razem z jabłkami, gruszkami ani pomidorami – marchew może gorzknieć",
             "en": "do not store with apples, pears or tomatoes – carrot may turn bitter"
           },
           "sourceId": "mip-carrot-2023",
           "page": "s. 51"
+        },
+        {
+          "topic": "fertiliserOrganic",
+          "label": {
+            "pl": "Nawozy zielone zamiast świeżego obornika",
+            "en": "Green manure instead of fresh manure"
+          },
+          "value": {
+            "pl": "zalecane, zwłaszcza na glebach lekkich i ubogich w próchnicę",
+            "en": "recommended, especially on light soils poor in humus"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "marchew lubi glebę zasobną w próchnicę, ale nie w pierwszym roku po oborniku: rośnie wtedy ryzyko połyśnicy, rozwidlonych korzeni, nadmiaru liści i azotanów",
+            "en": "carrot likes humus-rich soil, but not in the first year after manure: that raises the risk of carrot fly, forked roots, excess foliage and nitrates"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 12"
+        },
+        {
+          "topic": "fertiliserOrganic",
+          "label": {
+            "pl": "Poplon na zielony nawóz po zbożach",
+            "en": "Green manure catch crop after cereals"
+          },
+          "value": {
+            "pl": "np. gorczyca lub facelia, przyorana płytko na początku kwitnienia",
+            "en": "e.g. mustard or phacelia, dug in shallowly at the start of flowering"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "gdy marchew idzie po zbożach: po ich zbiorze płytka uprawa ścierniska, potem siew poplonu, a późną jesienią orka",
+            "en": "when carrot follows cereals: shallow stubble cultivation after their harvest, then the catch crop, and ploughing in late autumn"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "fertiliserOrganic",
+          "label": {
+            "pl": "Nawozy dopuszczone w produkcji ekologicznej",
+            "en": "Fertilisers allowed in organic production"
+          },
+          "value": {
+            "pl": "tylko z urzędowych wykazów nawozów i produktów dopuszczonych w rolnictwie ekologicznym",
+            "en": "only from the official lists of fertilisers and products allowed in organic farming"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "poradnik odsyła do wykazów publikowanych przez IUNG-PIB i CDR",
+            "en": "the guide points to the lists published by IUNG-PIB and CDR"
+          },
+          "sourceId": "io-carrot-organic-2024",
+          "page": "s. 4"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Podstawa: analiza gleby",
+            "en": "Start with a soil test"
+          },
+          "value": {
+            "pl": "dawki ustala się na podstawie analizy zasobności gleby wykonanej przed uprawą",
+            "en": "rates are set from a soil nutrient test made before growing"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "potrzeby pokarmowe: azot średnie, fosfor i magnez niskie, potas wysokie; dzięki głębokim korzeniom potrzeby nawozowe są umiarkowane",
+            "en": "nutrient needs: nitrogen medium, phosphorus and magnesium low, potassium high; thanks to the deep roots, fertiliser needs are moderate"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 11–12"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Azot według przeznaczenia",
+            "en": "Nitrogen by intended use"
+          },
+          "value": {
+            "pl": "50–80 kg N/ha na wczesny zbiór pęczkowy; 80–120 kg N/ha do spożycia i przechowania",
+            "en": "50–80 kg N/ha for early bunching; 80–120 kg N/ha for fresh use and storage"
+          },
+          "unit": "kg N/ha",
+          "context": {
+            "pl": "skala polowa, na hektar; mniej albo wcale na glebach torfowych i po dobrym przedplonie bobowatym, np. lucernie lub koniczynie",
+            "en": "field scale, per hectare; less or none on peat soils and after a good legume crop such as lucerne or clover"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 13"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Termin nawożenia azotem",
+            "en": "Timing of nitrogen"
+          },
+          "value": {
+            "pl": "marchew wczesna: cały azot przed siewem; średniopóźna i późna: dawka dzielona, druga część 3–4 tygodnie po siewie",
+            "en": "early carrot: all nitrogen before sowing; mid-late and late carrot: a split dose, the second part 3–4 weeks after sowing"
+          },
+          "unit": "weeks",
+          "context": {
+            "pl": "forma i termin podania azotu wpływają na zawartość azotanów w korzeniach",
+            "en": "the form and timing of nitrogen affect nitrate levels in the roots"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 12–13"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Potas",
+            "en": "Potassium"
+          },
+          "value": {
+            "pl": "sól potasowa (chlorek potasu) dobrze się sprawdza, bo marchew nie jest wrażliwa na chlor",
+            "en": "potassium chloride works well because carrot is not sensitive to chloride"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "siarczan potasu czasem zwiększa zawartość azotanów w korzeniach; dobre zaopatrzenie w potas poprawia wybarwienie korzeni",
+            "en": "potassium sulphate sometimes raises nitrates in the roots; a good potassium supply improves root colour"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 13"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Nawozy wiosenne z wyprzedzeniem",
+            "en": "Spring fertiliser ahead of sowing"
+          },
+          "value": {
+            "pl": "nawóz rozsiej na kilka–kilkanaście dni przed siewem, a potem połącz go z wierzchnią warstwą gleby do 10–15 cm",
+            "en": "spread the fertiliser a few to a dozen or more days before sowing, then work it into the top 10–15 cm of soil"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "marchew źle znosi zasoloną glebę: później wschodzi, a siewki mogą zamierać",
+            "en": "carrot copes badly with salty soil: it emerges later and seedlings may die"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 13"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Magnez",
+            "en": "Magnesium"
+          },
+          "value": {
+            "pl": "wapno magnezowe, gdy glebę trzeba odkwasić; siarczan magnezu, gdy odczyn jest właściwy",
+            "en": "magnesium lime when the soil needs liming; magnesium sulphate when the pH is already right"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "magnez utrudnia pobieranie i gromadzenie metali ciężkich",
+            "en": "magnesium hinders the uptake and build-up of heavy metals"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 13"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Odczyn i wapń a jakość korzeni",
+            "en": "Soil pH, calcium and root quality"
+          },
+          "value": {
+            "pl": "pH powyżej 6,5 i wapń powyżej 1500 mg/dm³",
+            "en": "pH above 6.5 and calcium above 1500 mg/dm³"
+          },
+          "unit": "mg/dm³",
+          "context": {
+            "pl": "przy takich wartościach korzenie wyraźnie słabiej pobierały metale ciężkie, zwłaszcza kadm, i gromadziły mniej azotanów; optymalnie 1000–2000 mg Ca/dm³ gleby",
+            "en": "at these levels roots took up clearly less heavy metal, cadmium above all, and stored fewer nitrates; optimum 1000–2000 mg Ca/dm³ of soil"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 12"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Niedobór boru",
+            "en": "Boron deficiency"
+          },
+          "value": {
+            "pl": "czarne plamy na korzeniach widoczne ok. 1 godziny po umyciu; zamieranie stożka wzrostu",
+            "en": "black spots on the roots that show about 1 hour after washing; the growing point dies"
+          },
+          "unit": "hours",
+          "context": {
+            "pl": "najczęściej na glebach zasadowych o pH powyżej 7,5; zapobiegają mu nawozy z dodatkiem boru",
+            "en": "most common on alkaline soils above pH 7.5; fertilisers with added boron prevent it"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 13–14"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Dokarmianie dolistne",
+            "en": "Foliar feeding"
+          },
+          "value": {
+            "pl": "zakończyć co najmniej 4 tygodnie przed zbiorem",
+            "en": "stop at least 4 weeks before harvest"
+          },
+          "unit": "weeks",
+          "context": {
+            "pl": "pomaga w stresie, np. po chłodach, w suszy lub przy nadmiarze wody; nawozy stosuje się ściśle według etykiety",
+            "en": "helps plants under stress such as cold, drought or waterlogging; use fertilisers strictly as labelled"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 14"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Wapń i potas a szara pleśń",
+            "en": "Calcium, potassium and grey mould"
+          },
+          "value": {
+            "pl": "szara pleśń łatwiej się rozwija, gdy w glebie brakuje wapnia i potasu",
+            "en": "grey mould develops more easily when the soil lacks calcium and potassium"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "podobnie działa mało światła i osłabienie roślin innymi chorobami",
+            "en": "so do low light and plants weakened by other diseases"
+          },
+          "sourceId": "io-carrot-organic-2024",
+          "page": "s. 20"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Połyśnica marchwianka",
+            "en": "Carrot fly"
+          },
+          "value": {
+            "pl": "wiosną larwy zjadają w całości młode rośliny, latem drążą płytkie chodniki pod skórką korzenia; liście najpierw sinieją, potem żółkną",
+            "en": "in spring the larvae eat young plants whole; in summer they bore shallow tunnels under the root skin; leaves first turn bluish, then yellow"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "wiosenne larwy atakują rośliny w fazie 3–4 liści; nie siej obok zeszłorocznej marchwi, pietruszki, selera ani pasternaku i z dala od zarośli i drzew; lot much śledzi się żółtymi tablicami lepowymi od 2. dekady maja oraz od połowy lipca do połowy sierpnia; uszkodzonych korzeni nie da się przechować; jeśli potrzebny jest zabieg, tylko środkiem zarejestrowanym do upraw ekologicznych marchwi, zgodnie z etykietą",
+            "en": "the spring larvae attack plants at the 3–4 leaf stage; do not sow next to last year's carrot, parsley, celery or parsnip, or close to shrubs and trees; the flights are tracked with yellow sticky traps from mid May and from mid July to mid August; damaged roots will not store; if treatment is needed, use only a product registered for organic carrot, as its label says"
+          },
+          "pestKind": "pest",
+          "latin": "Chamaepsila rosae",
+          "sourceId": "io-carrot-organic-2024",
+          "page": "s. 25–28"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Mszyca wierzbowo-marchwiowa",
+            "en": "Willow–carrot aphid"
+          },
+          "value": {
+            "pl": "liście zwijają się i kędzierzawią, potem żółkną, brązowieją i zamierają; na liściach spadź; młode rośliny mogą masowo ginąć",
+            "en": "leaves curl and crinkle, then turn yellow, brown and die; honeydew on the leaves; young plants may die in large numbers"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "przenosi wirusa CYLV; zimuje na wierzbie i stamtąd przelatuje na marchew; od połowy maja przeglądaj rośliny co najmniej raz w tygodniu; jeśli potrzebny jest zabieg, tylko środkiem zarejestrowanym do upraw ekologicznych marchwi, zgodnie z etykietą",
+            "en": "spreads carrot yellow leaf virus (CYLV); it overwinters on willow and flies to carrot from there; check the plants at least weekly from mid May; if treatment is needed, use only a product registered for organic carrot, as its label says"
+          },
+          "pestKind": "pest",
+          "latin": "Cavariella aegopodii",
+          "sourceId": "io-carrot-organic-2024",
+          "page": "s. 33–34"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Bawełnica topolowo-marchwiowa",
+            "en": "Poplar–carrot root aphid"
+          },
+          "value": {
+            "pl": "kolonie na korzeniach osłonięte białą, watowatą wydzieliną; hamują przyrost korzeni",
+            "en": "colonies on the roots under white, cotton-wool-like wax; they slow root growth"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "najgroźniejsza w sierpniu i wrześniu, przy dużym nasileniu plon spada nawet o 50%; zimuje na topoli, więc unika się sąsiedztwa skupisk topoli; marchew pęczkową zbiera się zwykle, zanim mszyc przybędzie",
+            "en": "most harmful in August and September; heavy attacks cut yield by up to 50%; it overwinters on poplar, so avoid sites next to groups of poplars; bunching carrot is usually lifted before the numbers build up"
+          },
+          "pestKind": "pest",
+          "latin": "Pemphigus phenax",
+          "sourceId": "io-carrot-organic-2024",
+          "page": "s. 28–30"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Drutowce",
+            "en": "Wireworms"
+          },
+          "value": {
+            "pl": "larwy wyjadają w korzeniach głębokie dziury i korytarze; wiosną niszczą kiełkujące nasiona i przerzedzają wschody",
+            "en": "the larvae eat deep holes and tunnels in the roots; in spring they destroy germinating seeds and thin out the seedlings"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "ogranicza je uprawa gleby po zbiorze i głęboka jesienna orka, spulchnianie gleby w suchą, słoneczną pogodę oraz gorczyca, gryka, len, groch lub fasola w płodozmianie; na małych powierzchniach pułapki z kawałków ziemniaka lub buraka zakopanych na 10–15 cm, gdy gleba ma ponad 12 °C, sprawdzane co kilka dni przez okres 2 tygodni",
+            "en": "kept down by cultivation after harvest and deep autumn ploughing, loosening the soil in dry, sunny weather, and mustard, buckwheat, flax, pea or bean in the rotation; on small areas, bait traps of potato or beet pieces buried 10–15 cm deep once the soil is above 12 °C, checked every few days over a period of 2 weeks"
+          },
+          "pestKind": "pest",
+          "latin": "Elateridae",
+          "sourceId": "io-carrot-organic-2024",
+          "page": "s. 39–41"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Rolnice, głównie rolnica zbożówka",
+            "en": "Cutworms, mainly the turnip moth"
+          },
+          "value": {
+            "pl": "młode gąsienice żerują na liściach; starsze nocą podgryzają rośliny, a latem wygryzają nieregularne dziury w górnej części korzeni",
+            "en": "young caterpillars feed on the leaves; older ones cut plants at night and in summer chew irregular holes in the upper part of the roots"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "szkody najczęściej w maju–czerwcu i w sierpniu–wrześniu; pomaga uprawa gleby po zbiorze przedplonu, głęboka jesienna orka i niszczenie kwitnących chwastów, którymi żywią się motyle; jeśli potrzebny jest zabieg, tylko środkiem zarejestrowanym do upraw ekologicznych marchwi, zgodnie z etykietą",
+            "en": "damage peaks in May–June and August–September; cultivation after the previous crop, deep autumn ploughing and removing flowering weeds that feed the moths help; if treatment is needed, use only a product registered for organic carrot, as its label says"
+          },
+          "pestKind": "pest",
+          "latin": "Agrotis segetum",
+          "sourceId": "io-carrot-organic-2024",
+          "page": "s. 42–45"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Guzak północny",
+            "en": "Northern root-knot nematode"
+          },
+          "value": {
+            "pl": "na korzeniach guzowate narośla z drobnymi korzonkami; korzenie krótsze i zniekształcone; place skarlałych, więdnących roślin",
+            "en": "knot-like galls with fine side roots; roots short and misshapen; patches of stunted, wilting plants"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "rok zbóż w płodozmianie na glebie mineralnej (dwa lata na torfowej) może zmniejszyć populację nawet o 90%; pomaga też zwalczanie chwastów dwuliściennych i międzyplon aksamitki",
+            "en": "a year of cereals in the rotation on mineral soil (two years on peat) can cut the population by up to 90%; controlling broad-leaved weeds and a marigold catch crop also help"
+          },
+          "pestKind": "pest",
+          "sourceId": "io-carrot-organic-2024",
+          "page": "s. 22–25"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Alternarioza",
+            "en": "Alternaria leaf blight and black rot"
+          },
+          "value": {
+            "pl": "drobne brązowoczarne plamy na naci i ogonkach, liść wokół żółknie, zaczyna się od najstarszych liści; na korzeniach zagłębione, brunatnoczarne plamy",
+            "en": "small brown-black spots on the leaves and stalks with yellowing around them, starting on the oldest leaves; sunken brown-black patches on the roots"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "sprzyja wilgotna pogoda i 20–30 °C; źródłem są zakażone nasiona i resztki roślin; pomagają odmiany odporne lub tolerancyjne i dokładne usuwanie resztek po zbiorze",
+            "en": "favoured by humid weather and 20–30 °C; it comes from infected seed and plant debris; resistant or tolerant varieties and careful removal of debris after harvest help"
+          },
+          "pestKind": "disease",
+          "latin": "Alternaria dauci, Alternaria radicina",
+          "sourceId": "io-carrot-organic-2024",
+          "page": "s. 13–14"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Mączniak prawdziwy",
+            "en": "Powdery mildew"
+          },
+          "value": {
+            "pl": "białe, mączyste plamki na najmłodszych liściach i ogonkach; nać żółknie i zamiera",
+            "en": "white, powdery spots on the youngest leaves and stalks; the foliage yellows and dies"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "choroba szerzy się, gdy dni są ciepłe, a noce wilgotne; wiosną grzyb bytuje na dziko rosnących baldaszkowatych; pojawia się zwykle pod koniec sezonu i rzadko powoduje duże straty plonu korzeni; unikaj zbyt gęstego siewu i nadmiaru azotu",
+            "en": "it spreads when days are warm and nights humid; in spring the fungus lives on wild umbellifers; it usually appears late in the season and seldom causes large losses of root yield; avoid sowing too densely and too much nitrogen"
+          },
+          "pestKind": "disease",
+          "latin": "Erysiphe heraclei",
+          "sourceId": "io-carrot-organic-2024",
+          "page": "s. 14–15"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Zgnilizna twardzikowa",
+            "en": "Sclerotinia rot"
+          },
+          "value": {
+            "pl": "ciemnobrązowe, wodniste plamy na ogonkach i u nasady liści, potem puszysta biała grzybnia z czarnymi sklerocjami; w przechowalni na korzeniach",
+            "en": "dark brown, water-soaked spots on the stalks and leaf bases, then fluffy white mould with black sclerotia; on the roots in storage"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "zakażenia w chłodną, wilgotną pogodę; pomaga płodozmian, schłodzenie korzeni zaraz po zbiorze oraz stała temperatura i wilgotność w przechowywaniu",
+            "en": "infection happens in cool, wet weather; rotation, cooling the roots straight after harvest and steady temperature and humidity in storage help"
+          },
+          "pestKind": "disease",
+          "latin": "Sclerotinia sclerotiorum",
+          "sourceId": "io-carrot-organic-2024",
+          "page": "s. 18–19"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Szara pleśń",
+            "en": "Grey mould"
+          },
+          "value": {
+            "pl": "wodniste, brunatne plamy, potem szary, pylący nalot na korzeniach",
+            "en": "water-soaked brown patches, then a grey, dusty mould on the roots"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "korzenie mogą gnić nawet w 0 °C; najczęściej pod koniec sezonu i na początku przechowywania; zbieraj, gdy gleba jest mało wilgotna, i przechowuj tylko zdrowe, nieuszkodzone korzenie bez ziemi",
+            "en": "roots can rot even at 0 °C; mostly at the end of the season and early in storage; lift when the soil is fairly dry and store only healthy, undamaged roots free of soil"
+          },
+          "pestKind": "disease",
+          "latin": "Botrytis cinerea",
+          "sourceId": "io-carrot-organic-2024",
+          "page": "s. 19–20"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Wapnuj rok wcześniej",
+            "en": "Lime a year ahead"
+          },
+          "value": {
+            "pl": "odczyn zbadaj w roku przed uprawą i w razie potrzeby wapnuj już pod przedplon",
+            "en": "test the soil pH the year before and, if needed, lime for the preceding crop"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "świeże wapnowanie nie służy marchwi, dlatego wapno stosuje się z rocznym wyprzedzeniem",
+            "en": "recent liming does not suit carrot, which is why lime goes on a year ahead"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 12"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Fałszywy siew",
+            "en": "Stale seedbed"
+          },
+          "value": {
+            "pl": "przed siewem lekko podlej grządkę, a po ok. 7 dniach płytko spulchnij glebę",
+            "en": "before sowing, water the bed lightly and shallowly cultivate it about 7 days later"
+          },
+          "unit": "days",
+          "context": {
+            "pl": "kiełkujące chwasty giną przy spulchnianiu i jest ich mniej w marchwi; nie dotyczy marchwi na wczesny zbiór; zabieg nie zależy od skali uprawy (nie ma w nim dawek), więc sprawdza się też na grządce w ogrodzie",
+            "en": "the sprouted weeds die when the soil is worked, so fewer come up in the carrots; not for carrot grown for an early harvest; the technique does not depend on scale (it has no rates), so it carries over to a garden bed"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 14"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Usuń dziką marchew jesienią",
+            "en": "Remove wild carrot in autumn"
+          },
+          "value": {
+            "pl": "mszyca marchwiana ondulująca zimuje w postaci jaj na dziko rosnącej marchwi i na resztkach pozostawionych po uprawie marchwi",
+            "en": "the carrot leaf-curling aphid overwinters as eggs on wild-growing carrot and on remnants left after a carrot crop"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "mszyca zwija i marszczy najmłodsze liście, a rośliny karleją, zwłaszcza w ciepłą, słoneczną pogodę",
+            "en": "the aphid curls and crinkles the youngest leaves, and plants become stunted, especially in warm, sunny weather"
+          },
+          "sourceId": "io-carrot-organic-2024",
+          "page": "s. 35–36"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Cebula przed marchwią",
+            "en": "Onion before carrot"
+          },
+          "value": {
+            "pl": "cebula to dobry przedplon dla marchwi",
+            "en": "onion is a good crop to grow before carrot"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "by ograniczyć plamistość zgorzelową korzeni (Pythium violae), która przetrwa w glebie wiele lat, poradnik radzi też unikać stanowisk po brokule, kalafiorze, selerze i buraku ćwikłowym",
+            "en": "to limit cavity spot (Pythium violae), which survives in the soil for many years, the guide also advises against beds after broccoli, cauliflower, celery and beetroot"
+          },
+          "sourceId": "io-carrot-organic-2024",
+          "page": "s. 21–22"
         }
       ]
     },
@@ -657,6 +1225,7 @@
             "pl": "15–25 września",
             "en": "15–25 September"
           },
+          "unit": "date",
           "context": {
             "pl": "północny wschód i wschód Polski",
             "en": "north-eastern and eastern Poland"
@@ -677,6 +1246,7 @@
             "pl": "20–30 września",
             "en": "20–30 September"
           },
+          "unit": "date",
           "context": {
             "pl": "centrum i południowy wschód Polski",
             "en": "central and south-eastern Poland"
@@ -697,6 +1267,7 @@
             "pl": "20 września – 5 października",
             "en": "20 September – 5 October"
           },
+          "unit": "date",
           "context": {
             "pl": "północny zachód i zachód Polski",
             "en": "north-western and western Poland"
@@ -718,6 +1289,7 @@
             "pl": "25 września – 10 października",
             "en": "25 September – 10 October"
           },
+          "unit": "date",
           "context": {
             "pl": "Dolny Śląsk",
             "en": "Lower Silesia"
@@ -739,6 +1311,7 @@
             "pl": "koniec października",
             "en": "end of October"
           },
+          "unit": "date",
           "context": {
             "pl": "rośliny nie zdążą się rozkrzewić przed zimą; mniej kłosów i niższy plon",
             "en": "plants do not reach tillering before winter; fewer ears and lower yield"
@@ -756,6 +1329,7 @@
             "pl": "co najmniej 4–5 liści",
             "en": "at least 4–5 leaves"
           },
+          "unit": "leaves",
           "context": {
             "pl": "stan roślin wchodzących w zimę",
             "en": "plant stage when going into winter"
@@ -773,6 +1347,7 @@
             "pl": "3–4 cm",
             "en": "3–4 cm"
           },
+          "unit": "cm",
           "context": {
             "pl": "pszenica ozima",
             "en": "winter wheat"
@@ -790,6 +1365,7 @@
             "pl": "10–15 cm, najwyżej 20 cm",
             "en": "10–15 cm, at most 20 cm"
           },
+          "unit": "cm",
           "context": {
             "pl": "zboża są najczęściej siane w rzędach 10–15 cm; dla pszenicy ozimej nie więcej niż 20 cm",
             "en": "cereals are usually sown in 10–15 cm rows; for winter wheat no more than 20 cm"
@@ -807,6 +1383,7 @@
             "pl": "250–400 kiełkujących ziaren/m²",
             "en": "250–400 germinating grains/m²"
           },
+          "unit": "grains/m²",
           "context": {
             "pl": "zależnie od odmiany; przy bardzo dobrych warunkach uprawy i optymalnym terminie siewu",
             "en": "depending on the variety; under very good growing conditions and at the optimal sowing date"
@@ -824,6 +1401,7 @@
             "pl": "3,5–4,5 mln ziaren/ha",
             "en": "3.5–4.5 million grains/ha"
           },
+          "unit": "million grains/ha",
           "context": {
             "pl": "skala polowa; dobre gleby pszenne po dobrym przedplonie, w innych warunkach o ok. 5–10% więcej",
             "en": "field scale; good wheat soils after a good preceding crop, about 5–10% more in other conditions"
@@ -841,6 +1419,7 @@
             "pl": "190–215 kg/ha",
             "en": "190–215 kg/ha"
           },
+          "unit": "kg/ha",
           "context": {
             "pl": "skala polowa; kompleks pszenny bardzo dobry i dobry",
             "en": "field scale; very good and good wheat soil complex"
@@ -858,6 +1437,7 @@
             "pl": "195–220 kg/ha",
             "en": "195–220 kg/ha"
           },
+          "unit": "kg/ha",
           "context": {
             "pl": "skala polowa; kompleks żytni bardzo dobry i zbożowo-pastewny mocny",
             "en": "field scale; very good rye and strong cereal-fodder soil complex"
@@ -875,6 +1455,7 @@
             "pl": "205–228 kg/ha",
             "en": "205–228 kg/ha"
           },
+          "unit": "kg/ha",
           "context": {
             "pl": "skala polowa; kompleks żytni dobry i pszenny wadliwy",
             "en": "field scale; good rye and faulty wheat soil complex"
@@ -892,6 +1473,7 @@
             "pl": "małe potrzeby wodne",
             "en": "low water needs"
           },
+          "unit": "descriptive",
           "context": {
             "pl": "okres od siewu do zimy",
             "en": "from sowing until winter"
@@ -909,6 +1491,7 @@
             "pl": "150–200 mm",
             "en": "150–200 mm"
           },
+          "unit": "mm",
           "context": {
             "pl": "suma opadów deszczu i śniegu zimą; zapas zwykle wystarcza do początku strzelania w źdźbło",
             "en": "total winter rain and snow; the reserve usually lasts until stem elongation begins"
@@ -926,6 +1509,7 @@
             "pl": "strzelanie w źdźbło – kłoszenie; kwitnienie – formowanie ziarniaka",
             "en": "stem elongation – heading; flowering – grain formation"
           },
+          "unit": "descriptive",
           "context": {
             "pl": "fazy najbardziej wrażliwe na niedobór wody",
             "en": "the stages most sensitive to water shortage"
@@ -943,6 +1527,7 @@
             "pl": "1–4 mm na dobę",
             "en": "1–4 mm per day"
           },
+          "unit": "mm/day",
           "context": {
             "pl": "w fazach krytycznych",
             "en": "in the critical stages"
@@ -960,6 +1545,7 @@
             "pl": "od kłoszenia do dojrzałości mlecznej",
             "en": "from heading to milk ripeness"
           },
+          "unit": "descriptive",
           "context": {
             "pl": "w doświadczeniach wazonowych IUNG obniżała plon ziarna nawet o 33%",
             "en": "in IUNG pot experiments it reduced grain yield by up to 33%"
@@ -977,6 +1563,7 @@
             "pl": "270–300 mm",
             "en": "270–300 mm"
           },
+          "unit": "mm",
           "context": {
             "pl": "okres wiosenno-letni",
             "en": "spring and summer growth"
@@ -994,6 +1581,7 @@
             "pl": "230–250 mm",
             "en": "230–250 mm"
           },
+          "unit": "mm",
           "context": {
             "pl": "okres wiosenno-letni; gleby lekkie potrzebują o 15–60 mm więcej, ciężkie o 20–40 mm mniej",
             "en": "spring and summer growth; light soils need 15–60 mm more, heavy soils 20–40 mm less"
@@ -1011,6 +1599,7 @@
             "pl": "najlepiej wilgotno i dość chłodno",
             "en": "best moist and fairly cool"
           },
+          "unit": "descriptive",
           "context": {
             "pl": "w czerwcu kształtuje się ziarno; upał i susza w czerwcu i lipcu często obniżają plon",
             "en": "grain forms in June; heat and drought in June and July often reduce yield"
@@ -1028,6 +1617,7 @@
             "pl": "od dojrzałości pełnej (BBCH 89) do dojrzałości martwej (BBCH 92)",
             "en": "from full ripeness (BBCH 89) to dead ripeness (BBCH 92)"
           },
+          "unit": "BBCH",
           "context": {
             "pl": "najlepiej w dojrzałości martwej; zbiór przeprowadzić możliwie szybko",
             "en": "best at dead ripeness; finish the harvest as quickly as possible"
@@ -1036,21 +1626,73 @@
           "page": "s. 85, s. 89–91"
         },
         {
-          "topic": "harvest",
+          "topic": "daysToHarvest",
           "label": {
-            "pl": "Okres wegetacji",
-            "en": "Growing period"
+            "pl": "Siew w terminie optymalnym",
+            "en": "Sown at the optimal date"
           },
           "value": {
             "pl": "307 dni",
             "en": "307 days"
           },
+          "unit": "days",
           "context": {
-            "pl": "przy siewie w optymalnym terminie; 299 dni przy siewie opóźnionym, 287 przy późnym",
-            "en": "when sown at the optimal date; 299 days when sowing is delayed, 287 when late"
+            "pl": "długość okresu wegetacji pszenicy ozimej do dojrzałości pełnej",
+            "en": "length of the winter wheat growing period up to full ripeness"
+          },
+          "duration": {
+            "min": 307,
+            "max": 307,
+            "unit": "days"
           },
           "sourceId": "mip-wheat-2023",
           "page": "s. 24, tab. 4"
+        },
+        {
+          "topic": "daysToHarvest",
+          "label": {
+            "pl": "Siew opóźniony",
+            "en": "Delayed sowing"
+          },
+          "value": {
+            "pl": "299 dni",
+            "en": "299 days"
+          },
+          "unit": "days",
+          "context": {
+            "pl": "długość okresu wegetacji pszenicy ozimej do dojrzałości pełnej",
+            "en": "length of the winter wheat growing period up to full ripeness"
+          },
+          "duration": {
+            "min": 299,
+            "max": 299,
+            "unit": "days"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 24, tab. 4"
+        },
+        {
+          "topic": "daysToHarvest",
+          "label": {
+            "pl": "Siew późny",
+            "en": "Late sowing"
+          },
+          "value": {
+            "pl": "287 dni",
+            "en": "287 days"
+          },
+          "unit": "days",
+          "context": {
+            "pl": "długość okresu wegetacji pszenicy ozimej do dojrzałości pełnej; późny siew to np. koniec października",
+            "en": "length of the winter wheat growing period up to full ripeness; late sowing means e.g. the end of October"
+          },
+          "duration": {
+            "min": 287,
+            "max": 287,
+            "unit": "days"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 23–24, tab. 4"
         },
         {
           "topic": "harvest",
@@ -1062,6 +1704,7 @@
             "pl": "11 lipca – 12 sierpnia",
             "en": "11 July – 12 August"
           },
+          "unit": "date",
           "context": {
             "pl": "zakres dat zbioru w doświadczeniach odmianowych; to obserwacja, nie zalecany termin",
             "en": "range of harvest dates in variety trials; an observation, not a recommended window"
@@ -1079,6 +1722,7 @@
             "pl": "23 lipca – 23 sierpnia",
             "en": "23 July – 23 August"
           },
+          "unit": "date",
           "context": {
             "pl": "zakres dat zbioru w doświadczeniach odmianowych; to obserwacja, nie zalecany termin",
             "en": "range of harvest dates in variety trials; an observation, not a recommended window"
@@ -1096,6 +1740,7 @@
             "pl": "poniżej 17%",
             "en": "below 17%"
           },
+          "unit": "%",
           "context": {
             "pl": "dojrzałość pełna: ziarno twarde, trudno je przeciąć paznokciem",
             "en": "full ripeness: kernels hard and difficult to split with a fingernail"
@@ -1113,6 +1758,7 @@
             "pl": "poniżej 14%",
             "en": "below 14%"
           },
+          "unit": "%",
           "context": {
             "pl": "dojrzałość martwa",
             "en": "dead ripeness"
@@ -1130,6 +1776,7 @@
             "pl": "powyżej 14,5%",
             "en": "above 14.5%"
           },
+          "unit": "%",
           "context": {
             "pl": "ziarno o takiej wilgotności trzeba po zbiorze dosuszyć",
             "en": "grain this moist must be dried after harvest"
@@ -1147,6 +1794,7 @@
             "pl": "ok. 12% i mniej",
             "en": "about 12% or less"
           },
+          "unit": "%",
           "context": {
             "pl": "przy omłocie powstaje wtedy najwięcej uszkodzeń ziarna",
             "en": "threshing then damages the most kernels"
@@ -1164,6 +1812,7 @@
             "pl": "12–16%",
             "en": "12–16%"
           },
+          "unit": "%",
           "context": {
             "pl": "najczęściej spotykane wartości w czasie żniw",
             "en": "the most common values during harvest"
@@ -1181,6 +1830,7 @@
             "pl": "20%",
             "en": "20%"
           },
+          "unit": "%",
           "context": {
             "pl": "pszenica i inne podstawowe zboża",
             "en": "wheat and other main cereals"
@@ -1198,6 +1848,7 @@
             "pl": "+1% w ciągu 2 godzin",
             "en": "+1% within 2 hours"
           },
+          "unit": "%",
           "context": {
             "pl": "wzrost wilgotności ziarna podczas ciągłego, słabego deszczu",
             "en": "rise in grain moisture during continuous light rain"
@@ -1215,6 +1866,7 @@
             "pl": "14%",
             "en": "14%"
           },
+          "unit": "%",
           "context": {
             "pl": "bezpieczna wilgotność ziarna pszenicy",
             "en": "safe moisture for wheat grain"
@@ -1232,6 +1884,7 @@
             "pl": "13%",
             "en": "13%"
           },
+          "unit": "%",
           "context": {
             "pl": "bezpieczna wilgotność ziarna pszenicy",
             "en": "safe moisture for wheat grain"
@@ -1249,6 +1902,7 @@
             "pl": "11–12%",
             "en": "11–12%"
           },
+          "unit": "%",
           "context": {
             "pl": "suche ziarno; każdy wzrost wilgotności o 1–2% ponad tę wartość skraca bezpieczny okres przechowywania",
             "en": "dry grain; every 1–2% above this shortens the safe storage time"
@@ -1266,6 +1920,7 @@
             "pl": "14% i 5 °C – do 150 tygodni",
             "en": "14% and 5 °C – up to 150 weeks"
           },
+          "unit": "%",
           "context": {
             "pl": "tylko gdy cała partia ziarna ma taką wilgotność i temperaturę",
             "en": "only if the whole grain lot has this moisture and temperature"
@@ -1283,6 +1938,7 @@
             "pl": "powyżej 16%",
             "en": "above 16%"
           },
+          "unit": "%",
           "context": {
             "pl": "nawet 1% więcej grozi pleśnią i mykotoksynami",
             "en": "even 1% more risks mould and mycotoxins"
@@ -1300,12 +1956,589 @@
             "pl": "poniżej 15%",
             "en": "below 15%"
           },
+          "unit": "%",
           "context": {
             "pl": "ziarno przeznaczone do siewu",
             "en": "grain kept for sowing"
           },
           "sourceId": "mip-wheat-2023",
           "page": "s. 25"
+        },
+        {
+          "topic": "fertiliserOrganic",
+          "label": {
+            "pl": "Azot z przedplonu",
+            "en": "Nitrogen from the preceding crop"
+          },
+          "value": {
+            "pl": "najlepsze przedplony: bobowate drobnonasienne z trawami, groch lub fasola, ziemniak i inne warzywa nawożone obornikiem lub kompostem",
+            "en": "best preceding crops: small-seeded legumes with grasses, pea or bean, and potato or other vegetables given manure or compost"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "uprawa ekologiczna; po złych przedplonach (pszenica, żyto, jęczmień, pszenżyto) plon może być mniejszy nawet o 40–50%",
+            "en": "organic growing; after poor preceding crops (wheat, rye, barley, triticale) the yield can be up to 40–50% lower"
+          },
+          "sourceId": "iung-wheat-organic-2016",
+          "page": "s. 27–28, tab. 12"
+        },
+        {
+          "topic": "fertiliserOrganic",
+          "label": {
+            "pl": "Obornik lub kompost pod przedplon",
+            "en": "Manure or compost for the preceding crop"
+          },
+          "value": {
+            "pl": "25–30 t/ha; z takiej dawki pszenica może pobrać 30–50 kg N/ha",
+            "en": "25–30 t/ha; wheat can take up 30–50 kg N/ha from it"
+          },
+          "unit": "t/ha",
+          "context": {
+            "pl": "skala polowa, na hektar; szacunek autorów dla zwykle stosowanych dawek",
+            "en": "field scale, per hectare; the authors' estimate for commonly used rates"
+          },
+          "sourceId": "iung-wheat-organic-2016",
+          "page": "s. 34"
+        },
+        {
+          "topic": "fertiliserOrganic",
+          "label": {
+            "pl": "Przyorane resztki bobowatych",
+            "en": "Ploughed-in legume residues"
+          },
+          "value": {
+            "pl": "30–80 kg N/ha",
+            "en": "30–80 kg N/ha"
+          },
+          "unit": "kg N/ha",
+          "context": {
+            "pl": "tyle azotu pszenica może pobrać z resztek roślin bobowatych; im udańszy był przedplon, tym więcej; skala polowa",
+            "en": "the nitrogen wheat may take up from legume residues; the better the legume crop, the more; field scale"
+          },
+          "sourceId": "iung-wheat-organic-2016",
+          "page": "s. 34"
+        },
+        {
+          "topic": "fertiliserOrganic",
+          "label": {
+            "pl": "Po owsie obornik lub kompost",
+            "en": "After oats, manure or compost"
+          },
+          "value": {
+            "pl": "konieczny obornik lub kompost; awaryjnie pogłównie ok. 10 t/ha dojrzałego kompostu późną jesienią lub wiosną",
+            "en": "manure or compost is needed; as a fallback, about 10 t/ha of mature compost on the growing crop in late autumn or spring"
+          },
+          "unit": "t/ha",
+          "context": {
+            "pl": "stanowisko po owsie jest ubogie w azot, a z kompostu pogłównego pszenica wykorzysta niewiele azotu; skala polowa",
+            "en": "land after oats is poor in nitrogen, and wheat uses little nitrogen from compost spread on the crop; field scale"
+          },
+          "sourceId": "iung-wheat-organic-2016",
+          "page": "s. 28, s. 34"
+        },
+        {
+          "topic": "fertiliserOrganic",
+          "label": {
+            "pl": "Gnojówka wiosną",
+            "en": "Liquid manure in spring"
+          },
+          "value": {
+            "pl": "pogłównie po wiosennym ruszeniu wegetacji; gdy nie pada, rozcieńczona wodą 1:3",
+            "en": "on the growing crop once spring growth starts; diluted 1:3 with water when there is no rain"
+          },
+          "unit": "ratio",
+          "context": {
+            "pl": "uprawa ekologiczna w warunkach polskich",
+            "en": "organic growing in Polish conditions"
+          },
+          "sourceId": "iung-wheat-organic-2016",
+          "page": "s. 34"
+        },
+        {
+          "topic": "fertiliserOrganic",
+          "label": {
+            "pl": "Wapnowanie w uprawie ekologicznej",
+            "en": "Liming in organic growing"
+          },
+          "value": {
+            "pl": "wapno wolno działające (węglanowe) 1,5–2,0 t CaO/ha, np. dolomit, mielony wapniak, kreda, margiel",
+            "en": "slow-acting (carbonate) lime at 1.5–2.0 t CaO/ha, e.g. dolomite, ground limestone, chalk, marl"
+          },
+          "unit": "t CaO/ha",
+          "context": {
+            "pl": "optymalny odczyn 6,0–6,5 pH w KCl; wapno daje się na ściernisko, zanim wykona się uprawę pożniwną; skala polowa",
+            "en": "optimal soil reaction pH 6.0–6.5 (KCl); spread it on the stubble before the post-harvest cultivation is done; field scale"
+          },
+          "sourceId": "iung-wheat-organic-2016",
+          "page": "s. 32"
+        },
+        {
+          "topic": "fertiliserOrganic",
+          "label": {
+            "pl": "Fosfor i potas w uprawie ekologicznej",
+            "en": "Phosphorus and potassium in organic growing"
+          },
+          "value": {
+            "pl": "mączka fosforytowa (ok. 30% P₂O₅) dobrze wymieszana z glebą albo dodana do pryzmy kompostu lub obornika; potas: siarczan potasu, kainit lub karnalit",
+            "en": "ground rock phosphate (about 30% P₂O₅) mixed well into the soil or added to the compost or manure heap; potassium: potassium sulphate, kainite or carnallite"
+          },
+          "unit": "%",
+          "context": {
+            "pl": "tylko nawozy dopuszczone w rolnictwie ekologicznym i tylko przy niskiej lub bardzo niskiej zasobności gleby; ok. 50–70 kg P₂O₅ lub K₂O/ha (skala polowa)",
+            "en": "only fertilisers allowed in organic farming and only when soil levels are low or very low; about 50–70 kg P₂O₅ or K₂O per ha (field scale)"
+          },
+          "sourceId": "iung-wheat-organic-2016",
+          "page": "s. 33"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Nawożenie według bilansu",
+            "en": "Fertilising by nutrient balance"
+          },
+          "value": {
+            "pl": "najpierw naturalna żyzność gleby i nawozy naturalne z gospodarstwa, potem uzupełnienie nawozami mineralnymi",
+            "en": "first the soil's own fertility and farm manures, then topping up with mineral fertilisers"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "integrowana produkcja; analiza gleby (pH, P, K, Mg, mikroelementy) co najmniej co 4 lata",
+            "en": "integrated production; a soil test (pH, P, K, Mg, micronutrients) at least every 4 years"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 30"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Odczyn gleby a plon",
+            "en": "Soil pH and yield"
+          },
+          "value": {
+            "pl": "plon mniejszy o 8% przy pH 5,5–6,0 i o 15% przy pH poniżej 5,0",
+            "en": "yield 8% lower at pH 5.5–6.0 and 15% lower below pH 5.0"
+          },
+          "unit": "%",
+          "context": {
+            "pl": "w porównaniu z glebą o pH powyżej 6,0 (badania IUNG-PIB); wapnuje się najlepiej po żniwach, na ściernisko",
+            "en": "compared with soil above pH 6.0 (IUNG-PIB trials); liming is best done after harvest, on the stubble"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 31–32"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Fosfor przed siewem",
+            "en": "Phosphorus before sowing"
+          },
+          "value": {
+            "pl": "fosfor podaje się przed siewem",
+            "en": "phosphorus is applied before sowing"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "wspiera korzenie i krzewienie, zwiększa odporność na suszę, mróz, wyleganie i choroby; przy niedoborze starsze liście przebarwiają się na purpurowo lub fioletowo",
+            "en": "it supports roots and tillering and makes plants more resistant to drought, frost, lodging and disease; when short, older leaves turn purple or violet"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 33"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Potas i siarka",
+            "en": "Potassium and sulphur"
+          },
+          "value": {
+            "pl": "przy dobrym zaopatrzeniu w potas pszenica oszczędniej gospodaruje wodą i jest odporniejsza na mróz; siarka pomaga roślinom znosić mróz i suszę oraz ułatwia im pobieranie azotu",
+            "en": "with a good potassium supply wheat is more economical with water and hardier against frost; sulphur helps plants withstand frost and drought and makes it easier for them to take up nitrogen"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "potas: pszenica ozima; siarka: zalecenie dla zbóż ogółem, siarkę podaje się w nawozach wieloskładnikowych, przede wszystkim na glebach ubogich w ten pierwiastek",
+            "en": "potassium: winter wheat; sulphur: advice for cereals in general, sulphur is given in multi-nutrient fertilisers, above all on soils low in it"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 33–34; s. 38, tab. 17 (zboża / cereals)"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Azot w dawkach dzielonych",
+            "en": "Nitrogen in split doses"
+          },
+          "value": {
+            "pl": "1. dawka na początku wiosennej wegetacji, 30–50% całości (wczesną wiosną wystarczy 30–40 kg N/ha, w słabym łanie 50–60 kg N/ha); 2. od fazy drugiego kolanka do otwarcia pochwy liściowej; 3. dla pszenicy konsumpcyjnej",
+            "en": "1st dose when spring growth starts, 30–50% of the total (in an early spring 30–40 kg N/ha is enough, in a weak stand 50–60 kg N/ha); 2nd from the second-node stage to the opening of the flag-leaf sheath; 3rd for wheat grown for food"
+          },
+          "unit": "kg N/ha",
+          "context": {
+            "pl": "skala polowa, na hektar; stosowanie azotu regulują też przepisy programu azotanowego",
+            "en": "field scale, per hectare; nitrogen use is also governed by the nitrates action programme"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 34–36"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Bez nadmiaru azotu",
+            "en": "No excess nitrogen"
+          },
+          "value": {
+            "pl": "zrównoważone nawożenie azotem zmniejsza zagrożenie chorobami, np. mączniakiem prawdziwym",
+            "en": "balanced nitrogen lowers the risk of diseases such as powdery mildew"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "infekcjom sprzyjają duże dawki azotu, a także braki makro- i mikroelementów",
+            "en": "large nitrogen doses, and also a lack of macro- and micronutrients, encourage infection"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 49, s. 53"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Septorioza paskowana liści",
+            "en": "Septoria tritici blotch"
+          },
+          "value": {
+            "pl": "najpierw plamy o owalnym kształcie i szarozielonej barwie, wkrótce żółknące; potem podłużne pasy pomiędzy nerwami liścia z czarnymi punkcikami owocników",
+            "en": "first oval spots of a grey-green colour that soon yellow; then elongated bands between the leaf veins with black dots of fruiting bodies"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "jedna z najważniejszych chorób pszenicy ozimej; sprzyjają opady deszczu i 4–18 °C; dokładnie przykrywaj resztki pożniwne i niszcz samosiewy",
+            "en": "one of the most important winter wheat diseases; favoured by rain and 4–18 °C; bury crop residues thoroughly and destroy volunteer plants"
+          },
+          "pestKind": "disease",
+          "latin": "Mycosphaerella graminicola",
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 47, s. 50, s. 52, s. 54"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Mączniak prawdziwy zbóż i traw",
+            "en": "Powdery mildew"
+          },
+          "value": {
+            "pl": "skupienia białego nalotu na liściach i pochwach, później na źdźbłach i plewach; w starszym nalocie czarne punkty",
+            "en": "patches of white mould on leaves and sheaths, later on stems and glumes; black dots appear in older patches"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "bardzo ważna choroba; przyoruj ściernisko, niszcz samosiewy, nie siej zbyt gęsto i unikaj nadmiaru azotu",
+            "en": "a very important disease; plough in the stubble, destroy volunteers, do not sow too densely and avoid excess nitrogen"
+          },
+          "pestKind": "disease",
+          "latin": "Blumeria graminis",
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 47, s. 51, s. 54"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Rdza brunatna",
+            "en": "Brown rust"
+          },
+          "value": {
+            "pl": "lekko wzniesione, owalne, jasnobrązowe skupienia zarodników na liściach; pod koniec sezonu czarne skupienia",
+            "en": "slightly raised, oval, light-brown spore pustules on the leaves; black clusters at the end of the season"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "przyoruj resztki pożniwne, usuń żywicieli pośrednich (berberys, mahonia) i wybieraj odmiany wcześnie dojrzewające",
+            "en": "plough in crop residues, remove the alternate hosts (barberry, mahonia) and choose early-ripening varieties"
+          },
+          "pestKind": "disease",
+          "latin": "Puccinia recondita",
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 47, s. 52, s. 54"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Rdza żółta",
+            "en": "Yellow rust"
+          },
+          "value": {
+            "pl": "żółtopomarańczowe skupienia zarodników ułożone w paski między nerwami, najlepiej widoczne w maju i czerwcu",
+            "en": "yellow-orange spore pustules in stripes between the veins, best seen in May and June"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "jej znaczenie rośnie wraz ze zmianą klimatu; pomaga podorywka i głęboka orka oraz niszczenie samosiewów",
+            "en": "it is becoming more important as the climate changes; stubble ploughing, deep ploughing and destroying volunteers help"
+          },
+          "pestKind": "disease",
+          "latin": "Puccinia striiformis",
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 46, s. 52, s. 54"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Fuzarioza kłosów",
+            "en": "Fusarium head blight"
+          },
+          "value": {
+            "pl": "kłosy częściowo lub całe przebarwiają się na żółtosłomkowo, przy wilgoci z białym lub różowym nalotem; ziarno może zawierać toksyny groźne dla ludzi i zwierząt",
+            "en": "ears partly or wholly bleach to straw-yellow, with white or pink mould in wet weather; the grain may contain toxins harmful to people and animals"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "sprzyja ciepło (15–25 °C) i duża wilgotność powietrza; pomaga płodozmian, staranne przyoranie resztek, niszczenie samosiewów i rozważne nawożenie azotem",
+            "en": "favoured by warmth (15–25 °C) and high air humidity; rotation, ploughing in residues well, destroying volunteers and careful nitrogen use help"
+          },
+          "pestKind": "disease",
+          "latin": "Fusarium spp.",
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 46, s. 49, s. 51, s. 53"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Łamliwość źdźbła",
+            "en": "Eyespot"
+          },
+          "value": {
+            "pl": "brązowe plamy z czarnym środkiem na pochwach liściowych u podstawy źdźbła; źdźbło kruszeje i się łamie, kłosy są zbielałe i puste",
+            "en": "brown spots with a black centre on the leaf sheaths at the stem base; the stem becomes brittle and breaks, ears turn white and empty"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "bardzo ważna choroba; sprzyja wilgoć i 5–15 °C; pomaga płodozmian, wczesna podorywka i niszczenie samosiewów",
+            "en": "a very important disease; favoured by moisture and 5–15 °C; rotation, early stubble ploughing and destroying volunteers help"
+          },
+          "pestKind": "disease",
+          "latin": "Oculimacula spp.",
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 47, s. 49, s. 51, s. 54"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Śnieć cuchnąca",
+            "en": "Common bunt"
+          },
+          "value": {
+            "pl": "rośliny niższe i sinozielone, kłoski rozwarte; zamiast ziaren torebki z ciemnymi zarodnikami o zapachu śledzi",
+            "en": "plants are shorter and bluish green, spikelets spread apart; instead of grains there are bunt balls of dark spores that smell of herring"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "zarodniki przenoszą się z ziarnem; sprzyja 5–10 °C przy niskiej wilgotności",
+            "en": "the spores are carried on the grain; favoured by 5–10 °C and low humidity"
+          },
+          "pestKind": "disease",
+          "latin": "Tilletia caries",
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 47, s. 50, s. 52"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Mszyce",
+            "en": "Cereal aphids"
+          },
+          "value": {
+            "pl": "wysysają soki: liście tracą jędrność, skręcają się i więdną; przenoszą wirusy, głównie BYDV, co daje przebarwienia, karłowatość i mało kłosów",
+            "en": "they suck sap: leaves go limp, twist and wilt; they spread viruses, mainly BYDV, causing discoloured leaves, dwarfing and few ears"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "ograniczają je biedronki, złotooki, bzygi i błonkówki pasożytnicze; pomaga oddalenie od innych zbóż, wczesny siew i zrównoważone nawożenie; jeśli potrzebny jest zabieg, tylko środkiem zarejestrowanym dla tej uprawy, zgodnie z etykietą",
+            "en": "ladybirds, lacewings, hoverflies and parasitic wasps keep them down; distance from other cereals, early sowing and balanced fertilising help; if treatment is needed, use only a product registered for this crop, as its label says"
+          },
+          "pestKind": "pest",
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 60, s. 64, s. 66–67"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Skrzypionki",
+            "en": "Cereal leaf beetles"
+          },
+          "value": {
+            "pl": "chrząszcze wyżerają na blaszkach liściowych wąskie, podłużne rowki; larwy zeskrobują miękisz, zostawiając skórkę, która zasycha i bieleje",
+            "en": "adult beetles chew narrow, long grooves in the leaf blades; larvae scrape off the leaf tissue, leaving a skin that dries and turns white"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "żerowanie larw może zmniejszyć powierzchnię liści o 50–80%, a uszkodzone rośliny łatwiej chorują; pomaga oddalenie od innych upraw zbożowych",
+            "en": "larval feeding can remove 50–80% of the leaf area, and damaged plants fall ill more easily; distance from other cereal crops helps"
+          },
+          "pestKind": "pest",
+          "sourceId": "ior-wheat-organic-2010",
+          "page": "s. 2, s. 5"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Ploniarka zbożówka",
+            "en": "Frit fly"
+          },
+          "value": {
+            "pl": "larwy uszkadzają pęd: liść sercowy żółknie i zamiera; rośliny, które nie zdążyły się rozkrzewić, giną",
+            "en": "the larvae damage the shoot: the central leaf yellows and dies; plants that have not yet tillered die"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "najczęstszy szkodnik pszenicy ozimej w gospodarstwach ekologicznych; trzy pokolenia w roku, młode rośliny uszkadzają pokolenia wiosenne i jesienne",
+            "en": "the most common winter wheat pest on organic farms; three generations a year, with the spring and autumn ones attacking young plants"
+          },
+          "pestKind": "pest",
+          "sourceId": "ior-wheat-organic-2010",
+          "page": "s. 2"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Ślimaki nagie",
+            "en": "Slugs"
+          },
+          "value": {
+            "pl": "zjadają siewki w całości lub ścinają je tuż nad ziemią",
+            "en": "they eat seedlings whole or cut them off just above the soil"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "pomaga staranna uprawa roli, wapnowanie, niszczenie chwastów, wczesny i nieco głębszy siew oraz większa norma wysiewu",
+            "en": "careful soil cultivation, liming, weed control, early and slightly deeper sowing and a higher seed rate help"
+          },
+          "pestKind": "pest",
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 60, s. 64"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Sprawdź kiełkowanie w domu",
+            "en": "Check germination at home"
+          },
+          "value": {
+            "pl": "4 × 100 ziaren na talerzu z wilgotną gazą lub bibułą w 16–20 °C; energię kiełkowania ocenia się po 4 dniach, zdolność kiełkowania po 8 dniach",
+            "en": "4 × 100 grains on a plate with damp gauze or blotting paper at 16–20 °C; germination energy is read after 4 days and germination capacity after 8 days"
+          },
+          "unit": "days",
+          "context": {
+            "pl": "dobre ziarno siewne ma oba wskaźniki na poziomie ok. 95%",
+            "en": "good seed grain scores about 95% on both"
+          },
+          "sourceId": "iung-wheat-organic-2016",
+          "page": "s. 36"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Przerwa w uprawie pszenicy",
+            "en": "A break from wheat"
+          },
+          "value": {
+            "pl": "3 lata przerwy w uprawie pszenicy na tym samym polu",
+            "en": "a 3-year break from wheat on the same field"
+          },
+          "unit": "years",
+          "context": {
+            "pl": "radykalnie zmniejsza zagrożenie chorobami, np. podstawy źdźbła",
+            "en": "sharply reduces the risk of diseases such as stem-base diseases"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 53"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Nie opóźniaj siewu",
+            "en": "Do not sow late"
+          },
+          "value": {
+            "pl": "w uprawie ekologicznej nie siej później niż górna granica optymalnego terminu dla twojego regionu",
+            "en": "in organic growing, do not sow after the upper end of the optimal window for your region"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "optymalny termin obejmuje w Polsce ok. dwa tygodnie, a siew po nim wyraźnie zmniejsza plon",
+            "en": "in Poland the optimal window covers about two weeks, and sowing after it cuts the yield sharply"
+          },
+          "sourceId": "iung-wheat-organic-2016",
+          "page": "s. 36"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Bronowanie przeciw chwastom",
+            "en": "Harrowing against weeds"
+          },
+          "value": {
+            "pl": "jesienią, gdy pszenica ma 4 liście, oraz wiosną, kiedy gleba obeschnie i miną przymrozki",
+            "en": "in autumn when the wheat has 4 leaves, and in spring once the soil has dried and the frosts are over"
+          },
+          "unit": "leaves",
+          "context": {
+            "pl": "najskuteczniej na młode chwasty: chwastownik niszczy ponad 80% siewek, ale tylko ok. 40% chwastów w fazie dużej rozety; nie bronuj przed spodziewanymi przymrozkami",
+            "en": "it works best on young weeds: a weeder harrow kills over 80% of seedlings but only about 40% of weeds at the large-rosette stage; do not harrow before expected frosts"
+          },
+          "sourceId": "iung-wheat-organic-2016",
+          "page": "s. 39–41"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Doczyść ziarno zaraz po zbiorze",
+            "en": "Clean the grain right after harvest"
+          },
+          "value": {
+            "pl": "usuń wilgotne fragmenty chwastów przed składowaniem",
+            "en": "remove moist bits of weeds before storing it"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "wokół nich w magazynie rozwijają się pleśnie wytwarzające mikotoksyny",
+            "en": "moulds that produce mycotoxins grow around them in storage"
+          },
+          "sourceId": "iung-wheat-organic-2016",
+          "page": "s. 42"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Mieszanka odmian",
+            "en": "Variety mixtures"
+          },
+          "value": {
+            "pl": "wysiej mieszankę kilku odmian",
+            "en": "sow a mixture of several varieties"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "może ograniczyć mączniaka prawdziwego i mszyce oraz pomaga konkurować z chwastami",
+            "en": "it can reduce powdery mildew and aphids and helps the crop compete with weeds"
+          },
+          "sourceId": "ior-wheat-organic-2010",
+          "page": "s. 6"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Unikaj cienia i podmokłych miejsc",
+            "en": "Avoid shade and waterlogged spots"
+          },
+          "value": {
+            "pl": "nie siej pszenicy ozimej tam, gdzie jest cień lub gleba jest podmokła",
+            "en": "do not sow winter wheat where there is shade or the soil is waterlogged"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "ogranicza to m.in. mączniaka prawdziwego i zachwaszczenie",
+            "en": "this limits powdery mildew and weeds, among others"
+          },
+          "sourceId": "ior-wheat-organic-2010",
+          "page": "s. 5"
         }
       ]
     },

@@ -295,5 +295,15 @@
   "toolInsectMesh": "Insect mesh",
   "toolInsectMeshUse": "Fine netting over hoops that keeps flying pests away from crops.",
   "toolHandSprayer": "Hand sprayer",
-  "toolHandSprayerUse": "Spreads a liquid evenly over leaves; always follow the product label."
+  "toolHandSprayerUse": "Spreads a liquid evenly over leaves; always follow the product label.",
+  "guideTopicDaysToHarvest": "Sowing to harvest",
+  "guideTopicFertiliserOrganic": "Organic fertilising",
+  "guideTopicFertiliserConventional": "Conventional fertilising",
+  "guideTopicPest": "Pests and diseases",
+  "guideTopicTip": "Tips",
+  "guideNoteFertiliserOrganic": "Manure, compost, green manure, crop rotation and fertilisers allowed in organic farming.",
+  "guideNoteFertiliserConventional": "Mineral fertilising in integrated production, aimed at yield and plant resistance.",
+  "guideNotePest": "Prevention comes first. If chemical control is needed, use only a plant protection product registered for this crop, exactly as its label says. The guide names no products or doses.",
+  "guidePestKindPest": "Pest",
+  "guidePestKindDisease": "Disease"
 }

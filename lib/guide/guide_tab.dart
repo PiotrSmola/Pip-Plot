@@ -1,5 +1,6 @@
 // The crop guide tab: searchable, filterable list of crop cards with a detail sheet that shows
-// sourced facts, a 12-month bar for sowing and harvest windows, the sources used and "Add to a place".
+// sourced facts, a 12-month bar for sowing and harvest windows, care sections (fertilising, pests
+// and diseases, tips), the sources used and "Add to a place".
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -187,7 +188,23 @@ class _CropDetails extends StatelessWidget {
         if (crop.isVerified) ...[
           for (final topic in _topicOrder)
             if (crop.factsOf(topic).isNotEmpty) ...[
-              Text(_topicLabel(t, topic), style: theme.textTheme.titleLarge),
+              Semantics(
+                header: true,
+                child: Text(
+                  _topicLabel(t, topic),
+                  style: theme.textTheme.titleLarge,
+                ),
+              ),
+              if (_topicNote(t, topic) case final note?)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    note,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
               const SizedBox(height: 4),
               for (final fact in crop.factsOf(topic))
                 _FactTile(fact: fact, source: guide.sourceById(fact.sourceId)),
@@ -254,6 +271,21 @@ class _FactTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(fact.label.of(language), style: theme.textTheme.titleSmall),
+          if (fact.pestKind != null || fact.latin != null)
+            Text.rich(
+              TextSpan(
+                children: [
+                  if (fact.pestKind case final kind?)
+                    TextSpan(text: _pestKindLabel(t, kind)),
+                  if (fact.pestKind != null && fact.latin != null)
+                    const TextSpan(text: ' · '),
+                  if (fact.latin case final latin?) ..._latinSpans(latin),
+                ],
+              ),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
           Text(
             fact.value.of(language),
             style: theme.textTheme.bodyLarge?.copyWith(
@@ -277,6 +309,18 @@ class _FactTile extends StatelessWidget {
       ),
     );
   }
+}
+
+final _openNomenclature = RegExp(r'^(.*?)( spp?\.)$');
+
+List<TextSpan> _latinSpans(String latin) {
+  const italic = TextStyle(fontStyle: FontStyle.italic);
+  final match = _openNomenclature.firstMatch(latin);
+  if (match == null) return [TextSpan(text: latin, style: italic)];
+  return [
+    TextSpan(text: match.group(1), style: italic),
+    TextSpan(text: match.group(2)),
+  ];
 }
 
 class MonthBar extends StatelessWidget {
@@ -355,8 +399,13 @@ const _topicOrder = [
   FactTopic.sun,
   FactTopic.water,
   FactTopic.harvest,
+  FactTopic.daysToHarvest,
   FactTopic.grainMoistureHarvest,
   FactTopic.grainMoistureStorage,
+  FactTopic.fertiliserOrganic,
+  FactTopic.fertiliserConventional,
+  FactTopic.pest,
+  FactTopic.tip,
 ];
 
 String _topicLabel(Strings t, FactTopic topic) => switch (topic) {
@@ -371,4 +420,21 @@ String _topicLabel(Strings t, FactTopic topic) => switch (topic) {
   FactTopic.grainMoistureHarvest => t.guideTopicGrainMoistureHarvest,
   FactTopic.grainMoistureStorage => t.guideTopicGrainMoistureStorage,
   FactTopic.seedingRate => t.guideTopicSeedingRate,
+  FactTopic.daysToHarvest => t.guideTopicDaysToHarvest,
+  FactTopic.fertiliserOrganic => t.guideTopicFertiliserOrganic,
+  FactTopic.fertiliserConventional => t.guideTopicFertiliserConventional,
+  FactTopic.pest => t.guideTopicPest,
+  FactTopic.tip => t.guideTopicTip,
+};
+
+String? _topicNote(Strings t, FactTopic topic) => switch (topic) {
+  FactTopic.fertiliserOrganic => t.guideNoteFertiliserOrganic,
+  FactTopic.fertiliserConventional => t.guideNoteFertiliserConventional,
+  FactTopic.pest => t.guideNotePest,
+  _ => null,
+};
+
+String _pestKindLabel(Strings t, PestKind kind) => switch (kind) {
+  PestKind.pest => t.guidePestKindPest,
+  PestKind.disease => t.guidePestKindDisease,
 };

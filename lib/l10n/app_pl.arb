@@ -194,5 +194,15 @@
   "toolInsectMesh": "Siatka przeciw owadom",
   "toolInsectMeshUse": "Gęsta siatka rozpięta na pałąkach, która nie dopuszcza latających szkodników do roślin.",
   "toolHandSprayer": "Opryskiwacz ręczny",
-  "toolHandSprayerUse": "Równo rozprowadza ciecz po liściach; zawsze stosuj się do etykiety środka."
+  "toolHandSprayerUse": "Równo rozprowadza ciecz po liściach; zawsze stosuj się do etykiety środka.",
+  "guideTopicDaysToHarvest": "Od siewu do zbioru",
+  "guideTopicFertiliserOrganic": "Nawożenie ekologiczne",
+  "guideTopicFertiliserConventional": "Nawożenie konwencjonalne",
+  "guideTopicPest": "Szkodniki i choroby",
+  "guideTopicTip": "Porady",
+  "guideNoteFertiliserOrganic": "Obornik, kompost, nawozy zielone, płodozmian i nawozy dopuszczone w rolnictwie ekologicznym.",
+  "guideNoteFertiliserConventional": "Nawożenie mineralne w produkcji integrowanej, nastawione na plon i odporność roślin.",
+  "guideNotePest": "Najpierw zapobieganie. Jeśli potrzebna jest ochrona chemiczna, używaj tylko środka zarejestrowanego dla tej uprawy, ściśle według etykiety. Przewodnik nie podaje nazw środków ani dawek.",
+  "guidePestKindPest": "Szkodnik",
+  "guidePestKindDisease": "Choroba"
 }

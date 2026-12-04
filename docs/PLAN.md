@@ -121,7 +121,8 @@ fence, when it was sown and how much was harvested.
 
 - [x] Flutter 3.50.1 + `material_ui`, analysis clean with infos
 - [x] Flutter app `.gitignore`; release build falls back to the debug key
-- [x] CI (`ci.yml`) and tagged release (`release.yml`) workflows
+- [x] CI (`ci.yml`: format, codegen, analyze, tests on every PR), APK build (`apk.yml`: main, manual and
+      Android-build PRs, Gradle cached; keeps private-repo Actions minutes low) and tagged release (`release.yml`)
 - [x] `CLAUDE.md`, this plan, `rules-reviewer` agent
 
 ### Stage 1 — typed data layer
@@ -137,7 +138,7 @@ fence, when it was sown and how much was harvested.
 ### Stage 2 — first two guide cards
 
 - [x] New card format: value, context, source (title, page/section, URL); see `docs/guide-sources.md`
-- [ ] Structured `unit` field on every fact (units are still part of the value text)
+- [x] Structured `unit` field on every fact, validated by the parser
 - [x] Carrot card from IOR-PIB / other public sources, PL and EN
 - [x] Winter wheat card (sowing, water needs by growth stage, grain moisture at harvest vs. storage)
 - [x] 12-month bar with text equivalent; Source Serif titles
@@ -183,8 +184,16 @@ fence, when it was sown and how much was harvested.
 
 - [ ] Start view summarising the selected season: what may be ready to harvest, days since the last
       sowing per place, recent work
-- [ ] Crop tips, recommended fertiliser types for organic growing and for growing focused on disease
+- [x] Crop tips, recommended fertiliser types for organic growing and for growing focused on disease
       and pest resistance, and the main pests of each crop; all sourced like the other guide facts
+      (carrot and winter wheat; guide format 3)
+- [ ] Owner checks the new care facts against their pages; decide on the onion-before-carrot tip that
+      warns against brassicas while MIP-M tab. 1 lists them as good preceding crops
+- [ ] Pest Latin names are italic, "spp."/"sp." not; the wireworm entry is the family Elateridae, which
+      zoological convention writes in roman: decide whether family names stay italic
+- [ ] MIP-P tab. 4 states 307 days to harvest but its phase durations add up to about 267–280 days; the
+      card publishes the stated totals
+- [ ] Care topics for the 10 draft crops
 - [x] Useful tools for each kind of work: the job form has an expandable "Useful tools" section with
       common hand tools for a home garden and, where relevant, a small field, each with a one-line use
       in PL and EN (`lib/ui/common/job_tools.dart`); general know-how, so no numbers, brands or sources
