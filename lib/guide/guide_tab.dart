@@ -296,13 +296,17 @@ class _FactTile extends StatelessWidget {
         children: [
           Text(fact.label.of(language), style: theme.textTheme.titleSmall),
           if (fact.pestKind != null || fact.latin != null)
-            Text(
-              [
-                if (fact.pestKind case final kind?) _pestKindLabel(t, kind),
-                ?fact.latin,
-              ].join(' · '),
+            Text.rich(
+              TextSpan(
+                children: [
+                  if (fact.pestKind case final kind?)
+                    TextSpan(text: _pestKindLabel(t, kind)),
+                  if (fact.pestKind != null && fact.latin != null)
+                    const TextSpan(text: ' · '),
+                  if (fact.latin case final latin?) ..._latinSpans(latin),
+                ],
+              ),
               style: theme.textTheme.bodyMedium?.copyWith(
-                fontStyle: fact.latin == null ? null : FontStyle.italic,
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
@@ -329,6 +333,18 @@ class _FactTile extends StatelessWidget {
       ),
     );
   }
+}
+
+final _openNomenclature = RegExp(r'^(.*?)( spp?\.)$');
+
+List<TextSpan> _latinSpans(String latin) {
+  const italic = TextStyle(fontStyle: FontStyle.italic);
+  final match = _openNomenclature.firstMatch(latin);
+  if (match == null) return [TextSpan(text: latin, style: italic)];
+  return [
+    TextSpan(text: match.group(1), style: italic),
+    TextSpan(text: match.group(2)),
+  ];
 }
 
 class MonthBar extends StatelessWidget {

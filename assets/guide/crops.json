@@ -957,13 +957,13 @@
             "en": "Spring fertiliser ahead of sowing"
           },
           "value": {
-            "pl": "rozsiać kilka do kilkunastu dni przed siewem i wymieszać z glebą na głębokość 10–15 cm",
-            "en": "spread a few days to two weeks or so before sowing and mix into the top 10–15 cm"
+            "pl": "nawóz rozsiej na kilka–kilkanaście dni przed siewem, a potem połącz go z wierzchnią warstwą gleby do 10–15 cm",
+            "en": "spread the fertiliser a few to a dozen or more days before sowing, then work it into the top 10–15 cm of soil"
           },
           "unit": "cm",
           "context": {
-            "pl": "marchew jest wrażliwa na zasolenie gleby: wschody się opóźniają, a siewki mogą zamierać",
-            "en": "carrot is sensitive to soil salinity: emergence is delayed and seedlings may die"
+            "pl": "marchew źle znosi zasoloną glebę: później wschodzi, a siewki mogą zamierać",
+            "en": "carrot copes badly with salty soil: it emerges later and seedlings may die"
           },
           "sourceId": "mip-carrot-2023",
           "page": "s. 13"
@@ -1047,8 +1047,8 @@
             "en": "Calcium, potassium and grey mould"
           },
           "value": {
-            "pl": "niedobór wapnia i potasu w glebie sprzyja szarej pleśni",
-            "en": "a shortage of calcium and potassium in the soil favours grey mould"
+            "pl": "szara pleśń łatwiej się rozwija, gdy w glebie brakuje wapnia i potasu",
+            "en": "grey mould develops more easily when the soil lacks calcium and potassium"
           },
           "unit": "descriptive",
           "context": {
@@ -1070,7 +1070,7 @@
           },
           "unit": "descriptive",
           "context": {
-            "pl": "wiosenne larwy atakują rośliny w fazie 3–4 liści; nie siej obok zeszłorocznej marchwi, pietruszki, selera ani pasternaku i z dala od zarośli i drzew; lot much śledzi się żółtymi tablicami lepowymi od 2. dekady maja oraz od połowy lipca do połowy sierpnia; uszkodzone korzenie nie nadają się do przechowania; jeśli potrzebny jest zabieg, tylko środkiem zarejestrowanym do upraw ekologicznych marchwi, zgodnie z etykietą",
+            "pl": "wiosenne larwy atakują rośliny w fazie 3–4 liści; nie siej obok zeszłorocznej marchwi, pietruszki, selera ani pasternaku i z dala od zarośli i drzew; lot much śledzi się żółtymi tablicami lepowymi od 2. dekady maja oraz od połowy lipca do połowy sierpnia; uszkodzonych korzeni nie da się przechować; jeśli potrzebny jest zabieg, tylko środkiem zarejestrowanym do upraw ekologicznych marchwi, zgodnie z etykietą",
             "en": "the spring larvae attack plants at the 3–4 leaf stage; do not sow next to last year's carrot, parsley, celery or parsnip, or close to shrubs and trees; the flights are tracked with yellow sticky traps from mid May and from mid July to mid August; damaged roots will not store; if treatment is needed, use only a product registered for organic carrot, as its label says"
           },
           "pestKind": "pest",
@@ -1130,8 +1130,8 @@
           },
           "unit": "descriptive",
           "context": {
-            "pl": "ogranicza je uprawa gleby po zbiorze i głęboka jesienna orka, spulchnianie gleby w suchą, słoneczną pogodę oraz gorczyca, gryka, len, groch lub fasola w płodozmianie; na małych powierzchniach pułapki z kawałków ziemniaka lub buraka zakopanych na 10–15 cm, gdy gleba ma ponad 12 °C, przeglądane co kilka dni przez 2 tygodnie",
-            "en": "kept down by cultivation after harvest and deep autumn ploughing, loosening the soil in dry, sunny weather, and mustard, buckwheat, flax, pea or bean in the rotation; on small areas, bait traps of potato or beet pieces buried 10–15 cm deep once the soil is above 12 °C, checked every few days for 2 weeks"
+            "pl": "ogranicza je uprawa gleby po zbiorze i głęboka jesienna orka, spulchnianie gleby w suchą, słoneczną pogodę oraz gorczyca, gryka, len, groch lub fasola w płodozmianie; na małych powierzchniach pułapki z kawałków ziemniaka lub buraka zakopanych na 10–15 cm, gdy gleba ma ponad 12 °C, sprawdzane co kilka dni przez okres 2 tygodni",
+            "en": "kept down by cultivation after harvest and deep autumn ploughing, loosening the soil in dry, sunny weather, and mustard, buckwheat, flax, pea or bean in the rotation; on small areas, bait traps of potato or beet pieces buried 10–15 cm deep once the soil is above 12 °C, checked every few days over a period of 2 weeks"
           },
           "pestKind": "pest",
           "latin": "Elateridae",
@@ -1150,8 +1150,8 @@
           },
           "unit": "descriptive",
           "context": {
-            "pl": "szkody najczęściej w maju–czerwcu i w sierpniu–wrześniu; pomaga uprawa gleby po zbiorze przedplonu, głęboka jesienna orka i niszczenie kwitnących chwastów, którymi żywią się motyle; przy szkodach zabieg zarejestrowanym preparatem z Bacillus thuringiensis, zgodnie z etykietą",
-            "en": "damage peaks in May–June and August–September; cultivation after the previous crop, deep autumn ploughing and removing flowering weeds that feed the moths help; if damage appears, treat with a registered Bacillus thuringiensis preparation as its label says"
+            "pl": "szkody najczęściej w maju–czerwcu i w sierpniu–wrześniu; pomaga uprawa gleby po zbiorze przedplonu, głęboka jesienna orka i niszczenie kwitnących chwastów, którymi żywią się motyle; jeśli potrzebny jest zabieg, tylko środkiem zarejestrowanym do upraw ekologicznych marchwi, zgodnie z etykietą",
+            "en": "damage peaks in May–June and August–September; cultivation after the previous crop, deep autumn ploughing and removing flowering weeds that feed the moths help; if treatment is needed, use only a product registered for organic carrot, as its label says"
           },
           "pestKind": "pest",
           "latin": "Agrotis segetum",
@@ -1209,8 +1209,8 @@
           },
           "unit": "descriptive",
           "context": {
-            "pl": "sprzyjają ciepłe dni i wilgotne noce, wiosną rozwija się na dzikich baldaszkowatych; zwykle pod koniec sezonu i bez większych strat w plonie korzeni; nie siej zbyt gęsto i nie przenawożaj azotem",
-            "en": "favoured by warm days and humid nights; in spring it grows on wild umbellifers; usually late in the season and without much loss of root yield; do not sow too densely or overdo nitrogen"
+            "pl": "choroba szerzy się, gdy dni są ciepłe, a noce wilgotne; wiosną grzyb bytuje na dziko rosnących baldaszkowatych; pojawia się zwykle pod koniec sezonu i rzadko powoduje duże straty plonu korzeni; unikaj zbyt gęstego siewu i nadmiaru azotu",
+            "en": "it spreads when days are warm and nights humid; in spring the fungus lives on wild umbellifers; it usually appears late in the season and seldom causes large losses of root yield; avoid sowing too densely and too much nitrogen"
           },
           "pestKind": "disease",
           "latin": "Erysiphe heraclei",
@@ -1269,8 +1269,8 @@
           },
           "unit": "descriptive",
           "context": {
-            "pl": "marchew źle rośnie na glebie świeżo wapnowanej",
-            "en": "carrot grows poorly on freshly limed soil"
+            "pl": "świeże wapnowanie nie służy marchwi, dlatego wapno stosuje się z rocznym wyprzedzeniem",
+            "en": "recent liming does not suit carrot, which is why lime goes on a year ahead"
           },
           "sourceId": "mip-carrot-2023",
           "page": "s. 12"
@@ -1282,13 +1282,13 @@
             "en": "Stale seedbed"
           },
           "value": {
-            "pl": "przed siewem podlej pole małą dawką wody, a po ok. 7 dniach płytko spulchnij glebę",
+            "pl": "przed siewem lekko podlej grządkę, a po ok. 7 dniach płytko spulchnij glebę",
             "en": "before sowing, water the bed lightly and shallowly cultivate it about 7 days later"
           },
           "unit": "days",
           "context": {
-            "pl": "kiełkujące chwasty giną przy spulchnianiu i jest ich mniej w marchwi; nie dotyczy marchwi na wczesny zbiór",
-            "en": "the sprouted weeds die when the soil is worked, so fewer come up in the carrots; not for carrot grown for an early harvest"
+            "pl": "kiełkujące chwasty giną przy spulchnianiu i jest ich mniej w marchwi; nie dotyczy marchwi na wczesny zbiór; zabieg nie zależy od skali uprawy (nie ma w nim dawek), więc sprawdza się też na grządce w ogrodzie",
+            "en": "the sprouted weeds die when the soil is worked, so fewer come up in the carrots; not for carrot grown for an early harvest; the technique does not depend on scale (it has no rates), so it carries over to a garden bed"
           },
           "sourceId": "mip-carrot-2023",
           "page": "s. 14"
@@ -1300,8 +1300,8 @@
             "en": "Remove wild carrot in autumn"
           },
           "value": {
-            "pl": "na dzikiej marchwi i resztkach marchwi uprawnej zimują jaja mszycy marchwianej ondulującej",
-            "en": "eggs of the carrot leaf-curling aphid overwinter on wild carrot and leftover crop carrots"
+            "pl": "mszyca marchwiana ondulująca zimuje w postaci jaj na dziko rosnącej marchwi i na resztkach pozostawionych po uprawie marchwi",
+            "en": "the carrot leaf-curling aphid overwinters as eggs on wild-growing carrot and on remnants left after a carrot crop"
           },
           "unit": "descriptive",
           "context": {
@@ -2120,7 +2120,7 @@
             "en": "Manure or compost for the preceding crop"
           },
           "value": {
-            "pl": "25–30 t/ha; pszenica może z tego pobrać 30–50 kg N/ha",
+            "pl": "25–30 t/ha; z takiej dawki pszenica może pobrać 30–50 kg N/ha",
             "en": "25–30 t/ha; wheat can take up 30–50 kg N/ha from it"
           },
           "unit": "t/ha",
@@ -2192,13 +2192,13 @@
             "en": "Liming in organic growing"
           },
           "value": {
-            "pl": "wapno wolno działające (węglanowe) 1,5–2,0 t/ha, np. dolomit, mielony wapniak, kreda, margiel",
-            "en": "slow-acting (carbonate) lime at 1.5–2.0 t/ha, e.g. dolomite, ground limestone, chalk, marl"
+            "pl": "wapno wolno działające (węglanowe) 1,5–2,0 t CaO/ha, np. dolomit, mielony wapniak, kreda, margiel",
+            "en": "slow-acting (carbonate) lime at 1.5–2.0 t CaO/ha, e.g. dolomite, ground limestone, chalk, marl"
           },
-          "unit": "t/ha",
+          "unit": "t CaO/ha",
           "context": {
-            "pl": "optymalny odczyn 6,0–6,5 pH w KCl; wapno rozsiewa się na ściernisko przed uprawą pożniwną; skala polowa",
-            "en": "optimal soil reaction pH 6.0–6.5 (KCl); spread on the stubble before post-harvest cultivation; field scale"
+            "pl": "optymalny odczyn 6,0–6,5 pH w KCl; wapno daje się na ściernisko, zanim wykona się uprawę pożniwną; skala polowa",
+            "en": "optimal soil reaction pH 6.0–6.5 (KCl); spread it on the stubble before the post-harvest cultivation is done; field scale"
           },
           "sourceId": "iung-wheat-organic-2016",
           "page": "s. 32"
@@ -2282,16 +2282,16 @@
             "en": "Potassium and sulphur"
           },
           "value": {
-            "pl": "pszenica dobrze zaopatrzona w potas zużywa mniej wody i lepiej znosi mróz; siarka zwiększa odporność na mróz i suszę oraz pobieranie azotu",
-            "en": "wheat well supplied with potassium uses less water and copes better with frost; sulphur improves frost and drought resistance and nitrogen uptake"
+            "pl": "przy dobrym zaopatrzeniu w potas pszenica oszczędniej gospodaruje wodą i jest odporniejsza na mróz; siarka pomaga roślinom znosić mróz i suszę oraz ułatwia im pobieranie azotu",
+            "en": "with a good potassium supply wheat is more economical with water and hardier against frost; sulphur helps plants withstand frost and drought and makes it easier for them to take up nitrogen"
           },
           "unit": "descriptive",
           "context": {
-            "pl": "siarkę podaje się w nawozach wieloskładnikowych, zwłaszcza na glebach ubogich w ten składnik",
-            "en": "sulphur is given in multi-nutrient fertilisers, especially on soils low in it"
+            "pl": "potas: pszenica ozima; siarka: zalecenie dla zbóż ogółem, siarkę podaje się w nawozach wieloskładnikowych, przede wszystkim na glebach ubogich w ten pierwiastek",
+            "en": "potassium: winter wheat; sulphur: advice for cereals in general, sulphur is given in multi-nutrient fertilisers, above all on soils low in it"
           },
           "sourceId": "mip-wheat-2023",
-          "page": "s. 33–34, s. 38"
+          "page": "s. 33–34; s. 38, tab. 17 (zboża / cereals)"
         },
         {
           "topic": "fertiliserConventional",
@@ -2323,8 +2323,8 @@
           },
           "unit": "descriptive",
           "context": {
-            "pl": "wysokie nawożenie azotem oraz niedobory makro- i mikroelementów sprzyjają infekcjom",
-            "en": "high nitrogen rates and shortages of macro- and micronutrients favour infection"
+            "pl": "infekcjom sprzyjają duże dawki azotu, a także braki makro- i mikroelementów",
+            "en": "large nitrogen doses, and also a lack of macro- and micronutrients, encourage infection"
           },
           "sourceId": "mip-wheat-2023",
           "page": "s. 49, s. 53"
@@ -2336,8 +2336,8 @@
             "en": "Septoria tritici blotch"
           },
           "value": {
-            "pl": "owalne szarozielone plamy, które szybko żółkną; później wydłużone paski między nerwami z czarnymi punktami owocników",
-            "en": "oval grey-green spots that soon turn yellow; later long stripes between the veins with black dots of fruiting bodies"
+            "pl": "najpierw plamy o owalnym kształcie i szarozielonej barwie, wkrótce żółknące; potem podłużne pasy pomiędzy nerwami liścia z czarnymi punkcikami owocników",
+            "en": "first oval spots of a grey-green colour that soon yellow; then elongated bands between the leaf veins with black dots of fruiting bodies"
           },
           "unit": "descriptive",
           "context": {
@@ -2495,8 +2495,8 @@
             "en": "Cereal leaf beetles"
           },
           "value": {
-            "pl": "chrząszcze wygryzają w liściach długie, wąskie rowki; larwy zeskrobują miękisz, zostawiając skórkę, która zasycha i bieleje",
-            "en": "adult beetles chew long, narrow grooves in the leaves; larvae scrape off the leaf tissue, leaving a skin that dries and turns white"
+            "pl": "chrząszcze wyżerają na blaszkach liściowych wąskie, podłużne rowki; larwy zeskrobują miękisz, zostawiając skórkę, która zasycha i bieleje",
+            "en": "adult beetles chew narrow, long grooves in the leaf blades; larvae scrape off the leaf tissue, leaving a skin that dries and turns white"
           },
           "unit": "descriptive",
           "context": {
@@ -2593,8 +2593,8 @@
           },
           "unit": "descriptive",
           "context": {
-            "pl": "optymalny okres trwa w Polsce ok. dwóch tygodni, a jego przekroczenie mocno obniża plon",
-            "en": "in Poland the optimal window lasts about two weeks, and missing it cuts the yield heavily"
+            "pl": "optymalny termin obejmuje w Polsce ok. dwa tygodnie, a siew po nim wyraźnie zmniejsza plon",
+            "en": "in Poland the optimal window covers about two weeks, and sowing after it cuts the yield sharply"
           },
           "sourceId": "iung-wheat-organic-2016",
           "page": "s. 36"
@@ -2606,7 +2606,7 @@
             "en": "Harrowing against weeds"
           },
           "value": {
-            "pl": "jesienią, gdy pszenica ma 4 liście, oraz wiosną po obeschnięciu gleby i ustąpieniu przymrozków",
+            "pl": "jesienią, gdy pszenica ma 4 liście, oraz wiosną, kiedy gleba obeschnie i miną przymrozki",
             "en": "in autumn when the wheat has 4 leaves, and in spring once the soil has dried and the frosts are over"
           },
           "unit": "leaves",
@@ -2660,8 +2660,8 @@
             "en": "Avoid shade and waterlogged spots"
           },
           "value": {
-            "pl": "nie uprawiaj pszenicy ozimej w miejscach zacienionych i podmokłych",
-            "en": "do not grow winter wheat in shaded or waterlogged spots"
+            "pl": "nie siej pszenicy ozimej tam, gdzie jest cień lub gleba jest podmokła",
+            "en": "do not sow winter wheat where there is shade or the soil is waterlogged"
           },
           "unit": "descriptive",
           "context": {

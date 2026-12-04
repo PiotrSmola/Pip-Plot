@@ -551,6 +551,16 @@ void main() {
       ...daysFact(),
       'unit': 'weeks',
     });
+    rejectsFact('an unknown key', careFact('tip', {'note': 'x'}));
+    rejectsFact('a misspelt key', {...pestFact(), 'latinName': 'X y'});
+    rejectsFact('an unknown duration key', {
+      ...daysFact(),
+      'duration': {'min': 1, 'max': 2, 'unit': 'days', 'step': 1},
+    });
+    rejects('an unknown crop key', (doc) => firstCrop(doc)['colour'] = 'x');
+    rejects('an unknown source key', (doc) {
+      ((doc['sources'] as List).first as Map<String, Object?>)['isbn'] = 'x';
+    });
     rejects('a duplicate crop id', (doc) {
       (doc['crops'] as List).add(firstCrop(minimalGuide()));
     });

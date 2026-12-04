@@ -1,6 +1,7 @@
 // Widget tests for the crop guide tab: search, the scrollable group chips (also at 200% text),
 // detail sheet facts, month bar semantics, care and calendar sections (planting, pruning,
-// mowing, protection), draft cards, the "Add to a place" callback and Polish texts.
+// mowing, protection), italic Latin names, draft cards, the "Add to a place" callback and
+// Polish texts.
 import 'dart:io';
 
 import 'package:cupertino_ui/cupertino_ui.dart'
@@ -237,6 +238,7 @@ void main() {
         finder,
         300,
         scrollable: sheetScrollable(),
+        continuous: true,
       );
       expect(finder, findsOneWidget, reason: text);
     }
@@ -371,5 +373,25 @@ void main() {
       );
       expect(find.text(text), findsOneWidget, reason: text);
     }
+  });
+
+  testWidgets('only the Latin name of a pest is italic, "spp." is not', (
+    tester,
+  ) async {
+    await pumpGuide(tester);
+    await openCard(tester, 'Winter wheat');
+    final finder = find.text('Disease · Fusarium spp.');
+    await tester.scrollUntilVisible(finder, 300, scrollable: sheetScrollable());
+    final spans = (tester.widget<Text>(finder).textSpan! as TextSpan).children!
+        .cast<TextSpan>();
+    expect(
+      [for (final span in spans) (span.text, span.style?.fontStyle)],
+      [
+        ('Disease', null),
+        (' · ', null),
+        ('Fusarium', FontStyle.italic),
+        (' spp.', null),
+      ],
+    );
   });
 }
