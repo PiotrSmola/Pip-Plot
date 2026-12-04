@@ -1,0 +1,33 @@
+<!-- Pip & Plot work icon: watering. Original artwork made for Pip & Plot, CC0-1.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="can" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fb6a2"/>
+      <stop offset="0.5" stop-color="#2f8a78"/>
+      <stop offset="1" stop-color="#1d5e52"/>
+    </linearGradient>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe8ff"/>
+      <stop offset="1" stop-color="#3d9be0"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="29" cy="44.8" rx="13" ry="1.8" fill="#1b2a1f" opacity="0.16"/>
+  <path d="M30 13.4 C30 6.6 42 6.6 42 13.4 L42 22" fill="none" stroke="#164a40" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M30 13.4 C30 6.6 42 6.6 42 13.4 L42 22" fill="none" stroke="#3f9e8a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M20 24 L8.6 14.6 L11 12 L23.6 21 Z" fill="url(#can)" stroke="#123e36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M9.6 12 L12.4 14.8 L10.6 16.6 L7.8 13.8 Z" fill="#c8a24a" stroke="#6e5414" stroke-width="0.8" stroke-linejoin="round"/>
+  <ellipse cx="7.2" cy="13.4" rx="2" ry="4.6" fill="#e2c064" stroke="#6e5414" stroke-width="0.9" transform="rotate(-45 7.2 13.4)"/>
+  <g fill="#6e5414"><circle cx="5.4" cy="12.6" r="0.4"/><circle cx="6.8" cy="11.4" r="0.4"/><circle cx="8.2" cy="10.4" r="0.4"/><circle cx="6.4" cy="14.2" r="0.4"/><circle cx="7.8" cy="13" r="0.4"/><circle cx="9.2" cy="12" r="0.4"/><circle cx="7.6" cy="15.6" r="0.4"/><circle cx="9" cy="14.4" r="0.4"/></g>
+  <path d="M19 18 L39 18 C41.6 18 43 19.6 43 22 L43 40 C43 42.4 41.4 44 39 44 L23 44 C20.6 44 19 42.4 19 40 Z" fill="url(#can)" stroke="#123e36" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M18 16.4 L40 16.4 L40 19.6 L18 19.6 Z" fill="#3f9e8a" stroke="#123e36" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M19 37.6 L43 37.6" stroke="#164a40" stroke-width="0.8"/>
+  <path d="M21.8 22 L21.8 35" stroke="#b9efe2" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M27 27 C27 24.6 28.6 23 31 23 C33.4 23 35 24.6 35 27 C35 30 31 32.4 31 32.4 C31 32.4 27 30 27 27 Z" fill="#e8f8f2" opacity="0.35"/>
+  <g fill="url(#drop)" stroke="#1d5a8a" stroke-width="0.6">
+    <path d="M3.6 20 C3.6 21.4 2.6 22.2 2.6 23.2 C2.6 24 3.2 24.6 3.6 24.6 C4 24.6 4.6 24 4.6 23.2 C4.6 22.2 3.6 21.4 3.6 20 Z"/>
+    <path d="M7.4 23.4 C7.4 24.8 6.4 25.6 6.4 26.6 C6.4 27.4 7 28 7.4 28 C7.8 28 8.4 27.4 8.4 26.6 C8.4 25.6 7.4 24.8 7.4 23.4 Z"/>
+    <path d="M3.4 29.6 C3.4 31 2.4 31.8 2.4 32.8 C2.4 33.6 3 34.2 3.4 34.2 C3.8 34.2 4.4 33.6 4.4 32.8 C4.4 31.8 3.4 31 3.4 29.6 Z"/>
+    <path d="M10.8 29 C10.8 30.4 9.8 31.2 9.8 32.2 C9.8 33 10.4 33.6 10.8 33.6 C11.2 33.6 11.8 33 11.8 32.2 C11.8 31.2 10.8 30.4 10.8 29 Z"/>
+    <path d="M6.8 34.8 C6.8 36.2 5.8 37 5.8 38 C5.8 38.8 6.4 39.4 6.8 39.4 C7.2 39.4 7.8 38.8 7.8 38 C7.8 37 6.8 36.2 6.8 34.8 Z"/>
+  </g>
+</svg>

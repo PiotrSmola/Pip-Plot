@@ -1,0 +1,31 @@
+<!-- Pip & Plot crop icon: generic plant. Original artwork made for Pip & Plot, CC0-1.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="genericPot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b9572f"/>
+      <stop offset="0.4" stop-color="#e08a5a"/>
+      <stop offset="1" stop-color="#a24a26"/>
+    </linearGradient>
+    <linearGradient id="genericLeaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd05a"/>
+      <stop offset="1" stop-color="#3a8030"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="24" cy="44.6" rx="13" ry="2" fill="#1b2a1f" opacity="0.16"/>
+  <path d="M24 30 C24 24 23.6 18 24 10" fill="none" stroke="#2f6b29" stroke-width="1.4" stroke-linecap="round"/>
+  <g fill="url(#genericLeaf)" stroke="#1f4d22" stroke-width="0.8" stroke-linejoin="round">
+    <path d="M24 24 C18 25.6 10.6 22.4 9.6 15.4 C16.6 14 22.6 17.6 24 24 Z"/>
+    <path d="M24 20 C30 21.6 37.4 18.4 38.4 11.4 C31.4 10 25.4 13.6 24 20 Z"/>
+    <path d="M24 12 C20.4 9.6 19.6 5 22.6 1.8 C26.4 4 26.6 8.6 24 12 Z"/>
+  </g>
+  <g fill="none" stroke="#2c6a2a" stroke-width="0.6" stroke-linecap="round">
+    <path d="M23.4 23.4 Q17 20 11.2 16 M17.4 20 l-0.4 -3 M14.4 17.8 l-0.4 -2.2 M19.6 21.6 l-2.4 1.2"/>
+    <path d="M24.6 19.4 Q31 16 36.8 12 M30.6 16 l0.4 -3 M33.6 13.8 l0.4 -2.2 M28.4 17.6 l2.4 1.2"/>
+    <path d="M23.8 11.2 Q23 6.6 22.8 3"/>
+  </g>
+  <path d="M12 29 L36 29 L33 44 L15 44 Z" fill="url(#genericPot)" stroke="#5e2a12" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M10.6 27 L37.4 27 L37.4 31.6 L10.6 31.6 Z" fill="#c86a3e" stroke="#5e2a12" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M12.4 28.4 L35.6 28.4" stroke="#f2b08a" stroke-width="0.8" stroke-linecap="round" opacity="0.8"/>
+  <path d="M16.4 33.4 L17.8 42" stroke="#f2b08a" stroke-width="1" stroke-linecap="round" opacity="0.6"/>
+  <ellipse cx="24" cy="27.4" rx="12" ry="1.2" fill="#5a3b22"/>
+</svg>

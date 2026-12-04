@@ -1,0 +1,11 @@
+Pip & Plot icons and backgrounds
+
+All SVG files in this folder and its subfolders (crops/, work/, backgrounds/) are original artwork
+drawn by hand for the Pip & Plot app. They contain no third-party artwork.
+
+To the extent possible under law, the author has dedicated all copyright and related and neighbouring
+rights to these files to the public domain worldwide under the Creative Commons CC0 1.0 Universal
+Public Domain Dedication. They are distributed without any warranty.
+
+Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+SPDX-License-Identifier: CC0-1.0

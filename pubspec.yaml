@@ -32,6 +32,10 @@ flutter:
     - assets/guide/crops.json
     - assets/fonts/DM-Sans-OFL.txt
     - assets/fonts/Source-Serif-OFL.txt
+    - assets/icons/LICENSE.txt
+    - assets/icons/crops/
+    - assets/icons/work/
+    - assets/icons/backgrounds/
   fonts:
     - family: DM Sans
       fonts:
