@@ -34,6 +34,7 @@
   "remove": "Usuń",
   "confirmDelete": "Usunąć ten wpis?",
   "removeBed": "Usuń z tego sezonu",
+  "bedHasHistory": "To miejsce ma zapisane uprawy lub prace, więc zostaje w historii tego sezonu.",
   "rename": "Zmień nazwę",
   "sow": "Siew",
   "plant": "Sadzenie",

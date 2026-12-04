@@ -126,11 +126,13 @@ fence, when it was sown and how much was harvested.
 
 ### Stage 1 — typed data layer
 
-- [ ] Drift tables with codegen replacing raw SQL and `Map<String, dynamic>`
-- [ ] Riverpod providers fed by drift streams instead of whole-database snapshots
-- [ ] Retire a place with history (keep it in old seasons, skip it in the next one)
-- [ ] Split large files (`plan.dart`, `forms.dart`, `main.dart`) and use descriptive names; file headers
-- [ ] Keep the backup format version 1 readable or bump it with a documented migration
+- [x] Drift tables with codegen replacing raw SQL and `Map<String, dynamic>`
+- [x] Riverpod `StreamProvider` fed by drift table updates instead of manual invalidation; the snapshot
+      is still reloaded whole after each write, which is fine for a personal garden (hundreds of rows)
+- [x] A bed with history cannot be removed; a place is retired by removing its copy in the next season
+- [x] UI split into `app/`, `ui/plan`, `ui/journal`, `ui/harvests`, `ui/forms`, `ui/common`; file headers
+- [x] Backup format version 1 unchanged (same table and column names); prototype tests ported with the
+      same meaning plus history, stream and enum checks
 
 ### Stage 2 — first two guide cards
 

@@ -34,6 +34,7 @@
   "remove": "Delete",
   "confirmDelete": "Delete this entry?",
   "removeBed": "Remove from this season",
+  "bedHasHistory": "This place already has crops or work recorded, so it stays in this season's history.",
   "rename": "Rename",
   "sow": "Sowing",
   "plant": "Planting",
