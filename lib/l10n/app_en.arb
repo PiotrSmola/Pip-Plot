@@ -92,5 +92,48 @@
   "retry": "Try again",
   "requiredField": "Required field",
   "noPlants": "Record a sowing before adding a harvest.",
-  "backupError": "Could not save this file."
+  "backupError": "Could not save this file.",
+  "guideSearchLabel": "Search in Polish, English or Latin",
+  "guideFilterAll": "All",
+  "guideFilterVegetables": "Vegetables",
+  "guideFilterField": "Field crops",
+  "guideNoResults": "No matching crops.",
+  "guideNotes": "Growing notes",
+  "guideCardInPreparation": "Card in preparation. Growing facts will appear here once they are checked against public sources.",
+  "guideDraftBadge": "Card in preparation",
+  "guideSources": "Sources",
+  "guideSourceLine": "Source: {title}, {page}",
+  "@guideSourceLine": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "guideMonthsLabel": "{label}: {months}",
+  "@guideMonthsLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "guideAddToPlace": "Add to a place",
+  "guideTopicSowing": "Sowing",
+  "guideTopicCoverSowing": "Sowing under cover",
+  "guideTopicSowingDepth": "Sowing depth",
+  "guideTopicSpacing": "Spacing",
+  "guideTopicSoil": "Soil",
+  "guideTopicSun": "Site and light",
+  "guideTopicWater": "Water",
+  "guideTopicHarvest": "Harvest",
+  "guideTopicGrainMoistureHarvest": "Grain moisture at harvest",
+  "guideTopicGrainMoistureStorage": "Grain moisture for storage",
+  "guideTopicSeedingRate": "Seeding rate"
 }
