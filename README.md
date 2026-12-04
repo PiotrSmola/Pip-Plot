@@ -15,16 +15,17 @@ Use **Settings → Backup** to export a JSON file through the Android document p
 
 ## Development
 
-Use Flutter **3.35.7**, Java **17** and the Android SDK. From the repository root:
+Use Flutter **3.50.1**, Java **21** and the Android SDK. Project rules are in `CLAUDE.md` and the v1 plan in `docs/PLAN.md`. From the repository root:
 
 ```sh
 flutter pub get --enforce-lockfile
+dart format lib test
 flutter analyze
-flutter test
+flutter test --timeout 60s
 flutter run
 ```
 
-Build an installable development package with `flutter build apk --debug`. The output is `build/app/outputs/flutter-apk/app-debug.apk`. To sign a distribution build, provide `android/key.properties` with `storeFile` (absolute path), `storePassword`, `keyAlias` and `keyPassword`, then run `flutter build apk --release`. Keep the signing key and its configuration outside version control.
+Build an installable development package with `flutter build apk --debug`. The output is `build/app/outputs/flutter-apk/app-debug.apk`. To sign a distribution build, provide `android/key.properties` with `storeFile` (absolute or relative to `android/app`), `storePassword`, `keyAlias` and `keyPassword`, then run `flutter build apk --release`. Without it the release build is signed with the debug key. Keep the signing key and its configuration outside version control. Pushing a `v*` tag runs `.github/workflows/release.yml`, which signs the APK from the `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` repository secrets and publishes a pre-release.
 
 ## Data and editorial scope
 
