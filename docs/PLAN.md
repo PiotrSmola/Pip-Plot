@@ -178,12 +178,28 @@ fence, when it was sown and how much was harvested.
 - [ ] When destinations do not fit (narrow screen, large text), the dock shows a "More" item that slides
       out a side panel with the rest
 
+### Reminders, more plant types and experience levels (owner request, 2026-12-04)
+
+- [ ] Reminders for watering, fertilising, weeding, ploughing, liming at the end of the season, mowing a
+      flower meadow, pruning and protective treatments: an in-app list on the overview plus optional
+      Android local notifications (offline, no account); suggested from the guide, editable by the user
+- [ ] New work kinds: plough, lime, mow, prune, protect; new place kinds: bed, field, flower meadow,
+      lawn, orchard, shrubs, flowers, greenhouse (schema 3, backup format 3 importing 1 and 2)
+- [ ] Guide grows beyond vegetables and cereals: fruit trees, fruit shrubs, flowers and flower meadows,
+      with when-to-do-what care calendars and treatments, from free public sources only (e.g. IO-PIB
+      integrated production methodologies for fruit); no pesticide product names or doses
+- [ ] Beginner and experienced modes: plain guidance for beginners, compact numbers, units and sources
+      for experienced growers
+
 ### Visual identification (owner request, 2026-12-04)
 
-- [ ] Detailed icon for every guide crop (12) and every job kind, used on the map, in lists, journal,
+- [x] Detailed icon for every guide crop (12) and every job kind, used on the map, in lists, journal,
       harvests and guide cards, so crops are recognised by picture, not only by text
-- [ ] Icons are our own SVG files under `assets/icons/` (licence file next to them), rendered with
-      `flutter_svg` (BSD); custom crops get a generic plant icon
+- [x] Guide rows: full-height crop icon tile and a crop scene behind the name (owner request)
+- [x] Icons are our own SVG files under `assets/icons/` (CC0, licence file next to them), rendered with
+      `flutter_svg` (MIT); custom crops get a generic plant icon
+- [ ] Owner checks the icons on a phone, also at 24 dp
+- [ ] Dropdown items have a fixed height; icon and text can clip at 200% text
 
 ### UI fixes from the screenshot review
 
@@ -198,7 +214,8 @@ fence, when it was sown and how much was harvested.
 - [ ] Tablet: content capped at 720 dp and the map still scrolls; labels too small on large beds
 - [ ] Foldable book posture: plan ignores the hinge
 - [ ] Place sheet: no gap between "Record harvest" and "Add work"
-- [ ] Same icon for "custom" and "feed" jobs; adjacent places can share a colour
+- [x] Same icon for "custom" and "feed" jobs
+- [ ] Adjacent places can share a colour
 - [ ] Journal cards and page titles wrap badly at 200%
 
 ### Later stages

@@ -43,7 +43,12 @@ List<String> get gardenArtAssets => [
 ];
 
 Future<void> precacheGardenArt() => Future.wait([
-  for (final asset in gardenArtAssets) SvgAssetLoader(asset).loadBytes(null),
+  for (final asset in gardenArtAssets)
+    if (SvgAssetLoader(asset) case final loader)
+      svg.cache.putIfAbsent(
+        loader.cacheKey(null),
+        () => loader.loadBytes(null),
+      ),
 ]);
 
 class CropIcon extends StatelessWidget {

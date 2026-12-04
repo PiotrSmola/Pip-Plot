@@ -1,5 +1,7 @@
 // App entry point: Riverpod scope, theme, Polish and English localization and
 // the language override stored in the garden preferences.
+import 'dart:async';
+
 import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart'
@@ -9,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app/home_screen.dart';
 import 'app/theme.dart';
+import 'ui/common/crop_icons.dart';
 import 'data/providers.dart';
 import 'l10n/strings.dart';
 
@@ -21,7 +24,11 @@ const appLocalizationsDelegates = <LocalizationsDelegate<Object?>>[
 
 const supportedLanguages = [Locale('en'), Locale('pl')];
 
-void main() => runApp(const ProviderScope(child: PipPlot()));
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  unawaited(precacheGardenArt());
+  runApp(const ProviderScope(child: PipPlot()));
+}
 
 class PipPlot extends ConsumerWidget {
   const PipPlot({super.key});
