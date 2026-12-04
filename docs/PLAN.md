@@ -162,6 +162,14 @@ fence, when it was sown and how much was harvested.
 - [ ] Map, bed form and place sheet show bed sizes in metres; large fields stay usable with zoom
 - [ ] Existing plots migrate as 12×12 cells of 0.5 m
 
+### Overview screen (owner request, 2026-12-04)
+
+- [ ] Start view summarising the selected season: what may be ready to harvest, days since the last
+      sowing per place, recent work
+- [ ] Crop tips, recommended fertiliser types for organic growing and for growing focused on disease
+      and pest resistance, and the main pests of each crop; all sourced like the other guide facts
+- [ ] Bottom navigation: the selected item's highlight covers icon and label with proper padding
+
 ### Visual identification (owner request, 2026-12-04)
 
 - [ ] Detailed icon for every guide crop (12) and every job kind, used on the map, in lists, journal,
@@ -172,6 +180,8 @@ fence, when it was sown and how much was harvested.
 ### UI fixes from the screenshot review
 
 - [ ] Every screen follows the system font size up to 200% without clipping (owner request)
+- [ ] Whole UI reviewed against Material 3 and accessibility guidelines: hierarchy, spacing, contrast,
+      touch targets, states, TalkBack (owner request)
 
 - [ ] Map labels clipped at 200% text and on 360 dp phones; long Polish crop names truncated at 100%
 - [ ] Guide at 200% on 360 dp: crop names break mid-word, search hint truncated

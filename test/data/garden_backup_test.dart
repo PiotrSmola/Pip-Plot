@@ -46,7 +46,7 @@ void main() {
         await file.writeAsString(await garden.backup.exportJson());
         final content = await file.readAsString();
         final document = jsonDecode(content) as Map<String, dynamic>;
-        expect(document['version'], 1);
+        expect(document['version'], 2);
         expect((document['tables'] as Map).keys, [
           'plots',
           'seasons',

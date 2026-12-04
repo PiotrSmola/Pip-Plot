@@ -72,12 +72,34 @@ class GardenRepository {
       .update(db.preferences)
       .write(PreferencesCompanion(language: Value(languageCode)));
 
-  Future<int> addPlot(String name, int harvestYear) => db.transaction(() async {
+  Future<void> setPalette(GardenPalette palette) => db
+      .update(db.preferences)
+      .write(PreferencesCompanion(palette: Value(palette)));
+
+  Future<void> setBrightness(BrightnessMode mode) => db
+      .update(db.preferences)
+      .write(PreferencesCompanion(brightness: Value(mode)));
+
+  Future<int> addPlot(
+    String name,
+    int harvestYear, {
+    int columns = defaultGridColumns,
+    int rows = defaultGridRows,
+    int cellCm = defaultCellCm,
+  }) => db.transaction(() async {
     final trimmed = _requireName(name);
     _requireYear(harvestYear);
+    _requireGrid(columns, rows, cellCm);
     final plotId = await db
         .into(db.plots)
-        .insert(PlotsCompanion.insert(name: trimmed));
+        .insert(
+          PlotsCompanion.insert(
+            name: trimmed,
+            gridColumns: Value(columns),
+            gridRows: Value(rows),
+            cellCm: Value(cellCm),
+          ),
+        );
     final seasonId = await db
         .into(db.seasons)
         .insert(
@@ -139,8 +161,11 @@ class GardenRepository {
     final layout = await (db.select(
       db.beds,
     )..where((t) => t.seasonId.equals(seasonId))).get();
+    final plot = await (db.select(
+      db.plots,
+    )..where((t) => t.id.equals(season.plotId))).getSingle();
     final fits =
-        insideGrid(rect) &&
+        plot.contains(rect) &&
         !layout.any((bed) => bed.id != bedId && cellsOverlap(bed.rect, rect));
     if (!fits) throw const GardenException(GardenProblem.layoutOccupied);
     if (bedId == null) {
@@ -366,6 +391,17 @@ class GardenRepository {
     final trimmed = name.trim();
     if (trimmed.isEmpty) throw const GardenException(GardenProblem.invalidName);
     return trimmed;
+  }
+
+  void _requireGrid(int columns, int rows, int cellCm) {
+    if (columns < 1 ||
+        rows < 1 ||
+        columns > maxGridCells ||
+        rows > maxGridCells ||
+        cellCm < 1 ||
+        cellCm > 10000) {
+      throw const GardenException(GardenProblem.invalidName);
+    }
   }
 
   void _requireYear(int year) {

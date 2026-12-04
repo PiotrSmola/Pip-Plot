@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "tables": {
+    "plots": [
+      {
+        "id": 1,
+        "name": "Za domem"
+      }
+    ],
+    "seasons": [
+      {
+        "id": 1,
+        "plot": 1,
+        "year": 2026
+      }
+    ],
+    "places": [
+      {
+        "id": 1,
+        "plot": 1
+      },
+      {
+        "id": 2,
+        "plot": 1
+      }
+    ],
+    "beds": [
+      {
+        "id": 1,
+        "season": 1,
+        "place": 1,
+        "name": "Przy płocie",
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "id": 2,
+        "season": 1,
+        "place": 2,
+        "name": "Pole",
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      }
+    ],
+    "plants": [
+      {
+        "id": 1,
+        "bed": 2,
+        "crop": "winter_wheat",
+        "custom": null,
+        "variety": "",
+        "start": "2025-10-05",
+        "end": null
+      }
+    ],
+    "jobs": [
+      {
+        "id": 1,
+        "season": 1,
+        "kind": "sow",
+        "day": "2025-10-05",
+        "note": ""
+      }
+    ],
+    "targets": [
+      {
+        "job": 1,
+        "bed": 2
+      }
+    ],
+    "harvests": [
+      {
+        "id": 1,
+        "plant": 1,
+        "day": "2026-07-23",
+        "amount": 42.0,
+        "unit": "kg",
+        "moisture": 14.0,
+        "note": ""
+      }
+    ],
+    "preferences": [
+      {
+        "id": 1,
+        "season": 1,
+        "language": "pl"
+      }
+    ]
+  }
+}
