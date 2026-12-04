@@ -42,8 +42,8 @@ class _GuideTabState extends State<GuideTab> {
   Widget build(BuildContext context) {
     final t = Strings.of(context)!;
     final crops = widget.guide.crops.where(_matches).toList();
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TextField(
           onChanged: (value) => setState(() => _query = value),

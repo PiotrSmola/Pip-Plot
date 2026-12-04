@@ -11,20 +11,20 @@ import '../common/sheets.dart';
 import '../forms/garden_forms.dart';
 import '../forms/job_form.dart';
 import '../forms/planting_forms.dart';
-import '../guide/prototype_guide.dart';
+import '../../guide/crop_guide.dart';
 
 Future<void> showPlaceSheet(
   BuildContext context,
   WidgetRef ref,
   GardenSnapshot snapshot,
-  Guide guide,
+  CropGuide guide,
   Bed bed,
 ) {
   final active = snapshot.activePlanting(bed.id);
   final history = snapshot.placeHistory(bed.placeId);
   final jobs = snapshot.jobsOfBed(bed.id);
   String plantingTitle(Planting planting) => [
-    guide.plantingName(planting, context.lang),
+    plantingName(planting, guide, context.lang),
     if (planting.variety.isNotEmpty) planting.variety,
   ].join(' · ');
   return showSheet(

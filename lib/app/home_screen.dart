@@ -7,7 +7,8 @@ import '../data/garden_snapshot.dart';
 import '../data/providers.dart';
 import '../ui/common/localized.dart';
 import '../ui/forms/planting_forms.dart';
-import '../ui/guide/prototype_guide.dart';
+import '../guide/crop_guide.dart';
+import '../guide/guide_tab.dart';
 import '../ui/harvests/harvests_tab.dart';
 import '../ui/journal/journal_tab.dart';
 import '../ui/plan/plan_tab.dart';
@@ -28,7 +29,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final snapshotValue = ref.watch(snapshotProvider);
-    final guideValue = ref.watch(guideProvider);
+    final guideValue = ref.watch(cropGuideProvider);
     final snapshot = snapshotValue.valueOrNull;
     final guide = guideValue.valueOrNull;
     final titles = [
@@ -72,7 +73,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 failed: snapshotValue.hasError || guideValue.hasError,
                 onRetry: () {
                   ref.invalidate(snapshotProvider);
-                  ref.invalidate(guideProvider);
+                  ref.invalidate(cropGuideProvider);
                 },
               )
             : Center(
@@ -143,13 +144,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  Widget _tabBody(GardenSnapshot snapshot, Guide guide) {
+  Widget _tabBody(GardenSnapshot snapshot, CropGuide guide) {
     final season = ValueKey(snapshot.selectedSeason?.id);
     return switch (tab) {
       0 => PlanTab(snapshot: snapshot, guide: guide, key: season),
       1 => JournalTab(snapshot: snapshot, key: season),
       2 => HarvestsTab(snapshot: snapshot, guide: guide),
-      _ => PrototypeGuideTab(
+      _ => GuideTab(
         guide: guide,
         onAddToPlace: (cropId) =>
             showSowForm(context, ref, snapshot, guide, cropId: cropId),

@@ -33,7 +33,9 @@ Future<void> pumpGuide(
         GlobalWidgetsLocalizations.delegate,
       ],
       home: Scaffold(
-        body: GuideTab(guide: guide, onAddToPlace: onAdd ?? (_) {}),
+        body: ListView(
+          children: [GuideTab(guide: guide, onAddToPlace: onAdd ?? (_) {})],
+        ),
       ),
     ),
   );
