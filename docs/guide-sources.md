@@ -17,6 +17,9 @@ are not shown in the app. Card text is written in our own words. Research date: 
 | `ior-mycotoxins-2013` | *Zapobieganie powstawaniu mikotoksyn – rośliny rolnicze*, IOR-PIB Poznań, 2013 | printed page = PDF page |
 | `iung-podolska-2018` | G. Podolska, *Studia i Raporty IUNG-PIB* 57(11): 9–21, 2018 | printed pages 9–21 |
 | `coboru-pdo-235` | *Wyniki porejestrowych doświadczeń odmianowych – Zboża ozime 2025*, no. 235, COBORU, 2026 | printed page = PDF page − 2 |
+| `io-carrot-organic-2024` | *Poradnik sygnalizatora ochrony marchwi w uprawie ekologicznej*, Instytut Ogrodnictwa – PIB, Skierniewice 2024 (gov.pl attachment) | printed page = PDF page |
+| `iung-wheat-organic-2016` | K. Jończyk, J. Kuś, B. Feledyn-Szewczyk, *Zboża w uprawie ekologicznej. Pszenica ozima*, IUNG-PIB, Puławy 2016 | printed page = PDF page |
+| `ior-wheat-organic-2010` | *Ochrona pszenicy ozimej przed szkodnikami, chorobami i chwastami w gospodarstwach ekologicznych*, IOR-PIB, Poznań 2010 (6-page leaflet) | no printed numbers; "s." = PDF page |
 
 None of the PDFs carries a licence statement. The gov.pl footer gives CC BY-SA 4.0 for site text, but it
 is unclear whether it covers attachments, so the guide and this log cite facts, numbers and page
@@ -119,6 +122,103 @@ centre and south-east, 15 September – 1 October in the west and the Sandomierz
 5 October in the Silesian Lowland and coastal lowlands. The 2014 regional windows are not published in the
 app.
 
+## Care topics (format version 3)
+
+Format version 3 adds the topics `daysToHarvest`, `fertiliserOrganic`, `fertiliserConventional`, `pest`
+and `tip`, and a `unit` code on every fact (`descriptive` only for values without numbers). The two
+organic sources (`io-carrot-organic-2024`, `iung-wheat-organic-2016`) reserve copyright; like the other
+documents they are used for facts and numbers only, and every description below is our own wording. This
+section lists topic, our English label and the page; no source text is reproduced.
+
+Rules applied to these topics:
+
+- Pests and diseases: names, symptoms, conditions and prevention only. Where a source recommends chemical
+  control, the card says only that a product registered for the crop must be used as its label says (for
+  organic carrot: a product registered for organic carrot). No product names or doses are published. The
+  pests section shows a general note to the same effect.
+- Latin names are given only where the cited document itself names the organism.
+- Per-hectare fertiliser and lime rates are published with the context "field scale, per hectare" and
+  are not converted to bed sizes. The one home-scale measure published as such (wireworm bait traps) is
+  described by the source as suitable for small areas.
+- The winter wheat harvest fact "Growing period" (MIP-P p. 24, tab. 4) moved to `daysToHarvest` as three
+  facts: 307, 299 and 287 days for optimal, delayed and late sowing. The table's sum of interphase
+  durations for the optimal date (about 267–280 days) is lower than its stated total of 307 days; the
+  card publishes the stated totals. To be checked by the owner.
+- The tip "Onion before carrot" (IO poradnik p. 21–22) advises against beds after broccoli and
+  cauliflower because of cavity spot, while MIP-M p. 6, tab. 1 lists brassicas among recommended
+  preceding crops. The tip keeps the poradnik's disease context so the two do not read as a contradiction.
+
+### Carrot (`carrot`)
+
+| Topic | Fact (EN label) | Unit | Source | Page |
+|---|---|---|---|---|
+| fertiliserOrganic | Green manure instead of fresh manure | descriptive | `mip-carrot-2023` | s. 12 |
+| fertiliserOrganic | Green manure catch crop after cereals | descriptive | `mip-carrot-2023` | s. 7 |
+| fertiliserOrganic | Fertilisers allowed in organic production | descriptive | `io-carrot-organic-2024` | s. 4 |
+| fertiliserConventional | Start with a soil test | descriptive | `mip-carrot-2023` | s. 11–12 |
+| fertiliserConventional | Nitrogen by intended use | kg N/ha | `mip-carrot-2023` | s. 13 |
+| fertiliserConventional | Timing of nitrogen | weeks | `mip-carrot-2023` | s. 12–13 |
+| fertiliserConventional | Potassium | descriptive | `mip-carrot-2023` | s. 13 |
+| fertiliserConventional | Spring fertiliser ahead of sowing | cm | `mip-carrot-2023` | s. 13 |
+| fertiliserConventional | Magnesium | descriptive | `mip-carrot-2023` | s. 13 |
+| fertiliserConventional | Soil pH, calcium and root quality | mg/dm³ | `mip-carrot-2023` | s. 12 |
+| fertiliserConventional | Boron deficiency | hours | `mip-carrot-2023` | s. 13–14 |
+| fertiliserConventional | Foliar feeding | weeks | `mip-carrot-2023` | s. 14 |
+| fertiliserConventional | Calcium, potassium and grey mould | descriptive | `io-carrot-organic-2024` | s. 20 |
+| pest | Carrot fly (*Chamaepsila rosae*, pest) | descriptive | `io-carrot-organic-2024` | s. 25–28 |
+| pest | Willow–carrot aphid (*Cavariella aegopodii*, pest) | descriptive | `io-carrot-organic-2024` | s. 33–34 |
+| pest | Poplar–carrot root aphid (*Pemphigus phenax*, pest) | descriptive | `io-carrot-organic-2024` | s. 28–30 |
+| pest | Wireworms (*Elateridae*, pest) | descriptive | `io-carrot-organic-2024` | s. 39–41 |
+| pest | Cutworms, mainly the turnip moth (*Agrotis segetum*, pest) | descriptive | `io-carrot-organic-2024` | s. 42–45 |
+| pest | Northern root-knot nematode (pest) | descriptive | `io-carrot-organic-2024` | s. 22–25 |
+| pest | Alternaria leaf blight and black rot (*Alternaria dauci, Alternaria radicina*, disease) | descriptive | `io-carrot-organic-2024` | s. 13–14 |
+| pest | Powdery mildew (*Erysiphe heraclei*, disease) | descriptive | `io-carrot-organic-2024` | s. 14–15 |
+| pest | Sclerotinia rot (*Sclerotinia sclerotiorum*, disease) | descriptive | `io-carrot-organic-2024` | s. 18–19 |
+| pest | Grey mould (*Botrytis cinerea*, disease) | descriptive | `io-carrot-organic-2024` | s. 19–20 |
+| tip | Lime a year ahead | descriptive | `mip-carrot-2023` | s. 12 |
+| tip | Stale seedbed | days | `mip-carrot-2023` | s. 14 |
+| tip | Remove wild carrot in autumn | descriptive | `io-carrot-organic-2024` | s. 35–36 |
+| tip | Onion before carrot | descriptive | `io-carrot-organic-2024` | s. 21–22 |
+
+### Winter wheat (`winter_wheat`)
+
+| Topic | Fact (EN label) | Unit | Source | Page |
+|---|---|---|---|---|
+| daysToHarvest | Sown at the optimal date | days | `mip-wheat-2023` | s. 24, tab. 4 |
+| daysToHarvest | Delayed sowing | days | `mip-wheat-2023` | s. 24, tab. 4 |
+| daysToHarvest | Late sowing | days | `mip-wheat-2023` | s. 23–24, tab. 4 |
+| fertiliserOrganic | Nitrogen from the preceding crop | descriptive | `iung-wheat-organic-2016` | s. 27–28, tab. 12 |
+| fertiliserOrganic | Manure or compost for the preceding crop | t/ha | `iung-wheat-organic-2016` | s. 34 |
+| fertiliserOrganic | Ploughed-in legume residues | kg N/ha | `iung-wheat-organic-2016` | s. 34 |
+| fertiliserOrganic | After oats, manure or compost | t/ha | `iung-wheat-organic-2016` | s. 28, s. 34 |
+| fertiliserOrganic | Liquid manure in spring | ratio | `iung-wheat-organic-2016` | s. 34 |
+| fertiliserOrganic | Liming in organic growing | t/ha | `iung-wheat-organic-2016` | s. 32 |
+| fertiliserOrganic | Phosphorus and potassium in organic growing | % | `iung-wheat-organic-2016` | s. 33 |
+| fertiliserConventional | Fertilising by nutrient balance | descriptive | `mip-wheat-2023` | s. 30 |
+| fertiliserConventional | Soil pH and yield | % | `mip-wheat-2023` | s. 31–32 |
+| fertiliserConventional | Phosphorus before sowing | descriptive | `mip-wheat-2023` | s. 33 |
+| fertiliserConventional | Potassium and sulphur | descriptive | `mip-wheat-2023` | s. 33–34, s. 38 |
+| fertiliserConventional | Nitrogen in split doses | kg N/ha | `mip-wheat-2023` | s. 34–36 |
+| fertiliserConventional | No excess nitrogen | descriptive | `mip-wheat-2023` | s. 49, s. 53 |
+| pest | Septoria tritici blotch (*Mycosphaerella graminicola*, disease) | descriptive | `mip-wheat-2023` | s. 47, s. 50, s. 52, s. 54 |
+| pest | Powdery mildew (*Blumeria graminis*, disease) | descriptive | `mip-wheat-2023` | s. 47, s. 51, s. 54 |
+| pest | Brown rust (*Puccinia recondita*, disease) | descriptive | `mip-wheat-2023` | s. 47, s. 52, s. 54 |
+| pest | Yellow rust (*Puccinia striiformis*, disease) | descriptive | `mip-wheat-2023` | s. 46, s. 52, s. 54 |
+| pest | Fusarium head blight (*Fusarium spp.*, disease) | descriptive | `mip-wheat-2023` | s. 46, s. 49, s. 51, s. 53 |
+| pest | Eyespot (*Oculimacula spp.*, disease) | descriptive | `mip-wheat-2023` | s. 47, s. 49, s. 51, s. 54 |
+| pest | Common bunt (*Tilletia caries*, disease) | descriptive | `mip-wheat-2023` | s. 47, s. 50, s. 52 |
+| pest | Cereal aphids (pest) | descriptive | `mip-wheat-2023` | s. 60, s. 64, s. 66–67 |
+| pest | Cereal leaf beetles (pest) | descriptive | `ior-wheat-organic-2010` | s. 2, s. 5 |
+| pest | Frit fly (pest) | descriptive | `ior-wheat-organic-2010` | s. 2 |
+| pest | Slugs (pest) | descriptive | `mip-wheat-2023` | s. 60, s. 64 |
+| tip | Check germination at home | days | `iung-wheat-organic-2016` | s. 36 |
+| tip | A break from wheat | years | `mip-wheat-2023` | s. 53 |
+| tip | Do not sow late | descriptive | `iung-wheat-organic-2016` | s. 36 |
+| tip | Harrowing against weeds | leaves | `iung-wheat-organic-2016` | s. 39–41 |
+| tip | Clean the grain right after harvest | descriptive | `iung-wheat-organic-2016` | s. 42 |
+| tip | Variety mixtures | descriptive | `ior-wheat-organic-2010` | s. 6 |
+| tip | Avoid shade and waterlogged spots | descriptive | `ior-wheat-organic-2010` | s. 5 |
+
 ## Draft cards
 
 Radish, lettuce, bush bean, pea, beetroot, onion, outdoor cucumber, outdoor tomato, potato and spring wheat
@@ -137,6 +237,14 @@ Not found in the sources (left out, to be recorded in `docs/PLAN.md`):
 - Winter wheat: MIP-P (2023) gives no row spacing; the 10–15 cm (max 20 cm) value comes only from MIO-P.
 - The InHort carrot integrated protection methodology (inhort.pl) could not be opened; nothing is taken
   from it.
+
+- Carrot: no free public source gives a sowing-to-harvest duration in days; only commercial seed
+  catalogues and magazines do, so carrot has no `daysToHarvest` fact.
+- Carrot: no public source gives organic fertiliser types or rates specific to carrot (the IO organic
+  poradnik covers protection only); the organic section holds the general principles from MIP-M and the
+  official lists of allowed fertilisers.
+- Winter wheat pests: the sources give no Latin names for aphids, cereal leaf beetles, frit fly or slugs,
+  so those facts carry none.
 
 Found but deliberately omitted:
 
@@ -161,3 +269,17 @@ Found but deliberately omitted:
 - Winter wheat COBORU harvest moisture of standard varieties (13.2% in 2025, 12.9% in 2024) and observed
   sowing dates (average 7.10, 27.09–23.10): trial data that add little for the user.
 - Winter wheat root mass in the top 0–20 cm (86%, MIP-P p. 8).
+- Economic thresholds for pests and diseases (MIP-M, IO poradnik, MIP-P tab. 29): field monitoring
+  criteria for commercial plantations, tied to chemical treatment decisions.
+- Pesticide programmes, seed dressings, soil disinfection and named products (MIP-M p. 34–35, MIP-P
+  p. 54–58, p. 65): no product names or doses for home use.
+- Carrot fly egg-laying strip of 30 m and trap numbers per hectare (IO poradnik p. 27–28): they
+  describe multi-hectare fields.
+- Carrot foliar spray concentrations and copper sulphate or borax rates per hectare (MIP-M p. 13–14):
+  field rates of single substances.
+- Winter wheat Nmin algorithm, nutrient uptake per tonne and P/K correction tables (MIP-P p. 31–39):
+  farm calculations.
+- Winter wheat variety-trait list "early ripening" (IUNG p. 15): the stated reason appears garbled in the
+  source, so it is not used.
+- Winter wheat seed rate 450–600 grains/m² (IOR 2010 p. 6): differs from the newer MIP-P tab. 8 range
+  already on the card.
