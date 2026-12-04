@@ -93,7 +93,7 @@ sync, iOS.
 
 | Stage | Done when |
 |---|---|
-| 0. Setup | Flutter 3.50.1, `material_ui`, CI and release workflows, project rules . |
+| 0. Setup | Flutter 3.50.1, `material_ui`, CI and release workflows, project rules. |
 | 1. Typed data layer | Same behaviour as the prototype on typed drift tables with streams; the prototype tests pass unchanged in meaning; retiring a place with history works. |
 | 2. Two cards, one bed | Carrot and winter wheat cards in both languages with verified sources; on a fresh install in airplane mode: read a card, create a place from the list, record a sowing, find it after restart. |
 | 3. Plan under the finger | On a physical phone (owner): adjacent beds, move one, zoom, hit the right place; same entry reachable from the list at large text size. |
@@ -206,9 +206,9 @@ fence, when it was sown and how much was harvested.
 
 ### Visual identification (owner request, 2026-12-04)
 
-- [ ] Detailed icon for every guide crop (12) and every job kind, used on the map, in lists, journal,
+- [x] Detailed icon for every guide crop (12) and every job kind, used on the map, in lists, journal,
       harvests and guide cards, so crops are recognised by picture, not only by text
-- [ ] Icons are our own SVG files under `assets/icons/` (licence file next to them), rendered with
+- [x] Icons are our own SVG files under `assets/icons/` (licence file next to them), rendered with
       `flutter_svg` (BSD); custom crops get a generic plant icon
 
 ### UI fixes from the screenshot review
@@ -218,13 +218,14 @@ fence, when it was sown and how much was harvested.
       touch targets, states, TalkBack (owner request)
 
 - [ ] Map labels clipped at 200% text and on 360 dp phones; long Polish crop names truncated at 100%
-- [ ] Guide at 200% on 360 dp: crop names break mid-word, search hint truncated
+- [x] Guide at 200% on 360 dp: crop names take the full card width and search instructions wrap
 - [x] Season chip "▾" glyph missing in DM Sans; use an icon
 - [ ] Landscape: header takes two thirds of the height; consider a navigation rail
 - [ ] Tablet: content capped at 720 dp and the map still scrolls; labels too small on large beds
 - [ ] Foldable book posture: plan ignores the hinge
-- [ ] Place sheet: no gap between "Record harvest" and "Add work"
-- [ ] Same icon for "custom" and "feed" jobs; adjacent places can share a colour
+- [x] Place sheet: space between "Record harvest" and "Add work"
+- [x] Separate icons for custom work and feeding
+- [ ] Adjacent places can share a colour
 - [ ] Journal cards and page titles wrap badly at 200%
 
 ### Later stages

@@ -4,6 +4,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../ui/common/garden_icons.dart';
 import '../l10n/strings.dart';
 import 'crop_guide.dart';
 
@@ -53,9 +54,16 @@ class _GuideTabState extends State<GuideTab> {
             labelText: t.guideSearchLabel,
           ),
         ),
-        const SizedBox(height: 8),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Text(
+            t.guideSearchHint,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ),
         Wrap(
           spacing: 8,
+          runSpacing: 4,
           children: [
             for (final filter in _GroupFilter.values)
               ChoiceChip(
@@ -136,44 +144,58 @@ class _CropCard extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final language = Localizations.localeOf(context).languageCode;
-    final field = crop.group == CropGroup.field;
-    return Card(
-      child: ListTile(
-        minTileHeight: 72,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        leading: Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            color: field ? colors.tertiaryContainer : colors.secondaryContainer,
-          ),
-          child: Icon(
-            field ? Icons.grass : Icons.eco_outlined,
-            color: field
-                ? colors.onTertiaryContainer
-                : colors.onSecondaryContainer,
-          ),
-        ),
-        title: Text(crop.name(language), style: theme.textTheme.headlineSmall),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              crop.latin,
-              style: const TextStyle(fontStyle: FontStyle.italic),
+    final cropTitle = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(crop.name(language), style: theme.textTheme.titleLarge),
+        Text(crop.latin, style: const TextStyle(fontStyle: FontStyle.italic)),
+        if (!crop.isVerified)
+          Text(
+            t.guideDraftBadge,
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: colors.onSurfaceVariant,
             ),
-            if (!crop.isVerified)
-              Text(
-                t.guideDraftBadge,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: colors.onSurfaceVariant,
-                ),
-              ),
-          ],
-        ),
-        trailing: const Icon(Icons.chevron_right),
+          ),
+      ],
+    );
+    final badge = Container(
+      width: 48,
+      height: 48,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: crop.group == CropGroup.field
+            ? colors.tertiaryContainer
+            : colors.secondaryContainer,
+      ),
+      child: CropIcon(crop.id, size: 36),
+    );
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
         onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final scaledTitle = MediaQuery.textScalerOf(context).scale(22);
+              if (constraints.maxWidth < scaledTitle * 10 + 84) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [badge, const SizedBox(height: 10), cropTitle],
+                );
+              }
+              return Row(
+                children: [
+                  badge,
+                  const SizedBox(width: 12),
+                  Expanded(child: cropTitle),
+                  const Icon(Icons.chevron_right),
+                ],
+              );
+            },
+          ),
+        ),
       ),
     );
   }
@@ -194,7 +216,18 @@ class _CropDetails extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
       children: [
-        Text(crop.name(language), style: theme.textTheme.headlineSmall),
+        Row(
+          children: [
+            CropIcon(crop.id, size: 30),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                crop.name(language),
+                style: theme.textTheme.titleLarge,
+              ),
+            ),
+          ],
+        ),
         Text(crop.latin, style: const TextStyle(fontStyle: FontStyle.italic)),
         const Divider(height: 28),
         Text(t.guideNotes, style: theme.textTheme.titleLarge),

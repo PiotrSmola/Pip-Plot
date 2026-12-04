@@ -16,6 +16,7 @@ import '../../app/theme.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/grid.dart';
+import '../common/garden_icons.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 
@@ -587,7 +588,12 @@ class _GardenMapState extends State<GardenMap>
     final label = widget.labelOf(bed);
     final box = _screenRect(bed.rect, math.min(1.5, _cell * .15));
     final shown = box.intersect(Offset.zero & _viewport);
+    final planting = widget.snapshot.activePlanting(bed.id);
     final roomy = shown.width >= 28 && shown.height >= 16;
+    final showCrop =
+        planting != null && shown.width >= 96 && shown.height >= 32;
+    final labelHeight = MediaQuery.textScalerOf(context).scale(12) * 1.2;
+    final labelLines = shown.height >= labelHeight * 2 + 4 ? 2 : 1;
     return Positioned.fromRect(
       rect: box,
       child: Semantics(
@@ -609,16 +615,27 @@ class _GardenMapState extends State<GardenMap>
                     child: Center(
                       child: Padding(
                         padding: const EdgeInsets.all(2),
-                        child: Text(
-                          label,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 12,
-                            color: ink,
-                          ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (showCrop) ...[
+                              CropIcon(planting.cropId, size: 22),
+                              const SizedBox(width: 4),
+                            ],
+                            Flexible(
+                              child: Text(
+                                label,
+                                maxLines: labelLines,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 12,
+                                  color: ink,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),

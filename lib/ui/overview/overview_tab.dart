@@ -15,6 +15,7 @@ import '../../data/garden_snapshot.dart';
 import '../../guide/crop_guide.dart';
 import '../../guide/guide_tab.dart';
 import '../../l10n/strings.dart';
+import '../common/garden_icons.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../forms/garden_forms.dart';
@@ -152,7 +153,7 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
               rows: [
                 for (final item in model.freePlaces)
                   _Row(
-                    icon: Icons.crop_square_outlined,
+                    icon: const Icon(Icons.crop_square_outlined, size: 20),
                     title: item.bed.name,
                     subtitle: switch (item.lastSowingDay) {
                       final day? => t.overviewLastSown(
@@ -174,7 +175,7 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
             rows: [
               for (final job in model.jobs)
                 _Row(
-                  icon: _jobIcon(job.kind),
+                  icon: WorkIcon(job.kind, size: 26),
                   title:
                       '${_jobLabel(job, t)} · '
                       '${_when(context, job.day, today)}',
@@ -298,12 +299,6 @@ String _jobLabel(Job job, Strings t, {bool lowercase = false}) {
   final label = workKindLabel(job.kind, t);
   return lowercase ? label.toLowerCase() : label;
 }
-
-IconData _jobIcon(WorkKind kind) => switch (kind) {
-  WorkKind.water => Icons.water_drop_outlined,
-  WorkKind.sow => Icons.grass,
-  _ => Icons.yard_outlined,
-};
 
 String _sourcesLine(
   BuildContext context,
@@ -599,7 +594,7 @@ class _Row extends StatelessWidget {
     this.highlighted = false,
   });
 
-  final IconData icon;
+  final Widget icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
@@ -617,10 +612,11 @@ class _Row extends StatelessWidget {
           backgroundColor: highlighted
               ? bedColors[1]
               : colors.secondaryContainer,
-          child: Icon(
-            icon,
-            size: 20,
-            color: highlighted ? ink : colors.onSecondaryContainer,
+          child: IconTheme(
+            data: IconThemeData(
+              color: highlighted ? ink : colors.onSecondaryContainer,
+            ),
+            child: icon,
           ),
         ),
       ),
@@ -652,7 +648,7 @@ class _PlantingRow extends StatelessWidget {
     final span = item.span;
     final year = parseDay(today).year;
     return _Row(
-      icon: Icons.eco_outlined,
+      icon: CropIcon(item.planting.cropId, size: 27),
       highlighted: item.mayBeReady,
       title:
           '${plantingName(item.planting, guide, context.lang)} · '

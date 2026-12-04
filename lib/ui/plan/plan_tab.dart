@@ -3,10 +3,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/theme.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
+import '../common/garden_icons.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../forms/garden_forms.dart';
@@ -135,10 +135,13 @@ class _PlanTabState extends ConsumerState<PlanTab> {
           for (final bed in beds)
             Card(
               child: ListTile(
-                leading: Icon(
-                  Icons.grass,
-                  color: bedColors[bed.placeId % bedColors.length],
-                ),
+                leading: switch (snapshot.activePlanting(bed.id)) {
+                  final planting? => CropIcon(planting.cropId),
+                  null => Icon(
+                    Icons.crop_square_outlined,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                },
                 title: Text(bed.name),
                 subtitle: Text(cropOf(bed)),
                 trailing: const Icon(Icons.chevron_right),

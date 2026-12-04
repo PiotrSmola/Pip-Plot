@@ -7,8 +7,10 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pip_plot/app/theme.dart';
 import 'package:pip_plot/guide/crop_guide.dart';
 import 'package:pip_plot/guide/guide_tab.dart';
 import 'package:pip_plot/l10n/strings.dart';
@@ -18,13 +20,15 @@ late CropGuide guide;
 Future<void> pumpGuide(
   WidgetTester tester, {
   String locale = 'en',
+  Size size = const Size(412, 915),
   void Function(String cropId)? onAdd,
 }) async {
-  tester.view.physicalSize = const Size(412, 915);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
+      theme: buildTheme(),
       locale: Locale(locale),
       supportedLocales: const [Locale('en'), Locale('pl')],
       localizationsDelegates: const [
@@ -80,6 +84,31 @@ void main() {
     await tester.enterText(find.byType(TextField), 'xyz');
     await tester.pump();
     expect(find.text('Brak pasujących upraw.'), findsOneWidget);
+  });
+
+  testWidgets('The large-text guide gives crop names the full card width', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      final font = FontLoader(serifFamily)
+        ..addFont(rootBundle.load('assets/fonts/SourceSerif3.ttf'));
+      await font.load();
+    });
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await pumpGuide(tester, locale: 'pl', size: const Size(360, 640));
+    expect(find.text('Szukaj uprawy'), findsOneWidget);
+    expect(
+      find.text('Wpisz nazwę polską, angielską lub łacińską.'),
+      findsOneWidget,
+    );
+    await tester.enterText(find.byType(TextField), 'rzodkiewka');
+    await tester.pump();
+    final title = find.text('Rzodkiewka');
+    await tester.ensureVisible(title);
+    await tester.pump();
+    expect(tester.getSize(title).height, lessThan(64));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('group chips filter vegetables and field crops', (tester) async {
@@ -254,6 +283,7 @@ void main() {
         find.text(text),
         300,
         scrollable: sheetScrollable(),
+        continuous: true,
       );
       expect(find.text(text), findsOneWidget, reason: text);
     }
