@@ -74,7 +74,10 @@ enum Screen {
   journal(Icons.menu_book_outlined),
   harvests(Icons.shopping_basket_outlined),
   guide(Icons.eco_outlined),
-  placeSheet(Icons.grid_view_outlined);
+  placeSheet(Icons.grid_view_outlined),
+  largeField(Icons.grid_view_outlined),
+  largeFieldEdit(Icons.grid_view_outlined),
+  plotForm(Icons.grid_view_outlined);
 
   const Screen(this.icon);
 
@@ -103,6 +106,9 @@ class Shot {
     if (textScale != 1) 'text${(textScale * 100).round()}',
     switch (screen) {
       Screen.placeSheet => 'place_sheet',
+      Screen.largeField => 'large_field',
+      Screen.largeFieldEdit => 'large_field_edit',
+      Screen.plotForm => 'plot_form',
       _ => screen.name,
     },
   ].join('_');
@@ -131,6 +137,7 @@ final shots = [
   Shot(foldableBook, 'pl', Screen.placeSheet),
   for (final screen in Screen.values)
     Shot(smallPhone, 'pl', screen, textScale: 2),
+  Shot(landscape, 'en', Screen.largeField),
 ];
 
 bool fontsLoaded = false;
@@ -239,6 +246,37 @@ Future<void> seedGarden(GardenRepository repository) async {
   );
 }
 
+Future<void> seedLargeField(GardenRepository repository) async {
+  final season = await repository.addPlot(
+    'Pole za stodołą',
+    2026,
+    columns: 160,
+    rows: 90,
+    cellCm: 100,
+  );
+  Future<int> bed(String name, GridRect rect) =>
+      repository.saveBed(seasonId: season, name: name, rect: rect);
+  final wheat = await bed('Pszenica', const GridRect(0, 0, 90, 60));
+  final potatoes = await bed('Ziemniaki', const GridRect(92, 0, 68, 40));
+  await bed('Warzywnik', const GridRect(92, 42, 20, 12));
+  await bed('Szklarnia', const GridRect(114, 42, 6, 3));
+  await bed('Sad', const GridRect(0, 62, 60, 28));
+  await repository.sow(
+    bedId: wheat,
+    cropId: 'winter_wheat',
+    customName: null,
+    variety: '',
+    day: '2025-10-01',
+  );
+  await repository.sow(
+    bedId: potatoes,
+    cropId: 'potato',
+    customName: null,
+    variety: '',
+    day: '2026-04-20',
+  );
+}
+
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 6; i++) {
     await tester.pump(const Duration(milliseconds: 300));
@@ -282,7 +320,14 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
   });
   final db = GardenDatabase(NativeDatabase.memory());
   final repository = GardenRepository(db);
-  await seedGarden(repository);
+  switch (shot.screen) {
+    case Screen.largeField || Screen.largeFieldEdit:
+      await seedLargeField(repository);
+    case Screen.plotForm:
+      break;
+    default:
+      await seedGarden(repository);
+  }
   await repository.setLanguage(shot.language);
   addTearDown(() async {
     await tester.pumpWidget(const SizedBox());
@@ -311,6 +356,28 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
     ),
   );
   await settle(tester);
+  if (shot.screen == Screen.largeFieldEdit) {
+    final edit = find.byIcon(Icons.edit_outlined);
+    await tester.ensureVisible(edit);
+    await settle(tester);
+    await tester.tap(edit);
+    await settle(tester);
+  }
+  if (shot.screen == Screen.plotForm) {
+    final create = find.widgetWithIcon(FilledButton, Icons.add);
+    await tester.ensureVisible(create);
+    await settle(tester);
+    await tester.tap(create);
+    await settle(tester);
+    final fields = find.descendant(
+      of: find.byType(BottomSheet),
+      matching: find.byType(TextFormField),
+    );
+    await tester.enterText(fields.at(0), 'Za domem');
+    await tester.enterText(fields.at(2), '12');
+    await tester.enterText(fields.at(3), '8');
+    await settle(tester);
+  }
   if (shot.screen == Screen.placeSheet) {
     final bed = find.textContaining('Przy płocie').first;
     await tester.ensureVisible(bed);

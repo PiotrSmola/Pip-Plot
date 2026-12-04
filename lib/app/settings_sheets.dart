@@ -1,4 +1,4 @@
-// Settings, season switching and the backup flow: export through the Android
+// Settings, season switching, plot editing and the backup flow: export through the Android
 // document picker, preview of an import and confirmed replacement.
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +8,7 @@ import '../data/garden_backup.dart';
 import '../data/garden_snapshot.dart';
 import '../data/providers.dart';
 import '../ui/common/localized.dart';
+import '../ui/common/measures.dart';
 import '../ui/common/sheets.dart';
 import '../ui/forms/garden_forms.dart';
 
@@ -29,7 +30,30 @@ Future<void> showSeasonSheet(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (final plot in snapshot.plots) ...[
-            Text(plot.name, style: Theme.of(context).textTheme.titleLarge),
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        plot.name,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      Text(plotSizeLabel(context, plot)),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  tooltip: context.t.editPlot,
+                  icon: const Icon(Icons.edit_outlined),
+                  onPressed: () {
+                    Navigator.pop(sheetContext);
+                    showPlotEditForm(context, ref, plot);
+                  },
+                ),
+              ],
+            ),
             Wrap(
               spacing: 8,
               children: [
