@@ -12,7 +12,6 @@
   "season": "Harvest year",
   "seasons": "Plots & seasons",
   "newSeason": "Copy layout to next season",
-  "previous": "Previous season",
   "newPlot": "Create a plot",
   "plotName": "Plot name",
   "welcome": "Your garden starts here",
@@ -28,10 +27,10 @@
   "editHint": "Drag on empty squares to draw. Drag a place to move it or its lower corner to resize.",
   "occupied": "This rectangle does not fit in the free space.",
   "placeOccupied": "This place still has an active crop on that day.",
+  "invalidGrid": "The plot size must be 1–200 cells per side.",
   "empty": "Available to plant",
   "cancel": "Cancel",
   "save": "Save",
-  "close": "Close",
   "remove": "Delete",
   "confirmDelete": "Delete this entry?",
   "removeBed": "Remove from this season",
@@ -44,7 +43,6 @@
   "feed": "Fertilising",
   "custom": "Other task",
   "addPlant": "Record sowing",
-  "addToBed": "Add to a place",
   "choosePlace": "Choose a free place",
   "noFree": "Create a free place on the plan first.",
   "crop": "Crop",
@@ -69,17 +67,6 @@
   "moisture": "Measured grain moisture (%)",
   "totals": "Season totals",
   "records": "Entries",
-  "search": "Search in Polish or English",
-  "all": "All",
-  "veg": "Vegetables",
-  "field": "Field crops",
-  "noResults": "No matching crops.",
-  "height": "Plant height",
-  "roots": "Effective rooting depth",
-  "reference": "Reference conditions",
-  "faoContext": "FAO irrigation model values for well-managed field crops. Height is the average maximum. Rooting depth varies with soil and management.",
-  "sources": "Sources",
-  "fieldNotes": "Growing notes",
   "backup": "Backup",
   "exportData": "Export to a file",
   "importData": "Restore from a file",
@@ -93,5 +80,48 @@
   "retry": "Try again",
   "requiredField": "Required field",
   "noPlants": "Record a sowing before adding a harvest.",
-  "backupError": "Could not save this file."
+  "backupError": "Could not save this file.",
+  "guideSearchLabel": "Search in Polish, English or Latin",
+  "guideFilterAll": "All",
+  "guideFilterVegetables": "Vegetables",
+  "guideFilterField": "Field crops",
+  "guideNoResults": "No matching crops.",
+  "guideNotes": "Growing notes",
+  "guideCardInPreparation": "Card in preparation. Growing facts will appear here once they are checked against public sources.",
+  "guideDraftBadge": "Card in preparation",
+  "guideSources": "Sources",
+  "guideSourceLine": "Source: {title}, {page}",
+  "@guideSourceLine": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "guideMonthsLabel": "{label}: {months}",
+  "@guideMonthsLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "guideAddToPlace": "Add to a place",
+  "guideTopicSowing": "Sowing",
+  "guideTopicCoverSowing": "Sowing under cover",
+  "guideTopicSowingDepth": "Sowing depth",
+  "guideTopicSpacing": "Spacing",
+  "guideTopicSoil": "Soil",
+  "guideTopicSun": "Site and light",
+  "guideTopicWater": "Water",
+  "guideTopicHarvest": "Harvest",
+  "guideTopicGrainMoistureHarvest": "Grain moisture at harvest",
+  "guideTopicGrainMoistureStorage": "Grain moisture for storage",
+  "guideTopicSeedingRate": "Seeding rate"
 }

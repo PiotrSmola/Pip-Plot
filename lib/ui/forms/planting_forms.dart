@@ -10,7 +10,7 @@ import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
-import '../guide/prototype_guide.dart';
+import '../../guide/crop_guide.dart';
 
 const customCropOption = 'custom';
 
@@ -24,7 +24,7 @@ Future<void> showSowForm(
   BuildContext context,
   WidgetRef ref,
   GardenSnapshot snapshot,
-  Guide guide, {
+  CropGuide guide, {
   Bed? bed,
   String? cropId,
 }) {
@@ -41,7 +41,7 @@ Future<void> showSowForm(
                   .firstOrNull ??
               freeBeds.first)
           .id;
-  var crop = cropId ?? guide.cropIds.first;
+  var crop = cropId ?? guide.crops.map((crop) => crop.id).first;
   var customName = '';
   var variety = '';
   var day = today();
@@ -54,7 +54,8 @@ Future<void> showSowForm(
           for (final free in freeBeds) free.id: bedLabel(snapshot, free),
         }, (v) => setState(() => bedId = v)),
       choiceInput(context.t.crop, crop, {
-        for (final id in guide.cropIds) id: guide.nameOf(id, context.lang),
+        for (final id in guide.crops.map((crop) => crop.id))
+          id: guide.nameOf(id, context.lang),
         customCropOption: context.t.ownCrop,
       }, (v) => setState(() => crop = v)),
       if (crop == customCropOption)
@@ -94,7 +95,7 @@ Future<void> showHarvestForm(
   BuildContext context,
   WidgetRef ref,
   GardenSnapshot snapshot,
-  Guide guide, {
+  CropGuide guide, {
   int? plantingId,
 }) {
   final plantings = snapshot
@@ -121,7 +122,7 @@ Future<void> showHarvestForm(
       choiceInput(context.t.crop, selected, {
         for (final p in plantings)
           p.id:
-              '${guide.plantingName(p, context.lang)} · '
+              '${plantingName(p, guide, context.lang)} · '
               '${snapshot.bed(p.bedId)!.name} · ${context.dayLabel(p.startDay)}',
       }, (v) => setState(() => selected = v)),
       dayInput(context, day, (v) => setState(() => day = v)),

@@ -10,7 +10,15 @@ import 'package:pip_plot/main.dart';
 import 'package:pip_plot/ui/plan/garden_map.dart';
 
 GardenSnapshot oneBedSnapshot() => GardenSnapshot(
-  plots: [const Plot(id: 1, name: 'Za domem')],
+  plots: [
+    const Plot(
+      id: 1,
+      name: 'Za domem',
+      gridColumns: 12,
+      gridRows: 12,
+      cellCm: 50,
+    ),
+  ],
   seasons: [const Season(id: 1, plotId: 1, harvestYear: 2026)],
   places: [const Place(id: 1, plotId: 1)],
   beds: [
@@ -29,7 +37,11 @@ GardenSnapshot oneBedSnapshot() => GardenSnapshot(
   jobs: const [],
   jobTargets: const [],
   harvests: const [],
-  preferences: const Preference(id: 1, seasonId: 1),
+  preferences: const Preference(
+    id: 1,
+    seasonId: 1,
+    brightness: BrightnessMode.system,
+  ),
 );
 
 void main() {

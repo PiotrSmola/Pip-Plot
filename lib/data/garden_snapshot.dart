@@ -13,6 +13,10 @@ extension BedGeometry on Bed {
   GridRect get rect => GridRect(x, y, width, height);
 }
 
+extension PlotGrid on Plot {
+  bool contains(GridRect rect) => insideGrid(rect, gridColumns, gridRows);
+}
+
 class GardenSnapshot {
   GardenSnapshot({
     required this.plots,
@@ -125,7 +129,7 @@ class GardenSnapshot {
       jobTargets.any((target) => target.bedId == bedId);
 
   bool fits(int seasonId, GridRect rect, {int? exceptBedId}) =>
-      insideGrid(rect) &&
+      (plot(season(seasonId)?.plotId)?.contains(rect) ?? false) &&
       !bedsOfSeason(seasonId)
           .any((bed) => bed.id != exceptBedId && cellsOverlap(bed.rect, rect));
 

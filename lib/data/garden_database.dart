@@ -1,7 +1,7 @@
 // Drift schema of the user's garden data: plots, harvest-year seasons, stable
 // places, per-season bed layouts, plantings, jobs with their target beds,
-// harvests and app preferences. SQL table and column names match backup
-// format version 1.
+// harvests and app preferences. SQL table and column names are the keys of
+// the JSON backup.
 import 'dart:io';
 
 import 'package:drift/drift.dart';
@@ -14,10 +14,43 @@ enum WorkKind { sow, plant, water, weed, feed, custom }
 
 enum HarvestUnit { g, kg, pcs }
 
+enum GardenPalette { spring, summer, autumn }
+
+enum BrightnessMode { system, light, dark }
+
+const defaultGridColumns = 12;
+const defaultGridRows = 12;
+const defaultCellCm = 50;
+const maxGridCells = 200;
+const maxCellCm = 10000;
+
 class Plots extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name =>
       text().check(const CustomExpression<bool>('length(trim(name)) > 0'))();
+  @JsonKey('grid_columns')
+  IntColumn get gridColumns => integer()
+      .named('grid_columns')
+      .withDefault(const Constant(defaultGridColumns))
+      .check(
+        const CustomExpression<bool>(
+          'grid_columns BETWEEN 1 AND $maxGridCells',
+        ),
+      )();
+  @JsonKey('grid_rows')
+  IntColumn get gridRows => integer()
+      .named('grid_rows')
+      .withDefault(const Constant(defaultGridRows))
+      .check(
+        const CustomExpression<bool>('grid_rows BETWEEN 1 AND $maxGridCells'),
+      )();
+  @JsonKey('cell_cm')
+  IntColumn get cellCm => integer()
+      .named('cell_cm')
+      .withDefault(const Constant(defaultCellCm))
+      .check(
+        const CustomExpression<bool>('cell_cm BETWEEN 1 AND $maxCellCm'),
+      )();
 }
 
 class Seasons extends Table {
@@ -147,6 +180,11 @@ class Preferences extends Table {
     ),
   )();
 
+  TextColumn get palette => textEnum<GardenPalette>().nullable()();
+  TextColumn get brightness => textEnum<BrightnessMode>().withDefault(
+    Constant(BrightnessMode.system.name),
+  )();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -177,7 +215,7 @@ class GardenDatabase extends _$GardenDatabase {
   );
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -185,6 +223,15 @@ class GardenDatabase extends _$GardenDatabase {
       await migrator.createAll();
       await into(preferences)
           .insert(PreferencesCompanion.insert(id: const Value(1)));
+    },
+    onUpgrade: (migrator, from, to) async {
+      if (from < 2) {
+        await migrator.addColumn(plots, plots.gridColumns);
+        await migrator.addColumn(plots, plots.gridRows);
+        await migrator.addColumn(plots, plots.cellCm);
+        await migrator.addColumn(preferences, preferences.palette);
+        await migrator.addColumn(preferences, preferences.brightness);
+      }
     },
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
   );

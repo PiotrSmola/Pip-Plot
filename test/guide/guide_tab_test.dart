@@ -1,0 +1,205 @@
+// Widget tests for the crop guide tab: search, group filter, detail sheet facts, month bar
+// semantics, draft cards, the "Add to a place" callback and Polish texts.
+import 'dart:io';
+
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pip_plot/guide/crop_guide.dart';
+import 'package:pip_plot/guide/guide_tab.dart';
+import 'package:pip_plot/l10n/strings.dart';
+
+late CropGuide guide;
+
+Future<void> pumpGuide(
+  WidgetTester tester, {
+  String locale = 'en',
+  void Function(String cropId)? onAdd,
+}) async {
+  tester.view.physicalSize = const Size(412, 915);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    MaterialApp(
+      locale: Locale(locale),
+      supportedLocales: const [Locale('en'), Locale('pl')],
+      localizationsDelegates: const [
+        Strings.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
+      home: Scaffold(
+        body: ListView(
+          children: [GuideTab(guide: guide, onAddToPlace: onAdd ?? (_) {})],
+        ),
+      ),
+    ),
+  );
+  await tester.pump(const Duration(milliseconds: 100));
+}
+
+Future<void> openCard(WidgetTester tester, String name) async {
+  await tester.ensureVisible(find.text(name));
+  await tester.tap(find.text(name));
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
+}
+
+Finder sheetScrollable() => find
+    .descendant(of: find.byType(BottomSheet), matching: find.byType(Scrollable))
+    .first;
+
+void main() {
+  setUpAll(() {
+    guide = CropGuide.parse(File('assets/guide/crops.json').readAsStringSync());
+  });
+
+  testWidgets('search matches Polish and English names', (tester) async {
+    await pumpGuide(tester, locale: 'pl');
+    await tester.enterText(find.byType(TextField), 'pszenica');
+    await tester.pump();
+    expect(find.text('Pszenica ozima'), findsOneWidget);
+    expect(find.text('Pszenica jara'), findsOneWidget);
+    expect(find.text('Marchew'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'wheat');
+    await tester.pump();
+    expect(find.text('Pszenica ozima'), findsOneWidget);
+    expect(find.text('Pszenica jara'), findsOneWidget);
+    expect(find.text('Marchew'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'daucus');
+    await tester.pump();
+    expect(find.text('Marchew'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'xyz');
+    await tester.pump();
+    expect(find.text('Brak pasujących upraw.'), findsOneWidget);
+  });
+
+  testWidgets('group chips filter vegetables and field crops', (tester) async {
+    await pumpGuide(tester);
+    await tester.tap(find.text('Field crops'));
+    await tester.pump();
+    expect(find.text('Winter wheat'), findsOneWidget);
+    expect(find.text('Spring wheat'), findsOneWidget);
+    expect(find.text('Carrot'), findsNothing);
+
+    await tester.tap(find.text('Vegetables'));
+    await tester.pump();
+    expect(find.text('Carrot'), findsOneWidget);
+    expect(find.text('Winter wheat'), findsNothing);
+  });
+
+  testWidgets('carrot sheet shows facts, sources and month bar semantics', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpGuide(tester);
+    await openCard(tester, 'Carrot');
+    expect(
+      find.bySemanticsLabel(
+        'Sowing for harvest by end of July: February, March, April',
+      ),
+      findsOneWidget,
+    );
+    await tester.scrollUntilVisible(
+      find.text('1.5–2.5 cm'),
+      300,
+      scrollable: sheetScrollable(),
+    );
+    expect(find.text('Sowing depth'), findsWidgets);
+    await tester.scrollUntilVisible(
+      find.text('Storage conditions'),
+      300,
+      scrollable: sheetScrollable(),
+    );
+    expect(
+      find.bySemanticsLabel('Harvest for storage: September, October'),
+      findsOneWidget,
+    );
+    await tester.scrollUntilVisible(
+      find.text('Sources'),
+      300,
+      scrollable: sheetScrollable(),
+    );
+    expect(
+      find.text(
+        'https://www.gov.pl/attachment/2b811735-41f9-4c04-a61b-7f939594c0f8',
+      ),
+      findsOneWidget,
+    );
+    semantics.dispose();
+  });
+
+  testWidgets('draft cards say the card is in preparation', (tester) async {
+    await pumpGuide(tester);
+    await openCard(tester, 'Radish');
+    expect(
+      find.textContaining('Growing facts will appear here'),
+      findsOneWidget,
+    );
+    expect(find.text('Sources'), findsNothing);
+  });
+
+  testWidgets('Add to a place closes the sheet and reports the crop id', (
+    tester,
+  ) async {
+    final added = <String>[];
+    await pumpGuide(tester, onAdd: added.add);
+    await openCard(tester, 'Carrot');
+    final button = find.text('Add to a place');
+    await tester.scrollUntilVisible(button, 400, scrollable: sheetScrollable());
+    await tester.tap(button);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(added, ['carrot']);
+    expect(find.byType(BottomSheet), findsNothing);
+  });
+
+  testWidgets('Polish locale shows Polish facts and month names', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpGuide(tester, locale: 'pl');
+    expect(find.text('Wszystkie'), findsOneWidget);
+    await openCard(tester, 'Marchew');
+    expect(find.text('Notatki uprawowe'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(
+        'Siew na zbiór do końca lipca: luty, marzec, kwiecień',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Źródło: Metodyka'), findsWidgets);
+    await tester.scrollUntilVisible(
+      find.text('1,5–2,5 cm'),
+      300,
+      scrollable: sheetScrollable(),
+    );
+    expect(find.text('Głębokość siewu'), findsWidgets);
+    semantics.dispose();
+  });
+
+  testWidgets('winter wheat shows both grain moisture sections', (
+    tester,
+  ) async {
+    await pumpGuide(tester);
+    await openCard(tester, 'Winter wheat');
+    for (final heading in [
+      'Grain moisture at harvest',
+      'Grain moisture for storage',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(heading),
+        300,
+        scrollable: sheetScrollable(),
+      );
+      expect(find.text(heading), findsOneWidget);
+    }
+  });
+}

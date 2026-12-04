@@ -1,6 +1,6 @@
-// Versioned JSON backup of all user data. Import checks the format, types,
-// dates and every relation, then replaces the data in one transaction, so a
-// rejected file leaves the existing garden untouched.
+// Versioned JSON backup of all user data. Import reads format 2 and the older
+// format 1, checks types, dates and every relation, then replaces the data in
+// one transaction, so a rejected file leaves the existing garden untouched.
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
@@ -12,7 +12,16 @@ import 'garden_exception.dart';
 import 'garden_repository.dart';
 import 'garden_snapshot.dart';
 
-const backupFormatVersion = 1;
+const backupFormatVersion = 2;
+
+const _addedInVersion2 = {
+  'plots': {
+    'grid_columns': defaultGridColumns,
+    'grid_rows': defaultGridRows,
+    'cell_cm': defaultCellCm,
+  },
+  'preferences': {'palette': null, 'brightness': 'system'},
+};
 
 class GardenBackup {
   GardenBackup(this.db) : _repository = GardenRepository(db);
@@ -75,11 +84,12 @@ class GardenBackup {
   Map<String, List<Map<String, dynamic>>> _readTables(String content) {
     final document = jsonDecode(content);
     if (document is! Map ||
-        document['version'] != backupFormatVersion ||
+        (document['version'] != 1 && document['version'] != 2) ||
         document['tables'] is! Map) {
       _reject('format');
     }
     final tables = document['tables'] as Map;
+    if (document['version'] == 1) _upgradeFromVersion1(tables);
     final expected = {for (final t in db.backupTables) t.actualTableName: t};
     if (tables.length != expected.length ||
         !expected.keys.every(tables.containsKey)) {
@@ -89,6 +99,20 @@ class GardenBackup {
       for (final MapEntry(:key, :value) in expected.entries)
         key: _readRows(value, tables[key]),
     };
+  }
+
+  void _upgradeFromVersion1(Map<dynamic, dynamic> tables) {
+    for (final MapEntry(key: table, value: added) in _addedInVersion2.entries) {
+      final rows = tables[table];
+      if (rows is! List) continue;
+      for (final row in rows) {
+        if (row is! Map<String, dynamic>) continue;
+        for (final MapEntry(:key, :value) in added.entries) {
+          if (row.containsKey(key)) _reject('row of $table');
+          row[key] = value;
+        }
+      }
+    }
   }
 
   List<Map<String, dynamic>> _readRows(

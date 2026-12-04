@@ -10,7 +10,7 @@ import '../../data/providers.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../forms/garden_forms.dart';
-import '../guide/prototype_guide.dart';
+import '../../guide/crop_guide.dart';
 import 'garden_illustration.dart';
 import 'garden_map.dart';
 import 'place_sheet.dart';
@@ -19,7 +19,7 @@ class PlanTab extends ConsumerStatefulWidget {
   const PlanTab({required this.snapshot, required this.guide, super.key});
 
   final GardenSnapshot snapshot;
-  final Guide guide;
+  final CropGuide guide;
 
   @override
   ConsumerState<PlanTab> createState() => _PlanTabState();
@@ -35,7 +35,7 @@ class _PlanTabState extends ConsumerState<PlanTab> {
     if (snapshot.selectedPlot == null) return _Welcome(ref: ref);
     final beds = snapshot.currentBeds;
     String cropOf(Bed bed) => switch (snapshot.activePlanting(bed.id)) {
-      final planting? => widget.guide.plantingName(planting, context.lang),
+      final planting? => plantingName(planting, widget.guide, context.lang),
       null => context.t.empty,
     };
     return Column(
@@ -87,7 +87,7 @@ class _PlanTabState extends ConsumerState<PlanTab> {
             labelOf: (bed) => [
               bed.name,
               if (snapshot.activePlanting(bed.id) case final planting?)
-                widget.guide.plantingName(planting, context.lang),
+                plantingName(planting, widget.guide, context.lang),
             ].join(' · '),
             onBedTap: _openBed,
             onDraw: (rect) => showBedForm(context, ref, snapshot, rect: rect),

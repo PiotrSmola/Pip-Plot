@@ -37,8 +37,10 @@ Future<void> showPlotForm(BuildContext context, WidgetRef ref) {
 
 GridRect? firstFreeRect(GardenSnapshot snapshot, int seasonId) {
   for (final (width, height) in [(3, 2), (2, 1), (1, 1)]) {
-    for (var y = 0; y < gridSize; y++) {
-      for (var x = 0; x < gridSize; x++) {
+    final plot = snapshot.plot(snapshot.season(seasonId)?.plotId);
+    if (plot == null) return null;
+    for (var y = 0; y < plot.gridRows; y++) {
+      for (var x = 0; x < plot.gridColumns; x++) {
         final rect = GridRect(x, y, width, height);
         if (snapshot.fits(seasonId, rect)) return rect;
       }

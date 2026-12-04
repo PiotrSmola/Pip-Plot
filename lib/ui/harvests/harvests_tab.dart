@@ -9,13 +9,13 @@ import '../../data/harvest_totals.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../forms/planting_forms.dart';
-import '../guide/prototype_guide.dart';
+import '../../guide/crop_guide.dart';
 
 class HarvestsTab extends ConsumerWidget {
   const HarvestsTab({required this.snapshot, required this.guide, super.key});
 
   final GardenSnapshot snapshot;
-  final Guide guide;
+  final CropGuide guide;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -44,7 +44,8 @@ class HarvestsTab extends ConsumerWidget {
               child: ListTile(
                 title: Text(
                   [
-                    key.customName ?? guide.nameOf(key.cropId, context.lang),
+                    key.customName ??
+                        guide.nameOf(key.cropId ?? '', context.lang),
                     if (key.variety.isNotEmpty) key.variety,
                   ].join(' · '),
                 ),
@@ -64,7 +65,7 @@ class HarvestsTab extends ConsumerWidget {
                 return ListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(
-                    '${guide.plantingName(planting, context.lang)} · '
+                    '${plantingName(planting, guide, context.lang)} · '
                     '${format.format(harvest.amount)} '
                     '${unitLabel(harvest.unit, context.t)}',
                   ),

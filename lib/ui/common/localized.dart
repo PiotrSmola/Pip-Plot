@@ -1,10 +1,12 @@
 // Localization shortcuts for widgets: generated strings, the active language,
-// formatted calendar days and labels for work kinds and garden errors.
+// formatted calendar days, planting names and labels for work kinds and
+// garden errors.
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/calendar_day.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_exception.dart';
+import '../../guide/crop_guide.dart';
 import '../../l10n/strings.dart';
 
 extension LocalizedContext on BuildContext {
@@ -33,5 +35,9 @@ String problemMessage(Object error, Strings t) => switch (error) {
   GardenException(problem: GardenProblem.layoutOccupied) => t.occupied,
   GardenException(problem: GardenProblem.hasHistory) => t.bedHasHistory,
   GardenException(problem: GardenProblem.placeOccupied) => t.placeOccupied,
+  GardenException(problem: GardenProblem.invalidGrid) => t.invalidGrid,
   _ => t.invalid,
 };
+
+String plantingName(Planting planting, CropGuide guide, String languageCode) =>
+    planting.customName ?? guide.nameOf(planting.cropId ?? '', languageCode);

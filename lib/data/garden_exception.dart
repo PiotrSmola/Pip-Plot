@@ -8,6 +8,7 @@ enum GardenProblem {
   hasHistory,
   invalidJob,
   invalidHarvest,
+  invalidGrid,
   invalidBackup,
 }
 

@@ -42,15 +42,16 @@ class _GardenMapState extends State<GardenMap> {
 
   List<Bed> get _beds => widget.snapshot.currentBeds;
   int get _seasonId => widget.snapshot.selectedSeason!.id;
+  Plot get _plot => widget.snapshot.selectedPlot!;
 
   @override
   Widget build(BuildContext context) => AspectRatio(
-    aspectRatio: 1,
+    aspectRatio: _plot.gridColumns / _plot.gridRows,
     child: ClipRRect(
       borderRadius: BorderRadius.circular(14),
       child: LayoutBuilder(
         builder: (context, box) {
-          final cell = box.maxWidth / gridSize;
+          final cell = box.maxWidth / _plot.gridColumns;
           final surface = GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTapUp: (details) {
@@ -72,8 +73,10 @@ class _GardenMapState extends State<GardenMap> {
             onPanEnd: widget.editing ? (_) => _endDrag(context) : null,
             child: Stack(
               children: [
-                const Positioned.fill(
-                  child: CustomPaint(painter: GridPainter()),
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: GridPainter(_plot.gridColumns, _plot.gridRows),
+                  ),
                 ),
                 for (final bed in _beds) _bedTile(context, bed, cell),
                 if (_preview case final preview?) _previewTile(preview, cell),
@@ -89,8 +92,8 @@ class _GardenMapState extends State<GardenMap> {
   );
 
   math.Point<int> _cellAt(Offset position, double cell) => math.Point(
-    (position.dx / cell).floor().clamp(0, gridSize - 1),
-    (position.dy / cell).floor().clamp(0, gridSize - 1),
+    (position.dx / cell).floor().clamp(0, _plot.gridColumns - 1),
+    (position.dy / cell).floor().clamp(0, _plot.gridRows - 1),
   );
 
   Bed? _bedAt(math.Point<int> point) => _beds
@@ -232,7 +235,10 @@ class _GardenMapState extends State<GardenMap> {
 }
 
 class GridPainter extends CustomPainter {
-  const GridPainter();
+  const GridPainter(this.columns, this.rows);
+
+  final int columns;
+  final int rows;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -240,14 +246,17 @@ class GridPainter extends CustomPainter {
     final pen = Paint()
       ..color = const Color(0xffd5dac5)
       ..strokeWidth = .8;
-    for (var i = 0; i <= gridSize; i++) {
-      final x = i * size.width / gridSize;
-      final y = i * size.height / gridSize;
+    for (var i = 0; i <= columns; i++) {
+      final x = i * size.width / columns;
       canvas.drawLine(Offset(x, 0), Offset(x, size.height), pen);
+    }
+    for (var i = 0; i <= rows; i++) {
+      final y = i * size.height / rows;
       canvas.drawLine(Offset(0, y), Offset(size.width, y), pen);
     }
   }
 
   @override
-  bool shouldRepaint(GridPainter oldDelegate) => false;
+  bool shouldRepaint(GridPainter oldDelegate) =>
+      oldDelegate.columns != columns || oldDelegate.rows != rows;
 }

@@ -9,25 +9,25 @@ import 'package:pip_plot/data/garden_database.dart';
 import 'package:pip_plot/data/garden_repository.dart';
 import 'package:pip_plot/data/providers.dart';
 import 'package:pip_plot/main.dart';
-import 'package:pip_plot/ui/guide/prototype_guide.dart';
+import 'package:pip_plot/guide/crop_guide.dart';
 
-Future<Guide> loadGuide(WidgetTester tester) async {
+Future<CropGuide> loadGuide(WidgetTester tester) async {
   tester.view.physicalSize = const Size(412, 915);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final data = await tester.runAsync(
     () => rootBundle.loadString('assets/guide/crops.json'),
   );
-  return Guide.parse(data!);
+  return CropGuide.parse(data!);
 }
 
-Future<GardenDatabase> pumpApp(WidgetTester tester, Guide guide) async {
+Future<GardenDatabase> pumpApp(WidgetTester tester, CropGuide guide) async {
   final db = GardenDatabase(NativeDatabase.memory());
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         databaseProvider.overrideWithValue(db),
-        guideProvider.overrideWith((ref) async => guide),
+        cropGuideProvider.overrideWith((ref) async => guide),
       ],
       child: const PipPlot(),
     ),
@@ -61,6 +61,16 @@ void main() {
       await tap('Save');
       await tap('Crop guide');
       await tap('Carrot');
+      await tester.scrollUntilVisible(
+        find.text('Add to a place'),
+        400,
+        scrollable: find
+            .descendant(
+              of: find.byType(BottomSheet),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       await tap('Add to a place');
       await tap('Save');
       final snapshot = await GardenRepository(db).loadSnapshot();
@@ -86,7 +96,7 @@ void main() {
         ProviderScope(
           overrides: [
             databaseProvider.overrideWithValue(db),
-            guideProvider.overrideWith((ref) async => guide),
+            cropGuideProvider.overrideWith((ref) async => guide),
           ],
           child: const PipPlot(),
         ),
