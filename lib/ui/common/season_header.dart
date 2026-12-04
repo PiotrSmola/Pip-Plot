@@ -20,6 +20,12 @@ class SeasonHeader extends StatelessWidget {
     final media = MediaQuery.of(context);
     final scene = (media.size.height * (media.size.height < 500 ? .16 : .19))
         .clamp(64.0, 190.0);
+    final inset =
+        ((media.size.width - media.padding.horizontal - 720) / 2).clamp(
+          0.0,
+          double.infinity,
+        ) +
+        20;
     return Stack(
       children: [
         Positioned.fill(
@@ -54,9 +60,9 @@ class SeasonHeader extends StatelessWidget {
         ),
         Padding(
           padding: EdgeInsets.fromLTRB(
-            20 + media.padding.left,
+            inset + media.padding.left,
             topInset + scene,
-            20 + media.padding.right,
+            inset + media.padding.right,
             10,
           ),
           child: Align(
