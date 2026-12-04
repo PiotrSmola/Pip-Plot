@@ -98,13 +98,28 @@ Future<void> showCropCard(
   showDragHandle: true,
   builder: (sheetContext) => FractionallySizedBox(
     heightFactor: 0.9,
-    child: _CropDetails(
-      guide: guide,
-      crop: crop,
-      onAddToPlace: () {
-        Navigator.pop(sheetContext);
-        onAddToPlace(crop.id);
-      },
+    child: Column(
+      children: [
+        Expanded(
+          child: _CropDetails(guide: guide, crop: crop),
+        ),
+        SafeArea(
+          top: false,
+          minimum: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+          child: SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+              onPressed: () {
+                Navigator.pop(sheetContext);
+                onAddToPlace(crop.id);
+              },
+              icon: const Icon(Icons.add_location_alt_outlined),
+              label: Text(Strings.of(sheetContext)!.guideAddToPlace),
+            ),
+          ),
+        ),
+      ],
     ),
   ),
 );
@@ -165,15 +180,10 @@ class _CropCard extends StatelessWidget {
 }
 
 class _CropDetails extends StatelessWidget {
-  const _CropDetails({
-    required this.guide,
-    required this.crop,
-    required this.onAddToPlace,
-  });
+  const _CropDetails({required this.guide, required this.crop});
 
   final CropGuide guide;
   final CropProfile crop;
-  final VoidCallback onAddToPlace;
 
   @override
   Widget build(BuildContext context) {
@@ -245,13 +255,6 @@ class _CropDetails extends StatelessWidget {
               ),
             ),
         ],
-        const SizedBox(height: 20),
-        FilledButton.icon(
-          style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-          onPressed: onAddToPlace,
-          icon: const Icon(Icons.add_location_alt_outlined),
-          label: Text(t.guideAddToPlace),
-        ),
       ],
     );
   }
