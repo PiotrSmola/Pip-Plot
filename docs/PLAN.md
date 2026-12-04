@@ -6,7 +6,7 @@ Stand at a bed, tap it on the plan and see what grows there, when it was last wa
 same spot a year ago. The same mechanism works for a small wheat field.
 
 v1: Android APK, Flutter, Polish and English, fully offline from the first launch, all crop cards bundled,
-user data exportable to a file. No accounts, hosting, commercial maps or paid APIs. The name "Pip & Plot"
+user data exportable to a file. No accounts, hosting, commercial maps or paid APIs. The overview opens first on launch. The name "Pip & Plot"
 is a working name; trademark availability is unchecked.
 
 ## Scope of v1
@@ -49,7 +49,7 @@ wheat, winter wheat. First two cards to verify: **carrot** and **winter wheat**.
   recommendation kept apart).
 - Each value: value or description, unit, context, source with page or section. Polish conditions, with
   region where the source distinguishes it. Values without a source are omitted.
-- Rules for sources and wording: see `CLAUDE.md` → "Crop guide content".
+- Rules for sources and wording: see `CONTRIBUTING.md` → "Crop guide content".
 
 ### Languages and look
 
@@ -93,7 +93,7 @@ sync, iOS.
 
 | Stage | Done when |
 |---|---|
-| 0. Setup | Flutter 3.50.1, `material_ui`, CI and release workflows, project rules and reviewer agent. |
+| 0. Setup | Flutter 3.50.1, `material_ui`, CI and release workflows, project rules . |
 | 1. Typed data layer | Same behaviour as the prototype on typed drift tables with streams; the prototype tests pass unchanged in meaning; retiring a place with history works. |
 | 2. Two cards, one bed | Carrot and winter wheat cards in both languages with verified sources; on a fresh install in airplane mode: read a card, create a place from the list, record a sowing, find it after restart. |
 | 3. Plan under the finger | On a physical phone (owner): adjacent beds, move one, zoom, hit the right place; same entry reachable from the list at large text size. |
@@ -106,7 +106,7 @@ fence, when it was sown and how much was harvested.
 
 ## Progress
 
-### Prototype (PR #1, imported from an earlier assistant)
+### Prototype (PR #1)
 
 - [x] Four tabs, plot and season selection, PL/EN UI with language override
 - [x] Grid plan with edit mode (create, move, resize), overlap check, list view
@@ -123,7 +123,7 @@ fence, when it was sown and how much was harvested.
 - [x] Flutter app `.gitignore`; release build falls back to the debug key
 - [x] CI (`ci.yml`: format, codegen, analyze, tests on every PR), APK build (`apk.yml`: main, manual and
       Android-build PRs, Gradle cached; keeps private-repo Actions minutes low) and tagged release (`release.yml`)
-- [x] `CLAUDE.md`, this plan, `rules-reviewer` agent
+- [x] Contribution guidelines and project plan
 
 ### Stage 1 — typed data layer
 
@@ -182,8 +182,9 @@ fence, when it was sown and how much was harvested.
 
 ### Overview screen (owner request, 2026-12-04)
 
-- [ ] Start view summarising the selected season: what may be ready to harvest, days since the last
-      sowing per place, recent work
+- [x] Start view summarising the selected season: what may be ready to harvest, time since sowing,
+      recent work and sourced care notes for crops being grown. The date refreshes at midnight and
+      when the app resumes. Sowing from the overview uses the harvest year for winter wheat.
 - [x] Crop tips, recommended fertiliser types for organic growing and for growing focused on disease
       and pest resistance, and the main pests of each crop; all sourced like the other guide facts
       (carrot and winter wheat; guide format 3)

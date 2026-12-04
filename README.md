@@ -15,7 +15,7 @@ Use **Settings → Backup** to export a JSON file through the Android document p
 
 ## Development
 
-Use Flutter **3.50.1**, Java **21** and the Android SDK. Project rules are in `CLAUDE.md` and the v1 plan in `docs/PLAN.md`. From the repository root:
+Use Flutter **3.50.1**, Java **21** and the Android SDK. Contribution guidelines are in `docs/CONTRIBUTING.md` and the v1 plan in `docs/PLAN.md`. From the repository root:
 
 ```sh
 flutter pub get --enforce-lockfile

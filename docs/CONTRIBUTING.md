@@ -3,33 +3,24 @@
 Offline Android garden planner and growing journal (Flutter). Scope, data model and progress live in
 `docs/PLAN.md`; read it before any change and record every new to-do there immediately.
 
-## Environment (cloud session)
+## Development environment
 
-- Flutter 3.50.1 / Dart 3.14 at `/opt/sdk/flutter`, Android SDK at `/opt/sdk/android`, Java 21.
-  If `/opt/sdk/flutter/bin/flutter` is missing, run the toolchain script from the session brief once.
-- Every Bash call is a fresh shell: prefix Flutter commands with
-  `export PATH=/opt/sdk/flutter/bin:$PATH ANDROID_HOME=/opt/sdk/android &&`.
-  The "running flutter as root" banner is harmless.
-- No emulator or device. Verify UI with widget tests and screenshot tests; the owner checks gestures on a
-  physical phone.
-- Keep foreground commands under 5 minutes (`timeout 280 …`). Let CI build the APK; build locally only to
-  debug Gradle/R8, in the background.
-- Scratch files go to the session scratchpad, never into the repository.
+Use Flutter 3.50.1, Dart 3.14, Java 21 and the Android SDK. Run the commands
+in the README from the repository root. CI builds the APK and runs the full
+test suite. Verify touch gestures and the Android file picker on a device.
 
 ## Workflow
 
-- One topic per branch: issue → branch → commits → draft PR → CI green → review → merge. The owner merges.
+- One topic per branch: issue → branch → commits → PR → CI green → review → merge.
 - Commits: Conventional Commits in English (`feat:`, `fix:`, `build:`, `ci:`, `docs:`, `test:`,
-  `refactor:`, `style:`, `chore:`). Author `Piotr Smoła <piotrsmola2002@gmail.com>`. Never add `Co-Authored-By`
-  lines or any mention of AI tools in commits, PR titles or PR bodies.
+  `refactor:`, `style:`, `chore:`). Author `Piotr Smoła <piotrsmola2002@gmail.com>`.
 - Quality gate before each commit:
   1. `flutter pub get`
   2. `dart format lib test` (before codegen: generated `*.g.dart` files are not tracked or formatted)
   3. `dart run build_runner build`
   4. `flutter analyze` — zero issues, infos included
   5. tests of the changed code and its dependents with `--timeout 60s` (CI runs the full suite)
-- Review every PR with the `rules-reviewer` agent and fix its findings in a
-  `fix: address review findings` commit.
+- Review pull requests against these rules and the plan before merging.
 
 ## Code
 
