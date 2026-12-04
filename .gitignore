@@ -121,3 +121,12 @@ app.*.symbols
 !**/ios/**/default.perspectivev3
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
 !/dev/ci/**/Gemfile.lock
+
+# Flutter application dependencies and local tooling
+!pubspec.lock
+*.iml
+.idea/
+android/key.properties
+lib/l10n/strings*.dart
+
+/android/.kotlin/

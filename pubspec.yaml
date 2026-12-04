@@ -1,0 +1,34 @@
+name: pip_plot
+description: An offline garden planner and growing journal for Android.
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+  flutter_riverpod: ^2.6.1
+  drift: 2.28.2
+  sqlite3_flutter_libs: ^0.5.39
+  path_provider: ^2.1.5
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+flutter:
+  generate: true
+  uses-material-design: true
+  assets:
+    - assets/guide/crops.json
+    - assets/fonts/DM-Sans-OFL.txt
+    - assets/fonts/Source-Serif-OFL.txt
+  fonts:
+    - family: DM Sans
+      fonts:
+        - asset: assets/fonts/DMSans.ttf
+    - family: Source Serif 3
+      fonts:
+        - asset: assets/fonts/SourceSerif3.ttf
