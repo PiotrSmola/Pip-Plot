@@ -171,6 +171,8 @@ fence, when it was sown and how much was harvested.
 - [ ] Crop tips, recommended fertiliser types for organic growing and for growing focused on disease
       and pest resistance, and the main pests of each crop; all sourced like the other guide facts
 - [ ] Bottom navigation: the selected item's highlight covers icon and label with proper padding
+- [ ] When destinations do not fit (narrow screen, large text), the dock shows a "More" item that slides
+      out a side panel with the rest
 
 ### Visual identification (owner request, 2026-12-04)
 
