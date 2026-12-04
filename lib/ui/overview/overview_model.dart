@@ -1,6 +1,6 @@
 // Pure summary of the selected season for the overview tab: harvest windows
-// of active plantings, days since the last sowing per place, recent work,
-// guide sowing windows open this month and the crop notes of growing crops.
+// of active plantings, days since the last sowing per place, the season's
+// work, guide sowing windows open this month per crop and crop notes.
 import '../../data/calendar_day.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
@@ -17,6 +17,7 @@ class HarvestOutlook {
     required this.daysSinceSowing,
     required this.window,
     required this.facts,
+    required this.nextWindow,
     required this.harvestCount,
   });
 
@@ -26,6 +27,7 @@ class HarvestOutlook {
   final int daysSinceSowing;
   final HarvestWindow window;
   final List<CropFact> facts;
+  final DateTime? nextWindow;
   final int harvestCount;
 
   bool get mayBeReady => window == HarvestWindow.open;
@@ -45,15 +47,17 @@ class SowingAge {
   final int? daysSinceSowing;
 }
 
-class SeasonalTip {
-  const SeasonalTip({
+class CropSowing {
+  const CropSowing({
     required this.crop,
-    required this.fact,
+    required this.facts,
+    required this.months,
     required this.growing,
   });
 
   final CropProfile crop;
-  final CropFact fact;
+  final List<CropFact> facts;
+  final List<int> months;
   final bool growing;
 }
 
@@ -69,29 +73,29 @@ class OverviewModel {
     required this.today,
     required this.hasPlot,
     required this.bedCount,
-    required this.freeBedCount,
-    required this.harvest,
+    required this.ready,
+    required this.growing,
     required this.sowings,
-    required this.recentJobs,
-    required this.tips,
+    required this.jobs,
+    required this.sowingNow,
     required this.cropNotes,
   });
 
   final String today;
   final bool hasPlot;
   final int bedCount;
-  final int freeBedCount;
-  final List<HarvestOutlook> harvest;
+  final List<HarvestOutlook> ready;
+  final List<HarvestOutlook> growing;
   final List<SowingAge> sowings;
-  final List<Job> recentJobs;
-  final List<SeasonalTip> tips;
+  final List<Job> jobs;
+  final List<CropSowing> sowingNow;
   final List<CropNotes> cropNotes;
 
-  int get growingCount => harvest.length;
-  int get mayBeReadyCount => harvest.where((item) => item.mayBeReady).length;
+  int get growingCount => ready.length + growing.length;
+  List<SowingAge> get freePlaces =>
+      sowings.where((item) => item.active == null).toList();
+  Job? get lastJob => jobs.firstOrNull;
 }
-
-const recentJobLimit = 5;
 
 int daysBetween(String from, String to) =>
     _utcDay(to).difference(_utcDay(from)).inDays;
@@ -116,6 +120,17 @@ bool harvestWindowOpen(List<int> months, String sownDay, String today) {
     month = _previousMonth(month);
   }
   return sown.isBefore(DateTime.utc(year, month));
+}
+
+List<int> monthRun(Iterable<int> months, int month) {
+  final set = months.toSet();
+  if (!set.contains(month)) return const [];
+  if (set.length == 12) return [for (var m = 1; m <= 12; m++) m];
+  var start = month;
+  while (set.contains(_previousMonth(start))) {
+    start = _previousMonth(start);
+  }
+  return [for (var m = start; set.contains(m); m = m % 12 + 1) m];
 }
 
 DateTime? nextWindowStart(List<int> months, String today) {
@@ -147,7 +162,10 @@ OverviewModel buildOverview(
     if (planting == null) continue;
     harvest.add(_outlook(snapshot, guide, bed, planting, today));
   }
-  harvest.sort(_byWindow);
+  final ready = harvest.where((item) => item.mayBeReady).toList()
+    ..sort(_byOldestSowing);
+  final growing = harvest.where((item) => !item.mayBeReady).toList()
+    ..sort(_byLatestSowing);
 
   final sowings = [for (final bed in beds) _sowingAge(snapshot, bed, today)]
     ..sort(_bySowing);
@@ -164,15 +182,20 @@ OverviewModel buildOverview(
     for (final crop in guide.crops)
       if (!growingIds.contains(crop.id) && crop.isVerified) crop,
   ];
-  final tips = [
+  final sowingNow = [
     for (final (crops, growing) in [(growingCrops, true), (otherCrops, false)])
       for (final crop in crops)
-        for (final fact in [
-          ...crop.factsOf(FactTopic.sowing),
-          ...crop.factsOf(FactTopic.coverSowing),
-        ])
-          if (fact.months.contains(month))
-            SeasonalTip(crop: crop, fact: fact, growing: growing),
+        if ([
+              ...crop.factsOf(FactTopic.sowing),
+              ...crop.factsOf(FactTopic.coverSowing),
+            ].where((fact) => fact.months.contains(month)).toList()
+            case final facts when facts.isNotEmpty)
+          CropSowing(
+            crop: crop,
+            facts: facts,
+            months: monthRun(facts.expand((fact) => fact.months), month),
+            growing: growing,
+          ),
   ];
 
   final cropNotes = [
@@ -185,11 +208,11 @@ OverviewModel buildOverview(
     today: today,
     hasPlot: snapshot.selectedPlot != null,
     bedCount: beds.length,
-    freeBedCount: beds.length - harvest.length,
-    harvest: harvest,
+    ready: ready,
+    growing: growing,
     sowings: sowings,
-    recentJobs: snapshot.jobsOfSeason(seasonId).take(recentJobLimit).toList(),
-    tips: tips,
+    jobs: snapshot.jobsOfSeason(seasonId),
+    sowingNow: sowingNow,
     cropNotes: cropNotes,
   );
 }
@@ -237,6 +260,7 @@ HarvestOutlook _outlook(
     crop: crop,
     daysSinceSowing: daysBetween(planting.startDay, today),
     window: window,
+    nextWindow: next,
     facts: switch (window) {
       HarvestWindow.open => open,
       HarvestWindow.upcoming => upcoming,
@@ -261,10 +285,13 @@ SowingAge _sowingAge(GardenSnapshot snapshot, Bed bed, String today) {
   );
 }
 
-int _byWindow(HarvestOutlook a, HarvestOutlook b) {
-  final byWindow = a.window.index.compareTo(b.window.index);
-  if (byWindow != 0) return byWindow;
+int _byOldestSowing(HarvestOutlook a, HarvestOutlook b) {
   final byDays = b.daysSinceSowing.compareTo(a.daysSinceSowing);
+  return byDays != 0 ? byDays : a.bed.name.compareTo(b.bed.name);
+}
+
+int _byLatestSowing(HarvestOutlook a, HarvestOutlook b) {
+  final byDays = a.daysSinceSowing.compareTo(b.daysSinceSowing);
   return byDays != 0 ? byDays : a.bed.name.compareTo(b.bed.name);
 }
 

@@ -1,6 +1,6 @@
-// Overview tab: the selected season at a glance with harvest windows, days
-// since the last sowing per place, recent work, guide sowing windows open this
-// month, crop notes and a clear first step for a new garden.
+// Overview tab: a one-line season summary, then short lists of crops that may
+// be ready, crops growing with days since sowing, free places and recent work,
+// chips for this month's sowing windows and crop notes, details on tap.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,7 +10,10 @@ import '../../data/calendar_day.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../guide/crop_guide.dart';
+import '../../guide/guide_tab.dart';
+import '../../l10n/strings.dart';
 import '../common/localized.dart';
+import '../common/sheets.dart';
 import '../forms/garden_forms.dart';
 import '../forms/job_form.dart';
 import '../forms/planting_forms.dart';
@@ -18,6 +21,9 @@ import '../plan/garden_illustration.dart';
 import 'overview_model.dart';
 
 final overviewTodayProvider = Provider<String>((ref) => today());
+
+const _collapsedRows = 3;
+const _recentDays = 6;
 
 class OverviewTab extends ConsumerWidget {
   const OverviewTab({required this.snapshot, required this.guide, super.key});
@@ -32,134 +38,335 @@ class OverviewTab extends ConsumerWidget {
       guide,
       ref.watch(overviewTodayProvider),
     );
+    final t = context.t;
     final theme = Theme.of(context);
+    final today = model.today;
+    void sow({Bed? bed, String? cropId}) =>
+        showSowForm(context, ref, snapshot, guide, bed: bed, cropId: cropId);
+    void openPlanting(HarvestOutlook item) =>
+        _showPlantingSheet(context, ref, snapshot, guide, item, today);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          context.t.overviewToday(context.dayLabel(model.today)),
-          style: theme.textTheme.titleMedium?.copyWith(
+          t.overviewToday(context.dayLabel(today)),
+          style: theme.textTheme.bodyMedium?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 6),
         if (!model.hasPlot)
           _FirstPlot(ref: ref)
         else if (model.bedCount == 0)
           _FirstStep(
-            icon: Icons.grid_view_outlined,
-            text: context.t.overviewNoBeds,
-            action: context.t.addBed,
+            text: t.overviewNoBeds,
+            action: t.addBed,
             onPressed: () => showBedForm(context, ref, snapshot),
           )
         else ...[
-          _Stats(model: model),
-          const SizedBox(height: 14),
-          if (model.harvest.isEmpty)
+          Text(_summary(context, model), style: theme.textTheme.titleMedium),
+          if (model.growingCount == 0)
             _FirstStep(
-              icon: Icons.grass,
-              text: context.t.overviewNothingGrowing,
-              action: context.t.addPlant,
-              onPressed: () => showSowForm(context, ref, snapshot, guide),
-            )
-          else
-            _Section(
-              icon: Icons.shopping_basket_outlined,
-              title: context.t.overviewHarvestTitle,
-              children: [
-                for (final item in model.harvest)
-                  _HarvestEntry(
+              text: t.overviewNothingGrowing,
+              action: t.addPlant,
+              onPressed: sow,
+            ),
+          if (model.ready.isNotEmpty)
+            _ListSection(
+              title: t.overviewReadyTitle,
+              rows: [
+                for (final item in model.ready)
+                  _PlantingRow(
                     item: item,
-                    today: model.today,
                     guide: guide,
-                    onHarvest: () => showHarvestForm(
-                      context,
-                      ref,
-                      snapshot,
-                      guide,
-                      plantingId: item.planting.id,
-                    ),
+                    onTap: () => openPlanting(item),
                   ),
               ],
             ),
-          _Section(
-            icon: Icons.timelapse,
-            title: context.t.overviewSowingsTitle,
-            children: [
-              for (final item in model.sowings)
-                _SowingEntry(
-                  item: item,
-                  today: model.today,
-                  guide: guide,
-                  onHarvest: () => showHarvestForm(
-                    context,
-                    ref,
-                    snapshot,
-                    guide,
-                    plantingId: item.active?.id,
+          if (model.growing.isNotEmpty)
+            _ListSection(
+              title: t.overviewGrowingTitle,
+              rows: [
+                for (final item in model.growing)
+                  _PlantingRow(
+                    item: item,
+                    guide: guide,
+                    onTap: () => openPlanting(item),
                   ),
-                  onSow: () =>
-                      showSowForm(context, ref, snapshot, guide, bed: item.bed),
-                  onJob: () =>
-                      showJobForm(context, ref, snapshot, bedId: item.bed.id),
+              ],
+            ),
+          if (model.freePlaces.isNotEmpty)
+            _ListSection(
+              title: t.overviewFreeTitle,
+              rows: [
+                for (final item in model.freePlaces)
+                  _Row(
+                    icon: Icons.crop_square_outlined,
+                    title: item.bed.name,
+                    subtitle: switch (item.lastSowingDay) {
+                      final day? => t.overviewLastSown(
+                        _when(context, day, today),
+                      ),
+                      null => t.overviewNotSown,
+                    },
+                    onTap: () => sow(bed: item.bed),
+                  ),
+              ],
+            ),
+          _ListSection(
+            title: t.recent,
+            action: TextButton.icon(
+              onPressed: () => showJobForm(context, ref, snapshot),
+              icon: const Icon(Icons.add),
+              label: Text(t.addJob),
+            ),
+            rows: [
+              for (final job in model.jobs)
+                _Row(
+                  icon: _jobIcon(job.kind),
+                  title:
+                      '${_jobLabel(job, t)} · '
+                      '${_when(context, job.day, today)}',
+                  subtitle: [
+                    for (final id in snapshot.targetBedIds(job.id))
+                      if (snapshot.bed(id) case final bed?) bed.name,
+                  ].join(', '),
+                  onTap: () => showJobForm(context, ref, snapshot, job: job),
                 ),
             ],
-          ),
-          _Section(
-            icon: Icons.menu_book_outlined,
-            title: context.t.recent,
-            children: [
-              if (model.recentJobs.isEmpty)
-                _Line(context.t.overviewNoJobs)
-              else
-                for (final job in model.recentJobs)
-                  _JobEntry(
-                    job: job,
-                    today: model.today,
-                    snapshot: snapshot,
-                    onTap: () => showJobForm(context, ref, snapshot, job: job),
-                  ),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  onPressed: () => showJobForm(context, ref, snapshot),
-                  icon: const Icon(Icons.add),
-                  label: Text(context.t.addJob),
-                ),
-              ),
-            ],
+            empty: t.overviewNoJobs,
           ),
         ],
-        if (model.tips.isNotEmpty)
-          _Section(
-            icon: Icons.calendar_month_outlined,
-            title: context.t.overviewMonthTitle,
-            children: [
-              for (final tips in _byCrop(model.tips))
-                _TipEntry(
-                  tips: tips,
-                  guide: guide,
-                  onSow: model.hasPlot && !tips.first.growing
-                      ? () => showSowForm(
-                          context,
-                          ref,
-                          snapshot,
-                          guide,
-                          cropId: tips.first.crop.id,
-                        )
-                      : null,
+        if (model.sowingNow.isNotEmpty)
+          _ChipSection(
+            title: t.overviewMonthTitle,
+            chips: [
+              for (final item in model.sowingNow)
+                _Chip(
+                  highlighted: item.growing,
+                  label: t.overviewSowChip(
+                    item.crop.name(context.lang),
+                    _monthSpan(context, item.months),
+                  ),
+                  onTap: () => showCropCard(
+                    context,
+                    guide,
+                    item.crop,
+                    (cropId) => sow(cropId: cropId),
+                  ),
                 ),
             ],
           ),
         if (model.cropNotes.isNotEmpty)
-          _Section(
-            icon: Icons.lightbulb_outline,
-            title: context.t.overviewNotesTitle,
-            children: [
+          _ChipSection(
+            title: t.overviewNotesTitle,
+            chips: [
               for (final notes in model.cropNotes)
-                _NotesEntry(notes: notes, guide: guide),
+                for (final (topic, facts) in [
+                  (t.overviewTips, notes.content.tips),
+                  (
+                    t.overviewFertiliserOrganic,
+                    notes.content.fertiliserOrganic,
+                  ),
+                  (
+                    t.overviewFertiliserIntegrated,
+                    notes.content.fertiliserIntegrated,
+                  ),
+                  (t.overviewPests, notes.content.pests),
+                ])
+                  if (facts.isNotEmpty)
+                    _Chip(
+                      label: t.overviewNotesChip(
+                        notes.crop.name(context.lang),
+                        topic,
+                        facts.length,
+                      ),
+                      onTap: () => showSheet(
+                        context,
+                        '${notes.crop.name(context.lang)}: $topic',
+                        _Facts(guide: guide, facts: facts),
+                      ),
+                    ),
             ],
           ),
+      ],
+    );
+  }
+}
+
+String _summary(BuildContext context, OverviewModel model) {
+  final t = context.t;
+  final free = model.freePlaces.length;
+  return [
+    t.overviewSummaryGrowing(model.growingCount),
+    if (model.ready.isNotEmpty) t.overviewSummaryReady(model.ready.length),
+    if (free > 0) t.overviewSummaryFree(free),
+    if (model.lastJob case final job?)
+      t.overviewSummaryLastJob(
+        _jobLabel(job, t, lowercase: true),
+        _when(context, job.day, model.today),
+      ),
+  ].join(' · ');
+}
+
+String _dayText(BuildContext context, String day, String today) =>
+    day.substring(0, 4) == today.substring(0, 4)
+    ? context.dayLabel(day)
+    : DateFormat.yMMMEd(context.lang).format(parseDay(day));
+
+String _when(BuildContext context, String day, String today) {
+  final days = daysBetween(day, today);
+  return days >= 0 && days <= _recentDays
+      ? context.t.overviewAgo(days)
+      : _dayText(context, day, today);
+}
+
+String _monthSpan(BuildContext context, List<int> months) {
+  final names = DateFormat.LLLL(context.lang);
+  String name(int month) => names.format(DateTime(2000, month));
+  return months.length == 1
+      ? name(months.first)
+      : '${name(months.first)}–${name(months.last)}';
+}
+
+String _jobLabel(Job job, Strings t, {bool lowercase = false}) {
+  if (job.kind == WorkKind.custom && job.note.trim().isNotEmpty) {
+    return job.note.trim();
+  }
+  final label = workKindLabel(job.kind, t);
+  return lowercase ? label.toLowerCase() : label;
+}
+
+IconData _jobIcon(WorkKind kind) => switch (kind) {
+  WorkKind.water => Icons.water_drop_outlined,
+  WorkKind.sow => Icons.grass,
+  _ => Icons.yard_outlined,
+};
+
+String _sourcesLine(
+  BuildContext context,
+  CropGuide guide,
+  List<CropFact> facts,
+) => {
+  for (final fact in facts)
+    context.t.guideSourceLine(
+      guide.sourceById(fact.sourceId)?.title ?? fact.sourceId,
+      fact.page,
+    ),
+}.join('\n');
+
+void _showPlantingSheet(
+  BuildContext context,
+  WidgetRef ref,
+  GardenSnapshot snapshot,
+  CropGuide guide,
+  HarvestOutlook item,
+  String today,
+) {
+  final t = context.t;
+  final planting = item.planting;
+  final theme = Theme.of(context);
+  final muted = theme.textTheme.bodySmall?.copyWith(
+    color: theme.colorScheme.onSurfaceVariant,
+  );
+  final days = item.daysSinceSowing;
+  showSheet(
+    context,
+    [
+      plantingName(planting, guide, context.lang),
+      if (planting.variety.isNotEmpty) planting.variety,
+    ].join(' · '),
+    Builder(
+      builder: (sheetContext) {
+        void then(VoidCallback action) {
+          Navigator.pop(sheetContext);
+          action();
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(item.bed.name),
+            Text(
+              [
+                '${t.sown} · ${_dayText(context, planting.startDay, today)}',
+                if (days >= 0) t.overviewDaysSinceSowing(days),
+              ].join(' · '),
+            ),
+            if (item.harvestCount > 0)
+              Text(t.overviewHarvestCount(item.harvestCount)),
+            const SizedBox(height: 12),
+            if (item.mayBeReady)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: _Badge(t.overviewReadyTitle),
+              ),
+            if (item.facts.isNotEmpty) ...[
+              Text(
+                item.mayBeReady ? t.overviewWindowOpen : t.overviewWindowNext,
+              ),
+              _Facts(guide: guide, facts: item.facts),
+            ],
+            if (item.window == HarvestWindow.noGuideMonths)
+              Text(t.overviewNoGuideMonths, style: muted),
+            if (item.window == HarvestWindow.customCrop)
+              Text(t.overviewCustomCrop, style: muted),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: () => then(
+                () => showHarvestForm(
+                  context,
+                  ref,
+                  snapshot,
+                  guide,
+                  plantingId: planting.id,
+                ),
+              ),
+              icon: const Icon(Icons.shopping_basket_outlined),
+              label: Text(t.addHarvest),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () => then(
+                () => showJobForm(context, ref, snapshot, bedId: item.bed.id),
+              ),
+              icon: const Icon(Icons.add),
+              label: Text(t.addJob),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+}
+
+class _Facts extends StatelessWidget {
+  const _Facts({required this.guide, required this.facts});
+
+  final CropGuide guide;
+  final List<CropFact> facts;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final lang = context.lang;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final fact in facts)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              '• ${context.t.overviewFactWithContext(fact.label.of(lang), fact.value.of(lang), fact.context.of(lang))}',
+            ),
+          ),
+        const SizedBox(height: 6),
+        Text(
+          _sourcesLine(context, guide, facts),
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
       ],
     );
   }
@@ -174,6 +381,7 @@ class _FirstPlot extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
+      const SizedBox(height: 8),
       const ClipRRect(
         borderRadius: BorderRadius.all(Radius.circular(18)),
         child: AspectRatio(
@@ -191,290 +399,253 @@ class _FirstPlot extends StatelessWidget {
         icon: const Icon(Icons.add),
         label: Text(context.t.newPlot),
       ),
-      const SizedBox(height: 14),
     ],
   );
 }
 
 class _FirstStep extends StatelessWidget {
   const _FirstStep({
-    required this.icon,
     required this.text,
     required this.action,
     required this.onPressed,
   });
 
-  final IconData icon;
   final String text;
   final String action;
   final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Card(
-      margin: const EdgeInsets.only(bottom: 14),
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Icon(icon, size: 40, color: colors.primary),
-            const SizedBox(height: 12),
-            Text(text, textAlign: TextAlign.center),
-            const SizedBox(height: 14),
-            FilledButton.icon(
-              onPressed: onPressed,
-              icon: const Icon(Icons.add),
-              label: Text(action),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Stats extends StatelessWidget {
-  const _Stats({required this.model});
-
-  final OverviewModel model;
-
-  @override
-  Widget build(BuildContext context) {
-    final stats = [
-      (context.t.overviewStatGrowing, model.growingCount, Icons.grass),
-      (
-        context.t.overviewStatReady,
-        model.mayBeReadyCount,
-        Icons.shopping_basket_outlined,
-      ),
-      (
-        context.t.overviewStatFree,
-        model.freeBedCount,
-        Icons.crop_square_outlined,
-      ),
-    ];
-    final stacked = MediaQuery.textScalerOf(context).scale(10) > 14;
-    final tiles = [
-      for (final (label, count, icon) in stats)
-        _StatTile(label: label, count: count, icon: icon, wide: stacked),
-    ];
-    if (stacked) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final tile in tiles)
-            Padding(padding: const EdgeInsets.only(bottom: 8), child: tile),
-        ],
-      );
-    }
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final (index, tile) in tiles.indexed) ...[
-            if (index > 0) const SizedBox(width: 8),
-            Expanded(child: tile),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _StatTile extends StatelessWidget {
-  const _StatTile({
-    required this.label,
-    required this.count,
-    required this.icon,
-    required this.wide,
-  });
-
-  final String label;
-  final int count;
-  final IconData icon;
-  final bool wide;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final number = Text(
-      '$count',
-      style: theme.textTheme.headlineSmall?.copyWith(
-        color: colors.onSecondaryContainer,
-      ),
-    );
-    final caption = Text(
-      label,
-      style: theme.textTheme.labelLarge?.copyWith(
-        color: colors.onSecondaryContainer,
-      ),
-    );
-    return Semantics(
-      container: true,
-      label: context.t.overviewStatLabel(label, count),
-      excludeSemantics: true,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.secondaryContainer,
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: wide
-              ? Row(
-                  children: [
-                    Icon(icon, color: colors.onSecondaryContainer),
-                    const SizedBox(width: 12),
-                    number,
-                    const SizedBox(width: 12),
-                    Expanded(child: caption),
-                  ],
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(icon, color: colors.onSecondaryContainer),
-                    const SizedBox(height: 6),
-                    number,
-                    caption,
-                  ],
-                ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Section extends StatelessWidget {
-  const _Section({
-    required this.icon,
-    required this.title,
-    required this.children,
-  });
-
-  final IconData icon;
-  final String title;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.only(bottom: 14),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Semantics(
-              header: true,
-              child: Row(
-                children: [
-                  Icon(icon, color: theme.colorScheme.primary),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(title, style: theme.textTheme.titleLarge),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 6),
-            for (final (index, child) in children.indexed) ...[
-              if (index > 0) const Divider(height: 1),
-              child,
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Entry extends StatelessWidget {
-  const _Entry({
-    required this.leading,
-    required this.title,
-    required this.lines,
-    this.actions = const [],
-  });
-
-  final Widget leading;
-  final String title;
-  final List<Widget> lines;
-  final List<Widget> actions;
-
-  @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 10),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    padding: const EdgeInsets.only(top: 16),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        leading,
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              MergeSemantics(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: Theme.of(context).textTheme.titleMedium),
-                    ...lines,
-                  ],
-                ),
-              ),
-              if (actions.isNotEmpty)
-                Wrap(spacing: 4, runSpacing: 0, children: actions),
-            ],
-          ),
+        Text(text),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          onPressed: onPressed,
+          icon: const Icon(Icons.add),
+          label: Text(action),
         ),
       ],
     ),
   );
 }
 
-class _Line extends StatelessWidget {
-  const _Line(this.text, {this.muted = false});
+class _Heading extends StatelessWidget {
+  const _Heading({required this.title, this.action});
 
-  final String text;
-  final bool muted;
+  final String title;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 22, bottom: 2),
+    child: Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+        ),
+        ?action,
+      ],
+    ),
+  );
+}
+
+class _ListSection extends StatefulWidget {
+  const _ListSection({
+    required this.title,
+    required this.rows,
+    this.action,
+    this.empty,
+  });
+
+  final String title;
+  final List<Widget> rows;
+  final Widget? action;
+  final String? empty;
+
+  @override
+  State<_ListSection> createState() => _ListSectionState();
+}
+
+class _ListSectionState extends State<_ListSection> {
+  bool expanded = false;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(top: 2),
-      child: Text(
-        text,
-        style: muted
-            ? theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              )
-            : theme.textTheme.bodyMedium,
-      ),
+    final rows = widget.rows;
+    final shown = expanded ? rows : rows.take(_collapsedRows).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Heading(title: widget.title, action: widget.action),
+        if (rows.isEmpty && widget.empty != null)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(widget.empty!),
+          ),
+        for (final (index, row) in shown.indexed) ...[
+          if (index > 0) const Divider(height: 1),
+          row,
+        ],
+        if (rows.length > _collapsedRows)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              onPressed: () => setState(() => expanded = !expanded),
+              child: Text(
+                expanded
+                    ? context.t.overviewShowLess
+                    : context.t.overviewShowAll(rows.length),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
 
-class _CropBadge extends StatelessWidget {
-  const _CropBadge({this.highlighted = false});
+class _ChipSection extends StatelessWidget {
+  const _ChipSection({required this.title, required this.chips});
 
+  final String title;
+  final List<Widget> chips;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _Heading(title: title),
+      const SizedBox(height: 6),
+      Wrap(spacing: 8, runSpacing: 8, children: chips),
+    ],
+  );
+}
+
+class _Row extends StatelessWidget {
+  const _Row({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+    this.highlighted = false,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
   final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return ExcludeSemantics(
-      child: CircleAvatar(
-        radius: 22,
-        backgroundColor: highlighted ? bedColors[1] : colors.secondaryContainer,
-        child: Icon(
-          Icons.eco_outlined,
-          color: highlighted ? ink : colors.onSecondaryContainer,
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      minTileHeight: 56,
+      leading: ExcludeSemantics(
+        child: CircleAvatar(
+          radius: 18,
+          backgroundColor: highlighted
+              ? bedColors[1]
+              : colors.secondaryContainer,
+          child: Icon(
+            icon,
+            size: 20,
+            color: highlighted ? ink : colors.onSecondaryContainer,
+          ),
+        ),
+      ),
+      title: Text(title),
+      subtitle: subtitle.isEmpty ? null : Text(subtitle),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: onTap,
+    );
+  }
+}
+
+class _PlantingRow extends StatelessWidget {
+  const _PlantingRow({
+    required this.item,
+    required this.guide,
+    required this.onTap,
+  });
+
+  final HarvestOutlook item;
+  final CropGuide guide;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final days = item.daysSinceSowing;
+    final next = item.nextWindow;
+    return _Row(
+      icon: Icons.eco_outlined,
+      highlighted: item.mayBeReady,
+      title:
+          '${plantingName(item.planting, guide, context.lang)} · '
+          '${item.bed.name}',
+      subtitle: [
+        if (days >= 0) t.overviewDaysSinceSowing(days),
+        if (item.window == HarvestWindow.upcoming && next != null)
+          t.overviewHarvestFrom(DateFormat.MMMM(context.lang).format(next)),
+      ].join(' · '),
+      onTap: onTap,
+    );
+  }
+}
+
+class _Chip extends StatelessWidget {
+  const _Chip({
+    required this.label,
+    required this.onTap,
+    this.highlighted = false,
+  });
+
+  final String label;
+  final VoidCallback onTap;
+  final bool highlighted;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(12),
+      side: BorderSide(color: colors.outlineVariant),
+    );
+    return Semantics(
+      button: true,
+      child: Material(
+        color: highlighted ? colors.secondaryContainer : colors.surface,
+        shape: shape,
+        child: InkWell(
+          customBorder: shape,
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ExcludeSemantics(
+                    child: Icon(
+                      Icons.eco_outlined,
+                      size: 18,
+                      color: colors.primary,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(child: Text(label)),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -487,314 +658,20 @@ class _Badge extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(top: 6, bottom: 2),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: bedColors[1],
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          child: Text(
-            text,
-            style: theme.textTheme.labelLarge?.copyWith(color: ink),
-          ),
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        color: bedColors[1],
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        child: Text(
+          text,
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(color: ink),
         ),
       ),
-    );
-  }
-}
-
-String _sourceLine(BuildContext context, CropGuide guide, CropFact fact) =>
-    context.t.guideSourceLine(
-      guide.sourceById(fact.sourceId)?.title ?? fact.sourceId,
-      fact.page,
-    );
-
-String _sourcesLine(
-  BuildContext context,
-  CropGuide guide,
-  List<CropFact> facts,
-) => {for (final fact in facts) _sourceLine(context, guide, fact)}.join('\n');
-
-String _dayText(BuildContext context, String day, String today) =>
-    day.substring(0, 4) == today.substring(0, 4)
-    ? context.dayLabel(day)
-    : DateFormat.yMMMEd(context.lang).format(parseDay(day));
-
-String _sowingLine(BuildContext context, String day, int days, String today) =>
-    [
-      if (days >= 0) context.t.overviewDaysSinceSowing(days),
-      '${context.t.sown} · ${_dayText(context, day, today)}',
-    ].join('\n');
-
-class _HarvestEntry extends StatelessWidget {
-  const _HarvestEntry({
-    required this.item,
-    required this.today,
-    required this.guide,
-    required this.onHarvest,
-  });
-
-  final HarvestOutlook item;
-  final String today;
-  final CropGuide guide;
-  final VoidCallback onHarvest;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.t;
-    final planting = item.planting;
-    final name = plantingName(planting, guide, context.lang);
-    return _Entry(
-      leading: _CropBadge(highlighted: item.mayBeReady),
-      title: [
-        name,
-        if (planting.variety.isNotEmpty) planting.variety,
-      ].join(' · '),
-      lines: [
-        _Line(item.bed.name),
-        _Line(
-          _sowingLine(context, planting.startDay, item.daysSinceSowing, today),
-        ),
-        if (item.mayBeReady) _Badge(t.overviewStatReady),
-        if (item.facts.isNotEmpty) ...[
-          _Line(item.mayBeReady ? t.overviewWindowOpen : t.overviewWindowNext),
-          for (final fact in item.facts)
-            _Line(
-              '• ${t.overviewFact(fact.label.of(context.lang), fact.value.of(context.lang))}',
-            ),
-          _Line(_sourcesLine(context, guide, item.facts), muted: true),
-        ],
-        if (item.mayBeReady) _Line(t.overviewMayBeReadyHint),
-        if (item.window == HarvestWindow.noGuideMonths)
-          _Line(t.overviewNoGuideMonths, muted: true),
-        if (item.window == HarvestWindow.customCrop)
-          _Line(t.overviewCustomCrop, muted: true),
-        if (item.harvestCount > 0)
-          _Line(t.overviewHarvestCount(item.harvestCount)),
-      ],
-      actions: [
-        TextButton.icon(
-          onPressed: onHarvest,
-          icon: const Icon(Icons.shopping_basket_outlined),
-          label: Text(
-            t.addHarvest,
-            semanticsLabel: '${t.addHarvest}: $name, ${item.bed.name}',
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _SowingEntry extends StatelessWidget {
-  const _SowingEntry({
-    required this.item,
-    required this.today,
-    required this.guide,
-    required this.onHarvest,
-    required this.onSow,
-    required this.onJob,
-  });
-
-  final SowingAge item;
-  final String today;
-  final CropGuide guide;
-  final VoidCallback onHarvest;
-  final VoidCallback onSow;
-  final VoidCallback onJob;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.t;
-    final bed = item.bed.name;
-    final active = item.active;
-    return _Entry(
-      leading: ExcludeSemantics(
-        child: CircleAvatar(
-          radius: 22,
-          backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
-          child: Text(
-            '${item.daysSinceSowing ?? '–'}',
-            maxLines: 1,
-            style: Theme.of(context).textTheme.labelLarge,
-            textScaler: TextScaler.noScaling,
-          ),
-        ),
-      ),
-      title: bed,
-      lines: [
-        _Line(
-          active == null ? t.empty : plantingName(active, guide, context.lang),
-        ),
-        _Line(switch ((item.lastSowingDay, item.daysSinceSowing)) {
-          (final day?, final days?) => _sowingLine(context, day, days, today),
-          _ => t.overviewNeverSown,
-        }),
-      ],
-      actions: [
-        if (active != null)
-          TextButton.icon(
-            onPressed: onHarvest,
-            icon: const Icon(Icons.shopping_basket_outlined),
-            label: Text(t.addHarvest, semanticsLabel: '${t.addHarvest}: $bed'),
-          )
-        else
-          TextButton.icon(
-            onPressed: onSow,
-            icon: const Icon(Icons.grass),
-            label: Text(t.addPlant, semanticsLabel: '${t.addPlant}: $bed'),
-          ),
-        TextButton.icon(
-          onPressed: onJob,
-          icon: const Icon(Icons.add),
-          label: Text(t.addJob, semanticsLabel: '${t.addJob}: $bed'),
-        ),
-      ],
-    );
-  }
-}
-
-class _JobEntry extends StatelessWidget {
-  const _JobEntry({
-    required this.job,
-    required this.today,
-    required this.snapshot,
-    required this.onTap,
-  });
-
-  final Job job;
-  final String today;
-  final GardenSnapshot snapshot;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final beds = [
-      for (final id in snapshot.targetBedIds(job.id))
-        if (snapshot.bed(id) case final bed?) bed.name,
-    ].join(', ');
-    return InkWell(
-      onTap: onTap,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 48),
-        child: _Entry(
-          leading: ExcludeSemantics(
-            child: CircleAvatar(
-              radius: 22,
-              backgroundColor: colors.secondaryContainer,
-              child: Icon(switch (job.kind) {
-                WorkKind.water => Icons.water_drop_outlined,
-                WorkKind.sow => Icons.grass,
-                _ => Icons.yard_outlined,
-              }, color: colors.onSecondaryContainer),
-            ),
-          ),
-          title: workKindLabel(job.kind, context.t),
-          lines: [
-            _Line(_dayText(context, job.day, today)),
-            if (beds.isNotEmpty) _Line(beds),
-            if (job.note.isNotEmpty) _Line(job.note, muted: true),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-List<List<SeasonalTip>> _byCrop(List<SeasonalTip> tips) {
-  final groups = <String, List<SeasonalTip>>{};
-  for (final tip in tips) {
-    (groups[tip.crop.id] ??= []).add(tip);
-  }
-  return groups.values.toList();
-}
-
-List<Widget> _factLines(
-  BuildContext context,
-  CropGuide guide,
-  List<CropFact> facts,
-) {
-  final lang = context.lang;
-  return [
-    for (final fact in facts)
-      _Line(
-        '• ${context.t.overviewFactWithContext(fact.label.of(lang), fact.value.of(lang), fact.context.of(lang))}',
-      ),
-    _Line(_sourcesLine(context, guide, facts), muted: true),
-  ];
-}
-
-class _TipEntry extends StatelessWidget {
-  const _TipEntry({required this.tips, required this.guide, this.onSow});
-
-  final List<SeasonalTip> tips;
-  final CropGuide guide;
-  final VoidCallback? onSow;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.t;
-    final first = tips.first;
-    final name = first.crop.name(context.lang);
-    return _Entry(
-      leading: _CropBadge(highlighted: first.growing),
-      title: name,
-      lines: [
-        _Line(first.growing ? t.overviewGrowingNow : t.overviewNotGrowing),
-        _Line(t.overviewSowingOpen),
-        ..._factLines(context, guide, [for (final tip in tips) tip.fact]),
-      ],
-      actions: [
-        if (onSow case final onSow?)
-          TextButton.icon(
-            onPressed: onSow,
-            icon: const Icon(Icons.grass),
-            label: Text(t.addPlant, semanticsLabel: '${t.addPlant}: $name'),
-          ),
-      ],
-    );
-  }
-}
-
-class _NotesEntry extends StatelessWidget {
-  const _NotesEntry({required this.notes, required this.guide});
-
-  final CropNotes notes;
-  final CropGuide guide;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.t;
-    final lang = context.lang;
-    final content = notes.content;
-    final groups = [
-      (t.overviewTips, content.tips),
-      (t.overviewFertiliserOrganic, content.fertiliserOrganic),
-      (t.overviewFertiliserIntegrated, content.fertiliserIntegrated),
-      (t.overviewPests, content.pests),
-    ];
-    return _Entry(
-      leading: const _CropBadge(),
-      title: notes.crop.name(lang),
-      lines: [
-        for (final (heading, facts) in groups)
-          if (facts.isNotEmpty) ...[
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                heading,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-            ),
-            ..._factLines(context, guide, facts),
-          ],
-      ],
-    );
-  }
+    ),
+  );
 }

@@ -133,26 +133,10 @@
       }
     }
   },
-  "overviewStatGrowing": "Growing",
-  "overviewStatReady": "May be ready",
-  "overviewStatFree": "Free places",
-  "overviewStatLabel": "{label}: {count}",
-  "@overviewStatLabel": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "overviewHarvestTitle": "Ready to harvest?",
   "overviewWindowOpen": "Harvest window open according to the guide:",
   "overviewWindowNext": "Next harvest window according to the guide:",
-  "overviewMayBeReadyHint": "The crop may be ready. Check the plants before harvesting.",
-  "overviewNoGuideMonths": "The guide gives no harvest months for this crop yet.",
-  "overviewCustomCrop": "Custom crop: only the days since sowing are shown.",
+  "overviewNoGuideMonths": "No harvest months in the guide.",
+  "overviewCustomCrop": "Custom crop, no guide data.",
   "overviewDaysSinceSowing": "{count, plural, =0{Sown today} =1{1 day since sowing} other{{count} days since sowing}}",
   "@overviewDaysSinceSowing": {
     "placeholders": {
@@ -169,29 +153,13 @@
       }
     }
   },
-  "overviewSowingsTitle": "Since the last sowing",
-  "overviewNeverSown": "Nothing sown here yet",
-  "overviewNoJobs": "No work recorded this season yet.",
-  "overviewMonthTitle": "This month in the guide",
-  "overviewSowingOpen": "Sowing window open this month:",
-  "overviewGrowingNow": "Already growing in your garden",
-  "overviewNotGrowing": "Not on your plan this season",
+  "overviewNoJobs": "No work this season.",
+  "overviewMonthTitle": "Sowing this month",
   "overviewNotesTitle": "Crop notes",
-  "overviewTips": "Tips",
-  "overviewFertiliserOrganic": "Organic fertilising",
-  "overviewFertiliserIntegrated": "Fertilising for healthy, resistant plants",
-  "overviewPests": "Pests",
-  "overviewFact": "{label}: {value}",
-  "@overviewFact": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "value": {
-        "type": "String"
-      }
-    }
-  },
+  "overviewTips": "tips",
+  "overviewFertiliserOrganic": "organic fertilising",
+  "overviewFertiliserIntegrated": "fertilising for resistance",
+  "overviewPests": "pests",
   "overviewFactWithContext": "{label}: {value} ({context})",
   "@overviewFactWithContext": {
     "placeholders": {
@@ -206,6 +174,103 @@
       }
     }
   },
-  "overviewNoBeds": "Add a place on the plan, then your season summary appears here.",
-  "overviewNothingGrowing": "Nothing is growing yet. Record your first sowing to follow it here."
+  "overviewNoBeds": "No places yet.",
+  "overviewNothingGrowing": "Nothing sown this season.",
+  "overviewSummaryGrowing": "{count, plural, =0{Nothing growing} =1{1 crop growing} other{{count} crops growing}}",
+  "@overviewSummaryGrowing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewSummaryReady": "{count, plural, other{{count} may be ready to harvest}}",
+  "@overviewSummaryReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewSummaryFree": "{count, plural, =1{1 free place} other{{count} free places}}",
+  "@overviewSummaryFree": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewSummaryLastJob": "last work: {kind}, {when}",
+  "@overviewSummaryLastJob": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewAgo": "{count, plural, =0{today} =1{yesterday} other{{count} days ago}}",
+  "@overviewAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewReadyTitle": "May be ready to harvest",
+  "overviewGrowingTitle": "Growing",
+  "overviewFreeTitle": "Free places",
+  "overviewHarvestFrom": "harvest from {month}",
+  "@overviewHarvestFrom": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewLastSown": "last sown {when}",
+  "@overviewLastSown": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewNotSown": "not sown yet",
+  "overviewShowAll": "Show all ({count})",
+  "@overviewShowAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overviewShowLess": "Show less",
+  "overviewSowChip": "{crop}: sowing {months}",
+  "@overviewSowChip": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewNotesChip": "{crop}: {topic} ({count})",
+  "@overviewNotesChip": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "topic": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

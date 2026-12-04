@@ -1,7 +1,7 @@
 // Widget tests of the overview tab on an in-memory database: it is the
-// default tab, shows harvest windows without claiming certainty, custom crops,
-// sowing ages with quick actions, recent work, Polish texts, TalkBack labels
-// and the first steps of an empty garden.
+// default tab with a one-line summary and short lists, details and sources
+// open on tap, lists collapse to three rows, chips open the crop card and
+// notes, Polish texts and the first steps of an empty garden.
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -18,7 +18,11 @@ import 'package:pip_plot/ui/overview/overview_tab.dart';
 
 late CropGuide guide;
 
-Future<void> seed(GardenRepository repository, {String? language}) async {
+Future<void> seed(
+  GardenRepository repository, {
+  String? language,
+  int extraJobs = 0,
+}) async {
   final season = await repository.addPlot('Za domem', 2026);
   final fence = await repository.saveBed(
     seasonId: season,
@@ -64,6 +68,15 @@ Future<void> seed(GardenRepository repository, {String? language}) async {
     note: 'Po upale',
     bedIds: [fence, corner],
   );
+  for (var day = 1; day <= extraJobs; day++) {
+    await repository.saveJob(
+      seasonId: season,
+      kind: WorkKind.weed,
+      day: '2026-07-${day.toString().padLeft(2, '0')}',
+      note: '',
+      bedIds: [fence],
+    );
+  }
   if (language != null) await repository.setLanguage(language);
 }
 
@@ -71,6 +84,7 @@ Future<GardenDatabase> pumpOverview(
   WidgetTester tester, {
   bool seeded = true,
   String? language,
+  int extraJobs = 0,
 }) async {
   tester.view.physicalSize = const Size(412, 915);
   tester.view.devicePixelRatio = 1;
@@ -79,7 +93,7 @@ Future<GardenDatabase> pumpOverview(
   final repository = GardenRepository(db);
   await tester.runAsync(() async {
     if (seeded) {
-      await seed(repository, language: language);
+      await seed(repository, language: language, extraJobs: extraJobs);
     } else if (language != null) {
       await repository.setLanguage(language);
     }
@@ -125,70 +139,91 @@ void main() {
     guide = CropGuide.parse(File('assets/guide/crops.json').readAsStringSync());
   });
 
-  testWidgets('Overview is the default tab and summarises the season', (
+  Finder inSheet(Finder finder) =>
+      find.descendant(of: find.byType(BottomSheet), matching: finder);
+
+  testWidgets('Overview is the default tab with a summary and short lists', (
     tester,
   ) async {
-    final semantics = tester.ensureSemantics();
     await pumpOverview(tester);
     expect(find.text('Overview'), findsWidgets);
     expect(find.text('Today, Thu, Sep 10'), findsOneWidget);
-    expect(find.text('Ready to harvest?'), findsOneWidget);
-    expect(find.text('Carrot · Nantejska'), findsOneWidget);
-    expect(find.text('May be ready'), findsWidgets);
     expect(
-      find.textContaining('Harvest window open according to the guide'),
-      findsWidgets,
-    );
-    expect(find.textContaining('151 days since sowing'), findsWidgets);
-    expect(find.text('1 harvest recorded'), findsOneWidget);
-    expect(find.text('Topinambur'), findsWidgets);
-    expect(
-      find.text('Custom crop: only the days since sowing are shown.'),
+      find.text(
+        '2 crops growing · 1 may be ready to harvest · 1 free place · '
+        'last work: watering, 5 days ago',
+      ),
       findsOneWidget,
     );
-    expect(find.bySemanticsLabel('Growing: 2'), findsOneWidget);
-    expect(find.bySemanticsLabel('May be ready: 1'), findsOneWidget);
-    expect(find.bySemanticsLabel('Free places: 1'), findsOneWidget);
-    expect(find.text('Since the last sowing'), findsOneWidget);
-    expect(find.text('Nothing sown here yet'), findsOneWidget);
-    await tester.ensureVisible(find.text('Po upale'));
-    expect(find.text('Recent work'), findsOneWidget);
-    expect(find.text('This month in the guide'), findsOneWidget);
-    expect(find.text('Crop notes'), findsOneWidget);
-    semantics.dispose();
+    expect(find.text('May be ready to harvest'), findsOneWidget);
+    expect(find.text('Carrot · Przy płocie'), findsOneWidget);
+    expect(find.text('151 days since sowing'), findsOneWidget);
+    expect(find.text('Growing'), findsOneWidget);
+    expect(find.text('Topinambur · Narożnik'), findsOneWidget);
+    expect(find.text('10 days since sowing'), findsOneWidget);
+    expect(find.text('Free places'), findsOneWidget);
+    expect(find.text('Wolne'), findsOneWidget);
+    expect(find.text('not sown yet'), findsOneWidget);
+    await tester.ensureVisible(find.text('Watering · 5 days ago'));
+    expect(find.text('Sowing · Mon, Aug 31'), findsOneWidget);
+    expect(find.textContaining('Show all'), findsNothing);
+    await tester.ensureVisible(
+      find.text('Winter wheat: sowing September–October'),
+    );
+    expect(find.text('Carrot: tips (4)'), findsOneWidget);
+    expect(find.textContaining('according to the guide'), findsNothing);
+    expect(find.textContaining('Source:'), findsNothing);
   });
 
-  testWidgets('Quick actions open the harvest and work forms', (tester) async {
+  testWidgets('A planting opens its window, sources and quick actions', (
+    tester,
+  ) async {
+    await pumpOverview(tester);
+    await tapVisible(tester, find.text('Carrot · Przy płocie'));
+    expect(
+      inSheet(find.text('Harvest window open according to the guide:')),
+      findsOneWidget,
+    );
+    expect(inSheet(find.text('May be ready to harvest')), findsOneWidget);
+    expect(
+      inSheet(find.textContaining('Source: Metodyka Integrowanej')),
+      findsOneWidget,
+    );
+    expect(inSheet(find.text('1 harvest recorded')), findsOneWidget);
+    await tapVisible(tester, inSheet(find.text('Record harvest')));
+    expect(inSheet(find.text('Quantity')), findsOneWidget);
+    await closeSheet(tester);
+    await tapVisible(tester, find.text('Topinambur · Narożnik'));
+    expect(inSheet(find.text('Custom crop, no guide data.')), findsOneWidget);
+    await tapVisible(tester, inSheet(find.text('Add work')));
+    expect(inSheet(find.text('Type of work')), findsOneWidget);
+    await closeSheet(tester);
+    await tapVisible(tester, find.text('Wolne'));
+    expect(inSheet(find.text('Crop')), findsOneWidget);
+    await closeSheet(tester);
+  });
+
+  testWidgets('Long lists show three rows until expanded', (tester) async {
+    await pumpOverview(tester, extraJobs: 3);
+    await tester.ensureVisible(find.text('Show all (6)'));
+    expect(find.textContaining('Weeding ·'), findsOneWidget);
+    await tapVisible(tester, find.text('Show all (6)'));
+    expect(find.textContaining('Weeding ·'), findsNWidgets(3));
+    expect(find.text('Show less'), findsOneWidget);
+  });
+
+  testWidgets('Chips open the crop card and the crop notes', (tester) async {
     await pumpOverview(tester);
     await tapVisible(
       tester,
-      find.bySemanticsLabel('Record harvest: Carrot, Przy płocie'),
+      find.text('Winter wheat: sowing September–October'),
     );
-    expect(find.byType(BottomSheet), findsOneWidget);
-    expect(
-      find.descendant(
-        of: find.byType(BottomSheet),
-        matching: find.text('Quantity'),
-      ),
-      findsOneWidget,
-    );
+    expect(inSheet(find.textContaining('Triticum aestivum')), findsOneWidget);
     await closeSheet(tester);
-    expect(find.byType(BottomSheet), findsNothing);
-    await tapVisible(tester, find.bySemanticsLabel('Add work: Narożnik'));
+    await tapVisible(tester, find.text('Carrot: tips (4)'));
+    expect(inSheet(find.text('Carrot: tips')), findsOneWidget);
     expect(
-      find.descendant(
-        of: find.byType(BottomSheet),
-        matching: find.text('Type of work'),
-      ),
-      findsOneWidget,
-    );
-    await closeSheet(tester);
-    await tapVisible(tester, find.bySemanticsLabel('Record sowing: Wolne'));
-    expect(
-      find.descendant(
-        of: find.byType(BottomSheet),
-        matching: find.text('Crop'),
-      ),
+      inSheet(find.textContaining('Source: Metodyka Integrowanej')),
       findsOneWidget,
     );
     await closeSheet(tester);
@@ -199,17 +234,25 @@ void main() {
     await tester.tap(find.text('Plan').last);
     await settle(tester);
     expect(find.text('Garden plan'), findsOneWidget);
-    expect(find.text('Ready to harvest?'), findsNothing);
+    expect(find.text('May be ready to harvest'), findsNothing);
   });
 
   testWidgets('Polish overview', (tester) async {
     await pumpOverview(tester, language: 'pl');
     expect(find.text('Przegląd'), findsWidgets);
-    expect(find.text('Czy już zbierać?'), findsOneWidget);
-    expect(find.text('Marchew · Nantejska'), findsOneWidget);
-    expect(find.text('Może być gotowe'), findsWidgets);
-    expect(find.textContaining('151 dni od siewu'), findsWidgets);
-    expect(find.text('Od ostatniego siewu'), findsOneWidget);
+    expect(
+      find.text(
+        '2 uprawy rosną · 1 może być do zbioru · 1 wolne miejsce · '
+        'ostatnia praca: podlewanie, 5 dni temu',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Marchew · Przy płocie'), findsOneWidget);
+    expect(find.text('151 dni od siewu'), findsOneWidget);
+    expect(find.text('jeszcze bez siewu'), findsOneWidget);
+    await tester.ensureVisible(
+      find.text('Pszenica ozima: siew wrzesień–październik'),
+    );
   });
 
   testWidgets('An empty garden leads to the first plot and place', (
@@ -217,25 +260,14 @@ void main() {
   ) async {
     await pumpOverview(tester, seeded: false);
     expect(find.text('Your garden starts here'), findsOneWidget);
-    expect(find.text('Ready to harvest?'), findsNothing);
     await tapVisible(tester, find.text('Create a plot'));
     await tester.enterText(find.byType(TextFormField).first, 'Za domem');
     await tapVisible(tester, find.text('Save'));
-    expect(
-      find.text(
-        'Add a place on the plan, then your season summary appears here.',
-      ),
-      findsOneWidget,
-    );
+    expect(find.text('No places yet.'), findsOneWidget);
     await tapVisible(tester, find.text('Add a place'));
     await tester.enterText(find.byType(TextFormField).first, 'Przy płocie');
     await tapVisible(tester, find.text('Save'));
-    expect(
-      find.text(
-        'Nothing is growing yet. Record your first sowing to follow it here.',
-      ),
-      findsOneWidget,
-    );
-    expect(find.text('Nothing sown here yet'), findsOneWidget);
+    expect(find.text('Nothing sown this season.'), findsOneWidget);
+    expect(find.text('not sown yet'), findsOneWidget);
   });
 }
