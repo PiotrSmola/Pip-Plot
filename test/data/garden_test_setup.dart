@@ -13,6 +13,7 @@ class GardenFixture {
   final GardenRepository repository;
   final GardenBackup backup;
   late final int season;
+  late final int plot;
   late final int fenceBed;
   late final int fieldBed;
 
@@ -20,6 +21,7 @@ class GardenFixture {
     final db = GardenDatabase(NativeDatabase.memory());
     final fixture = GardenFixture._(db, GardenRepository(db), GardenBackup(db));
     fixture.season = await fixture.repository.addPlot('Za domem', 2026);
+    fixture.plot = (await fixture.repository.loadSnapshot()).selectedPlot!.id;
     fixture.fenceBed = await fixture.repository.saveBed(
       seasonId: fixture.season,
       name: 'Przy płocie',

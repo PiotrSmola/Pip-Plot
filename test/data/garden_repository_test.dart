@@ -5,6 +5,7 @@ import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pip_plot/data/garden_database.dart';
 import 'package:pip_plot/data/garden_exception.dart';
+import 'package:pip_plot/data/garden_snapshot.dart';
 import 'package:pip_plot/data/grid.dart';
 import 'package:pip_plot/data/harvest_totals.dart';
 
@@ -186,5 +187,139 @@ void main() {
     );
     expect(await names.next, 3);
     await names.cancel();
+  });
+
+  test('A plot is renamed and resized when every season still fits', () async {
+    await garden.repository.updatePlot(
+      garden.plot,
+      name: ' Ogród ',
+      columns: 6,
+      rows: 2,
+      cellCm: 50,
+    );
+    var snapshot = await garden.repository.loadSnapshot();
+    expect(snapshot.selectedPlot!.name, 'Ogród');
+    expect(snapshot.selectedPlot!.gridColumns, 6);
+    expect(snapshot.selectedPlot!.gridRows, 2);
+    await garden.repository.updatePlot(
+      garden.plot,
+      name: 'Ogród',
+      columns: 12,
+      rows: 4,
+      cellCm: 25,
+    );
+    snapshot = await garden.repository.loadSnapshot();
+    expect(snapshot.selectedPlot!.cellCm, 25);
+    expect(snapshot.bed(garden.fieldBed)!.rect, const GridRect(6, 0, 6, 4));
+    expect(snapshot.bed(garden.fenceBed)!.rect, const GridRect(0, 0, 6, 4));
+  });
+
+  test('A resize that would cut off a bed in any season is refused', () async {
+    final next = await garden.repository.startNextSeason(garden.season);
+    final copy = (await garden.repository.loadSnapshot())
+        .bedsOfSeason(next)
+        .firstWhere((bed) => bed.name == 'Pole');
+    await garden.repository.saveBed(
+      seasonId: next,
+      name: 'Pole',
+      rect: const GridRect(0, 5, 3, 2),
+      bedId: copy.id,
+    );
+    final before = await garden.backup.exportJson();
+    await expectLater(
+      garden.repository.updatePlot(
+        garden.plot,
+        name: 'Mniejsza',
+        columns: 5,
+        rows: 12,
+        cellCm: 50,
+      ),
+      throwsProblem(GardenProblem.plotTooSmall),
+    );
+    await expectLater(
+      garden.repository.updatePlot(
+        garden.plot,
+        name: 'Niższa',
+        columns: 12,
+        rows: 6,
+        cellCm: 50,
+      ),
+      throwsProblem(GardenProblem.plotTooSmall),
+    );
+    await expectLater(
+      garden.repository.updatePlot(
+        garden.plot,
+        name: 'Szersza',
+        columns: 12,
+        rows: 12,
+        cellCm: 100,
+      ),
+      throwsProblem(GardenProblem.cellSizeMismatch),
+    );
+    await expectLater(
+      garden.repository.updatePlot(
+        garden.plot,
+        name: 'Za duża',
+        columns: 201,
+        rows: 12,
+        cellCm: 50,
+      ),
+      throwsProblem(GardenProblem.invalidPlotSize),
+    );
+    await expectLater(
+      garden.repository.updatePlot(
+        garden.plot,
+        name: ' ',
+        columns: 12,
+        rows: 12,
+        cellCm: 50,
+      ),
+      throwsProblem(GardenProblem.invalidName),
+    );
+    expect(await garden.backup.exportJson(), before);
+  });
+
+  test(
+    'A finer cell rescales the beds of every season and keeps places',
+    () async {
+      final next = await garden.repository.startNextSeason(garden.season);
+      var snapshot = await garden.repository.loadSnapshot();
+      final placesBefore = {
+        for (final bed in snapshot.beds) bed.id: bed.placeId,
+      };
+      await garden.repository.updatePlot(
+        garden.plot,
+        name: 'Za domem',
+        columns: 24,
+        rows: 24,
+        cellCm: 25,
+      );
+      snapshot = await garden.repository.loadSnapshot();
+      expect({
+        for (final bed in snapshot.beds) bed.id: bed.placeId,
+      }, placesBefore);
+      for (final season in [garden.season, next]) {
+        expect(
+          {for (final bed in snapshot.bedsOfSeason(season)) bed.name: bed.rect},
+          {
+            'Przy płocie': const GridRect(0, 0, 6, 4),
+            'Pole': const GridRect(6, 0, 6, 4),
+          },
+        );
+      }
+    },
+  );
+
+  test('Updating an unknown plot is a domain error', () async {
+    await expectLater(
+      garden.repository.updatePlot(
+        999,
+        name: 'Nowa',
+        columns: 12,
+        rows: 12,
+        cellCm: 50,
+      ),
+      throwsProblem(GardenProblem.unknownPlot),
+    );
   });
 }

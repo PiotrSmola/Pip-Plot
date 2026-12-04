@@ -97,9 +97,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               Icons.location_on_outlined,
                               size: 18,
                             ),
-                            label: Text(
-                              '${plot.name}  ·  '
-                              '${snapshot.selectedSeason!.harvestYear}  ▾',
+                            label: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    '${plot.name}  ·  '
+                                    '${snapshot.selectedSeason!.harvestYear}',
+                                  ),
+                                ),
+                                const Icon(Icons.arrow_drop_down),
+                              ],
                             ),
                           ),
                         ),
