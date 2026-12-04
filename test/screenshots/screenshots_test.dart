@@ -19,6 +19,7 @@ import 'package:pip_plot/data/grid.dart';
 import 'package:pip_plot/data/providers.dart';
 import 'package:pip_plot/main.dart';
 import 'package:pip_plot/guide/crop_guide.dart';
+import 'package:pip_plot/ui/common/crop_icons.dart';
 
 final screenshotsEnabled = Platform.environment['SCREENSHOTS'] == '1';
 const outputDirectory = 'build/screenshots';
@@ -269,6 +270,7 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
 
   final guide = await tester.runAsync(() async {
     await loadFonts();
+    await precacheGardenArt();
     return CropGuide.parse(
       await rootBundle.loadString('assets/guide/crops.json'),
     );
