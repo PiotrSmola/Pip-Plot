@@ -14,6 +14,109 @@
   "newSeason": "Copy layout to next season",
   "newPlot": "Create a plot",
   "plotName": "Plot name",
+  "plotWidth": "Width (m)",
+  "plotLength": "Length (m)",
+  "gridCell": "Grid cell",
+  "suggestedCell": "{cell} · suggested",
+  "@suggestedCell": {
+    "placeholders": {
+      "cell": {
+        "type": "String"
+      }
+    }
+  },
+  "lengthCentimetres": "{value} cm",
+  "@lengthCentimetres": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "lengthMetres": "{value} m",
+  "@lengthMetres": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeMetres": "{width} × {length} m",
+  "@sizeMetres": {
+    "placeholders": {
+      "width": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "areaSquareMetres": "{area} m²",
+  "@areaSquareMetres": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "areaHectares": "{area} ha",
+  "@areaHectares": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeAndArea": "{size}, {area}",
+  "@sizeAndArea": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "plotSummary": "{columns} × {rows} cells of {cell}, {size}, {area}",
+  "@plotSummary": {
+    "placeholders": {
+      "columns": {
+        "type": "int"
+      },
+      "rows": {
+        "type": "int"
+      },
+      "cell": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "plotSizeHint": "Enter the width and length to see the grid.",
+  "metresInvalid": "Enter metres, for example 12 or 2.5",
+  "plotTooLarge": "At most {max} cells per side. Choose a larger cell.",
+  "@plotTooLarge": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "editPlot": "Edit plot",
+  "plotResizeHint": "Places keep their position. A smaller plot must still hold the places of every season.",
+  "invalidPlotSize": "Choose a size that gives 1 to 200 cells per side.",
+  "plotTooSmall": "Some places in this or another season would end up outside the plot. Move them first or keep a larger size.",
+  "cellSizeMismatch": "Places would not line up with this grid cell. Choose a cell that divides the current one, for example 25 cm instead of 50 cm.",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "zoomFit": "Show the whole plot",
   "welcome": "Your garden starts here",
   "welcomeText": "Give your garden or field a name. Then mark the places where you grow.",
   "map": "Map",
@@ -24,7 +127,7 @@
   "bedName": "Place name",
   "beds": "Places",
   "emptyBeds": "Add your first bed or field section.",
-  "editHint": "Drag on empty squares to draw. Drag a place to move it or its lower corner to resize.",
+  "editHint": "Drag on empty squares to draw. Drag a place to move it or its lower corner to resize. Move and zoom the map with two fingers.",
   "occupied": "This rectangle does not fit in the free space.",
   "placeOccupied": "This place still has an active crop on that day.",
   "invalidGrid": "The plot size must be 1–200 cells per side.",
