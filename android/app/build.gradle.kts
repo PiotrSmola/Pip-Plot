@@ -45,7 +45,7 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.findByName("production")
+            signingConfig = signingConfigs.findByName("production") ?: signingConfigs.getByName("debug")
         }
     }
 }
