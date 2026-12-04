@@ -306,8 +306,9 @@ Future<void> showBedForm(
     ],
     () async {
       final planned = target();
-      if (planned == null)
+      if (planned == null) {
         throw const GardenException(GardenProblem.layoutOccupied);
+      }
       await ref
           .read(repositoryProvider)
           .saveBed(
