@@ -399,8 +399,8 @@ class GardenRepository {
         columns > maxGridCells ||
         rows > maxGridCells ||
         cellCm < 1 ||
-        cellCm > 10000) {
-      throw const GardenException(GardenProblem.invalidName);
+        cellCm > maxCellCm) {
+      throw const GardenException(GardenProblem.invalidGrid);
     }
   }
 

@@ -22,6 +22,7 @@ const defaultGridColumns = 12;
 const defaultGridRows = 12;
 const defaultCellCm = 50;
 const maxGridCells = 200;
+const maxCellCm = 10000;
 
 class Plots extends Table {
   IntColumn get id => integer().autoIncrement()();
@@ -31,17 +32,25 @@ class Plots extends Table {
   IntColumn get gridColumns => integer()
       .named('grid_columns')
       .withDefault(const Constant(defaultGridColumns))
-      .check(const CustomExpression<bool>('grid_columns BETWEEN 1 AND 200'))();
+      .check(
+        const CustomExpression<bool>(
+          'grid_columns BETWEEN 1 AND $maxGridCells',
+        ),
+      )();
   @JsonKey('grid_rows')
   IntColumn get gridRows => integer()
       .named('grid_rows')
       .withDefault(const Constant(defaultGridRows))
-      .check(const CustomExpression<bool>('grid_rows BETWEEN 1 AND 200'))();
+      .check(
+        const CustomExpression<bool>('grid_rows BETWEEN 1 AND $maxGridCells'),
+      )();
   @JsonKey('cell_cm')
   IntColumn get cellCm => integer()
       .named('cell_cm')
       .withDefault(const Constant(defaultCellCm))
-      .check(const CustomExpression<bool>('cell_cm BETWEEN 1 AND 10000'))();
+      .check(
+        const CustomExpression<bool>('cell_cm BETWEEN 1 AND $maxCellCm'),
+      )();
 }
 
 class Seasons extends Table {

@@ -80,14 +80,14 @@ sync, iOS.
 
 | Table | Purpose |
 |---|---|
-| plots | A garden or field with its own grid. |
+| plots | A garden or field with its own grid: columns, rows and cell size in cm. |
 | seasons | `(plot, harvest year)`, unique. |
 | places | Stable identity of a bed across seasons; can be retired. |
 | bed layouts | Per season: place, name, x, y, w, h. |
 | plantings | Place layout in a season, guide crop id or custom name, variety, start day, end day. |
 | jobs + job targets | One job (kind, day, note) linked to one or more places. |
 | harvests | Planting, day, amount, unit (`g`, `kg`, `pcs`), optional grain moisture, note. |
-| preferences | Selected season, language override. |
+| preferences | Selected season, language override, palette, brightness (light, dark, system). |
 
 ## Milestones
 
@@ -136,15 +136,17 @@ fence, when it was sown and how much was harvested.
 
 ### Stage 2 — first two guide cards
 
-- [x] New card format: value, unit, context, source (title, page/section, URL); see `docs/guide-sources.md`
+- [x] New card format: value, context, source (title, page/section, URL); see `docs/guide-sources.md`
+- [ ] Structured `unit` field on every fact (units are still part of the value text)
 - [x] Carrot card from IOR-PIB / other public sources, PL and EN
 - [x] Winter wheat card (sowing, water needs by growth stage, grain moisture at harvest vs. storage)
 - [x] 12-month bar with text equivalent; Source Serif titles
 - [x] Prototype guide removed; the other 10 crops are draft cards with names only
 - [ ] Owner reads both verified cards against the cited pages
 - [ ] Offline scenario on a fresh install in airplane mode (owner, phone)
-- Not found in free sources, left out of the cards: carrot sun requirement and in-row spacing, regional
-  carrot sowing dates; a winter wheat harvest month window. Wheat row spacing has only a 2014 source.
+- Not found in free sources, left out of the cards: an explicit full-sun or hours-of-sun requirement,
+  in-row spacing and regional sowing dates for carrot; a winter wheat harvest month window. Wheat row
+  spacing has only a 2014 source.
 
 ### Themes and look (owner request, 2026-12-04)
 
@@ -154,15 +156,17 @@ fence, when it was sown and how much was harvested.
 - [ ] Seasonal palettes chosen on first launch and changeable in settings: spring (flowers), summer
       (green meadow with cows, sheep and pigs in the background), autumn (golden grain)
 - [ ] Detailed vector illustrations per palette drawn in code (`CustomPainter`), no third-party art
-- [ ] `preferences` gains palette and brightness; together with plot sizes this is schema 1 → 2 and
+- [x] `preferences` gains palette and brightness; together with plot sizes this is schema 1 → 2 and
       backup format 2, which still imports format 1
 
 ### Plots of any size (owner request, 2026-12-04)
 
-- [ ] Plot creator asks for width and length in metres and a grid cell size; the plot stores columns,
-      rows and cell size, replacing the fixed 12×12 grid
+- [x] The plot stores columns, rows and cell size, replacing the fixed 12×12 grid
+- [ ] Plot creator asks for width and length in metres and a grid cell size
+- [ ] Resizing a plot checks the beds of every season, because the size is per plot and layouts are per
+      season
 - [ ] Map, bed form and place sheet show bed sizes in metres; large fields stay usable with zoom
-- [ ] Existing plots migrate as 12×12 cells of 0.5 m
+- [x] Existing plots migrate as 12×12 cells of 0.5 m
 
 ### Overview screen (owner request, 2026-12-04)
 
@@ -200,7 +204,7 @@ fence, when it was sown and how much was harvested.
 ### Later stages
 
 - [ ] Screenshot tests (`SCREENSHOTS=1`) for PL/EN, dark theme, 200% text, landscape, tablet, foldable
-      (harness on branch `feat/screenshots`, lands with the themes)
+      (harness in `test/screenshots`; dark variants wait for the dark theme)
 - [ ] Remaining 10 cards
 - [ ] Physical phone check of the editor (owner)
 - [ ] Clear English README (owner request): what the app does, feature list, a curated screenshot

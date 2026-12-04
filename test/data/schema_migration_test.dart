@@ -6,6 +6,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pip_plot/data/garden_backup.dart';
 import 'package:pip_plot/data/garden_database.dart';
+import 'package:pip_plot/data/garden_exception.dart';
 import 'package:pip_plot/data/garden_repository.dart';
 import 'package:pip_plot/data/grid.dart';
 
@@ -80,11 +81,23 @@ void main() {
         name: 'Za daleko',
         rect: const GridRect(0, 6, 4, 4),
       ),
-      throwsA(anything),
+      throwsA(
+        isA<GardenException>().having(
+          (error) => error.problem,
+          'problem',
+          GardenProblem.layoutOccupied,
+        ),
+      ),
     );
     await expectLater(
-      repository.addPlot('Za duże', 2027, columns: 201),
-      throwsA(anything),
+      repository.addPlot('Za duże', 2027, columns: maxGridCells + 1),
+      throwsA(
+        isA<GardenException>().having(
+          (error) => error.problem,
+          'problem',
+          GardenProblem.invalidGrid,
+        ),
+      ),
     );
   });
 }
