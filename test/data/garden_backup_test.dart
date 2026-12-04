@@ -123,4 +123,38 @@ void main() {
     final snapshot = await garden.repository.loadSnapshot();
     expect(snapshot.harvests.single.amount, 3.0);
   });
+
+  test(
+    'Beds outside their plot and plot sizes out of range are rejected',
+    () async {
+      final before = await garden.backup.exportJson();
+      for (final (corrupt, detail) in <(void Function(dynamic), String)>[
+        (
+          (d) => d['tables']['plots'][0]['grid_columns'] = 5,
+          'bed outside plot',
+        ),
+        ((d) => d['tables']['beds'][1]['y'] = 11, 'bed outside plot'),
+        ((d) => d['tables']['plots'][0]['grid_columns'] = 201, 'plot size'),
+        ((d) => d['tables']['plots'][0]['grid_rows'] = 0, 'plot size'),
+        ((d) => d['tables']['plots'][0]['cell_cm'] = 20000, 'plot size'),
+        ((d) => d['tables']['plots'][0]['cell_cm'] = '50', 'plot size'),
+      ]) {
+        final document = jsonDecode(before);
+        corrupt(document);
+        await expectLater(
+          garden.backup.restore(jsonEncode(document)),
+          throwsA(
+            isA<GardenException>()
+                .having(
+                  (e) => e.problem,
+                  'problem',
+                  GardenProblem.invalidBackup,
+                )
+                .having((e) => e.detail, 'detail', detail),
+          ),
+        );
+        expect(await garden.backup.exportJson(), before);
+      }
+    },
+  );
 }
