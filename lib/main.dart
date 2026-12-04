@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app/home_screen.dart';
 import 'app/theme.dart';
+import 'data/garden_database.dart' show BrightnessMode;
 import 'data/providers.dart';
 import 'l10n/strings.dart';
 
@@ -28,11 +29,10 @@ class PipPlot extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final language = ref.watch(
-      snapshotProvider.select(
-        (value) => value.valueOrNull?.preferences.language,
-      ),
+    final preferences = ref.watch(
+      snapshotProvider.select((value) => value.valueOrNull?.preferences),
     );
+    final language = preferences?.language;
     return MaterialApp(
       title: 'Pip & Plot',
       debugShowCheckedModeBanner: false,
@@ -40,6 +40,12 @@ class PipPlot extends ConsumerWidget {
       localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: supportedLanguages,
       theme: buildTheme(),
+      darkTheme: buildTheme(brightness: Brightness.dark),
+      themeMode: switch (preferences?.brightness) {
+        BrightnessMode.light => ThemeMode.light,
+        BrightnessMode.dark => ThemeMode.dark,
+        _ => ThemeMode.system,
+      },
       home: const HomeScreen(),
     );
   }

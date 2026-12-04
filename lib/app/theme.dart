@@ -16,37 +16,47 @@ const bedColors = [
   Color(0xffa9c5b0),
 ];
 
-ThemeData buildTheme() {
+ThemeData buildTheme({Brightness brightness = Brightness.light}) {
+  final dark = brightness == Brightness.dark;
+  final background = dark ? const Color(0xff171f19) : paper;
+  final foreground = dark ? const Color(0xffe6eee0) : ink;
+  final card = dark ? const Color(0xff222d24) : cardPaper;
+  final outline = dark ? const Color(0xff465347) : line;
+  final colors = ColorScheme.fromSeed(
+    seedColor: moss,
+    brightness: brightness,
+    primary: dark ? const Color(0xffa4cba9) : moss,
+    surface: background,
+    onSurface: foreground,
+    outlineVariant: outline,
+  );
   final base = ThemeData(
     useMaterial3: true,
     fontFamily: 'DM Sans',
-    scaffoldBackgroundColor: paper,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: moss,
-      primary: moss,
-      surface: paper,
-      onSurface: ink,
-    ),
+    scaffoldBackgroundColor: background,
+    colorScheme: colors,
     cardTheme: CardThemeData(
-      color: cardPaper,
+      color: card,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
-        side: const BorderSide(color: line),
+        side: BorderSide(color: outline),
       ),
     ),
-    appBarTheme: const AppBarTheme(
-      backgroundColor: paper,
-      foregroundColor: ink,
+    appBarTheme: AppBarTheme(
+      backgroundColor: background,
+      foregroundColor: foreground,
       scrolledUnderElevation: 0,
     ),
-    navigationBarTheme: const NavigationBarThemeData(
-      backgroundColor: paper,
-      indicatorColor: Color(0xffdee7ce),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: background,
+      indicatorColor: dark
+          ? colors.secondaryContainer
+          : const Color(0xffdee7ce),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: cardPaper,
+      fillColor: card,
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
     ),
     filledButtonTheme: FilledButtonThemeData(
@@ -58,21 +68,21 @@ ThemeData buildTheme() {
   );
   return base.copyWith(
     textTheme: base.textTheme.copyWith(
-      headlineMedium: const TextStyle(
+      headlineMedium: TextStyle(
         fontFamily: serifFamily,
         fontSize: 36,
         height: 1.13,
-        color: ink,
+        color: foreground,
       ),
-      headlineSmall: const TextStyle(
+      headlineSmall: TextStyle(
         fontFamily: serifFamily,
         fontSize: 27,
-        color: ink,
+        color: foreground,
       ),
-      titleLarge: const TextStyle(
+      titleLarge: TextStyle(
         fontFamily: serifFamily,
         fontSize: 22,
-        color: ink,
+        color: foreground,
       ),
     ),
   );

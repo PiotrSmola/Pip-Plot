@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/garden_backup.dart';
+import '../data/garden_database.dart' show BrightnessMode;
 import '../data/garden_snapshot.dart';
 import '../data/providers.dart';
 import '../ui/common/localized.dart';
@@ -111,6 +112,20 @@ Future<void> showSettingsSheet(
             await ref
                 .read(repositoryProvider)
                 .setLanguage(value == systemLanguage ? null : value);
+            if (sheetContext.mounted) Navigator.pop(sheetContext);
+          },
+        ),
+        const SizedBox(height: 12),
+        choiceInput(
+          context.t.appearance,
+          snapshot.preferences.brightness,
+          {
+            BrightnessMode.system: context.t.appearanceSystem,
+            BrightnessMode.light: context.t.appearanceLight,
+            BrightnessMode.dark: context.t.appearanceDark,
+          },
+          (value) async {
+            await ref.read(repositoryProvider).setBrightness(value);
             if (sheetContext.mounted) Navigator.pop(sheetContext);
           },
         ),
