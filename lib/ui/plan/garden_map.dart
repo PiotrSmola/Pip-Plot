@@ -75,7 +75,12 @@ class _GardenMapState extends State<GardenMap> {
               children: [
                 Positioned.fill(
                   child: CustomPaint(
-                    painter: GridPainter(_plot.gridColumns, _plot.gridRows),
+                    painter: GridPainter(
+                      _plot.gridColumns,
+                      _plot.gridRows,
+                      ground: GardenColors.of(context).plotGround,
+                      line: GardenColors.of(context).plotGrid,
+                    ),
                   ),
                 ),
                 for (final bed in _beds) _bedTile(context, bed, cell),
@@ -178,8 +183,8 @@ class _GardenMapState extends State<GardenMap> {
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4),
-              color: bedColors[bed.placeId % bedColors.length],
-              border: Border.all(color: moss.withValues(alpha: .55)),
+              color: GardenColors.of(context).bed(bed.placeId),
+              border: Border.all(color: GardenColors.of(context).bedOutline),
             ),
             child: Stack(
               children: [
@@ -218,7 +223,8 @@ class _GardenMapState extends State<GardenMap> {
       preview,
       exceptBedId: _moving?.id,
     );
-    final color = fits ? moss : Colors.red;
+    final colors = Theme.of(context).colorScheme;
+    final color = fits ? colors.primary : colors.error;
     return Positioned(
       left: preview.left * cell,
       top: preview.top * cell,
@@ -235,16 +241,23 @@ class _GardenMapState extends State<GardenMap> {
 }
 
 class GridPainter extends CustomPainter {
-  const GridPainter(this.columns, this.rows);
+  const GridPainter(
+    this.columns,
+    this.rows, {
+    this.ground = const Color(0xfff0f0df),
+    this.line = const Color(0xffd5dac5),
+  });
 
   final int columns;
   final int rows;
+  final Color ground;
+  final Color line;
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawColor(const Color(0xfff0f0df), BlendMode.src);
+    canvas.drawColor(ground, BlendMode.src);
     final pen = Paint()
-      ..color = const Color(0xffd5dac5)
+      ..color = line
       ..strokeWidth = .8;
     for (var i = 0; i <= columns; i++) {
       final x = i * size.width / columns;
@@ -258,5 +271,8 @@ class GridPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(GridPainter oldDelegate) =>
-      oldDelegate.columns != columns || oldDelegate.rows != rows;
+      oldDelegate.columns != columns ||
+      oldDelegate.rows != rows ||
+      oldDelegate.ground != ground ||
+      oldDelegate.line != line;
 }

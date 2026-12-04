@@ -103,5 +103,21 @@
   "guideTopicHarvest": "Zbiór",
   "guideTopicGrainMoistureHarvest": "Wilgotność ziarna przy zbiorze",
   "guideTopicGrainMoistureStorage": "Wilgotność ziarna do przechowywania",
-  "guideTopicSeedingRate": "Norma wysiewu"
+  "guideTopicSeedingRate": "Norma wysiewu",
+  "more": "Więcej",
+  "appearance": "Wygląd",
+  "palette": "Kolory pory roku",
+  "paletteSpring": "Wiosna",
+  "paletteSpringText": "Kwitnąca łąka z tulipanami, stokrotkami i wiśniami",
+  "paletteSummer": "Lato",
+  "paletteSummerText": "Zielone pastwisko z krowami, owcami i świniami przy płocie",
+  "paletteAutumn": "Jesień",
+  "paletteAutumnText": "Złote pole zboża ze snopami po żniwach",
+  "brightness": "Jasny lub ciemny",
+  "brightnessSystem": "Jak w urządzeniu",
+  "brightnessLight": "Jasny",
+  "brightnessDark": "Ciemny",
+  "pickerTitle": "Witaj w Pip & Plot",
+  "pickerText": "Wybierz porę roku, która nada kolory twojemu ogrodowi. Zmienisz ją w każdej chwili w ustawieniach.",
+  "pickerStart": "Zacznij planować"
 }

@@ -3,7 +3,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/theme.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
@@ -84,12 +83,12 @@ class _JobCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => Card(
     child: ListTile(
       leading: CircleAvatar(
-        backgroundColor: const Color(0xffe6ebda),
+        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
         child: Icon(switch (job.kind) {
           WorkKind.water => Icons.water_drop_outlined,
           WorkKind.sow => Icons.grass,
           _ => Icons.yard_outlined,
-        }, color: moss),
+        }, color: Theme.of(context).colorScheme.onSecondaryContainer),
       ),
       title: Text(workKindLabel(job.kind, context.t)),
       subtitle: Text(

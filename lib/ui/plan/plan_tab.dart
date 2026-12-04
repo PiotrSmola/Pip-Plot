@@ -112,9 +112,9 @@ class _PlanTabState extends ConsumerState<PlanTab> {
           for (final bed in beds)
             Card(
               child: ListTile(
-                leading: Icon(
-                  Icons.grass,
-                  color: bedColors[bed.placeId % bedColors.length],
+                leading: CircleAvatar(
+                  backgroundColor: GardenColors.of(context).bed(bed.placeId),
+                  child: const Icon(Icons.grass),
                 ),
                 title: Text(bed.name),
                 subtitle: Text(cropOf(bed)),
@@ -150,11 +150,15 @@ class _Welcome extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const ClipRRect(
-        borderRadius: BorderRadius.all(Radius.circular(18)),
+      ClipRRect(
+        borderRadius: const BorderRadius.all(Radius.circular(18)),
         child: AspectRatio(
           aspectRatio: 1.9,
-          child: CustomPaint(painter: GardenIllustration()),
+          child: ExcludeSemantics(
+            child: CustomPaint(
+              painter: GardenIllustration(GardenColors.of(context)),
+            ),
+          ),
         ),
       ),
       const SizedBox(height: 24),

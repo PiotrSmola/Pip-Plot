@@ -1,15 +1,19 @@
-// Settings, season switching and the backup flow: export through the Android
-// document picker, preview of an import and confirmed replacement.
+// Settings, season switching and the backup flow: palette and brightness,
+// export through the Android document picker, preview of an import and
+// confirmed replacement.
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/garden_backup.dart';
+import '../data/garden_database.dart';
 import '../data/garden_snapshot.dart';
 import '../data/providers.dart';
 import '../ui/common/localized.dart';
 import '../ui/common/sheets.dart';
 import '../ui/forms/garden_forms.dart';
+import 'palette_picker.dart';
+import 'theme.dart';
 
 const backupChannel = MethodChannel('pl.pipplot/backup');
 const systemLanguage = 'system';
@@ -79,6 +83,8 @@ Future<void> showSettingsSheet(
     builder: (sheetContext) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        const AppearanceSettings(),
+        const Divider(height: 32),
         choiceInput(
           context.t.language,
           snapshot.preferences.language ?? systemLanguage,
@@ -157,5 +163,47 @@ Future<void> importBackup(BuildContext context, WidgetRef ref) async {
     if (context.mounted) showMessage(context, t.restored);
   } catch (_) {
     if (context.mounted) showMessage(context, context.t.invalidBackup);
+  }
+}
+
+class AppearanceSettings extends ConsumerWidget {
+  const AppearanceSettings({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final (palette, brightness) = ref.watch(
+      snapshotProvider.select((value) {
+        final preferences = value.valueOrNull?.preferences;
+        return (
+          preferences?.palette ?? defaultPalette,
+          preferences?.brightness ?? BrightnessMode.system,
+        );
+      }),
+    );
+    final repository = ref.read(repositoryProvider);
+    final textTheme = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(context.t.appearance, style: textTheme.titleLarge),
+        const SizedBox(height: 4),
+        Text(context.t.palette, style: textTheme.titleMedium),
+        const SizedBox(height: 8),
+        for (final option in GardenPalette.values)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: PaletteOption(
+              palette: option,
+              selected: option == palette,
+              onSelected: () => repository.setPalette(option),
+            ),
+          ),
+        const SizedBox(height: 8),
+        BrightnessChoice(
+          selected: brightness,
+          onSelected: repository.setBrightness,
+        ),
+      ],
+    );
   }
 }

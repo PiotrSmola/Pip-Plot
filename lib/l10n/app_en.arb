@@ -123,5 +123,21 @@
   "guideTopicHarvest": "Harvest",
   "guideTopicGrainMoistureHarvest": "Grain moisture at harvest",
   "guideTopicGrainMoistureStorage": "Grain moisture for storage",
-  "guideTopicSeedingRate": "Seeding rate"
+  "guideTopicSeedingRate": "Seeding rate",
+  "more": "More",
+  "appearance": "Appearance",
+  "palette": "Season colours",
+  "paletteSpring": "Spring",
+  "paletteSpringText": "A blossoming meadow with tulips, daisies and cherry trees",
+  "paletteSummer": "Summer",
+  "paletteSummerText": "A green pasture with cows, sheep and pigs by the fence",
+  "paletteAutumn": "Autumn",
+  "paletteAutumnText": "A golden grain field with sheaves after the harvest",
+  "brightness": "Light or dark",
+  "brightnessSystem": "Like the device",
+  "brightnessLight": "Light",
+  "brightnessDark": "Dark",
+  "pickerTitle": "Welcome to Pip & Plot",
+  "pickerText": "Pick the season that colours your garden. You can change it any time in settings.",
+  "pickerStart": "Start planning"
 }
