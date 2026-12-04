@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+
 import '../data/garden.dart';
 import '../data/providers.dart';
 
@@ -422,9 +423,9 @@ Future<void> harvestForm(
     ],
     () {
       double number(String value) {
-        final separator = NumberFormat.decimalPattern(
-          c.lang,
-        ).symbols.DECIMAL_SEP;
+        final separator = NumberFormat.decimalPattern(c.lang)
+            .symbols
+            .DECIMAL_SEP;
         final normalized = value.trim().replaceAll(separator, '.');
         if (!RegExp(r'^\d+([.]\d+)?$').hasMatch(normalized)) {
           throw const FormatException('number');

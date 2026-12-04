@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path_provider/path_provider.dart';
@@ -293,9 +294,9 @@ class GardenDb extends GeneratedDatabase {
       'note': note.trim(),
     });
   });
-  Future<String> exportJson() async => const JsonEncoder.withIndent(
-    '  ',
-  ).convert({'version': 1, 'tables': (await snapshot()).tables});
+  Future<String> exportJson() async =>
+      const JsonEncoder.withIndent('  ')
+          .convert({'version': 1, 'tables': (await snapshot()).tables});
   static Future<GardenState> preview(String content) async {
     final staging = GardenDb(NativeDatabase.memory());
     try {

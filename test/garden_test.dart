@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pip_plot/data/garden.dart';
@@ -13,48 +14,42 @@ void main() {
     await db.saveBed(1, 'Pole', 3, 0, 3, 2);
   });
   tearDown(() => db.close());
-  test(
-    'A partial harvest keeps a bed occupied, then succession preserves both crops',
-    () async {
-      await db.sow(1, 'radish', null, 'Rondo', '2026-03-20');
-      await db.harvest(1, '2026-04-20', 200, 'g', null, '');
-      expect((await db.snapshot()).active(1)?['id'], 1);
-      await expectLater(
-        db.sow(1, 'bush_bean', null, '', '2026-05-01'),
-        throwsFormatException,
-      );
-      await expectLater(db.finishPlant(1, '2026-04-01'), throwsFormatException);
-      await db.finishPlant(1, '2026-05-01');
-      await db.sow(1, 'bush_bean', null, '', '2026-05-01');
-      final s = await db.snapshot();
-      expect(s.where('plants', 'bed', 1).map((p) => p['crop']), [
-        'radish',
-        'bush_bean',
-      ]);
-      expect(s.active(1)?['crop'], 'bush_bean');
-    },
-  );
-  test(
-    'Harvest year includes autumn sowing, copying isolates layout and retires a place',
-    () async {
-      await db.sow(2, 'winter_wheat', null, '', '2025-10-01');
-      await db.harvest(1, '2026-07-12', 20, 'kg', 13.5, '');
-      await db.nextSeason(1);
-      var s = await db.snapshot();
-      expect(s.season?['year'], 2027);
-      final copied = s.beds.last;
-      expect(copied['place'], 2);
-      expect(s.active(copied['id']), isNull);
-      await db.saveBed(2, 'North', 5, 5, 2, 2, id: copied['id']);
-      await db.removeBed(s.beds.first['id']);
-      await db.selectSeason(1);
-      s = await db.snapshot();
-      expect(s.beds.last['name'], 'Pole');
-      expect(s.beds.length, 2);
-      expect(s.all('harvests').single['moisture'], 13.5);
-      expect(s.all('plants').single['start'], '2025-10-01');
-    },
-  );
+  test('A partial harvest keeps a bed occupied, then succession preserves both crops', () async {
+    await db.sow(1, 'radish', null, 'Rondo', '2026-03-20');
+    await db.harvest(1, '2026-04-20', 200, 'g', null, '');
+    expect((await db.snapshot()).active(1)?['id'], 1);
+    await expectLater(
+      db.sow(1, 'bush_bean', null, '', '2026-05-01'),
+      throwsFormatException,
+    );
+    await expectLater(db.finishPlant(1, '2026-04-01'), throwsFormatException);
+    await db.finishPlant(1, '2026-05-01');
+    await db.sow(1, 'bush_bean', null, '', '2026-05-01');
+    final s = await db.snapshot();
+    expect(s.where('plants', 'bed', 1).map((p) => p['crop']), [
+      'radish',
+      'bush_bean',
+    ]);
+    expect(s.active(1)?['crop'], 'bush_bean');
+  });
+  test('Harvest year includes autumn sowing, copying isolates layout and retires a place', () async {
+    await db.sow(2, 'winter_wheat', null, '', '2025-10-01');
+    await db.harvest(1, '2026-07-12', 20, 'kg', 13.5, '');
+    await db.nextSeason(1);
+    var s = await db.snapshot();
+    expect(s.season?['year'], 2027);
+    final copied = s.beds.last;
+    expect(copied['place'], 2);
+    expect(s.active(copied['id']), isNull);
+    await db.saveBed(2, 'North', 5, 5, 2, 2, id: copied['id']);
+    await db.removeBed(s.beds.first['id']);
+    await db.selectSeason(1);
+    s = await db.snapshot();
+    expect(s.beds.last['name'], 'Pole');
+    expect(s.beds.length, 2);
+    expect(s.all('harvests').single['moisture'], 13.5);
+    expect(s.all('plants').single['start'], '2025-10-01');
+  });
   test('Beds cannot collide; one job can target two places', () async {
     await expectLater(
       db.saveBed(1, 'Overlap', 2, 1, 2, 2),
