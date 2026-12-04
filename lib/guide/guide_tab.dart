@@ -81,26 +81,32 @@ class _GuideTabState extends State<GuideTab> {
     );
   }
 
-  void _openDetails(CropProfile crop) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      builder: (sheetContext) => FractionallySizedBox(
-        heightFactor: 0.9,
-        child: _CropDetails(
-          guide: widget.guide,
-          crop: crop,
-          onAddToPlace: () {
-            Navigator.pop(sheetContext);
-            widget.onAddToPlace(crop.id);
-          },
-        ),
-      ),
-    );
-  }
+  void _openDetails(CropProfile crop) =>
+      showCropCard(context, widget.guide, crop, widget.onAddToPlace);
 }
+
+Future<void> showCropCard(
+  BuildContext context,
+  CropGuide guide,
+  CropProfile crop,
+  void Function(String cropId) onAddToPlace,
+) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  showDragHandle: true,
+  builder: (sheetContext) => FractionallySizedBox(
+    heightFactor: 0.9,
+    child: _CropDetails(
+      guide: guide,
+      crop: crop,
+      onAddToPlace: () {
+        Navigator.pop(sheetContext);
+        onAddToPlace(crop.id);
+      },
+    ),
+  ),
+);
 
 class _CropCard extends StatelessWidget {
   const _CropCard({required this.crop, required this.onTap});
