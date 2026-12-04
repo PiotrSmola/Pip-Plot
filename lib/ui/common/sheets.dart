@@ -5,8 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/calendar_day.dart';
 import 'localized.dart';
 
-typedef FieldBuilder =
-    List<Widget> Function(BuildContext context, StateSetter setState);
+typedef FieldBuilder = List<Widget> Function(
+  BuildContext context,
+  StateSetter setState,
+);
 
 Future<void> showSheet(BuildContext context, String title, Widget child) =>
     showModalBottomSheet(
