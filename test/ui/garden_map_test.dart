@@ -1,5 +1,6 @@
 // Plan editor gestures: taps open beds in both modes, while drawing, moving
-// and resizing happen only in edit mode.
+// and resizing happen only in edit mode; non-square and large plots keep hit
+// testing exact while the view pans and zooms.
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -9,28 +10,32 @@ import 'package:pip_plot/data/garden_snapshot.dart';
 import 'package:pip_plot/main.dart';
 import 'package:pip_plot/ui/plan/garden_map.dart';
 
-GardenSnapshot oneBedSnapshot() => GardenSnapshot(
+GardenSnapshot oneBedSnapshot({
+  int columns = 12,
+  int rows = 12,
+  Rectangle<int> bed = const Rectangle(1, 1, 3, 2),
+}) => GardenSnapshot(
   plots: [
-    const Plot(
+    Plot(
       id: 1,
       name: 'Za domem',
-      gridColumns: 12,
-      gridRows: 12,
+      gridColumns: columns,
+      gridRows: rows,
       cellCm: 50,
     ),
   ],
   seasons: [const Season(id: 1, plotId: 1, harvestYear: 2026)],
   places: [const Place(id: 1, plotId: 1)],
   beds: [
-    const Bed(
+    Bed(
       id: 1,
       seasonId: 1,
       placeId: 1,
       name: 'Herbs',
-      x: 1,
-      y: 1,
-      width: 3,
-      height: 2,
+      x: bed.left,
+      y: bed.top,
+      width: bed.width,
+      height: bed.height,
     ),
   ],
   plantings: const [],
@@ -43,6 +48,43 @@ GardenSnapshot oneBedSnapshot() => GardenSnapshot(
     brightness: BrightnessMode.system,
   ),
 );
+
+class MapProbe {
+  final taps = <int>[];
+  final draws = <Rectangle<int>>[];
+  final moves = <Rectangle<int>>[];
+  final controller = GardenMapController();
+
+  Future<void> mount(
+    WidgetTester tester,
+    GardenSnapshot snapshot, {
+    required bool editing,
+  }) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: appLocalizationsDelegates,
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: 400,
+              child: GardenMap(
+                controller: controller,
+                snapshot: snapshot,
+                labelOf: (bed) => bed.name,
+                editing: editing,
+                onBedTap: (bed) => taps.add(bed.id),
+                onDraw: draws.add,
+                onMove: (_, rect) => moves.add(rect),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+  }
+}
 
 void main() {
   testWidgets('Drawing, moving and resizing are confined to edit mode', (
@@ -126,4 +168,102 @@ void main() {
     await tester.tapAt(const Offset(125, 85));
     expect(taps, [1]);
   });
+
+  testWidgets('Taps on a non-square plot hit cells, not the margin', (
+    tester,
+  ) async {
+    final probe = MapProbe();
+    await probe.mount(
+      tester,
+      oneBedSnapshot(columns: 20, rows: 10, bed: const Rectangle(15, 7, 3, 2)),
+      editing: false,
+    );
+    expect(tester.getSize(find.byType(GardenMap)), const Size(400, 240));
+    await tester.tapAt(const Offset(305, 165));
+    await tester.tapAt(const Offset(355, 195));
+    await tester.tapAt(const Offset(305, 10));
+    await tester.tapAt(const Offset(395, 215));
+    await tester.tapAt(const Offset(295, 165));
+    expect(probe.taps, [1, 1]);
+  });
+
+  testWidgets('A large field zooms in view mode without moving beds', (
+    tester,
+  ) async {
+    final probe = MapProbe();
+    await probe.mount(
+      tester,
+      oneBedSnapshot(
+        columns: 200,
+        rows: 100,
+        bed: const Rectangle(100, 50, 2, 2),
+      ),
+      editing: false,
+    );
+    for (var i = 0; i < 5; i++) {
+      probe.controller.zoomIn();
+    }
+    await tester.pump();
+    await tester.tapAt(const Offset(215, 135));
+    expect(probe.taps, [1]);
+    await tester.dragFrom(const Offset(215, 135), const Offset(-60, 0));
+    await tester.pump();
+    expect(probe.moves, isEmpty);
+    await tester.tapAt(const Offset(155, 135));
+    expect(probe.taps, [1, 1]);
+    probe.controller.fit();
+    await tester.pump();
+    await tester.tapAt(const Offset(201, 121));
+    expect(probe.taps, [1, 1, 1]);
+  });
+
+  testWidgets(
+    'Editing a large field keeps cells touchable and two fingers pan',
+    (tester) async {
+      final probe = MapProbe();
+      await probe.mount(
+        tester,
+        oneBedSnapshot(
+          columns: 200,
+          rows: 100,
+          bed: const Rectangle(100, 50, 2, 2),
+        ),
+        editing: true,
+      );
+      final tile = find
+          .ancestor(of: find.text('Herbs'), matching: find.byType(DecoratedBox))
+          .first;
+      expect(
+        tester.getSize(tile).width,
+        greaterThanOrEqualTo(2 * minEditCellSize - 3),
+      );
+      await tester.tapAt(const Offset(50, 50));
+      expect(probe.taps, [1]);
+      await tester.dragFrom(const Offset(50, 50), const Offset(56, 0));
+      await tester.pump();
+      expect(probe.moves.single, const Rectangle(102, 50, 2, 2));
+      await tester.dragFrom(const Offset(150, 150), const Offset(56, 28));
+      await tester.pump();
+      expect(probe.draws.single, const Rectangle(104, 54, 3, 2));
+      final first = await tester.startGesture(const Offset(200, 300));
+      final second = await tester.startGesture(
+        const Offset(260, 300),
+        pointer: 2,
+      );
+      for (var i = 0; i < 10; i++) {
+        await first.moveBy(const Offset(10, 0));
+        await second.moveBy(const Offset(10, 0));
+        await tester.pump();
+      }
+      await first.up();
+      await second.up();
+      await tester.pump();
+      expect(probe.draws, hasLength(1));
+      expect(probe.moves, hasLength(1));
+      await tester.tapAt(const Offset(50, 50));
+      expect(probe.taps, [1]);
+      await tester.tapAt(const Offset(150, 50));
+      expect(probe.taps, [1, 1]);
+    },
+  );
 }

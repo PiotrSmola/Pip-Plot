@@ -1,8 +1,12 @@
-// Interactive grid plan of one season: tap a bed to open it; in edit mode
-// drag on empty cells to draw a bed, drag a bed to move it or its corner to
-// resize it. View mode only pans and zooms.
+// Interactive grid plan of one season that pans and zooms for fields of any
+// size: tap a bed to open it; in edit mode drag on empty cells to draw a bed,
+// drag a bed to move it or its corner to resize it, move the view with two
+// fingers and keep cells large enough to touch. View mode only pans and
+// zooms.
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
@@ -12,6 +16,22 @@ import '../../data/grid.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 
+const minEditCellSize = 28.0;
+const _maxZoom = 4.0;
+const _minLargestCell = 64.0;
+const _minLineGap = 6.0;
+const _edgeZone = 32.0;
+const _edgeSpeed = 6.0;
+const _zoomStep = 1.5;
+
+class GardenMapController {
+  _GardenMapState? _state;
+
+  void zoomIn() => _state?._zoomBy(_zoomStep);
+  void zoomOut() => _state?._zoomBy(1 / _zoomStep);
+  void fit() => _state?._fit();
+}
+
 class GardenMap extends StatefulWidget {
   const GardenMap({
     required this.snapshot,
@@ -20,6 +40,7 @@ class GardenMap extends StatefulWidget {
     required this.onBedTap,
     required this.onDraw,
     required this.onMove,
+    this.controller,
     super.key,
   });
 
@@ -29,12 +50,46 @@ class GardenMap extends StatefulWidget {
   final ValueChanged<Bed> onBedTap;
   final ValueChanged<GridRect> onDraw;
   final void Function(Bed bed, GridRect rect) onMove;
+  final GardenMapController? controller;
 
   @override
   State<GardenMap> createState() => _GardenMapState();
 }
 
-class _GardenMapState extends State<GardenMap> {
+enum _Gesture { none, edit, navigate }
+
+class _MapScaleRecognizer extends ScaleGestureRecognizer {
+  _MapScaleRecognizer(this.claims);
+
+  final bool Function() claims;
+
+  @override
+  void addAllowedPointer(PointerDownEvent event) {
+    super.addAllowedPointer(event);
+    if (claims()) resolvePointer(event.pointer, GestureDisposition.accepted);
+  }
+}
+
+class _GardenMapState extends State<GardenMap>
+    with SingleTickerProviderStateMixin {
+  late final Ticker _edgePan = createTicker((_) => _panAtEdge());
+
+  Size _viewport = Size.zero;
+  double _cell = 0;
+  Offset _offset = Offset.zero;
+  bool _untouched = true;
+
+  int _pointers = 0;
+  bool _multiTouch = false;
+  bool _claimed = false;
+  _Gesture _gesture = _Gesture.none;
+  Offset _downAt = Offset.zero;
+  Offset _lastFocal = Offset.zero;
+  bool _moved = false;
+  double _gestureCell = 0;
+  Offset _gestureOffset = Offset.zero;
+  Offset _gestureFocal = Offset.zero;
+
   math.Point<int>? _start;
   Bed? _moving;
   bool _resizing = false;
@@ -43,83 +98,302 @@ class _GardenMapState extends State<GardenMap> {
   List<Bed> get _beds => widget.snapshot.currentBeds;
   int get _seasonId => widget.snapshot.selectedSeason!.id;
   Plot get _plot => widget.snapshot.selectedPlot!;
+  int get _columns => _plot.gridColumns;
+  int get _rows => _plot.gridRows;
+
+  double get _fitCell =>
+      math.min(_viewport.width / _columns, _viewport.height / _rows);
+  double get _minCell =>
+      widget.editing ? math.max(_fitCell, minEditCellSize) : _fitCell;
+  double get _maxCell =>
+      math.max(_minCell, math.max(_fitCell * _maxZoom, _minLargestCell));
+  bool get _claimsGestures => widget.editing || _cell > _fitCell + .01;
 
   @override
-  Widget build(BuildContext context) => AspectRatio(
-    aspectRatio: _plot.gridColumns / _plot.gridRows,
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(14),
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final cell = box.maxWidth / _plot.gridColumns;
-          final surface = GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTapUp: (details) {
-              final bed = _bedAt(_cellAt(details.localPosition, cell));
-              if (bed != null) widget.onBedTap(bed);
-            },
-            onPanDown: widget.editing
-                ? (details) => _beginDrag(details.localPosition, cell)
-                : null,
-            onPanStart: widget.editing
-                ? (details) => _updateDrag(details.localPosition, cell)
-                : null,
-            onPanUpdate: widget.editing
-                ? (details) => _updateDrag(details.localPosition, cell)
-                : null,
-            onPanCancel: widget.editing
-                ? () => setState(() => _preview = null)
-                : null,
-            onPanEnd: widget.editing ? (_) => _endDrag(context) : null,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: CustomPaint(
-                    painter: GridPainter(_plot.gridColumns, _plot.gridRows),
-                  ),
-                ),
-                for (final bed in _beds) _bedTile(context, bed, cell),
-                if (_preview case final preview?) _previewTile(preview, cell),
-              ],
-            ),
-          );
-          return widget.editing
-              ? surface
-              : InteractiveViewer(maxScale: 4, child: surface);
-        },
-      ),
-    ),
-  );
-
-  math.Point<int> _cellAt(Offset position, double cell) => math.Point(
-    (position.dx / cell).floor().clamp(0, _plot.gridColumns - 1),
-    (position.dy / cell).floor().clamp(0, _plot.gridRows - 1),
-  );
-
-  Bed? _bedAt(math.Point<int> point) => _beds
-      .where(
-        (bed) =>
-            point.x >= bed.x &&
-            point.y >= bed.y &&
-            point.x < bed.x + bed.width &&
-            point.y < bed.y + bed.height,
-      )
-      .firstOrNull;
-
-  void _beginDrag(Offset position, double cell) {
-    final start = _cellAt(position, cell);
-    final bed = _bedAt(start);
-    _start = start;
-    _moving = bed;
-    _resizing =
-        bed != null &&
-        position.dx > (bed.x + bed.width) * cell - 12 &&
-        position.dy > (bed.y + bed.height) * cell - 12;
+  void initState() {
+    super.initState();
+    widget.controller?._state = this;
   }
 
-  void _updateDrag(Offset position, double cell) {
-    final start = _start!;
-    final current = _cellAt(position, cell);
+  @override
+  void didUpdateWidget(GardenMap oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      if (oldWidget.controller?._state == this) {
+        oldWidget.controller!._state = null;
+      }
+      widget.controller?._state = this;
+    }
+    if (oldWidget.editing != widget.editing) {
+      _cancelEdit();
+      _gesture = _Gesture.none;
+      if (!widget.editing) _untouched = true;
+    }
+    final oldPlot = oldWidget.snapshot.selectedPlot;
+    if (oldPlot?.gridColumns != _columns || oldPlot?.gridRows != _rows) {
+      _untouched = true;
+    }
+  }
+
+  @override
+  void dispose() {
+    if (widget.controller?._state == this) widget.controller!._state = null;
+    _edgePan.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final width = box.maxWidth;
+      final maxHeight = box.hasBoundedHeight
+          ? box.maxHeight
+          : MediaQuery.sizeOf(context).height * .62;
+      final natural = width * _rows / _columns;
+      final wanted = widget.editing
+          ? math.max(natural, _rows * minEditCellSize)
+          : natural;
+      final height = box.constrainHeight(
+        wanted.clamp(math.min(width * .6, maxHeight), maxHeight),
+      );
+      _layout(Size(width, height));
+      return SizedBox(
+        width: width,
+        height: height,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(14),
+          child: Listener(
+            onPointerDown: _pointerDown,
+            onPointerUp: _pointerUp,
+            onPointerCancel: _pointerUp,
+            child: RawGestureDetector(
+              behavior: HitTestBehavior.opaque,
+              gestures: {
+                TapGestureRecognizer:
+                    GestureRecognizerFactoryWithHandlers<TapGestureRecognizer>(
+                      TapGestureRecognizer.new,
+                      (recognizer) =>
+                          recognizer.onTapUp = (details) =>
+                              _tapAt(details.localPosition),
+                    ),
+                _MapScaleRecognizer:
+                    GestureRecognizerFactoryWithHandlers<_MapScaleRecognizer>(
+                      () => _MapScaleRecognizer(() => _claimsGestures),
+                      (recognizer) => recognizer
+                        ..onStart = _scaleStart
+                        ..onUpdate = _scaleUpdate
+                        ..onEnd = (_) => _scaleEnd(context),
+                    ),
+              },
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: CustomPaint(
+                      painter: GridPainter(
+                        columns: _columns,
+                        rows: _rows,
+                        cell: _cell,
+                        origin: _offset,
+                      ),
+                    ),
+                  ),
+                  for (final bed in _beds)
+                    if (_visible(bed.rect)) _bedTile(bed),
+                  if (_preview case final preview?) _previewTile(preview),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
+
+  void _layout(Size size) {
+    if (_cell == 0 || _untouched) {
+      _viewport = size;
+      _reset();
+      if (widget.editing) _untouched = false;
+      return;
+    }
+    final center = _toScene(_viewport.center(Offset.zero));
+    _viewport = size;
+    _cell = _cell.clamp(_minCell, _maxCell);
+    _offset = size.center(Offset.zero) - center * _cell;
+    _clampOffset();
+  }
+
+  void _reset() {
+    _cell = _minCell;
+    final beds = _beds;
+    final focus = beds.isEmpty
+        ? Offset.zero
+        : Offset(
+            beds.map((bed) => bed.x).reduce(math.min).toDouble(),
+            beds.map((bed) => bed.y).reduce(math.min).toDouble(),
+          );
+    _offset = Offset(_cell, _cell) - focus * _cell;
+    _clampOffset();
+  }
+
+  void _clampOffset() {
+    double axis(double offset, double content, double view) => content <= view
+        ? (view - content) / 2
+        : offset.clamp(view - content, 0);
+    _offset = Offset(
+      axis(_offset.dx, _columns * _cell, _viewport.width),
+      axis(_offset.dy, _rows * _cell, _viewport.height),
+    );
+  }
+
+  Offset _toScene(Offset position) => (position - _offset) / _cell;
+
+  void _zoomBy(double factor) => setState(() {
+    final center = _viewport.center(Offset.zero);
+    final scene = _toScene(center);
+    _cell = (_cell * factor).clamp(_minCell, _maxCell);
+    _offset = center - scene * _cell;
+    _clampOffset();
+    _untouched = false;
+  });
+
+  void _fit() => setState(() => _untouched = true);
+
+  bool _visible(GridRect rect) =>
+      _offset.dx + (rect.left + rect.width) * _cell > 0 &&
+      _offset.dy + (rect.top + rect.height) * _cell > 0 &&
+      _offset.dx + rect.left * _cell < _viewport.width &&
+      _offset.dy + rect.top * _cell < _viewport.height;
+
+  math.Point<int> _cellAt(Offset position) {
+    final scene = _toScene(position);
+    return math.Point(
+      scene.dx.floor().clamp(0, _columns - 1),
+      scene.dy.floor().clamp(0, _rows - 1),
+    );
+  }
+
+  Bed? _bedAt(Offset position) {
+    final scene = _toScene(position);
+    if (scene.dx < 0 ||
+        scene.dy < 0 ||
+        scene.dx >= _columns ||
+        scene.dy >= _rows) {
+      return null;
+    }
+    final point = _cellAt(position);
+    return _beds
+        .where(
+          (bed) =>
+              point.x >= bed.x &&
+              point.y >= bed.y &&
+              point.x < bed.x + bed.width &&
+              point.y < bed.y + bed.height,
+        )
+        .firstOrNull;
+  }
+
+  void _tapAt(Offset position) {
+    if (_bedAt(position) case final bed?) widget.onBedTap(bed);
+  }
+
+  void _pointerDown(PointerDownEvent event) {
+    if (_pointers == 0) {
+      _multiTouch = false;
+      _claimed = _claimsGestures;
+    }
+    _pointers++;
+    if (_pointers > 1) {
+      _multiTouch = true;
+      setState(_cancelEdit);
+    }
+  }
+
+  void _pointerUp(PointerEvent event) => _pointers = math.max(0, _pointers - 1);
+
+  void _scaleStart(ScaleStartDetails details) {
+    _lastFocal = details.localFocalPoint;
+    if (widget.editing && details.pointerCount == 1 && !_multiTouch) {
+      _gesture = _Gesture.edit;
+      _beginEdit(details.localFocalPoint);
+      return;
+    }
+    _gesture = _Gesture.navigate;
+    _downAt = details.localFocalPoint;
+    _moved = details.pointerCount > 1;
+    _gestureCell = _cell;
+    _gestureOffset = _offset;
+    _gestureFocal = details.localFocalPoint;
+  }
+
+  void _scaleUpdate(ScaleUpdateDetails details) {
+    _lastFocal = details.localFocalPoint;
+    final travelled = (details.localFocalPoint - _downAt).distance;
+    if (_gesture == _Gesture.edit) {
+      if (_moved || travelled >= kTouchSlop) {
+        _moved = true;
+        _updateEdit(details.localFocalPoint);
+        if (!_edgePan.isActive) _edgePan.start();
+      }
+      return;
+    }
+    if (_gesture != _Gesture.navigate) return;
+    if (travelled >= kTouchSlop || details.pointerCount > 1) _moved = true;
+    final scene = (_gestureFocal - _gestureOffset) / _gestureCell;
+    final cell = (_gestureCell * details.scale).clamp(_minCell, _maxCell);
+    final before = (_cell, _offset);
+    setState(() {
+      _cell = cell;
+      _offset = details.localFocalPoint - scene * cell;
+      _clampOffset();
+      if ((_cell, _offset) != before) _untouched = false;
+    });
+  }
+
+  void _scaleEnd(BuildContext context) {
+    final gesture = _gesture;
+    _gesture = _Gesture.none;
+    _edgePan.stop();
+    if (gesture == _Gesture.edit) {
+      if (_multiTouch) {
+        setState(_cancelEdit);
+      } else if (_moved) {
+        _endEdit(context);
+      } else {
+        setState(_cancelEdit);
+        _tapAt(_downAt);
+      }
+    } else if (gesture == _Gesture.navigate &&
+        _claimed &&
+        !_moved &&
+        !_multiTouch) {
+      _tapAt(_downAt);
+    }
+  }
+
+  void _beginEdit(Offset position) {
+    final bed = _bedAt(position);
+    _downAt = position;
+    _moved = false;
+    _start = _cellAt(position);
+    _moving = bed;
+    if (bed == null) {
+      _resizing = false;
+      return;
+    }
+    final handle = (math.min(bed.width, bed.height) * _cell * .35).clamp(
+      12.0,
+      24.0,
+    );
+    _resizing =
+        position.dx > _offset.dx + (bed.x + bed.width) * _cell - handle &&
+        position.dy > _offset.dy + (bed.y + bed.height) * _cell - handle;
+  }
+
+  void _updateEdit(Offset position) {
+    final start = _start;
+    if (start == null) return;
+    final current = _cellAt(position);
     final bed = _moving;
     setState(() {
       if (bed == null) {
@@ -147,10 +421,41 @@ class _GardenMapState extends State<GardenMap> {
     });
   }
 
-  void _endDrag(BuildContext context) {
+  void _panAtEdge() {
+    if (_gesture != _Gesture.edit || !_moved) {
+      _edgePan.stop();
+      return;
+    }
+    double speed(double position, double extent) => position < _edgeZone
+        ? -_edgeSpeed
+        : position > extent - _edgeZone
+        ? _edgeSpeed
+        : 0;
+    final velocity = Offset(
+      speed(_lastFocal.dx, _viewport.width),
+      speed(_lastFocal.dy, _viewport.height),
+    );
+    if (velocity == Offset.zero) return;
+    final before = _offset;
+    _offset -= velocity;
+    _clampOffset();
+    if (_offset == before) return;
+    _untouched = false;
+    _updateEdit(_lastFocal);
+  }
+
+  void _cancelEdit() {
+    _preview = null;
+    _start = null;
+    _moving = null;
+    _resizing = false;
+    _edgePan.stop();
+  }
+
+  void _endEdit(BuildContext context) {
     final preview = _preview;
     final bed = _moving;
-    setState(() => _preview = null);
+    setState(_cancelEdit);
     if (preview == null) return;
     if (!widget.snapshot.fits(_seasonId, preview, exceptBedId: bed?.id)) {
       showMessage(context, context.t.occupied);
@@ -163,13 +468,20 @@ class _GardenMapState extends State<GardenMap> {
     }
   }
 
-  Widget _bedTile(BuildContext context, Bed bed, double cell) {
+  Rect _screenRect(GridRect rect, double inset) => Rect.fromLTWH(
+    _offset.dx + rect.left * _cell + inset,
+    _offset.dy + rect.top * _cell + inset,
+    math.max(0, rect.width * _cell - 2 * inset),
+    math.max(0, rect.height * _cell - 2 * inset),
+  );
+
+  Widget _bedTile(Bed bed) {
     final label = widget.labelOf(bed);
-    return Positioned(
-      left: bed.x * cell + 1.5,
-      top: bed.y * cell + 1.5,
-      width: bed.width * cell - 3,
-      height: bed.height * cell - 3,
+    final box = _screenRect(bed.rect, math.min(1.5, _cell * .15));
+    final shown = box.intersect(Offset.zero & _viewport);
+    final roomy = shown.width >= 28 && shown.height >= 16;
+    return Positioned.fromRect(
+      rect: box,
       child: Semantics(
         button: true,
         label: label,
@@ -177,28 +489,32 @@ class _GardenMapState extends State<GardenMap> {
         child: ExcludeSemantics(
           child: DecoratedBox(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(math.min(4, _cell / 4)),
               color: bedColors[bed.placeId % bedColors.length],
               border: Border.all(color: moss.withValues(alpha: .55)),
             ),
             child: Stack(
               children: [
-                Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(2),
-                    child: Text(
-                      label,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 12,
+                if (roomy)
+                  Positioned.fromRect(
+                    rect: shown.shift(-box.topLeft),
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(2),
+                        child: Text(
+                          label,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12,
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
-                if (widget.editing)
+                if (widget.editing && roomy)
                   const Positioned(
                     right: 0,
                     bottom: 0,
@@ -212,18 +528,15 @@ class _GardenMapState extends State<GardenMap> {
     );
   }
 
-  Widget _previewTile(GridRect preview, double cell) {
+  Widget _previewTile(GridRect preview) {
     final fits = widget.snapshot.fits(
       _seasonId,
       preview,
       exceptBedId: _moving?.id,
     );
     final color = fits ? moss : Colors.red;
-    return Positioned(
-      left: preview.left * cell,
-      top: preview.top * cell,
-      width: preview.width * cell,
-      height: preview.height * cell,
+    return Positioned.fromRect(
+      rect: _screenRect(preview, 0),
       child: Container(
         decoration: BoxDecoration(
           color: color.withValues(alpha: .2),
@@ -235,28 +548,76 @@ class _GardenMapState extends State<GardenMap> {
 }
 
 class GridPainter extends CustomPainter {
-  const GridPainter(this.columns, this.rows);
+  const GridPainter({
+    required this.columns,
+    required this.rows,
+    required this.cell,
+    required this.origin,
+  });
 
   final int columns;
   final int rows;
+  final double cell;
+  final Offset origin;
+
+  static final _minor = Paint()
+    ..color = const Color(0xffd5dac5)
+    ..strokeWidth = .8;
+  static final _fifth = Paint()
+    ..color = const Color(0xffbec5aa)
+    ..strokeWidth = 1;
+  static final _tenth = Paint()
+    ..color = const Color(0xffa5ae8e)
+    ..strokeWidth = 1.2;
+
+  Paint? _penFor(int index) {
+    if (index % 10 == 0 && cell * 10 >= _minLineGap) return _tenth;
+    if (index % 5 == 0 && cell * 5 >= _minLineGap) return _fifth;
+    return cell >= _minLineGap ? _minor : null;
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawColor(const Color(0xfff0f0df), BlendMode.src);
-    final pen = Paint()
-      ..color = const Color(0xffd5dac5)
-      ..strokeWidth = .8;
-    for (var i = 0; i <= columns; i++) {
-      final x = i * size.width / columns;
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), pen);
+    canvas.drawColor(const Color(0xffe6e5d3), BlendMode.src);
+    if (cell <= 0) return;
+    final plot = Rect.fromLTWH(
+      origin.dx,
+      origin.dy,
+      columns * cell,
+      rows * cell,
+    );
+    canvas.drawRect(plot, Paint()..color = const Color(0xfff0f0df));
+    final visible = plot.intersect(Offset.zero & size);
+    if (visible.isEmpty) return;
+    final left = ((visible.left - origin.dx) / cell).floor();
+    final right = ((visible.right - origin.dx) / cell).ceil();
+    for (var i = math.max(0, left); i <= math.min(columns, right); i++) {
+      final pen = _penFor(i);
+      if (pen == null) continue;
+      final x = origin.dx + i * cell;
+      canvas.drawLine(Offset(x, visible.top), Offset(x, visible.bottom), pen);
     }
-    for (var i = 0; i <= rows; i++) {
-      final y = i * size.height / rows;
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), pen);
+    final top = ((visible.top - origin.dy) / cell).floor();
+    final bottom = ((visible.bottom - origin.dy) / cell).ceil();
+    for (var i = math.max(0, top); i <= math.min(rows, bottom); i++) {
+      final pen = _penFor(i);
+      if (pen == null) continue;
+      final y = origin.dy + i * cell;
+      canvas.drawLine(Offset(visible.left, y), Offset(visible.right, y), pen);
     }
+    canvas.drawRect(
+      plot,
+      Paint()
+        ..color = _tenth.color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2,
+    );
   }
 
   @override
   bool shouldRepaint(GridPainter oldDelegate) =>
-      oldDelegate.columns != columns || oldDelegate.rows != rows;
+      oldDelegate.columns != columns ||
+      oldDelegate.rows != rows ||
+      oldDelegate.cell != cell ||
+      oldDelegate.origin != origin;
 }
