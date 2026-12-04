@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/garden_snapshot.dart';
 import '../../data/harvest_totals.dart';
+import '../common/crop_icons.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../forms/planting_forms.dart';
@@ -26,6 +27,12 @@ class HarvestsTab extends ConsumerWidget {
       decimalDigits: 3,
     )..minimumFractionDigits = 0;
     final textTheme = Theme.of(context).textTheme;
+    final largeText = MediaQuery.textScalerOf(context).scale(10) > 13;
+    Widget amountOf(TotalKey key, double value) => Text(
+      '${format.format(value)} '
+      '${key.unit == TotalUnit.pcs ? context.t.pieces : 'kg'}',
+      style: textTheme.titleMedium,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -42,6 +49,7 @@ class HarvestsTab extends ConsumerWidget {
           for (final MapEntry(:key, :value) in totals.entries)
             Card(
               child: ListTile(
+                leading: CropIcon(key.cropId, size: 40),
                 title: Text(
                   [
                     key.customName ??
@@ -49,11 +57,8 @@ class HarvestsTab extends ConsumerWidget {
                     if (key.variety.isNotEmpty) key.variety,
                   ].join(' · '),
                 ),
-                trailing: Text(
-                  '${format.format(value)} '
-                  '${key.unit == TotalUnit.pcs ? context.t.pieces : 'kg'}',
-                  style: textTheme.titleMedium,
-                ),
+                trailing: largeText ? null : amountOf(key, value),
+                subtitle: largeText ? amountOf(key, value) : null,
               ),
             ),
           const SizedBox(height: 14),
@@ -64,6 +69,7 @@ class HarvestsTab extends ConsumerWidget {
                 final planting = snapshot.planting(harvest.plantingId)!;
                 return ListTile(
                   contentPadding: EdgeInsets.zero,
+                  leading: CropIcon(planting.cropId, size: 36),
                   title: Text(
                     '${plantingName(planting, guide, context.lang)} · '
                     '${format.format(harvest.amount)} '

@@ -8,6 +8,7 @@ import '../../data/calendar_day.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
+import '../common/crop_icons.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../../guide/crop_guide.dart';
@@ -53,11 +54,17 @@ Future<void> showSowForm(
         choiceInput(context.t.choosePlace, bedId, {
           for (final free in freeBeds) free.id: bedLabel(snapshot, free),
         }, (v) => setState(() => bedId = v)),
-      choiceInput(context.t.crop, crop, {
-        for (final id in guide.crops.map((crop) => crop.id))
-          id: guide.nameOf(id, context.lang),
-        customCropOption: context.t.ownCrop,
-      }, (v) => setState(() => crop = v)),
+      choiceInput(
+        context.t.crop,
+        crop,
+        {
+          for (final id in guide.crops.map((crop) => crop.id))
+            id: guide.nameOf(id, context.lang),
+          customCropOption: context.t.ownCrop,
+        },
+        (v) => setState(() => crop = v),
+        iconOf: (id) => CropIcon(id == customCropOption ? null : id, size: 32),
+      ),
       if (crop == customCropOption)
         textInput(
           context,
@@ -119,12 +126,19 @@ Future<void> showHarvestForm(
     context,
     context.t.addHarvest,
     (context, setState) => [
-      choiceInput(context.t.crop, selected, {
-        for (final p in plantings)
-          p.id:
-              '${plantingName(p, guide, context.lang)} · '
-              '${snapshot.bed(p.bedId)!.name} · ${context.dayLabel(p.startDay)}',
-      }, (v) => setState(() => selected = v)),
+      choiceInput(
+        context.t.crop,
+        selected,
+        {
+          for (final p in plantings)
+            p.id:
+                '${plantingName(p, guide, context.lang)} · '
+                '${snapshot.bed(p.bedId)!.name} · '
+                '${context.dayLabel(p.startDay)}',
+        },
+        (v) => setState(() => selected = v),
+        iconOf: (id) => CropIcon(snapshot.planting(id)?.cropId, size: 32),
+      ),
       dayInput(context, day, (v) => setState(() => day = v)),
       textInput(
         context,

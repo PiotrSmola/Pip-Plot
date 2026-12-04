@@ -7,6 +7,7 @@ import '../../app/theme.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
+import '../common/crop_icons.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../forms/garden_forms.dart';
@@ -112,10 +113,13 @@ class _PlanTabState extends ConsumerState<PlanTab> {
           for (final bed in beds)
             Card(
               child: ListTile(
-                leading: Icon(
-                  Icons.grass,
-                  color: bedColors[bed.placeId % bedColors.length],
-                ),
+                leading: switch (snapshot.activePlanting(bed.id)) {
+                  final planting? => CropIcon(planting.cropId, size: 40),
+                  null => Icon(
+                    Icons.grass,
+                    color: bedColors[bed.placeId % bedColors.length],
+                  ),
+                },
                 title: Text(bed.name),
                 subtitle: Text(cropOf(bed)),
                 trailing: const Icon(Icons.chevron_right),

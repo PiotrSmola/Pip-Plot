@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
+import '../common/crop_icons.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../forms/garden_forms.dart';
@@ -41,12 +42,32 @@ Future<void> showPlaceSheet(
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              active == null ? context.t.empty : plantingTitle(active),
-              style: textTheme.titleLarge,
+            Row(
+              children: [
+                if (active != null) ...[
+                  CropIcon(active.cropId, size: 56),
+                  const SizedBox(width: 12),
+                ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        active == null
+                            ? context.t.empty
+                            : plantingTitle(active),
+                        style: textTheme.titleLarge,
+                      ),
+                      if (active != null)
+                        Text(
+                          '${context.t.sown} · '
+                          '${context.dayLabel(active.startDay)}',
+                        ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            if (active != null)
-              Text('${context.t.sown} · ${context.dayLabel(active.startDay)}'),
             const SizedBox(height: 12),
             if (active == null)
               FilledButton.icon(
@@ -88,6 +109,7 @@ Future<void> showPlaceSheet(
               for (final job in jobs.take(3))
                 ListTile(
                   contentPadding: EdgeInsets.zero,
+                  leading: WorkKindIcon(job.kind, size: 36),
                   title: Text(workKindLabel(job.kind, context.t)),
                   subtitle: Text(
                     [
@@ -103,6 +125,7 @@ Future<void> showPlaceSheet(
               for (final planting in history)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
+                  leading: CropIcon(planting.cropId, size: 36),
                   title: Text(plantingTitle(planting)),
                   subtitle: Text(
                     [

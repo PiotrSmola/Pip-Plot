@@ -147,8 +147,9 @@ Widget choiceInput<T extends Object>(
   String label,
   T selected,
   Map<T, String> options,
-  ValueChanged<T> onChanged,
-) => DropdownButtonFormField<T>(
+  ValueChanged<T> onChanged, {
+  Widget? Function(T option)? iconOf,
+}) => DropdownButtonFormField<T>(
   key: ValueKey((label, selected)),
   isExpanded: true,
   initialValue: selected,
@@ -157,7 +158,15 @@ Widget choiceInput<T extends Object>(
     for (final MapEntry(:key, :value) in options.entries)
       DropdownMenuItem(
         value: key,
-        child: Text(value, overflow: TextOverflow.ellipsis),
+        child: Row(
+          children: [
+            if (iconOf?.call(key) case final icon?) ...[
+              icon,
+              const SizedBox(width: 10),
+            ],
+            Expanded(child: Text(value, overflow: TextOverflow.ellipsis)),
+          ],
+        ),
       ),
   ],
   onChanged: (value) {

@@ -9,6 +9,7 @@ import '../../app/theme.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/grid.dart';
+import '../common/crop_icons.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 
@@ -165,11 +166,20 @@ class _GardenMapState extends State<GardenMap> {
 
   Widget _bedTile(BuildContext context, Bed bed, double cell) {
     final label = widget.labelOf(bed);
+    final width = bed.width * cell - 3;
+    final height = bed.height * cell - 3;
+    final planting = widget.snapshot.activePlanting(bed.id);
+    final wide = width >= height * 1.8;
+    final iconSize = math.min(36.0, wide ? height * .55 : width * .42);
+    final showIcon =
+        planting != null &&
+        iconSize >= 20 &&
+        (wide ? width >= 96 : height >= 64);
     return Positioned(
       left: bed.x * cell + 1.5,
       top: bed.y * cell + 1.5,
-      width: bed.width * cell - 3,
-      height: bed.height * cell - 3,
+      width: width,
+      height: height,
       child: Semantics(
         button: true,
         label: label,
@@ -186,15 +196,25 @@ class _GardenMapState extends State<GardenMap> {
                 Center(
                   child: Padding(
                     padding: const EdgeInsets.all(2),
-                    child: Text(
-                      label,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 12,
-                      ),
+                    child: Flex(
+                      direction: wide ? Axis.horizontal : Axis.vertical,
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 4,
+                      children: [
+                        if (showIcon) CropIcon(planting.cropId, size: iconSize),
+                        Flexible(
+                          child: Text(
+                            label,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
