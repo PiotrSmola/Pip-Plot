@@ -1,9 +1,12 @@
 // The crop guide tab: searchable, filterable list of crop cards with a detail sheet that shows
 // sourced facts, a 12-month bar for sowing and harvest windows, the sources used and "Add to a place".
+import 'dart:math' as math;
+
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/strings.dart';
+import '../ui/common/crop_icons.dart';
 import 'crop_guide.dart';
 
 enum _GroupFilter { all, vegetable, field }
@@ -115,43 +118,92 @@ class _CropCard extends StatelessWidget {
     final colors = theme.colorScheme;
     final language = Localizations.localeOf(context).languageCode;
     final field = crop.group == CropGroup.field;
-    return Card(
-      child: ListTile(
-        minTileHeight: 72,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        leading: Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            color: field ? colors.tertiaryContainer : colors.secondaryContainer,
-          ),
-          child: Icon(
-            field ? Icons.grass : Icons.eco_outlined,
-            color: field
-                ? colors.onTertiaryContainer
-                : colors.onSecondaryContainer,
-          ),
-        ),
-        title: Text(crop.name(language), style: theme.textTheme.headlineSmall),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              crop.latin,
-              style: const TextStyle(fontStyle: FontStyle.italic),
+    final scaler = MediaQuery.textScalerOf(context);
+    final scaled = scaler.scale(76).clamp(76.0, 104.0);
+    final largeText = scaler.scale(10) > 13;
+    final texts = Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(crop.name(language), style: theme.textTheme.headlineSmall),
+        Text(crop.latin, style: const TextStyle(fontStyle: FontStyle.italic)),
+        if (!crop.isVerified)
+          Text(
+            t.guideDraftBadge,
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: colors.onSurfaceVariant,
             ),
-            if (!crop.isVerified)
-              Text(
-                t.guideDraftBadge,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: colors.onSurfaceVariant,
+          ),
+      ],
+    );
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final tile = math.min(scaled, box.maxWidth * .2);
+          return MergeSemantics(
+            child: Stack(
+              children: [
+                ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: tile),
+                  child: IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        ColoredBox(
+                          color: field
+                              ? colors.tertiaryContainer
+                              : colors.secondaryContainer,
+                          child: SizedBox(
+                            width: tile,
+                            child: Center(
+                              child: CropIcon(crop.id, size: tile - 14),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: Stack(
+                            children: [
+                              Positioned.fill(
+                                child: CropBackdrop(
+                                  crop.id,
+                                  scrimColor:
+                                      theme.cardTheme.color ??
+                                      colors.surfaceContainerLow,
+                                ),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.fromLTRB(
+                                  largeText ? 10 : 14,
+                                  8,
+                                  8,
+                                  8,
+                                ),
+                                child: Row(
+                                  children: [
+                                    Expanded(child: texts),
+                                    if (!largeText)
+                                      const Icon(Icons.chevron_right),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-          ],
-        ),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: onTap,
+                Positioned.fill(
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: InkWell(onTap: onTap),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -177,8 +229,27 @@ class _CropDetails extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
       children: [
-        Text(crop.name(language), style: theme.textTheme.headlineSmall),
-        Text(crop.latin, style: const TextStyle(fontStyle: FontStyle.italic)),
+        Row(
+          children: [
+            CropIcon(crop.id, size: 64),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    crop.name(language),
+                    style: theme.textTheme.headlineSmall,
+                  ),
+                  Text(
+                    crop.latin,
+                    style: const TextStyle(fontStyle: FontStyle.italic),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
         const Divider(height: 28),
         Text(t.guideNotes, style: theme.textTheme.titleLarge),
         const SizedBox(height: 4),
