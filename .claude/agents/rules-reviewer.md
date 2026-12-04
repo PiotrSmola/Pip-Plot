@@ -25,8 +25,8 @@ GitHub. You report findings to the caller.
 4. Run the gate (prefix each command with
    `export PATH=/opt/sdk/flutter/bin:$PATH ANDROID_HOME=/opt/sdk/android &&`):
    - `flutter pub get --enforce-lockfile`
-   - `dart run build_runner build --delete-conflicting-outputs` if `build_runner` is in `pubspec.yaml`
    - `dart format --output=none --set-exit-if-changed lib test`
+   - `dart run build_runner build` if `build_runner` is in `pubspec.yaml`
    - `flutter analyze`
    - `timeout 280 flutter test --timeout 60s`
 5. Look for correctness bugs in the changed code: data loss paths, broken history between seasons,

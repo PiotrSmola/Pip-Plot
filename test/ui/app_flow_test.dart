@@ -1,13 +1,15 @@
-import 'dart:convert';
-
-import 'package:flutter/services.dart';
+// End-to-end widget flows on an in-memory database: first launch offline,
+// creating a plot and a bed, sowing from the crop guide and the Polish UI.
 import 'package:drift/native.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pip_plot/data/garden.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pip_plot/data/garden_database.dart';
+import 'package:pip_plot/data/garden_repository.dart';
 import 'package:pip_plot/data/providers.dart';
 import 'package:pip_plot/main.dart';
+import 'package:pip_plot/ui/guide/prototype_guide.dart';
 
 Future<Guide> loadGuide(WidgetTester tester) async {
   tester.view.physicalSize = const Size(412, 915);
@@ -16,8 +18,26 @@ Future<Guide> loadGuide(WidgetTester tester) async {
   final data = await tester.runAsync(
     () => rootBundle.loadString('assets/guide/crops.json'),
   );
-  final json = jsonDecode(data!);
-  return Guide(List<Entry>.from(json['crops']), json['source']);
+  return Guide.parse(data!);
+}
+
+Future<GardenDatabase> pumpApp(WidgetTester tester, Guide guide) async {
+  final db = GardenDatabase(NativeDatabase.memory());
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        databaseProvider.overrideWithValue(db),
+        guideProvider.overrideWith((ref) async => guide),
+      ],
+      child: const PipPlot(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  addTearDown(() async {
+    await tester.pumpWidget(const SizedBox());
+    await db.close();
+  });
+  return db;
 }
 
 void main() {
@@ -25,18 +45,7 @@ void main() {
     'Fresh offline launch, create a plot, add a bed and sow from the atlas',
     (tester) async {
       final guide = await loadGuide(tester);
-      final db = GardenDb(NativeDatabase.memory());
-      addTearDown(db.close);
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            databaseProvider.overrideWithValue(db),
-            guideProvider.overrideWith((ref) async => guide),
-          ],
-          child: const PipPlot(),
-        ),
-      );
-      await tester.pumpAndSettle();
+      final db = await pumpApp(tester, guide);
       Future<void> tap(String label) async {
         await tester.ensureVisible(find.text(label).last);
         await tester.pumpAndSettle();
@@ -54,20 +63,25 @@ void main() {
       await tap('Carrot');
       await tap('Add to a place');
       await tap('Save');
-      final s = await db.snapshot();
-      expect(s.active(s.beds.single['id'])?['crop'], 'carrot');
-      expect(s.all('jobs').single['kind'], 'sow');
+      final snapshot = await GardenRepository(db).loadSnapshot();
+      expect(
+        snapshot.activePlanting(snapshot.currentBeds.single.id)?.cropId,
+        'carrot',
+      );
+      expect(snapshot.jobs.single.kind, WorkKind.sow);
       await tap('Journal');
       expect(find.textContaining('Przy płocie'), findsWidgets);
+      await tap('Plan');
+      expect(find.text('Przy płocie · Carrot'), findsOneWidget);
     },
   );
+
   testWidgets(
     'Polish settings and guide are available on first load without a plot',
     (tester) async {
       final guide = await loadGuide(tester);
-      final db = GardenDb(NativeDatabase.memory());
-      await db.language('pl');
-      addTearDown(db.close);
+      final db = GardenDatabase(NativeDatabase.memory());
+      await GardenRepository(db).setLanguage('pl');
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -78,6 +92,10 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      addTearDown(() async {
+        await tester.pumpWidget(const SizedBox());
+        await db.close();
+      });
       expect(find.text('Załóż działkę'), findsOneWidget);
       await tester.tap(find.text('Atlas').last);
       await tester.pumpAndSettle();

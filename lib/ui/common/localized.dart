@@ -1,0 +1,37 @@
+// Localization shortcuts for widgets: generated strings, the active language,
+// formatted calendar days and labels for work kinds and garden errors.
+import 'package:material_ui/material_ui.dart';
+
+import '../../data/calendar_day.dart';
+import '../../data/garden_database.dart';
+import '../../data/garden_exception.dart';
+import '../../l10n/strings.dart';
+
+extension LocalizedContext on BuildContext {
+  Strings get t => Strings.of(this)!;
+  String get lang => Localizations.localeOf(this).languageCode;
+  String dayLabel(String day) =>
+      MaterialLocalizations.of(this).formatMediumDate(parseDay(day));
+}
+
+String workKindLabel(WorkKind kind, Strings t) => switch (kind) {
+  WorkKind.sow => t.sow,
+  WorkKind.plant => t.plant,
+  WorkKind.water => t.water,
+  WorkKind.weed => t.weed,
+  WorkKind.feed => t.feed,
+  WorkKind.custom => t.custom,
+};
+
+String unitLabel(HarvestUnit unit, Strings t) => switch (unit) {
+  HarvestUnit.pcs => t.pieces,
+  HarvestUnit.g => 'g',
+  HarvestUnit.kg => 'kg',
+};
+
+String problemMessage(Object error, Strings t) => switch (error) {
+  GardenException(problem: GardenProblem.layoutOccupied) => t.occupied,
+  GardenException(problem: GardenProblem.hasHistory) => t.bedHasHistory,
+  GardenException(problem: GardenProblem.placeOccupied) => t.placeOccupied,
+  _ => t.invalid,
+};

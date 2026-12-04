@@ -1,0 +1,203 @@
+// Drift schema of the user's garden data: plots, harvest-year seasons, stable
+// places, per-season bed layouts, plantings, jobs with their target beds,
+// harvests and app preferences. SQL table and column names match backup
+// format version 1.
+import 'dart:io';
+
+import 'package:drift/drift.dart';
+import 'package:drift/native.dart';
+import 'package:path_provider/path_provider.dart';
+
+part 'garden_database.g.dart';
+
+enum WorkKind { sow, plant, water, weed, feed, custom }
+
+enum HarvestUnit { g, kg, pcs }
+
+class Plots extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name =>
+      text().check(const CustomExpression<bool>('length(trim(name)) > 0'))();
+}
+
+class Seasons extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  @JsonKey('plot')
+  IntColumn get plotId => integer().named('plot').references(Plots, #id)();
+  @JsonKey('year')
+  IntColumn get harvestYear => integer()
+      .named('year')
+      .check(const CustomExpression<bool>('year BETWEEN 1900 AND 2200'))();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {plotId, harvestYear},
+  ];
+}
+
+class Places extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  @JsonKey('plot')
+  IntColumn get plotId => integer().named('plot').references(Plots, #id)();
+}
+
+@DataClassName('Bed')
+class Beds extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  @JsonKey('season')
+  IntColumn get seasonId =>
+      integer().named('season').references(Seasons, #id)();
+  @JsonKey('place')
+  IntColumn get placeId => integer().named('place').references(Places, #id)();
+  TextColumn get name =>
+      text().check(const CustomExpression<bool>('length(trim(name)) > 0'))();
+  IntColumn get x => integer().check(const CustomExpression<bool>('x >= 0'))();
+  IntColumn get y => integer().check(const CustomExpression<bool>('y >= 0'))();
+  @JsonKey('w')
+  IntColumn get width =>
+      integer().named('w').check(const CustomExpression<bool>('w > 0'))();
+  @JsonKey('h')
+  IntColumn get height =>
+      integer().named('h').check(const CustomExpression<bool>('h > 0'))();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {seasonId, placeId},
+  ];
+}
+
+@DataClassName('Planting')
+class Plantings extends Table {
+  @override
+  String get tableName => 'plants';
+
+  IntColumn get id => integer().autoIncrement()();
+  @JsonKey('bed')
+  IntColumn get bedId => integer().named('bed').references(Beds, #id)();
+  @JsonKey('crop')
+  TextColumn get cropId => text().named('crop').nullable()();
+  @JsonKey('custom')
+  TextColumn get customName => text()
+      .named('custom')
+      .nullable()
+      .check(
+        const CustomExpression<bool>('(crop IS NULL) <> (custom IS NULL)'),
+      )();
+  TextColumn get variety => text()();
+  @JsonKey('start')
+  TextColumn get startDay => text().named('start')();
+  @JsonKey('end')
+  TextColumn get endDay => text()
+      .named('end')
+      .nullable()
+      .check(const CustomExpression<bool>('"end" IS NULL OR "end" >= start'))();
+}
+
+class Jobs extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  @JsonKey('season')
+  IntColumn get seasonId =>
+      integer().named('season').references(Seasons, #id)();
+  TextColumn get kind => textEnum<WorkKind>()();
+  TextColumn get day => text()();
+  TextColumn get note => text()();
+}
+
+@DataClassName('JobTarget')
+class JobTargets extends Table {
+  @override
+  String get tableName => 'targets';
+
+  @JsonKey('job')
+  IntColumn get jobId => integer()
+      .named('job')
+      .references(Jobs, #id, onDelete: KeyAction.cascade)();
+  @JsonKey('bed')
+  IntColumn get bedId => integer().named('bed').references(Beds, #id)();
+
+  @override
+  Set<Column> get primaryKey => {jobId, bedId};
+}
+
+class Harvests extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  @JsonKey('plant')
+  IntColumn get plantingId =>
+      integer().named('plant').references(Plantings, #id)();
+  TextColumn get day => text()();
+  RealColumn get amount =>
+      real().check(const CustomExpression<bool>('amount > 0'))();
+  TextColumn get unit => textEnum<HarvestUnit>()();
+  RealColumn get moisture => real().nullable().check(
+    const CustomExpression<bool>(
+      'moisture IS NULL OR moisture BETWEEN 0 AND 100',
+    ),
+  )();
+  TextColumn get note => text()();
+}
+
+class Preferences extends Table {
+  IntColumn get id => integer().check(const CustomExpression<bool>('id = 1'))();
+  @JsonKey('season')
+  IntColumn get seasonId =>
+      integer().named('season').nullable().references(Seasons, #id)();
+  TextColumn get language => text().nullable().check(
+    const CustomExpression<bool>(
+      'language IS NULL OR language IN (\'en\', \'pl\')',
+    ),
+  )();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DriftDatabase(
+  tables: [
+    Plots,
+    Seasons,
+    Places,
+    Beds,
+    Plantings,
+    Jobs,
+    JobTargets,
+    Harvests,
+    Preferences,
+  ],
+)
+class GardenDatabase extends _$GardenDatabase {
+  GardenDatabase(super.executor);
+
+  factory GardenDatabase.onDevice() => GardenDatabase(
+    LazyDatabase(() async {
+      final directory = await getApplicationSupportDirectory();
+      return NativeDatabase.createInBackground(
+        File('${directory.path}/garden.sqlite'),
+      );
+    }),
+  );
+
+  @override
+  int get schemaVersion => 1;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (migrator) async {
+      await migrator.createAll();
+      await into(preferences)
+          .insert(PreferencesCompanion.insert(id: const Value(1)));
+    },
+    beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
+  );
+
+  List<TableInfo<Table, Object?>> get backupTables => [
+    plots,
+    seasons,
+    places,
+    beds,
+    plantings,
+    jobs,
+    jobTargets,
+    harvests,
+    preferences,
+  ];
+}

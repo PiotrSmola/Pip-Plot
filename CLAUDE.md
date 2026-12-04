@@ -23,10 +23,11 @@ Offline Android garden planner and growing journal (Flutter). Scope, data model 
   `refactor:`, `style:`, `chore:`). Author `Piotr Smoła <piotrsmola2002@gmail.com>`. Never add `Co-Authored-By`
   lines or any mention of AI tools in commits, PR titles or PR bodies.
 - Quality gate before each commit:
-  1. `flutter pub get` (and `dart run build_runner build --delete-conflicting-outputs` once codegen exists)
-  2. `dart format lib test`
-  3. `flutter analyze` — zero issues, infos included
-  4. tests of the changed code and its dependents with `--timeout 60s` (CI runs the full suite)
+  1. `flutter pub get`
+  2. `dart format lib test` (before codegen: generated `*.g.dart` files are not tracked or formatted)
+  3. `dart run build_runner build`
+  4. `flutter analyze` — zero issues, infos included
+  5. tests of the changed code and its dependents with `--timeout 60s` (CI runs the full suite)
 - Review every PR with the `rules-reviewer` agent and fix its findings in a
   `fix: address review findings` commit.
 
