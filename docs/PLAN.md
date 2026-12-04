@@ -198,6 +198,28 @@ fence, when it was sown and how much was harvested.
 - [ ] When destinations do not fit (narrow screen, large text), the dock shows a "More" item that slides
       out a side panel with the rest
 
+### Fruit, flowers and meadows (owner request, 2026-12-04)
+
+- [x] Guide format 4: groups for fruit trees, soft fruit (strawberry included), flowers and flower
+      meadows; topics planting, pruning, flowering, mowing, protection (timing only) and plant height;
+      format-3 crop objects stay valid, only the version line changes
+- [x] Verified cards with sources and pages: apple, sour cherry, plum, pear, sweet cherry, blackcurrant,
+      redcurrant, raspberry, highbush blueberry, gooseberry, strawberry, flower meadow, corn poppy,
+      cornflower, cosmos (see `docs/guide-sources.md`)
+- [ ] Icons and backgrounds for the new crop ids (apple, sour_cherry, plum, pear, sweet_cherry,
+      blackcurrant, redcurrant, raspberry, highbush_blueberry, gooseberry, strawberry, flower_meadow,
+      corn_poppy, cornflower, cosmos, rose, tulip, dahlia) and the four new groups
+- [ ] Owner checks the new fruit, flower and meadow cards against their pages
+- [ ] Rose, tulip and dahlia are draft cards with names only: find a free public source with care facts
+- [ ] ZPE flower meadow lesson: confirm its publication year and licence
+- [ ] Kapler (2022) is affiliated with a meadow seed company as well as the PAN Botanical Garden; only
+      factual figures are used; owner decides whether a note on the card is needed
+- [ ] Better harvest-window sources: pear (none), strawberry (only from a disease inspection note),
+      sweet cherry end of harvest, blackcurrant, redcurrant and gooseberry (none), raspberry autumn crop
+      end month
+- [ ] Missing for flowers: sowing depth and spacing for poppy, cornflower and cosmos; for blueberry: a
+      disease protection calendar; for fruit trees: planting months (sources give only seasons)
+
 ### Visual identification (owner request, 2026-12-04)
 
 - [ ] Detailed icon for every guide crop (12) and every job kind, used on the map, in lists, journal,
