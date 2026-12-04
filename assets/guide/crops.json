@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "source": {
+    "title": "Allen et al. (1998) · FAO Irrigation and Drainage Paper 56",
+    "height": "Table 12",
+    "roots": "Table 22",
+    "url": "https://www.fao.org/4/X0490E/X0490E00.htm"
+  },
+  "crops": [
+    {
+      "id": "carrot",
+      "pl": "Marchew",
+      "en": "Carrot",
+      "latin": "Daucus carota",
+      "group": "veg",
+      "height": 0.3,
+      "roots": [
+        0.5,
+        1.0
+      ],
+      "notes": {
+        "pl": "Zapisz odmianę i przeznaczenie zbioru, np. na pęczki lub do przechowania. Każde wyrywanie korzeni możesz zapisać osobno.",
+        "en": "Record the variety and intended use, such as bunching or storage. Log each lifting of roots separately."
+      }
+    },
+    {
+      "id": "winter_wheat",
+      "pl": "Pszenica ozima",
+      "en": "Winter wheat",
+      "latin": "Triticum aestivum",
+      "group": "field",
+      "height": 1.0,
+      "roots": [
+        1.5,
+        1.8
+      ],
+      "notes": {
+        "pl": "Jesienny siew przypisz do roku przyszłych żniw. Podczas żniw możesz zapisać masę i własny pomiar wilgotności ziarna.",
+        "en": "Assign an autumn sowing to the following harvest year. At harvest, record grain weight and your measured grain moisture."
+      }
+    },
+    {
+      "id": "radish",
+      "pl": "Rzodkiewka",
+      "en": "Radish",
+      "latin": "Raphanus sativus",
+      "group": "veg",
+      "height": 0.3,
+      "roots": [
+        0.3,
+        0.5
+      ],
+      "notes": {
+        "pl": "Zapisuj kolejne partie siewu osobno. Po ostatnim zbiorze zakończ uprawę, aby zwolnić miejsce.",
+        "en": "Track sowings in separate batches. Finish the crop after the last harvest to free the bed."
+      }
+    },
+    {
+      "id": "lettuce",
+      "pl": "Sałata",
+      "en": "Lettuce",
+      "latin": "Lactuca sativa",
+      "group": "veg",
+      "height": 0.3,
+      "roots": [
+        0.3,
+        0.5
+      ],
+      "notes": {
+        "pl": "Główki możesz liczyć w sztukach. Zebrane liście możesz ważyć i zapisywać w gramach.",
+        "en": "Count heads in pieces. Weigh loose leaves and record them in grams."
+      }
+    },
+    {
+      "id": "bush_bean",
+      "pl": "Fasola karłowa",
+      "en": "Bush bean",
+      "latin": "Phaseolus vulgaris",
+      "group": "veg",
+      "height": 0.4,
+      "roots": [
+        0.5,
+        0.7
+      ],
+      "notes": {
+        "pl": "Przy zbiorze na zielone strąki zapisz masę każdej partii oddzielnie. Parametry FAO dotyczą fasoli zbieranej na zielono.",
+        "en": "For green beans, record each picking separately. The FAO reference values describe beans harvested green."
+      }
+    },
+    {
+      "id": "pea",
+      "pl": "Groch",
+      "en": "Pea",
+      "latin": "Pisum sativum",
+      "group": "veg",
+      "height": 0.5,
+      "roots": [
+        0.6,
+        1.0
+      ],
+      "notes": {
+        "pl": "W notatce do zbioru zaznacz, czy ważysz strąki, czy wyłuskane nasiona. Parametry dotyczą grochu na zielono.",
+        "en": "Note whether you weighed pods or shelled peas. The reference values refer to fresh peas."
+      }
+    },
+    {
+      "id": "beet",
+      "pl": "Burak ćwikłowy",
+      "en": "Beetroot",
+      "latin": "Beta vulgaris",
+      "group": "veg",
+      "height": 0.4,
+      "roots": [
+        0.6,
+        1.0
+      ],
+      "notes": {
+        "pl": "Zapisuj masę kolejnych partii korzeni. Liście możesz oznaczyć osobną notatką przy zbiorze.",
+        "en": "Weigh each lifting of roots. Use a harvest note to identify any leaf harvest."
+      }
+    },
+    {
+      "id": "onion",
+      "pl": "Cebula",
+      "en": "Onion",
+      "latin": "Allium cepa",
+      "group": "veg",
+      "height": 0.4,
+      "roots": [
+        0.3,
+        0.6
+      ],
+      "notes": {
+        "pl": "Oznacz odmianę i datę zbioru. Dane odniesienia dotyczą produkcji suchych cebul.",
+        "en": "Record the variety and lifting date. The reference values apply to dry bulb onions."
+      }
+    },
+    {
+      "id": "cucumber",
+      "pl": "Ogórek gruntowy",
+      "en": "Outdoor cucumber",
+      "latin": "Cucumis sativus",
+      "group": "veg",
+      "height": 0.3,
+      "roots": [
+        0.7,
+        1.2
+      ],
+      "notes": {
+        "pl": "Kolejne zbiory owoców z tej samej grządki dodawaj do jednego nasadzenia. Parametry dotyczą ogórków na świeży rynek.",
+        "en": "Attach successive pickings from the same bed to one planting. Reference values are for fresh-market cucumbers."
+      }
+    },
+    {
+      "id": "tomato",
+      "pl": "Pomidor gruntowy",
+      "en": "Outdoor tomato",
+      "latin": "Solanum lycopersicum",
+      "group": "veg",
+      "height": 0.6,
+      "roots": [
+        0.7,
+        1.5
+      ],
+      "notes": {
+        "pl": "Prowadź odmiany osobno, aby porównać ich zbiory. Przy każdym zbiorze możesz dodać notatkę o dojrzałości.",
+        "en": "Track varieties separately to compare yields. Add a ripeness note to each picking."
+      }
+    },
+    {
+      "id": "potato",
+      "pl": "Ziemniak",
+      "en": "Potato",
+      "latin": "Solanum tuberosum",
+      "group": "veg",
+      "height": 0.6,
+      "roots": [
+        0.4,
+        0.6
+      ],
+      "notes": {
+        "pl": "Zapisz odmianę i datę sadzenia. Próbne wykopki możesz oznaczyć jako częściowy zbiór.",
+        "en": "Record the variety and planting date. Log a trial lifting as a partial harvest."
+      }
+    },
+    {
+      "id": "spring_wheat",
+      "pl": "Pszenica jara",
+      "en": "Spring wheat",
+      "latin": "Triticum aestivum",
+      "group": "field",
+      "height": 1.0,
+      "roots": [
+        1.0,
+        1.5
+      ],
+      "notes": {
+        "pl": "Wpisz datę wiosennego siewu i odmianę. Wilgotność ziarna zapisz jako pomiar przy konkretnym zbiorze.",
+        "en": "Record the spring sowing date and variety. Attach grain moisture readings to the harvest where they were measured."
+      }
+    }
+  ]
+}
