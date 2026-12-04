@@ -10,6 +10,9 @@ enum GardenProblem {
   invalidHarvest,
   invalidGrid,
   invalidBackup,
+  invalidPlotSize,
+  plotTooSmall,
+  cellSizeMismatch,
 }
 
 class GardenException implements Exception {
