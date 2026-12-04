@@ -207,6 +207,10 @@ fence, when it was sown and how much was harvested.
 
 ### Later stages
 
+- [ ] Useful tools for each kind of work (e.g. sowing, weeding, pruning, liming), shown with the job
+      form, reminders and care facts; equipment named by a source is cited, generic hand tools are
+      described in our own words without numbers (owner request, 2026-12-04)
+
 - [ ] Screenshot tests (`SCREENSHOTS=1`) for PL/EN, dark theme, 200% text, landscape, tablet, foldable
       (harness in `test/screenshots`; dark variants wait for the dark theme)
 - [ ] Remaining 10 cards
