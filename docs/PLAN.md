@@ -162,10 +162,16 @@ fence, when it was sown and how much was harvested.
 ### Plots of any size (owner request, 2026-12-04)
 
 - [x] The plot stores columns, rows and cell size, replacing the fixed 12×12 grid
-- [ ] Plot creator asks for width and length in metres and a grid cell size
-- [ ] Resizing a plot checks the beds of every season, because the size is per plot and layouts are per
-      season
-- [ ] Map, bed form and place sheet show bed sizes in metres; large fields stay usable with zoom
+- [x] Plot creator asks for width and length in metres and a grid cell size (presets 10 cm – 10 m,
+      suggestion keeps ≤ 30 cells per side when possible)
+- [x] Renaming and resizing a plot checks the beds of every season; changing the cell rescales beds when
+      cells divide evenly, otherwise it is refused
+- [x] Map, bed form and place sheet show bed sizes in metres; large fields stay usable with zoom
+- [ ] Phone check (owner): two-finger pan and zoom, edge auto-scroll while drawing, map captures the page
+      scroll in edit mode
+- [ ] On large fields in edit mode the map takes up to 62% of the height; zoom buttons and "Add a place"
+      scroll out of view
+- [ ] Numeric bed size in the bed form, for beds bigger than the viewport
 - [x] Existing plots migrate as 12×12 cells of 0.5 m
 
 ### Overview screen (owner request, 2026-12-04)
