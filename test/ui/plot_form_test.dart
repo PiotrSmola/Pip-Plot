@@ -38,6 +38,8 @@ Future<GardenDatabase> pumpGarden(
     ),
   );
   await tester.pumpAndSettle();
+  await tester.tap(find.text('Plan').last);
+  await tester.pumpAndSettle();
   addTearDown(() async {
     await tester.pumpWidget(const SizedBox());
     await db.close();

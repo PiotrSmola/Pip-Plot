@@ -49,7 +49,6 @@
   "editHint": "Przeciągnij po pustych polach, aby rysować. Przesuń miejsce lub przeciągnij jego dolny narożnik, aby zmienić rozmiar. Dwoma palcami przesuwasz i powiększasz mapę.",
   "occupied": "Prostokąt nie mieści się w wolnym obszarze.",
   "placeOccupied": "W tym dniu miejsce ma jeszcze aktywną uprawę.",
-  "invalidGrid": "Działka musi mieć od 1 do 200 komórek na bok.",
   "empty": "Wolne pod uprawę",
   "cancel": "Anuluj",
   "save": "Zapisz",

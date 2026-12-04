@@ -130,7 +130,6 @@
   "editHint": "Drag on empty squares to draw. Drag a place to move it or its lower corner to resize. Move and zoom the map with two fingers.",
   "occupied": "This rectangle does not fit in the free space.",
   "placeOccupied": "This place still has an active crop on that day.",
-  "invalidGrid": "The plot size must be 1–200 cells per side.",
   "empty": "Available to plant",
   "cancel": "Cancel",
   "save": "Save",
