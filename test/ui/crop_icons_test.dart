@@ -1,6 +1,8 @@
 // Tests for crop and work pictures: every guide crop and work kind has its
-// bundled SVG files, the files are registered and parse, and the icon widgets
-// draw a known crop, fall back to the generic plant and stay out of semantics.
+// bundled SVG files, the files are registered, parse and stay within the asset
+// budget, the icon widgets draw a known crop, fall back to the generic plant
+// and stay out of semantics, and crop scenes paint cached images under
+// outlined text.
 import 'dart:io';
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -32,6 +34,41 @@ void main() {
       expect(File(cropIconAsset(id)).existsSync(), isTrue, reason: id);
       expect(File(cropBackgroundAsset(id)).existsSync(), isTrue, reason: id);
     }
+  });
+
+  test('Artwork stays within the asset budget', () {
+    final files = Directory('assets/icons')
+        .listSync(recursive: true)
+        .whereType<File>()
+        .toList();
+    final total = files.fold(0, (sum, file) => sum + file.lengthSync());
+    expect(total, lessThanOrEqualTo(2 * 1024 * 1024));
+    for (final file in files.where((file) => file.path.endsWith('.svg'))) {
+      final text = file.readAsStringSync();
+      final limit = file.path.contains('/backgrounds/') ? 200 : 6;
+      expect(
+        file.lengthSync(),
+        lessThanOrEqualTo(limit * 1024),
+        reason: file.path,
+      );
+      for (final banned in ['<image', 'base64', '<filter', 'feGaussianBlur']) {
+        expect(text, isNot(contains(banned)), reason: file.path);
+      }
+    }
+  });
+
+  test('Every crop picture has a colour tone', () {
+    for (final id in [
+      ...guideCropIconIds,
+      genericCropIconId,
+      null,
+      'kohlrabi',
+    ]) {
+      final tone = cropTone(id);
+      expect(tone.deep.computeLuminance(), lessThan(.05), reason: id);
+      expect(tone.tile.computeLuminance(), greaterThan(.6), reason: id);
+    }
+    expect(cropTone('kohlrabi'), same(cropTone(genericCropIconId)));
   });
 
   test('Every work kind has its own icon file', () {
@@ -118,5 +155,33 @@ void main() {
     expect(find.bySemanticsLabel('Weeding'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('tomato')), findsNothing);
     semantics.dispose();
+  });
+
+  testWidgets('Crop scenes paint cached images under outlined text', (
+    tester,
+  ) async {
+    await tester.runAsync(precacheGardenArt);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Column(
+          children: [
+            SizedBox(width: 240, height: 90, child: CropBackdrop('tomato')),
+            SizedBox(width: 240, height: 90, child: CropBackdrop('kohlrabi')),
+            SceneText('Pomidor', cropId: 'tomato'),
+          ],
+        ),
+      ),
+    );
+    await tester.pump();
+    final scenes = find.byWidgetPredicate(
+      (widget) =>
+          widget is CustomPaint &&
+          widget.painter.runtimeType.toString() == '_ScenePainter',
+    );
+    expect(scenes, findsNWidgets(2));
+    final text = tester.widget<Text>(find.text('Pomidor'));
+    expect(text.style?.color, sceneText);
+    expect(text.style?.shadows, hasLength(8));
+    expect(tester.takeException(), isNull);
   });
 }
