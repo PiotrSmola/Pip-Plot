@@ -1,5 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'data/garden.dart';
 import 'data/providers.dart';
@@ -60,7 +64,12 @@ class PipPlot extends ConsumerWidget {
       title: 'Pip & Plot',
       debugShowCheckedModeBanner: false,
       locale: language == null ? null : Locale(language),
-      localizationsDelegates: Strings.localizationsDelegates,
+      localizationsDelegates: const [
+        Strings.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
       supportedLocales: const [Locale('en'), Locale('pl')],
       theme: theme.copyWith(
         textTheme: theme.textTheme.copyWith(

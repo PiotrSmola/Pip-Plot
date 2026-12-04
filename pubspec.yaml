@@ -3,7 +3,8 @@ description: An offline garden planner and growing journal for Android.
 publish_to: none
 version: 0.1.0+1
 environment:
-  sdk: '>=3.9.0 <4.0.0'
+  sdk: ^3.14.0
+  flutter: '>=3.50.1'
 dependencies:
   flutter:
     sdk: flutter
@@ -14,6 +15,8 @@ dependencies:
   drift: 2.28.2
   sqlite3_flutter_libs: ^0.5.39
   path_provider: ^2.1.5
+  material_ui: ^1.12.0
+  cupertino_ui: ^1.1.7
 dev_dependencies:
   flutter_test:
     sdk: flutter
