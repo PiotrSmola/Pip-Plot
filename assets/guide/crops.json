@@ -99,6 +99,137 @@
         "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
         "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
       }
+    },
+    {
+      "id": "mip-apple-2023",
+      "title": "Metodyka Integrowanej Produkcji Jabłek (wyd. 7)",
+      "publisher": "Główny Inspektorat Ochrony Roślin i Nasiennictwa; Instytut Ogrodnictwa – PIB",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/02148522-76b6-4299-96f7-00a5d6d8c1a3",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "mip-sourcherry-2023",
+      "title": "Metodyka Integrowanej Produkcji Wiśni",
+      "publisher": "Główny Inspektorat Ochrony Roślin i Nasiennictwa; Instytut Ogrodnictwa – PIB",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/84f03306-5883-4254-9ce0-e0bfdf0770d6",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "mip-plum-2023",
+      "title": "Metodyka Integrowanej Produkcji Śliwek",
+      "publisher": "Główny Inspektorat Ochrony Roślin i Nasiennictwa; Instytut Ogrodnictwa – PIB",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/9e457aad-11b0-4d60-8b60-1196237843aa",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "mip-pear-2023",
+      "title": "Metodyka Integrowanej Produkcji Gruszek",
+      "publisher": "Główny Inspektorat Ochrony Roślin i Nasiennictwa; Instytut Ogrodnictwa – PIB",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/f0816712-bdb8-4a68-a79d-c3d6a5be6e81",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "mip-sweetcherry-2023",
+      "title": "Metodyka Integrowanej Produkcji Czereśni",
+      "publisher": "Główny Inspektorat Ochrony Roślin i Nasiennictwa; Instytut Ogrodnictwa – PIB",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/b74a2d1a-7527-48ef-8fc2-0c675c162654",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "mip-currant-2023",
+      "title": "Metodyka Integrowanej Produkcji Porzeczki Czarnej i Czerwonej",
+      "publisher": "Główny Inspektorat Ochrony Roślin i Nasiennictwa; Instytut Ogrodnictwa – PIB",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/f93fe48c-953b-4132-8aa5-e8dbb28f4470",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "mip-raspberry-2023",
+      "title": "Metodyka Integrowanej Produkcji Malin",
+      "publisher": "Główny Inspektorat Ochrony Roślin i Nasiennictwa; Instytut Ogrodnictwa – PIB",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/4982ba3b-c1fb-451a-a8a8-5bc9e6cdd01a",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "mip-blueberry-2023",
+      "title": "Metodyka Integrowanej Produkcji Borówki Wysokiej",
+      "publisher": "Główny Inspektorat Ochrony Roślin i Nasiennictwa; Instytut Ogrodnictwa – PIB",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/3e14dea8-98da-4470-8844-0f404b4db647",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "mip-gooseberry-2023",
+      "title": "Metodyka Integrowanej Produkcji Agrestu",
+      "publisher": "Główny Inspektorat Ochrony Roślin i Nasiennictwa; Instytut Ogrodnictwa – PIB",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/c937c293-38ca-4655-b544-d60dd441e8e3",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "mip-strawberry-2023",
+      "title": "Metodyka Integrowanej Produkcji Truskawek",
+      "publisher": "Główny Inspektorat Ochrony Roślin i Nasiennictwa; Instytut Ogrodnictwa – PIB",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/56313664-f435-498c-b6c0-74f15cda8c8c",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "zpe-meadow",
+      "title": "Łąki kwietne w Polsce i na świecie – planowanie prac związanych z zakładaniem i pielęgnacją ogrodów specjalnych na przykładzie łąki kwietnej",
+      "publisher": "Zintegrowana Platforma Edukacyjna (zpe.gov.pl), Ministerstwo Edukacji",
+      "url": "https://zpe.gov.pl/a/Da6ZPN3I7",
+      "licence": {
+        "pl": "Na stronie lekcji nie znaleziono informacji o licencji ani roku wydania. Cytujemy tylko fakty; opisy są napisane własnymi słowami.",
+        "en": "The lesson page states no licence or year. Only facts are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "kapler-meadows-2022",
+      "title": "Tworzenie i utrzymanie łąk kwietnych jako metoda czynnej ochrony różnorodności biologicznej (A. Kapler), Prądnik. Prace i Materiały Muzeum im. Prof. Władysława Szafera 32: 31–64",
+      "publisher": "Ojcowski Park Narodowy",
+      "year": 2022,
+      "url": "https://opn.gov.pl/pliki-do-pobrania/otworz/6712cc34-2170-440f-9abf-1564e3ace176.pdf",
+      "licence": {
+        "pl": "Brak informacji o licencji w artykule. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The article states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
     }
   ],
   "crops": [
@@ -2698,6 +2829,4368 @@
       "notes": {
         "pl": "Wpisz datę wiosennego siewu i odmianę. Wilgotność ziarna zapisz jako pomiar przy konkretnym zbiorze.",
         "en": "Record the spring sowing date and variety. Attach grain moisture readings to the harvest where they were measured."
+      },
+      "status": "draft",
+      "facts": []
+    },
+    {
+      "id": "apple",
+      "names": {
+        "pl": "Jabłoń",
+        "en": "Apple"
+      },
+      "latin": "Malus domestica",
+      "group": "fruitTree",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Zapisuj odmianę, podkładkę i rok posadzenia. Cięcie, zabiegi i każdy zbiór możesz notować osobno.",
+        "en": "Record the variety, rootstock and planting year. Log pruning, treatments and each picking separately."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Termin sadzenia",
+            "en": "Planting time"
+          },
+          "value": {
+            "pl": "jesień lub wczesna wiosna",
+            "en": "autumn or early spring"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "odmian wrażliwych na mróz na podkładce M.9 (np. Elstar, Jonagold, Gala) nie sadź jesienią",
+            "en": "do not plant frost-tender varieties on M.9 rootstock (e.g. Elstar, Jonagold, Gala) in autumn"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "s. 9"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa drzew karłowych",
+            "en": "Spacing of dwarf trees"
+          },
+          "value": {
+            "pl": "3,5 m × 1,0–2,0 m",
+            "en": "3.5 m × 1.0–2.0 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "skala sadu towarowego: między rzędami × w rzędzie; nie przeliczamy na ogród przydomowy",
+            "en": "commercial orchard scale: between rows × within the row; not converted for a home garden"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "s. 9"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa drzew półkarłowych",
+            "en": "Spacing of semi-dwarf trees"
+          },
+          "value": {
+            "pl": "4,0 m × 1,5–2,5 m",
+            "en": "4.0 m × 1.5–2.5 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "skala sadu towarowego: między rzędami × w rzędzie; nie przeliczamy na ogród przydomowy",
+            "en": "commercial orchard scale: between rows × within the row; not converted for a home garden"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "s. 9"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn gleby",
+            "en": "Soil pH"
+          },
+          "value": {
+            "pl": "pH 6,0–6,7",
+            "en": "pH 6.0–6.7"
+          },
+          "unit": "pH",
+          "context": {
+            "pl": "najkorzystniejszy odczyn gleby pod jabłonie",
+            "en": "the best soil reaction for apple trees"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Poziom wody gruntowej",
+            "en": "Groundwater level"
+          },
+          "value": {
+            "pl": "nie płycej niż ok. 100 cm (drzewa karłowe) i 140 cm (półkarłowe)",
+            "en": "no shallower than about 100 cm (dwarf trees) and 140 cm (semi-dwarf trees)"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "unikaj też zastoisk mrozowych",
+            "en": "also avoid frost hollows"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Potrzeby opadowe",
+            "en": "Rainfall need"
+          },
+          "value": {
+            "pl": "550–750 mm rocznie",
+            "en": "550–750 mm a year"
+          },
+          "unit": "mm/year",
+          "context": {
+            "pl": "roczna suma opadów, jakiej potrzebuje jabłoń",
+            "en": "yearly rainfall the apple tree needs"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "s. 26"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Szczytowe zużycie wody",
+            "en": "Peak water use"
+          },
+          "value": {
+            "pl": "3–3,6 mm/dzień (deszczownia), 2–2,5 mm/dzień (kroplownik)",
+            "en": "3–3.6 mm/day (sprinkler), 2–2.5 mm/day (drip)"
+          },
+          "unit": "mm/day",
+          "context": {
+            "pl": "szacunek przy średnich opadach w Polsce; w skrajnie suche lata potrzeby są większe",
+            "en": "estimate for average Polish rainfall; needs are higher in extremely dry years"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "s. 26"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór owoców",
+            "en": "Fruit harvest"
+          },
+          "value": {
+            "pl": "od 1. połowy sierpnia do 2. połowy października, zależnie od odmiany",
+            "en": "from the first half of August to the second half of October, by variety"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "najwcześniej np. Celeste i Dalili, najpóźniej np. Fuji",
+            "en": "earliest e.g. Celeste and Dalili, latest e.g. Fuji"
+          },
+          "months": [
+            8,
+            9,
+            10
+          ],
+          "sourceId": "mip-apple-2023",
+          "page": "s. 10, tab. 1"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie po posadzeniu",
+            "en": "Pruning after planting"
+          },
+          "value": {
+            "pl": "wiosną",
+            "en": "in spring"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "drzewka świeżo posadzone",
+            "en": "newly planted trees"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "s. 30"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie zimowe",
+            "en": "Winter pruning"
+          },
+          "value": {
+            "pl": "druga połowa zimy",
+            "en": "second half of winter"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "główne cięcie; co roku, umiarkowanie",
+            "en": "the main pruning; every year, moderately"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "s. 31"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie letnie",
+            "en": "Summer pruning"
+          },
+          "value": {
+            "pl": "druga połowa lata, najlepiej 3 tygodnie przed zbiorem; zakończ do końca sierpnia",
+            "en": "second half of summer, best 3 weeks before harvest; finish by the end of August"
+          },
+          "unit": "weeks",
+          "context": {
+            "pl": "wycina się głównie silne pionowe pędy (wilki), by doświetlić owoce; przy zbyt silnym wzroście tegoroczne pędy można skracać od początku lipca",
+            "en": "mainly strong upright shoots (water sprouts) are removed to let light reach the fruit; if trees grow too strongly, current shoots may be shortened from early July"
+          },
+          "months": [
+            7,
+            8
+          ],
+          "sourceId": "mip-apple-2023",
+          "page": "s. 31"
+        },
+        {
+          "topic": "fertiliserOrganic",
+          "label": {
+            "pl": "Obornik przed sadzeniem",
+            "en": "Manure before planting"
+          },
+          "value": {
+            "pl": "dobrze rozłożony obornik tuż przed wiosennym sadzeniem",
+            "en": "well-rotted manure just before spring planting"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "gleby lekkie; na nich nie stosuj obornika jesienią",
+            "en": "light soils; do not apply manure to them in autumn"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "s. 14"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Wapnowanie",
+            "en": "Liming"
+          },
+          "value": {
+            "pl": "1 rok przed sadzeniem",
+            "en": "1 year before planting"
+          },
+          "unit": "years",
+          "context": {
+            "pl": "przygotowanie gleby przed założeniem sadu",
+            "en": "soil preparation before planting the orchard"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "s. 15"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Azot dla młodych drzew",
+            "en": "Nitrogen for young trees"
+          },
+          "value": {
+            "pl": "5–20 g N/m²",
+            "en": "5–20 g N/m²"
+          },
+          "unit": "g N/m²",
+          "context": {
+            "pl": "pierwsze dwa lata sadu, zależnie od materii organicznej w glebie; na m² nawożonej powierzchni przy ugorze wokół drzew, przy murawie ok. 50% więcej; w 1. roku ok. 30% przy nabrzmiewaniu pąków, resztę pod koniec czerwca",
+            "en": "first two years of the orchard, by soil organic matter; per m² of fertilised area with bare soil around the trees, about 50% more under grass; in year 1 about 30% at bud swell and the rest at the end of June"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "s. 15, tab. 7"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Azot w sadzie owocującym",
+            "en": "Nitrogen in a bearing orchard"
+          },
+          "value": {
+            "pl": "20–80 kg N/ha",
+            "en": "20–80 kg N/ha"
+          },
+          "unit": "kg N/ha",
+          "context": {
+            "pl": "skala polowa, na hektar; zależnie od materii organicznej w glebie i azotu w liściach",
+            "en": "field scale, per hectare; by soil organic matter and leaf nitrogen"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "s. 15"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Parch jabłoni",
+            "en": "Apple scab"
+          },
+          "value": {
+            "pl": "grabienie i usuwanie opadłych liści ogranicza wiosenne źródło zakażeń",
+            "en": "raking up and removing fallen leaves cuts the spring source of infection"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "infekcje pierwotne od połowy kwietnia do połowy czerwca, czasem do początku lipca",
+            "en": "primary infections from mid April to mid June, sometimes until early July"
+          },
+          "pestKind": "disease",
+          "latin": "Venturia inaequalis",
+          "sourceId": "mip-apple-2023",
+          "page": "s. 33, 40–41"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Mączniak jabłoni",
+            "en": "Apple powdery mildew"
+          },
+          "value": {
+            "pl": "wczesną wiosną wycinaj pędy z nalotem mączniaka",
+            "en": "cut out shoots with mildew early in spring"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "zapobieganie bez środków chemicznych",
+            "en": "prevention without chemicals"
+          },
+          "pestKind": "disease",
+          "latin": "Podosphaera leucotricha",
+          "sourceId": "mip-apple-2023",
+          "page": "s. 34, 40–41"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Zaraza ogniowa",
+            "en": "Fire blight"
+          },
+          "value": {
+            "pl": "porażone pędy wycinaj głęboko, aż w zdrowe drewno",
+            "en": "cut infected shoots out well into healthy wood"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "choroba bakteryjna; środki pobudzające wzrost drzew mogą jej sprzyjać",
+            "en": "a bacterial disease; products that boost tree growth can favour it"
+          },
+          "pestKind": "disease",
+          "latin": "Erwinia amylovora",
+          "sourceId": "mip-apple-2023",
+          "page": "s. 32–33, 40–41"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Owocówka jabłkóweczka",
+            "en": "Codling moth"
+          },
+          "value": {
+            "pl": "lot motyli od 2. połowy maja przez ok. 6 tygodni; 2. pokolenie od końca lipca do 1. połowy sierpnia",
+            "en": "moths fly from the second half of May for about 6 weeks; a second generation from late July to the first half of August"
+          },
+          "unit": "weeks",
+          "context": {
+            "pl": "gąsienice zimują w spękaniach kory; samice składają jaja na zawiązki, owoce i liście",
+            "en": "caterpillars overwinter in bark cracks; females lay eggs on fruitlets, fruit and leaves"
+          },
+          "pestKind": "pest",
+          "latin": "Cydia pomonella",
+          "sourceId": "mip-apple-2023",
+          "page": "s. 44"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Mszyca jabłoniowa",
+            "en": "Green apple aphid"
+          },
+          "value": {
+            "pl": "kolonie na liściach i miękkich wierzchołkach pędów wysysają soki, hamują wzrost i zniekształcają pędy",
+            "en": "colonies on leaves and soft shoot tips suck sap, stunt growth and distort shoots"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "jaja zimują na pędach, larwy wylęgają się wczesną wiosną; w sezonie 10–16 pokoleń",
+            "en": "eggs overwinter on shoots and hatch early in spring; 10–16 generations a season"
+          },
+          "pestKind": "pest",
+          "latin": "Aphis pomi",
+          "sourceId": "mip-apple-2023",
+          "page": "s. 46"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Parch – okres ochrony",
+            "en": "Scab – protection window"
+          },
+          "value": {
+            "pl": "od początku wysiewu zarodników do końca infekcji pierwotnych",
+            "en": "from the start of spore release to the end of primary infections"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "najważniejszy okres zaczyna się w fazie widocznych pąków kwiatowych",
+            "en": "the key period starts when the flower buds become visible"
+          },
+          "months": [
+            4,
+            5,
+            6
+          ],
+          "sourceId": "mip-apple-2023",
+          "page": "s. 33; zał. 1, s. 69"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Mączniak – początek ochrony",
+            "en": "Powdery mildew – start of protection"
+          },
+          "value": {
+            "pl": "od fazy różowego pąka",
+            "en": "from the pink bud stage"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "faza rozwoju drzewa, od której zaczyna się ochrona przed mączniakiem",
+            "en": "tree growth stage at which mildew protection starts"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "zał. 1, s. 69"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Pułapki na owocówkę",
+            "en": "Codling moth traps"
+          },
+          "value": {
+            "pl": "początek maja",
+            "en": "early May"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "pułapki feromonowe do śledzenia lotu owocówki jabłkóweczki",
+            "en": "pheromone traps to track the codling moth flight"
+          },
+          "months": [
+            5
+          ],
+          "sourceId": "mip-apple-2023",
+          "page": "zał. 3, s. 74"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Przerzedzanie zawiązków",
+            "en": "Fruitlet thinning"
+          },
+          "value": {
+            "pl": "jeden owoc co 10–20 cm",
+            "en": "one fruit every 10–20 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "ręcznie, od kwitnienia do czasu, gdy zawiązki mają wielkość orzecha laskowego",
+            "en": "by hand, from flowering until the fruitlets are hazelnut size"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "s. 32"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Przedplon",
+            "en": "Previous crop"
+          },
+          "value": {
+            "pl": "nie sadź po wieloletnich roślinach bobowatych; po starym sadzie pomaga nawóz zielony z gorczycy",
+            "en": "do not plant after perennial legumes; after an old orchard a mustard green manure helps"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "ogranicza zmęczenie gleby po jabłoniach",
+            "en": "reduces replant problems after apple trees"
+          },
+          "sourceId": "mip-apple-2023",
+          "page": "s. 7"
+        }
+      ]
+    },
+    {
+      "id": "sour_cherry",
+      "names": {
+        "pl": "Wiśnia",
+        "en": "Sour cherry"
+      },
+      "latin": "Prunus cerasus",
+      "group": "fruitTree",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Zapisuj odmianę, podkładkę i rok posadzenia. Cięcie, zabiegi i każdy zbiór możesz notować osobno.",
+        "en": "Record the variety, rootstock and planting year. Log pruning, treatments and each picking separately."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Termin sadzenia",
+            "en": "Planting time"
+          },
+          "value": {
+            "pl": "jesień lub wczesna wiosna",
+            "en": "autumn or early spring"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "sadzenie drzewek w sadzie",
+            "en": "planting young trees"
+          },
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 8"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa odmian słabo rosnących",
+            "en": "Spacing of weak-growing varieties"
+          },
+          "value": {
+            "pl": "3,5–4,0 m × 1,5 m",
+            "en": "3.5–4.0 m × 1.5 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "skala sadu towarowego: między rzędami × w rzędzie; nie przeliczamy na ogród przydomowy; np. North Star, Łutówka",
+            "en": "commercial orchard scale: between rows × within the row; not converted for a home garden; e.g. North Star, Łutówka"
+          },
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa odmian silnie rosnących",
+            "en": "Spacing of strong-growing varieties"
+          },
+          "value": {
+            "pl": "3,5–4,0 m × 2,0–2,3 m",
+            "en": "3.5–4.0 m × 2.0–2.3 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "skala sadu towarowego: między rzędami × w rzędzie; nie przeliczamy na ogród przydomowy",
+            "en": "commercial orchard scale: between rows × within the row; not converted for a home garden"
+          },
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn gleby",
+            "en": "Soil pH"
+          },
+          "value": {
+            "pl": "pH 6,2–7,0",
+            "en": "pH 6.2–7.0"
+          },
+          "unit": "pH",
+          "context": {
+            "pl": "najkorzystniejszy odczyn gleby pod wiśnie",
+            "en": "the best soil reaction for sour cherries"
+          },
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Poziom wody gruntowej",
+            "en": "Groundwater level"
+          },
+          "value": {
+            "pl": "nie płycej niż 150–180 cm",
+            "en": "no shallower than 150–180 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "unikaj też zastoisk mrozowych",
+            "en": "also avoid frost hollows"
+          },
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Potrzeby opadowe",
+            "en": "Rainfall need"
+          },
+          "value": {
+            "pl": "500–600 mm rocznie",
+            "en": "500–600 mm a year"
+          },
+          "unit": "mm/year",
+          "context": {
+            "pl": "roczna suma opadów, jakiej potrzebuje wiśnia",
+            "en": "yearly rainfall the sour cherry needs"
+          },
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 21"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Szczytowe zużycie wody",
+            "en": "Peak water use"
+          },
+          "value": {
+            "pl": "3–3,4 mm/dzień (deszczownia), 2–2,4 mm/dzień (kroplownik)",
+            "en": "3–3.4 mm/day (sprinkler), 2–2.4 mm/day (drip)"
+          },
+          "unit": "mm/day",
+          "context": {
+            "pl": "największe dzienne potrzeby przy nawadnianiu",
+            "en": "highest daily need when irrigating"
+          },
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 21"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór odmiany Łutówka",
+            "en": "Harvest of Łutówka"
+          },
+          "value": {
+            "pl": "koniec lipca – koniec 1. dekady sierpnia",
+            "en": "end of July – end of the first ten days of August"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Łutówka jest samopylna",
+            "en": "Łutówka is self-fertile"
+          },
+          "months": [
+            7,
+            8
+          ],
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 8"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie po posadzeniu",
+            "en": "Pruning after planting"
+          },
+          "value": {
+            "pl": "wiosną",
+            "en": "in spring"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "drzewka świeżo posadzone",
+            "en": "newly planted trees"
+          },
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 20–21"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie drzew owocujących",
+            "en": "Pruning bearing trees"
+          },
+          "value": {
+            "pl": "zaraz po zbiorze, najpóźniej do połowy sierpnia",
+            "en": "right after harvest, by mid August at the latest"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "w okresie wegetacji, w suchą i słoneczną pogodę; cięcie w spoczynku zimowym nie jest w Polsce zalecane",
+            "en": "during the growing season, in dry sunny weather; dormant pruning is not recommended in Poland"
+          },
+          "months": [
+            7,
+            8
+          ],
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 20–21, 28"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Drobna plamistość liści",
+            "en": "Cherry leaf spot"
+          },
+          "value": {
+            "pl": "pierwsze nieliczne plamy na liściach zwykle pod koniec maja",
+            "en": "the first few spots on the leaves usually appear at the end of May"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "grzyb zimuje na opadłych liściach; sprzyjają mu deszczowe lata po kwitnieniu",
+            "en": "the fungus overwinters on fallen leaves; rainy years after flowering favour it"
+          },
+          "pestKind": "disease",
+          "latin": "Blumeriella jaapii",
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 25"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Brunatna zgnilizna",
+            "en": "Brown rot"
+          },
+          "value": {
+            "pl": "zimuje na zaschniętych kwiatostanach, pędach i zmumifikowanych owocach w koronie",
+            "en": "overwinters on dead flower clusters, shoots and mummified fruit left in the crown"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "z tych resztek zarażają się kwiaty; sprzyja wilgotna i ciepła pogoda",
+            "en": "flowers are infected from these remains; moist warm weather favours it"
+          },
+          "pestKind": "disease",
+          "latin": "Monilinia laxa",
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 26"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Nasionnice",
+            "en": "Cherry fruit flies"
+          },
+          "value": {
+            "pl": "larwy żerują w owocach; owoców zdrowych i uszkodzonych praktycznie nie da się odróżnić",
+            "en": "the larvae feed inside the fruit; sound and damaged fruit look practically the same"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "nasionnica trześniówka i nasionnica wschodnia; lot od 2. połowy czerwca do zbioru",
+            "en": "European and eastern cherry fruit fly; flight from the second half of June until harvest"
+          },
+          "pestKind": "pest",
+          "latin": "Rhagoletis cerasi, Rhagoletis cingulata",
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 30–31"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Mszyca czereśniowa",
+            "en": "Black cherry aphid"
+          },
+          "value": {
+            "pl": "od wczesnej wiosny kolonie na pąkach, potem na liściach wierzchołków; liście zwijają się w zbite gniazda",
+            "en": "from early spring colonies on buds, then on leaves at the shoot tips; leaves curl into tight clusters"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "występuje na wiśni i czereśni",
+            "en": "occurs on sour and sweet cherry"
+          },
+          "pestKind": "pest",
+          "latin": "Myzus cerasi",
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 31"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Rany po cięciu",
+            "en": "Pruning wounds"
+          },
+          "value": {
+            "pl": "zabezpiecz zaraz po cięciu",
+            "en": "protect right after cutting"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "rany po cięciu drzew",
+            "en": "cuts left by pruning"
+          },
+          "sourceId": "mip-sourcherry-2023",
+          "page": "zał. 3, s. 50"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Drobna plamistość liści",
+            "en": "Cherry leaf spot"
+          },
+          "value": {
+            "pl": "zaraz po kwitnieniu, potem co 10–14 dni",
+            "en": "right after flowering, then every 10–14 days"
+          },
+          "unit": "days",
+          "context": {
+            "pl": "ochrona liści w sezonie",
+            "en": "leaf protection through the season"
+          },
+          "sourceId": "mip-sourcherry-2023",
+          "page": "zał. 3, s. 50"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Brunatna zgnilizna kwiatów",
+            "en": "Blossom brown rot"
+          },
+          "value": {
+            "pl": "na początku kwitnienia",
+            "en": "at the start of flowering"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "ochrona kwiatów",
+            "en": "flower protection"
+          },
+          "sourceId": "mip-sourcherry-2023",
+          "page": "zał. 3, s. 50"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Pułapki na nasionnice",
+            "en": "Fruit fly traps"
+          },
+          "value": {
+            "pl": "od końca maja do połowy lipca",
+            "en": "from late May to mid July"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "żółte pułapki lepowe do śledzenia lotu; próg zagrożenia średnio 2 muchy na pułapkę",
+            "en": "yellow sticky traps to track the flight; threshold an average of 2 flies per trap"
+          },
+          "months": [
+            5,
+            6,
+            7
+          ],
+          "sourceId": "mip-sourcherry-2023",
+          "page": "zał. 3, s. 51"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Przedplon",
+            "en": "Previous crop"
+          },
+          "value": {
+            "pl": "nie sadź po truskawce, pomidorze, ziemniaku, ogórku ani roślinach kapustnych",
+            "en": "do not plant after strawberry, tomato, potato, cucumber or brassicas"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "ryzyko werticiliozy",
+            "en": "risk of Verticillium wilt"
+          },
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Izolacja od starych sadów",
+            "en": "Distance from old orchards"
+          },
+          "value": {
+            "pl": "nowe nasadzenie zakładaj z dala od starych sadów",
+            "en": "set up a new planting away from old orchards"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "zapobieganie chorobom",
+            "en": "disease prevention"
+          },
+          "sourceId": "mip-sourcherry-2023",
+          "page": "s. 28"
+        }
+      ]
+    },
+    {
+      "id": "plum",
+      "names": {
+        "pl": "Śliwa",
+        "en": "Plum"
+      },
+      "latin": "Prunus domestica",
+      "group": "fruitTree",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Zapisuj odmianę, podkładkę i rok posadzenia. Cięcie, zabiegi i każdy zbiór możesz notować osobno.",
+        "en": "Record the variety, rootstock and planting year. Log pruning, treatments and each picking separately."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Termin sadzenia",
+            "en": "Planting time"
+          },
+          "value": {
+            "pl": "jesień lub wczesna wiosna",
+            "en": "autumn or early spring"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "nowy sad ok. 500 m od starych nasadzeń śliw, z powodu szarki",
+            "en": "a new orchard about 500 m from old plum plantings, because of sharka"
+          },
+          "sourceId": "mip-plum-2023",
+          "page": "s. 10"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa na podkładce z węgierki Wangenheima",
+            "en": "Spacing on Węgierka Wangenheima rootstock"
+          },
+          "value": {
+            "pl": "3,5–4,0 m × 1,0–2,0 m",
+            "en": "3.5–4.0 m × 1.0–2.0 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "skala sadu towarowego: między rzędami × w rzędzie; nie przeliczamy na ogród przydomowy",
+            "en": "commercial orchard scale: between rows × within the row; not converted for a home garden"
+          },
+          "sourceId": "mip-plum-2023",
+          "page": "s. 9"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa na ałyczy",
+            "en": "Spacing on myrobalan rootstock"
+          },
+          "value": {
+            "pl": "3,5–4,0 m × 1,5–2,5 m",
+            "en": "3.5–4.0 m × 1.5–2.5 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "skala sadu towarowego: między rzędami × w rzędzie; nie przeliczamy na ogród przydomowy",
+            "en": "commercial orchard scale: between rows × within the row; not converted for a home garden"
+          },
+          "sourceId": "mip-plum-2023",
+          "page": "s. 9"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn gleby",
+            "en": "Soil pH"
+          },
+          "value": {
+            "pl": "pH 6,2–7,0",
+            "en": "pH 6.2–7.0"
+          },
+          "unit": "pH",
+          "context": {
+            "pl": "w razie potrzeby wapnuj rok przed sadzeniem",
+            "en": "if needed, lime a year before planting"
+          },
+          "sourceId": "mip-plum-2023",
+          "page": "s. 12"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Poziom wody gruntowej",
+            "en": "Groundwater level"
+          },
+          "value": {
+            "pl": "nie płycej niż 1 m",
+            "en": "no shallower than 1 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "stanowisko pod sad śliwowy",
+            "en": "site for a plum orchard"
+          },
+          "sourceId": "mip-plum-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Potrzeby opadowe",
+            "en": "Rainfall need"
+          },
+          "value": {
+            "pl": "co najmniej 600 mm rocznie",
+            "en": "at least 600 mm a year"
+          },
+          "unit": "mm/year",
+          "context": {
+            "pl": "roczna suma opadów, jakiej potrzebuje śliwa",
+            "en": "yearly rainfall the plum tree needs"
+          },
+          "sourceId": "mip-plum-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór owoców",
+            "en": "Fruit harvest"
+          },
+          "value": {
+            "pl": "od 2.–3. dekady lipca do początku–połowy października, zależnie od odmiany",
+            "en": "from the middle to the last ten days of July until early to mid October, by variety"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "najwcześniej np. Ruth Gerstetter, najpóźniej np. President i Presenta; odmiany są samopłodne, częściowo samopłodne albo wymagają zapylacza",
+            "en": "earliest e.g. Ruth Gerstetter, latest e.g. President and Presenta; varieties are self-fertile, partly self-fertile or need a pollinator"
+          },
+          "months": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "sourceId": "mip-plum-2023",
+          "page": "zał. 1, s. 47–48"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie zimowe",
+            "en": "Winter pruning"
+          },
+          "value": {
+            "pl": "od końca stycznia do końca marca",
+            "en": "from the end of January to the end of March"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "główne cięcie w drugiej połowie zimy; bezpieczniejsze niż cięcie na początku zimy",
+            "en": "main pruning in the second half of winter; safer than pruning in early winter"
+          },
+          "months": [
+            1,
+            2,
+            3
+          ],
+          "sourceId": "mip-plum-2023",
+          "page": "s. 21–22"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie letnie",
+            "en": "Summer pruning"
+          },
+          "value": {
+            "pl": "w czerwcu wyrywaj zbędne wilki",
+            "en": "in June tear out unwanted water sprouts"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "tylko w razie potrzeby",
+            "en": "only when needed"
+          },
+          "months": [
+            6
+          ],
+          "sourceId": "mip-plum-2023",
+          "page": "s. 22"
+        },
+        {
+          "topic": "fertiliserOrganic",
+          "label": {
+            "pl": "Obornik pod młode drzewa",
+            "en": "Manure for young trees"
+          },
+          "value": {
+            "pl": "10–15 cm od pnia",
+            "en": "10–15 cm from the trunk"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "rozkładany wokół młodych drzew wczesną wiosną",
+            "en": "spread around young trees early in spring"
+          },
+          "sourceId": "mip-plum-2023",
+          "page": "s. 10"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Brunatna zgnilizna",
+            "en": "Brown rot"
+          },
+          "value": {
+            "pl": "na owocach brunatne, szybko rosnące plamy gnilne z szarymi brodawkami zarodników",
+            "en": "brown, fast-growing rotting spots on the fruit with grey spore pustules"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "na śliwie atakuje głównie owoce, rzadko kwiaty lub pędy",
+            "en": "on plum it mainly attacks the fruit, rarely flowers or shoots"
+          },
+          "pestKind": "disease",
+          "latin": "Monilinia laxa, Monilinia fructigena",
+          "sourceId": "mip-plum-2023",
+          "page": "s. 25"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Szarka (ospowatość śliwy)",
+            "en": "Sharka (plum pox)"
+          },
+          "value": {
+            "pl": "najgroźniejsza choroba wirusowa śliwy; na liściach jasne plamy, pierścienie i smugi",
+            "en": "the most serious viral disease of plum; pale spots, rings and streaks on the leaves"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "drzewa z szarką trzeba usunąć; nowy sad zakładaj ok. 500 m od starych nasadzeń",
+            "en": "trees with sharka must be removed; plant a new orchard about 500 m from old plantings"
+          },
+          "pestKind": "disease",
+          "latin": "Plum pox virus",
+          "sourceId": "mip-plum-2023",
+          "page": "s. 10, 22, 28"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Owocówka śliwkóweczka",
+            "en": "Plum fruit moth"
+          },
+          "value": {
+            "pl": "jeden z najgroźniejszych szkodników śliw; gąsienice zimują w oprzędach w spękaniach kory",
+            "en": "one of the worst plum pests; caterpillars overwinter in cocoons in bark cracks"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "wylot motyli od maja, wkrótce po kwitnieniu, bardzo rozciągnięty w czasie; dwa pokolenia",
+            "en": "moths emerge from May, shortly after flowering, over a long period; two generations"
+          },
+          "pestKind": "pest",
+          "latin": "Laspeyresia funebrana",
+          "sourceId": "mip-plum-2023",
+          "page": "s. 32"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Torbiel śliw",
+            "en": "Pocket plum"
+          },
+          "value": {
+            "pl": "tuż przed pękaniem pąków liściowych",
+            "en": "just before the leaf buds burst"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "termin zabiegu przeciw tej chorobie",
+            "en": "timing against this disease"
+          },
+          "sourceId": "mip-plum-2023",
+          "page": "zał. 2, s. 49"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Brunatna zgnilizna owoców",
+            "en": "Brown rot of fruit"
+          },
+          "value": {
+            "pl": "od ok. 3 tygodni po kwitnieniu do zbioru",
+            "en": "from about 3 weeks after flowering until harvest"
+          },
+          "unit": "weeks",
+          "context": {
+            "pl": "ochrona owoców",
+            "en": "fruit protection"
+          },
+          "sourceId": "mip-plum-2023",
+          "page": "zał. 2, s. 49"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Lustracja mszyc",
+            "en": "Aphid checks"
+          },
+          "value": {
+            "pl": "kwiecień – lipiec",
+            "en": "April – July"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "okres przeglądania drzew na obecność mszyc",
+            "en": "period for checking trees for aphids"
+          },
+          "months": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "sourceId": "mip-plum-2023",
+          "page": "zał. 3, s. 50"
+        }
+      ]
+    },
+    {
+      "id": "pear",
+      "names": {
+        "pl": "Grusza",
+        "en": "Pear"
+      },
+      "latin": "Pyrus communis",
+      "group": "fruitTree",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Zapisuj odmianę, podkładkę i rok posadzenia. Cięcie, zabiegi i każdy zbiór możesz notować osobno.",
+        "en": "Record the variety, rootstock and planting year. Log pruning, treatments and each picking separately."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Termin sadzenia",
+            "en": "Planting time"
+          },
+          "value": {
+            "pl": "jesień lub wczesna wiosna",
+            "en": "autumn or early spring"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "miejsce szczepienia co najmniej 10 cm nad ziemią",
+            "en": "graft union at least 10 cm above the soil"
+          },
+          "sourceId": "mip-pear-2023",
+          "page": "s. 9"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa na pigwie",
+            "en": "Spacing on quince rootstock"
+          },
+          "value": {
+            "pl": "3,5–4,0 m × 1,0–2,0 m",
+            "en": "3.5–4.0 m × 1.0–2.0 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "skala sadu towarowego: między rzędami × w rzędzie; nie przeliczamy na ogród przydomowy",
+            "en": "commercial orchard scale: between rows × within the row; not converted for a home garden"
+          },
+          "sourceId": "mip-pear-2023",
+          "page": "s. 9"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa na gruszy kaukaskiej",
+            "en": "Spacing on Caucasian pear rootstock"
+          },
+          "value": {
+            "pl": "3,5–4,0 m × 1,75–2,75 m",
+            "en": "3.5–4.0 m × 1.75–2.75 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "skala sadu towarowego: między rzędami × w rzędzie; nie przeliczamy na ogród przydomowy",
+            "en": "commercial orchard scale: between rows × within the row; not converted for a home garden"
+          },
+          "sourceId": "mip-pear-2023",
+          "page": "s. 9"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn gleby",
+            "en": "Soil pH"
+          },
+          "value": {
+            "pl": "pH 6,2–6,7",
+            "en": "pH 6.2–6.7"
+          },
+          "unit": "pH",
+          "context": {
+            "pl": "najlepsze są gleby gliniaste; nie lekkie piaszczyste ani podmokłe",
+            "en": "loamy soils are best; not light sandy or waterlogged ones"
+          },
+          "sourceId": "mip-pear-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Potrzeby opadowe",
+            "en": "Rainfall need"
+          },
+          "value": {
+            "pl": "500–700 mm rocznie",
+            "en": "500–700 mm a year"
+          },
+          "unit": "mm/year",
+          "context": {
+            "pl": "roczna suma opadów, jakiej potrzebuje grusza",
+            "en": "yearly rainfall the pear tree needs"
+          },
+          "sourceId": "mip-pear-2023",
+          "page": "s. 24"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Szczytowe zużycie wody",
+            "en": "Peak water use"
+          },
+          "value": {
+            "pl": "3–4 mm/dzień (deszczownia), 2–3 mm/dzień (kroplownik)",
+            "en": "3–4 mm/day (sprinkler), 2–3 mm/day (drip)"
+          },
+          "unit": "mm/day",
+          "context": {
+            "pl": "największe dzienne potrzeby przy nawadnianiu",
+            "en": "highest daily need when irrigating"
+          },
+          "sourceId": "mip-pear-2023",
+          "page": "s. 25"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie zimowe",
+            "en": "Winter pruning"
+          },
+          "value": {
+            "pl": "od połowy stycznia do połowy marca",
+            "en": "from mid January to mid March"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "główne cięcie w drugiej połowie zimy, co roku i umiarkowanie; cięcie w pierwszej połowie zimy jest bardziej ryzykowne",
+            "en": "the main pruning in the second half of winter, every year and moderately; pruning in the first half of winter is riskier"
+          },
+          "months": [
+            1,
+            2,
+            3
+          ],
+          "sourceId": "mip-pear-2023",
+          "page": "s. 22–23"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie letnie",
+            "en": "Summer pruning"
+          },
+          "value": {
+            "pl": "druga połowa lata",
+            "en": "second half of summer"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "cięcie uzupełniające; w sadach zagrożonych zarazą ogniową grusze tnie się latem",
+            "en": "a supplementary pruning; where fire blight is a threat, pears are pruned in summer"
+          },
+          "sourceId": "mip-pear-2023",
+          "page": "s. 24"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Parch gruszy",
+            "en": "Pear scab"
+          },
+          "value": {
+            "pl": "źródłem zakażeń są zeszłoroczne porażone liście w sadzie i wokół niego oraz grzybnia na pędach i w pąkach",
+            "en": "infection comes from last year's infected leaves in and around the orchard and from fungus on shoots and in buds"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "nasilenie zależy od pogody i podatności odmiany",
+            "en": "severity depends on the weather and variety"
+          },
+          "pestKind": "disease",
+          "latin": "Venturia pirina",
+          "sourceId": "mip-pear-2023",
+          "page": "s. 28"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Rdza gruszy",
+            "en": "Pear rust"
+          },
+          "value": {
+            "pl": "drugim żywicielem są rosnące w pobliżu jałowce, na których grzyb zimuje",
+            "en": "the second host is nearby juniper, on which the fungus overwinters"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "częsta w ogrodach przydomowych; pierwsze infekcje w kwietniu lub maju przy dużej wilgotności powietrza",
+            "en": "common in home gardens; first infections in April or May in humid air"
+          },
+          "pestKind": "disease",
+          "latin": "Gymnosporangium sabinae",
+          "sourceId": "mip-pear-2023",
+          "page": "s. 29"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Miodówka gruszowa plamista",
+            "en": "Pear psylla"
+          },
+          "value": {
+            "pl": "larwy wysysają soki i wydzielają lepką spadź na liście, owoce i pędy",
+            "en": "the nymphs suck sap and coat leaves, fruit and shoots with sticky honeydew"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "dorosłe zimują na gruszach; jaja od lutego–marca; 3 pokolenia w roku; przenosi fitoplazmę zamierania gruszy",
+            "en": "adults overwinter on pear trees; eggs from February–March; 3 generations a year; spreads pear decline phytoplasma"
+          },
+          "pestKind": "pest",
+          "latin": "Cacopsylla pyri",
+          "sourceId": "mip-pear-2023",
+          "page": "s. 32"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Zaraza ogniowa",
+            "en": "Fire blight"
+          },
+          "value": {
+            "pl": "zbyt silne cięcie sprzyja tej chorobie",
+            "en": "pruning too hard favours this disease"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "przy silnej presji choroby tnij latem i wycinaj pędy zamiast je skracać",
+            "en": "under strong disease pressure prune in summer and remove shoots rather than shorten them"
+          },
+          "pestKind": "disease",
+          "latin": "Erwinia amylovora",
+          "sourceId": "mip-pear-2023",
+          "page": "s. 23–24"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Parch gruszy",
+            "en": "Pear scab"
+          },
+          "value": {
+            "pl": "od fazy zielonych końcówek liści, co 10–14 dni",
+            "en": "from the green leaf tip stage, every 10–14 days"
+          },
+          "unit": "days",
+          "context": {
+            "pl": "ochrona liści i owoców",
+            "en": "leaf and fruit protection"
+          },
+          "sourceId": "mip-pear-2023",
+          "page": "zał. 2, s. 50"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Przerzedzanie zawiązków",
+            "en": "Fruitlet thinning"
+          },
+          "value": {
+            "pl": "ręcznie, po opadzie czerwcowym, gdy zawiązki mają wielkość orzecha laskowego lub włoskiego",
+            "en": "by hand, after the June drop, when fruitlets are hazelnut to walnut size"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "najpierw usuwaj zawiązki uszkodzone, drobne i zniekształcone",
+            "en": "remove damaged, small and misshapen fruitlets first"
+          },
+          "sourceId": "mip-pear-2023",
+          "page": "s. 24"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Zapylacze",
+            "en": "Pollinators"
+          },
+          "value": {
+            "pl": "dobierz odmianę zapylającą z zestawienia w metodyce",
+            "en": "choose a pollinating variety from the table in the methodology"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "tabela odmian zapylających",
+            "en": "pollinator table"
+          },
+          "sourceId": "mip-pear-2023",
+          "page": "zał. 1, s. 49"
+        }
+      ]
+    },
+    {
+      "id": "sweet_cherry",
+      "names": {
+        "pl": "Czereśnia",
+        "en": "Sweet cherry"
+      },
+      "latin": "Prunus avium",
+      "group": "fruitTree",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Zapisuj odmianę, podkładkę i rok posadzenia. Cięcie, zabiegi i każdy zbiór możesz notować osobno.",
+        "en": "Record the variety, rootstock and planting year. Log pruning, treatments and each picking separately."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Termin sadzenia",
+            "en": "Planting time"
+          },
+          "value": {
+            "pl": "wiosną, na początku kwietnia, przed nabrzmiewaniem pąków",
+            "en": "in spring, early April, before the buds swell"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "czereśnia jest mniej odporna na mróz niż jabłoń, śliwa i wiśnia; przy sadzeniu jesiennym młode drzewka mogą przemarznąć",
+            "en": "sweet cherry is less frost-hardy than apple, plum and sour cherry; autumn-planted young trees may freeze"
+          },
+          "months": [
+            4
+          ],
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "s. 10–11"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa odmian silnie rosnących",
+            "en": "Spacing of strong-growing varieties"
+          },
+          "value": {
+            "pl": "4,0–5,0 m × 2,0–3,0 m",
+            "en": "4.0–5.0 m × 2.0–3.0 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "skala sadu towarowego: między rzędami × w rzędzie; nie przeliczamy na ogród przydomowy",
+            "en": "commercial orchard scale: between rows × within the row; not converted for a home garden"
+          },
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "s. 10"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa na podkładkach karłowych",
+            "en": "Spacing on dwarfing rootstocks"
+          },
+          "value": {
+            "pl": "3,5–4,0 m × ok. 2,0 m",
+            "en": "3.5–4.0 m × about 2.0 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "skala sadu towarowego: między rzędami × w rzędzie; nie przeliczamy na ogród przydomowy; na glebach lżejszych gęściej",
+            "en": "commercial orchard scale: between rows × within the row; not converted for a home garden; closer on lighter soils"
+          },
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "s. 10"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Poziom wody gruntowej",
+            "en": "Groundwater level"
+          },
+          "value": {
+            "pl": "nie płycej niż 2 m",
+            "en": "no shallower than 2 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "gleby głębokie, żyzne i niekwaśne",
+            "en": "deep, fertile, non-acidic soils"
+          },
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "s. 8"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Potrzeby opadowe",
+            "en": "Rainfall need"
+          },
+          "value": {
+            "pl": "500–600 mm rocznie",
+            "en": "500–600 mm a year"
+          },
+          "unit": "mm/year",
+          "context": {
+            "pl": "roczna suma opadów, jakiej potrzebuje czereśnia",
+            "en": "yearly rainfall the sweet cherry needs"
+          },
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "s. 30–31"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Szczytowe zużycie wody",
+            "en": "Peak water use"
+          },
+          "value": {
+            "pl": "3–3,5 mm/dzień (deszczownia), 2–2,5 mm/dzień (kroplownik)",
+            "en": "3–3.5 mm/day (sprinkler), 2–2.5 mm/day (drip)"
+          },
+          "unit": "mm/day",
+          "context": {
+            "pl": "największe dzienne potrzeby przy nawadnianiu",
+            "en": "highest daily need when irrigating"
+          },
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "s. 30–31"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Początek zbioru",
+            "en": "Start of harvest"
+          },
+          "value": {
+            "pl": "najwcześniejsze odmiany: ostatnia dekada maja lub 1. dekada czerwca",
+            "en": "earliest varieties: last ten days of May or first ten days of June"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "terminy dojrzewania pozostałych odmian metodyka podaje w tygodniach umownych",
+            "en": "the methodology gives other varieties in relative ripening weeks"
+          },
+          "months": [
+            5,
+            6
+          ],
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "zał. 1, s. 67–68"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie młodych drzew",
+            "en": "Pruning young trees"
+          },
+          "value": {
+            "pl": "2. połowa kwietnia",
+            "en": "second half of April"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "drzewa do 3.–4. roku",
+            "en": "trees up to their 3rd–4th year"
+          },
+          "months": [
+            4
+          ],
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "s. 30"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie drzew uformowanych",
+            "en": "Pruning established trees"
+          },
+          "value": {
+            "pl": "latem, po zbiorze",
+            "en": "in summer, after harvest"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "drzewa z uformowaną koroną",
+            "en": "trees with a formed crown"
+          },
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "s. 30"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Drobna plamistość liści",
+            "en": "Cherry leaf spot"
+          },
+          "value": {
+            "pl": "grzyb zimuje na opadłych liściach; pierwsze objawy to drobne brązowe plamki na najniższych liściach",
+            "en": "the fungus overwinters on fallen leaves; first signs are small brown spots on the lowest leaves"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "wiosną z opadłych liści wysiewają się zarodniki",
+            "en": "spores are released from fallen leaves in spring"
+          },
+          "pestKind": "disease",
+          "latin": "Blumeriella jaapii",
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "s. 34"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Mszyca czereśniowa",
+            "en": "Black cherry aphid"
+          },
+          "value": {
+            "pl": "może przenosić wirusy; zwalcza się ją na początku żerowania, zanim liście się zwiną",
+            "en": "can spread viruses; it is controlled early, before the leaves curl"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "w sezonie 10–13 pokoleń; jesienią wraca na czereśnie",
+            "en": "10–13 generations a season; returns to the trees in autumn"
+          },
+          "pestKind": "pest",
+          "latin": "Myzus cerasi",
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "s. 41–42"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Nasionnice",
+            "en": "Cherry fruit flies"
+          },
+          "value": {
+            "pl": "larwy żerują w owocach",
+            "en": "the larvae feed inside the fruit"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "lot od końca maja lub początku czerwca do końca lipca",
+            "en": "flight from late May or early June to the end of July"
+          },
+          "pestKind": "pest",
+          "latin": "Rhagoletis cerasi, Rhagoletis cingulata",
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "s. 42"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Rak bakteryjny",
+            "en": "Bacterial canker"
+          },
+          "value": {
+            "pl": "w fazie nabrzmiewania pąków",
+            "en": "at bud swell"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "termin zabiegu",
+            "en": "treatment timing"
+          },
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "zał. 3, s. 69"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Drobna plamistość liści",
+            "en": "Cherry leaf spot"
+          },
+          "value": {
+            "pl": "po kwitnieniu",
+            "en": "after flowering"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "ochrona liści",
+            "en": "leaf protection"
+          },
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "zał. 3, s. 69"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Brunatna zgnilizna owoców",
+            "en": "Brown rot of fruit"
+          },
+          "value": {
+            "pl": "ok. 3 tygodnie po kwitnieniu",
+            "en": "about 3 weeks after flowering"
+          },
+          "unit": "weeks",
+          "context": {
+            "pl": "ochrona owoców",
+            "en": "fruit protection"
+          },
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "zał. 3, s. 69"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Zapylacze",
+            "en": "Pollinators"
+          },
+          "value": {
+            "pl": "większość odmian jest obcopylna; zapylacz musi należeć do innej grupy niepłodności i kwitnąć w podobnym czasie",
+            "en": "most varieties need a pollinator from another incompatibility group that flowers at a similar time"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "zestawienie zapylaczy jest w metodyce",
+            "en": "a pollinator table is in the methodology"
+          },
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "s. 11; zał. 2"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Ochrona przed ptakami",
+            "en": "Protection from birds"
+          },
+          "value": {
+            "pl": "sieci rozpinaj na konstrukcji, nie bezpośrednio na drzewach",
+            "en": "stretch nets on a frame, not straight over the trees"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "największe szkody robią szpak i kwiczoł",
+            "en": "starlings and fieldfares do the most damage"
+          },
+          "sourceId": "mip-sweetcherry-2023",
+          "page": "s. 56"
+        }
+      ]
+    },
+    {
+      "id": "blackcurrant",
+      "names": {
+        "pl": "Porzeczka czarna",
+        "en": "Blackcurrant"
+      },
+      "latin": "Ribes nigrum",
+      "group": "fruitShrub",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Zapisuj odmianę i rok posadzenia. Cięcie, zabiegi i każdy zbiór możesz notować osobno.",
+        "en": "Record the variety and planting year. Log pruning, treatments and each picking separately."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Termin sadzenia",
+            "en": "Planting time"
+          },
+          "value": {
+            "pl": "najlepiej jesienią",
+            "en": "best in autumn"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "porzeczka, zwłaszcza czarna, wcześnie rusza z wegetacją",
+            "en": "currants, especially blackcurrant, start growing early"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Głębokość sadzenia",
+            "en": "Planting depth"
+          },
+          "value": {
+            "pl": "5–6 cm głębiej niż w szkółce",
+            "en": "5–6 cm deeper than in the nursery"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "sadzonki krzewów",
+            "en": "young bushes"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Odstęp w rzędzie",
+            "en": "Spacing in the row"
+          },
+          "value": {
+            "pl": "50–60 cm",
+            "en": "50–60 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "plantacja towarowa pod kombajn: rzędy co 3,5–4,0 m; nie przeliczamy na ogród przydomowy",
+            "en": "commercial combine-harvested planting: rows 3.5–4.0 m apart; not converted for a home garden"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn gleby",
+            "en": "Soil pH"
+          },
+          "value": {
+            "pl": "pH 6,2–6,7",
+            "en": "pH 6.2–6.7"
+          },
+          "unit": "pH",
+          "context": {
+            "pl": "najlepsze gleby lessowe; nie za lekkie i nie za ciężkie",
+            "en": "loess soils are best; neither too light nor too heavy"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Poziom wody gruntowej",
+            "en": "Groundwater level"
+          },
+          "value": {
+            "pl": "nie płycej niż 50–60 cm",
+            "en": "no shallower than 50–60 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "stanowisko pod porzeczki",
+            "en": "site for currants"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Jednorazowa dawka wody",
+            "en": "Single watering"
+          },
+          "value": {
+            "pl": "18–36 mm",
+            "en": "18–36 mm"
+          },
+          "unit": "mm",
+          "context": {
+            "pl": "zależnie od gleby, tak by zwilżyć warstwę 30 cm; 1 mm to 1 l/m²; podlewaj rano",
+            "en": "by soil type, enough to wet the top 30 cm; 1 mm equals 1 l/m²; water in the morning"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 25"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie po posadzeniu",
+            "en": "Pruning after planting"
+          },
+          "value": {
+            "pl": "wszystkie pędy skróć do 1–3 pąków",
+            "en": "cut all shoots back to 1–3 buds"
+          },
+          "unit": "buds",
+          "context": {
+            "pl": "zaraz po posadzeniu",
+            "en": "right after planting"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Antraknoza (opadzina) liści",
+            "en": "Currant leaf spot"
+          },
+          "value": {
+            "pl": "plamy łączą się, liście brunatnieją i opadają",
+            "en": "spots merge, leaves turn brown and drop"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "sprzyja deszczowa wiosna; przy silnym porażeniu krzewy mogą stracić liście już w lipcu, co osłabia je i obniża mrozoodporność",
+            "en": "a wet spring favours it; badly hit bushes can lose their leaves by July, which weakens them and lowers frost hardiness"
+          },
+          "pestKind": "disease",
+          "latin": "Drepanopeziza ribis",
+          "sourceId": "mip-currant-2023",
+          "page": "s. 27–28"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Antraknoza liści",
+            "en": "Leaf spot"
+          },
+          "value": {
+            "pl": "od tuż przed kwitnieniem do zbioru, co 10–14 dni",
+            "en": "from just before flowering until harvest, every 10–14 days"
+          },
+          "unit": "days",
+          "context": {
+            "pl": "ochrona liści",
+            "en": "leaf protection"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "zał. 1, s. 49"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Rdza",
+            "en": "Rust"
+          },
+          "value": {
+            "pl": "od połowy czerwca",
+            "en": "from mid June"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "odmiany podatne na rdzę",
+            "en": "rust-susceptible varieties"
+          },
+          "months": [
+            6
+          ],
+          "sourceId": "mip-currant-2023",
+          "page": "zał. 1, s. 49"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie krzewów owocujących",
+            "en": "Pruning bearing bushes"
+          },
+          "value": {
+            "pl": "wycinaj pędy 4-letnie",
+            "en": "remove 4-year-old shoots"
+          },
+          "unit": "years",
+          "context": {
+            "pl": "pędy, które owocowały już trzy razy; najlepiej na przedwiośniu przed ruszeniem wegetacji albo zaraz po zbiorze",
+            "en": "shoots that have already fruited three times; best in early spring before growth starts, or right after harvest"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 26"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Rewersja porzeczki czarnej",
+            "en": "Blackcurrant reversion"
+          },
+          "value": {
+            "pl": "kwiatostany z podwojonymi płatkami są jałowe i nie zawiązują owoców",
+            "en": "flowers with doubled petals are sterile and set no fruit"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "choroba wirusowa; przenosi ją wielkopąkowiec porzeczkowy, a na duże odległości porażone sadzonki",
+            "en": "a viral disease; spread by the big bud mite and, over long distances, by infected plants"
+          },
+          "pestKind": "disease",
+          "latin": "Blackcurrant reversion virus",
+          "sourceId": "mip-currant-2023",
+          "page": "s. 27"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Wielkopąkowiec porzeczkowy",
+            "en": "Blackcurrant big bud mite"
+          },
+          "value": {
+            "pl": "nabrzmiałe, kuliste pąki widoczne wczesną wiosną",
+            "en": "swollen round buds visible early in spring"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "przenosi wirus rewersji; nie zakładaj plantacji obok starych nasadzeń porzeczki czarnej",
+            "en": "carries the reversion virus; do not plant next to old blackcurrant plantings"
+          },
+          "pestKind": "pest",
+          "latin": "Cecidophyopsis ribis",
+          "sourceId": "mip-currant-2023",
+          "page": "s. 7, 27, 32"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Amerykański mączniak agrestu",
+            "en": "American gooseberry mildew"
+          },
+          "value": {
+            "pl": "szczególnie groźny dla niektórych odmian porzeczki czarnej",
+            "en": "especially serious on some blackcurrant varieties"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "źródłem zakażeń są pędy porażone w poprzednim sezonie",
+            "en": "infection comes from shoots infected the season before"
+          },
+          "pestKind": "disease",
+          "latin": "Podosphaera mors-uvae",
+          "sourceId": "mip-currant-2023",
+          "page": "s. 28"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Rdza wejmutkowo-porzeczkowa",
+            "en": "White pine blister rust"
+          },
+          "value": {
+            "pl": "do rozwoju potrzebuje sosny pięcioigielnej, np. wejmutki lub limby, i porzeczki",
+            "en": "needs both a five-needle pine, such as Weymouth or Swiss stone pine, and currants"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "występuje na niektórych odmianach porzeczki czarnej",
+            "en": "occurs on some blackcurrant varieties"
+          },
+          "pestKind": "disease",
+          "latin": "Cronartium ribicola",
+          "sourceId": "mip-currant-2023",
+          "page": "s. 28"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Mączniak",
+            "en": "Powdery mildew"
+          },
+          "value": {
+            "pl": "ok. 2 tygodnie po kwitnieniu",
+            "en": "about 2 weeks after flowering"
+          },
+          "unit": "weeks",
+          "context": {
+            "pl": "tylko odmiany podatne",
+            "en": "susceptible varieties only"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "zał. 1, s. 49"
+        }
+      ]
+    },
+    {
+      "id": "redcurrant",
+      "names": {
+        "pl": "Porzeczka czerwona",
+        "en": "Redcurrant"
+      },
+      "latin": "Ribes rubrum",
+      "group": "fruitShrub",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Zapisuj odmianę i rok posadzenia. Cięcie, zabiegi i każdy zbiór możesz notować osobno.",
+        "en": "Record the variety and planting year. Log pruning, treatments and each picking separately."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Termin sadzenia",
+            "en": "Planting time"
+          },
+          "value": {
+            "pl": "najlepiej jesienią",
+            "en": "best in autumn"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "porzeczka, zwłaszcza czarna, wcześnie rusza z wegetacją",
+            "en": "currants, especially blackcurrant, start growing early"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Głębokość sadzenia",
+            "en": "Planting depth"
+          },
+          "value": {
+            "pl": "5–6 cm głębiej niż w szkółce",
+            "en": "5–6 cm deeper than in the nursery"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "sadzonki krzewów",
+            "en": "young bushes"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Odstęp w rzędzie",
+            "en": "Spacing in the row"
+          },
+          "value": {
+            "pl": "50–60 cm",
+            "en": "50–60 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "plantacja towarowa pod kombajn: rzędy co 3,5–4,0 m; nie przeliczamy na ogród przydomowy",
+            "en": "commercial combine-harvested planting: rows 3.5–4.0 m apart; not converted for a home garden"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn gleby",
+            "en": "Soil pH"
+          },
+          "value": {
+            "pl": "pH 6,2–6,7",
+            "en": "pH 6.2–6.7"
+          },
+          "unit": "pH",
+          "context": {
+            "pl": "najlepsze gleby lessowe; nie za lekkie i nie za ciężkie",
+            "en": "loess soils are best; neither too light nor too heavy"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Poziom wody gruntowej",
+            "en": "Groundwater level"
+          },
+          "value": {
+            "pl": "nie płycej niż 50–60 cm",
+            "en": "no shallower than 50–60 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "stanowisko pod porzeczki",
+            "en": "site for currants"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Jednorazowa dawka wody",
+            "en": "Single watering"
+          },
+          "value": {
+            "pl": "18–36 mm",
+            "en": "18–36 mm"
+          },
+          "unit": "mm",
+          "context": {
+            "pl": "zależnie od gleby, tak by zwilżyć warstwę 30 cm; 1 mm to 1 l/m²; podlewaj rano",
+            "en": "by soil type, enough to wet the top 30 cm; 1 mm equals 1 l/m²; water in the morning"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 25"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie po posadzeniu",
+            "en": "Pruning after planting"
+          },
+          "value": {
+            "pl": "wszystkie pędy skróć do 1–3 pąków",
+            "en": "cut all shoots back to 1–3 buds"
+          },
+          "unit": "buds",
+          "context": {
+            "pl": "zaraz po posadzeniu",
+            "en": "right after planting"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Antraknoza (opadzina) liści",
+            "en": "Currant leaf spot"
+          },
+          "value": {
+            "pl": "plamy łączą się, liście brunatnieją i opadają",
+            "en": "spots merge, leaves turn brown and drop"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "sprzyja deszczowa wiosna; przy silnym porażeniu krzewy mogą stracić liście już w lipcu, co osłabia je i obniża mrozoodporność",
+            "en": "a wet spring favours it; badly hit bushes can lose their leaves by July, which weakens them and lowers frost hardiness"
+          },
+          "pestKind": "disease",
+          "latin": "Drepanopeziza ribis",
+          "sourceId": "mip-currant-2023",
+          "page": "s. 27–28"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Antraknoza liści",
+            "en": "Leaf spot"
+          },
+          "value": {
+            "pl": "od tuż przed kwitnieniem do zbioru, co 10–14 dni",
+            "en": "from just before flowering until harvest, every 10–14 days"
+          },
+          "unit": "days",
+          "context": {
+            "pl": "ochrona liści",
+            "en": "leaf protection"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "zał. 1, s. 49"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Rdza",
+            "en": "Rust"
+          },
+          "value": {
+            "pl": "od połowy czerwca",
+            "en": "from mid June"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "odmiany podatne na rdzę",
+            "en": "rust-susceptible varieties"
+          },
+          "months": [
+            6
+          ],
+          "sourceId": "mip-currant-2023",
+          "page": "zał. 1, s. 49"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie krzewów owocujących",
+            "en": "Pruning bearing bushes"
+          },
+          "value": {
+            "pl": "wycinaj pędy 5-letnie",
+            "en": "remove 5-year-old shoots"
+          },
+          "unit": "years",
+          "context": {
+            "pl": "najlepiej na przedwiośniu przed ruszeniem wegetacji albo zaraz po zbiorze",
+            "en": "best in early spring before growth starts, or right after harvest"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 26"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Rdza wejmutkowo-porzeczkowa",
+            "en": "White pine blister rust"
+          },
+          "value": {
+            "pl": "do rozwoju potrzebuje sosny pięcioigielnej, np. wejmutki lub limby, i porzeczki",
+            "en": "needs both a five-needle pine, such as Weymouth or Swiss stone pine, and currants"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "na porzeczce czerwonej pojawia się sporadycznie",
+            "en": "appears only occasionally on redcurrant"
+          },
+          "pestKind": "disease",
+          "latin": "Cronartium ribicola",
+          "sourceId": "mip-currant-2023",
+          "page": "s. 28"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Uprawa przy podporach",
+            "en": "Growing on a trellis"
+          },
+          "value": {
+            "pl": "szpaler nadaje się głównie dla porzeczki czerwonej; rzędy ściółkuj, a międzyrzędzia utrzymuj w koszonej murawie",
+            "en": "a trellis suits mainly redcurrant; mulch the rows and keep mown grass between them"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "forma polecana zwłaszcza na małe plantacje",
+            "en": "recommended especially for small plantings"
+          },
+          "sourceId": "mip-currant-2023",
+          "page": "s. 26"
+        }
+      ]
+    },
+    {
+      "id": "raspberry",
+      "names": {
+        "pl": "Malina",
+        "en": "Raspberry"
+      },
+      "latin": "Rubus idaeus",
+      "group": "fruitShrub",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Zapisuj odmianę i rok posadzenia. Cięcie, zabiegi i każdy zbiór możesz notować osobno.",
+        "en": "Record the variety and planting year. Log pruning, treatments and each picking separately."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Termin sadzenia",
+            "en": "Planting time"
+          },
+          "value": {
+            "pl": "najlepiej jesienią",
+            "en": "best in autumn"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "sadzenie w dołki",
+            "en": "planting into holes"
+          },
+          "sourceId": "mip-raspberry-2023",
+          "page": "s. 8"
+        },
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Głębokość sadzenia",
+            "en": "Planting depth"
+          },
+          "value": {
+            "pl": "1–2 cm głębiej niż w mateczniku",
+            "en": "1–2 cm deeper than in the nursery bed"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "sadzonki maliny",
+            "en": "raspberry plants"
+          },
+          "sourceId": "mip-raspberry-2023",
+          "page": "s. 8"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Odstęp w rzędzie",
+            "en": "Spacing in the row"
+          },
+          "value": {
+            "pl": "50 cm (odmiany silnie krzewiące), 30 cm (słabo krzewiące)",
+            "en": "50 cm (strongly suckering varieties), 30 cm (weakly suckering)"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "plantacja towarowa: rzędy co 2,5–3,0 m; nie przeliczamy na ogród przydomowy",
+            "en": "commercial planting: rows 2.5–3.0 m apart; not converted for a home garden"
+          },
+          "sourceId": "mip-raspberry-2023",
+          "page": "s. 8"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn gleby",
+            "en": "Soil pH"
+          },
+          "value": {
+            "pl": "pH 6,0–6,5",
+            "en": "pH 6.0–6.5"
+          },
+          "unit": "pH",
+          "context": {
+            "pl": "stanowisko pod maliny",
+            "en": "site for raspberries"
+          },
+          "sourceId": "mip-raspberry-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Poziom wody gruntowej",
+            "en": "Groundwater level"
+          },
+          "value": {
+            "pl": "nie płycej niż 50–70 cm",
+            "en": "no shallower than 50–70 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "płytki system korzeniowy jest wrażliwy zarówno na brak, jak i nadmiar wody",
+            "en": "the shallow roots suffer from both too little and too much water"
+          },
+          "sourceId": "mip-raspberry-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór letni",
+            "en": "Summer crop"
+          },
+          "value": {
+            "pl": "lipiec, na pędach dwuletnich",
+            "en": "July, on two-year canes"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "odmiany owocujące dwukrotnie",
+            "en": "double-cropping varieties"
+          },
+          "months": [
+            7
+          ],
+          "sourceId": "mip-raspberry-2023",
+          "page": "s. 9"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Początek zbioru jesiennego",
+            "en": "Start of the autumn crop"
+          },
+          "value": {
+            "pl": "od sierpnia do pierwszych przymrozków",
+            "en": "from August until the first frosts"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "na pędach jednorocznych; odmiany powtarzające owocowanie",
+            "en": "on one-year canes; autumn-fruiting varieties"
+          },
+          "months": [
+            8
+          ],
+          "sourceId": "mip-raspberry-2023",
+          "page": "s. 9; s. 11, tab. 2"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Nowa plantacja",
+            "en": "New planting"
+          },
+          "value": {
+            "pl": "wczesną wiosną skróć pędy przy ziemi",
+            "en": "cut the canes down at ground level in early spring"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "bez względu na termin sadzenia; pobudza wyrastanie młodych pędów",
+            "en": "whatever the planting date; this encourages new canes"
+          },
+          "sourceId": "mip-raspberry-2023",
+          "page": "s. 29"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Maliny letnie po zbiorze",
+            "en": "Summer raspberries after harvest"
+          },
+          "value": {
+            "pl": "zostaw i przywiąż 5–6 młodych pędów",
+            "en": "keep and tie in 5–6 young canes"
+          },
+          "unit": "shoots",
+          "context": {
+            "pl": "pędy, które owocowały, wytnij tuż przy ziemi; pozostałe pędy jednoroczne usuń",
+            "en": "cut spent canes at ground level; remove the other one-year canes"
+          },
+          "sourceId": "mip-raspberry-2023",
+          "page": "s. 29–30"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Maliny jesienne",
+            "en": "Autumn raspberries"
+          },
+          "value": {
+            "pl": "późną jesienią lub wczesną wiosną wytnij wszystkie pędy",
+            "en": "cut down all canes in late autumn or early spring"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "cięcie na przedwiośniu zmniejsza ryzyko przemarznięcia karp w mroźne, bezśnieżne zimy",
+            "en": "early-spring cutting lowers the risk of crowns freezing in cold winters without snow"
+          },
+          "sourceId": "mip-raspberry-2023",
+          "page": "s. 30"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Zamieranie pędów",
+            "en": "Cane dieback"
+          },
+          "value": {
+            "pl": "najgroźniejsza choroba grzybowa maliny; brunatne plamy u nasady pąków na pędach",
+            "en": "the most serious fungal disease of raspberry; brown patches at the base of buds on the canes"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "pierwsze objawy zwykle na początku czerwca; zarodniki od końca kwietnia do połowy czerwca",
+            "en": "first signs usually in early June; spores from late April to mid June"
+          },
+          "pestKind": "disease",
+          "latin": "Didymella applanata",
+          "sourceId": "mip-raspberry-2023",
+          "page": "s. 31"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Kistnik malinowiec",
+            "en": "Raspberry beetle"
+          },
+          "value": {
+            "pl": "chrząszcze szkieletują najmłodsze liście i nadgryzają pąki kwiatowe",
+            "en": "the beetles skeletonise the youngest leaves and chew the flower buds"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "chrząszcze od końca kwietnia i w maju",
+            "en": "beetles from late April and in May"
+          },
+          "pestKind": "pest",
+          "latin": "Byturus tomentosus",
+          "sourceId": "mip-raspberry-2023",
+          "page": "s. 41"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Muszka plamoskrzydła",
+            "en": "Spotted wing drosophila"
+          },
+          "value": {
+            "pl": "wielożerny szkodnik owoców roślin uprawnych i dziko rosnących",
+            "en": "a pest of the fruit of many cultivated and wild plants"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "atakuje m.in. malinę, borówkę, truskawkę, czereśnię i dziką jeżynę",
+            "en": "attacks raspberry, blueberry, strawberry, sweet cherry and wild blackberry, among others"
+          },
+          "pestKind": "pest",
+          "latin": "Drosophila suzukii",
+          "sourceId": "mip-raspberry-2023",
+          "page": "s. 44"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Zamieranie pędów",
+            "en": "Cane dieback"
+          },
+          "value": {
+            "pl": "gdy młode pędy mają 10–20 cm",
+            "en": "when the new canes are 10–20 cm tall"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "pierwsze zabiegi",
+            "en": "first treatments"
+          },
+          "sourceId": "mip-raspberry-2023",
+          "page": "zał. 1, s. 58"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Szara pleśń",
+            "en": "Grey mould"
+          },
+          "value": {
+            "pl": "od początku kwitnienia",
+            "en": "from the start of flowering"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "ochrona kwiatów i owoców",
+            "en": "flower and fruit protection"
+          },
+          "sourceId": "mip-raspberry-2023",
+          "page": "zał. 1, s. 58"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Dzikie maliny i jeżyny",
+            "en": "Wild brambles"
+          },
+          "value": {
+            "pl": "usuń dziko rosnące maliny i jeżyny w pobliżu",
+            "en": "remove wild raspberries and blackberries nearby"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "ogranicza źródło chorób i szkodników",
+            "en": "reduces the source of diseases and pests"
+          },
+          "sourceId": "mip-raspberry-2023",
+          "page": "zał. 1, s. 58"
+        }
+      ]
+    },
+    {
+      "id": "highbush_blueberry",
+      "names": {
+        "pl": "Borówka wysoka",
+        "en": "Highbush blueberry"
+      },
+      "latin": "Vaccinium corymbosum",
+      "group": "fruitShrub",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Zapisuj odmianę i rok posadzenia. Cięcie, zabiegi i każdy zbiór możesz notować osobno.",
+        "en": "Record the variety and planting year. Log pruning, treatments and each picking separately."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Głębokość sadzenia",
+            "en": "Planting depth"
+          },
+          "value": {
+            "pl": "3–5 cm głębiej niż w doniczce",
+            "en": "3–5 cm deeper than in the pot"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "przed sadzeniem rozluźnij zbite korzenie z pojemnika",
+            "en": "loosen pot-bound roots before planting"
+          },
+          "sourceId": "mip-blueberry-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa",
+            "en": "Spacing"
+          },
+          "value": {
+            "pl": "2,5–3,0 m × 0,8–1,0 m",
+            "en": "2.5–3.0 m × 0.8–1.0 m"
+          },
+          "unit": "m",
+          "context": {
+            "pl": "plantacja ze zbiorem ręcznym: między rzędami × w rzędzie; nie przeliczamy na ogród przydomowy",
+            "en": "hand-picked planting: between rows × within the row; not converted for a home garden"
+          },
+          "sourceId": "mip-blueberry-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn gleby",
+            "en": "Soil pH"
+          },
+          "value": {
+            "pl": "pH 3,5–4,0",
+            "en": "pH 3.5–4.0"
+          },
+          "unit": "pH",
+          "context": {
+            "pl": "borówka potrzebuje gleby bardzo kwaśnej",
+            "en": "blueberry needs very acidic soil"
+          },
+          "sourceId": "mip-blueberry-2023",
+          "page": "s. 4"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Zakwaszanie przed sadzeniem",
+            "en": "Acidifying before planting"
+          },
+          "value": {
+            "pl": "siarka co najmniej 1 rok przed sadzeniem",
+            "en": "sulphur at least 1 year before planting"
+          },
+          "unit": "years",
+          "context": {
+            "pl": "do dołków dodaj kwaśny torf, trociny lub korę sosnową",
+            "en": "mix acid peat, sawdust or pine bark into the planting holes"
+          },
+          "sourceId": "mip-blueberry-2023",
+          "page": "s. 5"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Poziom wody gruntowej",
+            "en": "Groundwater level"
+          },
+          "value": {
+            "pl": "może być już na 30–40 cm",
+            "en": "can be as high as 30–40 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "mimo to nawadnianie jest niezbędne",
+            "en": "irrigation is still essential"
+          },
+          "sourceId": "mip-blueberry-2023",
+          "page": "s. 4"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Potrzeby opadowe",
+            "en": "Rainfall need"
+          },
+          "value": {
+            "pl": "500–650 mm rocznie",
+            "en": "500–650 mm a year"
+          },
+          "unit": "mm/year",
+          "context": {
+            "pl": "do podlewania nie używaj twardej wody",
+            "en": "do not water with hard water"
+          },
+          "sourceId": "mip-blueberry-2023",
+          "page": "s. 17"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Jednorazowa dawka wody",
+            "en": "Single watering"
+          },
+          "value": {
+            "pl": "do 20 mm na glebie bardzo lekkiej, 30 mm na cięższej",
+            "en": "up to 20 mm on very light soil, 30 mm on heavier soil"
+          },
+          "unit": "mm",
+          "context": {
+            "pl": "podlewaj rano",
+            "en": "water in the morning"
+          },
+          "sourceId": "mip-blueberry-2023",
+          "page": "s. 17"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Pierwszy zbiór odmiany Bluecrop",
+            "en": "First picking of Bluecrop"
+          },
+          "value": {
+            "pl": "2. połowa lipca",
+            "en": "second half of July"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "odmiana Bluecrop",
+            "en": "Bluecrop variety"
+          },
+          "months": [
+            7
+          ],
+          "sourceId": "mip-blueberry-2023",
+          "page": "s. 8"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie krzewów",
+            "en": "Pruning"
+          },
+          "value": {
+            "pl": "luty – marzec",
+            "en": "February – March"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "koniec zimy, przed ruszeniem wegetacji; w 1. roku po posadzeniu usuń kwiatostany",
+            "en": "end of winter, before growth starts; remove the flowers in the first year after planting"
+          },
+          "months": [
+            2,
+            3
+          ],
+          "sourceId": "mip-blueberry-2023",
+          "page": "s. 19"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Zgorzel pędów",
+            "en": "Godronia canker"
+          },
+          "value": {
+            "pl": "chore pędy wycinaj poniżej objawów i dezynfekuj narzędzia",
+            "en": "cut diseased shoots below the symptoms and disinfect your tools"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "krzewy przeglądaj w okresie bezlistnym",
+            "en": "inspect the bushes while they are leafless"
+          },
+          "pestKind": "disease",
+          "latin": "Godronia cassandrae",
+          "sourceId": "mip-blueberry-2023",
+          "page": "s. 19, 22–23"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Muszka plamoskrzydła",
+            "en": "Spotted wing drosophila"
+          },
+          "value": {
+            "pl": "samica nacina skórkę owocu i składa w nim jaja",
+            "en": "the female cuts the fruit skin and lays eggs inside"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "gatunek inwazyjny; atakuje też dziko rosnące rośliny, np. czarny bez i jagodę",
+            "en": "an invasive species; also attacks wild plants such as elder and bilberry"
+          },
+          "pestKind": "pest",
+          "latin": "Drosophila suzukii",
+          "sourceId": "mip-blueberry-2023",
+          "page": "s. 25"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Szara pleśń",
+            "en": "Grey mould"
+          },
+          "value": {
+            "pl": "zakażone kwiaty brunatnieją i zasychają, a owoce gniją",
+            "en": "infected flowers turn brown and dry out, and the fruit rots"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "grzyb zimuje na porażonych pędach i opadłych owocach; groźniejsza w deszczowe sezony",
+            "en": "the fungus overwinters on infected shoots and fallen fruit; worse in rainy seasons"
+          },
+          "pestKind": "disease",
+          "latin": "Botryotinia fuckeliana",
+          "sourceId": "mip-blueberry-2023",
+          "page": "s. 20"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Mszyce",
+            "en": "Aphids"
+          },
+          "value": {
+            "pl": "wiosną, przed kwitnieniem, po wylęgu larw",
+            "en": "in spring, before flowering, after the young hatch"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "przy dużym nasileniu szkodników zabiegi wykonuje się najpierw przed kwitnieniem",
+            "en": "where pests are heavy, treatments are done before flowering first"
+          },
+          "sourceId": "mip-blueberry-2023",
+          "page": "s. 29; zał. 2, s. 41"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Zapylanie",
+            "en": "Pollination"
+          },
+          "value": {
+            "pl": "dobierając odmiany, uwzględnij zapylenie krzyżowe",
+            "en": "choose varieties with cross-pollination in mind"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "dla dobrego plonu i dużych owoców borówka wymaga zapylenia krzyżowego",
+            "en": "blueberry needs cross-pollination for a good crop and large fruit"
+          },
+          "sourceId": "mip-blueberry-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Zapobieganie chorobom",
+            "en": "Disease prevention"
+          },
+          "value": {
+            "pl": "nawadniaj kroplowo zamiast deszczowania",
+            "en": "use drip irrigation rather than sprinklers"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "jedna z metod zapobiegania chorobom; jeśli deszczujesz, rób to rano, by liście szybko obeschły",
+            "en": "one of the disease prevention methods; if you use sprinklers, run them in the morning so the leaves dry quickly"
+          },
+          "sourceId": "mip-blueberry-2023",
+          "page": "s. 17, 22–23"
+        }
+      ]
+    },
+    {
+      "id": "gooseberry",
+      "names": {
+        "pl": "Agrest",
+        "en": "Gooseberry"
+      },
+      "latin": "Ribes uva-crispa",
+      "group": "fruitShrub",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Zapisuj odmianę i rok posadzenia. Cięcie, zabiegi i każdy zbiór możesz notować osobno.",
+        "en": "Record the variety and planting year. Log pruning, treatments and each picking separately."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Termin sadzenia",
+            "en": "Planting time"
+          },
+          "value": {
+            "pl": "najlepiej jesienią",
+            "en": "best in autumn"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "sadzenie krzewów",
+            "en": "planting bushes"
+          },
+          "sourceId": "mip-gooseberry-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Odstęp w rzędzie",
+            "en": "Spacing in the row"
+          },
+          "value": {
+            "pl": "50–60 cm",
+            "en": "50–60 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "plantacja towarowa pod kombajn: rzędy co 3,5–4,0 m; nie przeliczamy na ogród przydomowy",
+            "en": "commercial combine-harvested planting: rows 3.5–4.0 m apart; not converted for a home garden"
+          },
+          "sourceId": "mip-gooseberry-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn gleby",
+            "en": "Soil pH"
+          },
+          "value": {
+            "pl": "pH 6,2–6,7",
+            "en": "pH 6.2–6.7"
+          },
+          "unit": "pH",
+          "context": {
+            "pl": "stanowisko pod agrest",
+            "en": "site for gooseberry"
+          },
+          "sourceId": "mip-gooseberry-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Poziom wody gruntowej",
+            "en": "Groundwater level"
+          },
+          "value": {
+            "pl": "nie płycej niż 50–60 cm",
+            "en": "no shallower than 50–60 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "stanowisko pod agrest",
+            "en": "site for gooseberry"
+          },
+          "sourceId": "mip-gooseberry-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Potrzeby opadowe",
+            "en": "Rainfall need"
+          },
+          "value": {
+            "pl": "500–650 mm rocznie",
+            "en": "500–650 mm a year"
+          },
+          "unit": "mm/year",
+          "context": {
+            "pl": "roczna suma opadów, jakiej potrzebuje agrest",
+            "en": "yearly rainfall gooseberry needs"
+          },
+          "sourceId": "mip-gooseberry-2023",
+          "page": "s. 21"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie po posadzeniu",
+            "en": "Pruning after planting"
+          },
+          "value": {
+            "pl": "bardzo krótko, nad 1.–2. pąkiem",
+            "en": "very short, above the 1st–2nd bud"
+          },
+          "unit": "buds",
+          "context": {
+            "pl": "wczesną wiosną po sadzeniu jesiennym albo zaraz po sadzeniu wiosennym",
+            "en": "early in spring after autumn planting, or right after spring planting"
+          },
+          "sourceId": "mip-gooseberry-2023",
+          "page": "s. 23"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie krzewów owocujących",
+            "en": "Pruning bearing bushes"
+          },
+          "value": {
+            "pl": "luty – marzec",
+            "en": "February – March"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "przed ruszeniem wegetacji; wycinaj pędy 5–6-letnie, najsłabsze, leżące i krzyżujące się",
+            "en": "before growth starts; remove 5–6-year-old, weakest, low-lying and crossing shoots"
+          },
+          "months": [
+            2,
+            3
+          ],
+          "sourceId": "mip-gooseberry-2023",
+          "page": "s. 23"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Skład pędów w krzewie",
+            "en": "Shoots to keep"
+          },
+          "value": {
+            "pl": "4 + 4 + 4–5 + 4–5 pędów",
+            "en": "4 + 4 + 4–5 + 4–5 shoots"
+          },
+          "unit": "shoots",
+          "context": {
+            "pl": "kolejno pędy 4-, 3-, 2- i 1-roczne w systematycznie ciętym krzewie",
+            "en": "four-, three-, two- and one-year-old shoots in a regularly pruned bush"
+          },
+          "sourceId": "mip-gooseberry-2023",
+          "page": "s. 23"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Amerykański mączniak agrestu",
+            "en": "American gooseberry mildew"
+          },
+          "value": {
+            "pl": "szczególnie groźny na podatnych odmianach agrestu",
+            "en": "especially serious on susceptible gooseberry varieties"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "sprzyja sucha, ciepła pogoda; wczesną wiosną wycinaj i usuwaj pędy z objawami",
+            "en": "dry warm weather favours it; cut out and remove affected shoots early in spring"
+          },
+          "pestKind": "disease",
+          "latin": "Podosphaera mors-uvae",
+          "sourceId": "mip-gooseberry-2023",
+          "page": "s. 23, 26"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Brzęczaki i piłecznica",
+            "en": "Gooseberry sawflies"
+          },
+          "value": {
+            "pl": "larwy zjadają liście, przy licznym występowaniu aż do gołych pędów",
+            "en": "the larvae eat the leaves and can strip whole shoots"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "larwy brzęczaków są zielone z czarnymi brodawkami, do 20 mm długości",
+            "en": "sawfly larvae are green with black spots, up to 20 mm long"
+          },
+          "pestKind": "pest",
+          "latin": "Pteronidea ribesii, Pristiphora rufipes",
+          "sourceId": "mip-gooseberry-2023",
+          "page": "s. 28"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Mączniak",
+            "en": "Powdery mildew"
+          },
+          "value": {
+            "pl": "tuż przed kwitnieniem, potem co 7 dni",
+            "en": "just before flowering, then every 7 days"
+          },
+          "unit": "days",
+          "context": {
+            "pl": "ochrona pędów i owoców",
+            "en": "shoot and fruit protection"
+          },
+          "sourceId": "mip-gooseberry-2023",
+          "page": "zał. 1, s. 42"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Antraknoza",
+            "en": "Leaf spot"
+          },
+          "value": {
+            "pl": "zaraz po kwitnieniu",
+            "en": "right after flowering"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "ochrona liści",
+            "en": "leaf protection"
+          },
+          "sourceId": "mip-gooseberry-2023",
+          "page": "zał. 1, s. 42"
+        }
+      ]
+    },
+    {
+      "id": "strawberry",
+      "names": {
+        "pl": "Truskawka",
+        "en": "Strawberry"
+      },
+      "latin": "Fragaria × ananassa",
+      "group": "fruitShrub",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Zapisuj odmianę i rok posadzenia. Każdy zbiór możesz notować osobno.",
+        "en": "Record the variety and planting year. Log each picking separately."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Sadzenie jesienne",
+            "en": "Autumn planting"
+          },
+          "value": {
+            "pl": "wrzesień – październik",
+            "en": "September – October"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "można też sadzić wczesną wiosną; koronę umieść tuż przy powierzchni gleby, na tej głębokości, na jakiej rosła",
+            "en": "early spring planting is also possible; set the crown just at the soil surface, at the depth it grew before"
+          },
+          "months": [
+            9,
+            10
+          ],
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Sadzenie letnie",
+            "en": "Summer planting"
+          },
+          "value": {
+            "pl": "koniec lipca – 1. połowa sierpnia",
+            "en": "late July – first half of August"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "drugi możliwy termin sadzenia",
+            "en": "another possible planting time"
+          },
+          "months": [
+            7,
+            8
+          ],
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa",
+            "en": "Spacing"
+          },
+          "value": {
+            "pl": "15–25 cm w rzędzie (30 cm na żyznych glebach), rzędy co 80–100 cm",
+            "en": "15–25 cm in the row (30 cm on fertile soil), rows 80–100 cm apart"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "owocujące rośliny powinny tylko lekko się stykać",
+            "en": "fruiting plants should only just touch"
+          },
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn gleby",
+            "en": "Soil pH"
+          },
+          "value": {
+            "pl": "pH 5,5–6,5",
+            "en": "pH 5.5–6.5"
+          },
+          "unit": "pH",
+          "context": {
+            "pl": "stanowisko pod truskawki",
+            "en": "site for strawberries"
+          },
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 5–6"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Poziom wody gruntowej",
+            "en": "Groundwater level"
+          },
+          "value": {
+            "pl": "nie płycej niż 60–70 cm",
+            "en": "no shallower than 60–70 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "stanowisko pod truskawki",
+            "en": "site for strawberries"
+          },
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 5–6"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Kiedy podlewać",
+            "en": "When water matters"
+          },
+          "value": {
+            "pl": "od początku kwitnienia do końca zbioru oraz po zbiorze w sierpniu",
+            "en": "from the start of flowering to the end of harvest, and after harvest in August"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "brak wody najpierw zmniejsza plon, a później zawiązywanie pąków kwiatowych na kolejny rok",
+            "en": "drought first cuts the crop and later the setting of flower buds for next year"
+          },
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 19"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór owoców",
+            "en": "Fruit harvest"
+          },
+          "value": {
+            "pl": "czerwiec – lipiec",
+            "en": "June – July"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "termin podany przy lustracjach mokrej zgnilizny; owoce dojrzewają w maju–czerwcu",
+            "en": "as given for wet rot checks; fruit ripens in May–June"
+          },
+          "months": [
+            6,
+            7
+          ],
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 23"
+        },
+        {
+          "topic": "mowing",
+          "label": {
+            "pl": "Koszenie liści",
+            "en": "Leaf mowing"
+          },
+          "value": {
+            "pl": "najpóźniej 2 tygodnie po zbiorze",
+            "en": "no later than 2 weeks after harvest"
+          },
+          "unit": "weeks",
+          "context": {
+            "pl": "zabieg zalecany, nie obowiązkowy; pierwszy raz dopiero po pierwszym roku pełnego owocowania; przy silnym porażeniu chorobami skoszone liście usuń",
+            "en": "recommended, not required; first done only after the first full cropping year; remove the cut leaves if diseases are severe"
+          },
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 7–8"
+        },
+        {
+          "topic": "mowing",
+          "label": {
+            "pl": "Wysokość koszenia",
+            "en": "Mowing height"
+          },
+          "value": {
+            "pl": "3–5 cm (młode rośliny), co najmniej 5–7 cm (starsze)",
+            "en": "3–5 cm (young plants), at least 5–7 cm (older plants)"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "wyżej przy starszych roślinach, by nie uszkodzić wierzchołków, na których powstają kwiaty",
+            "en": "higher on older plants so the growing points that form flowers are not damaged"
+          },
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Szara pleśń",
+            "en": "Grey mould"
+          },
+          "value": {
+            "pl": "brunatne gnijące plamy głównie na kwiatach i owocach; grzyb może przerastać do szypułek",
+            "en": "brown rotting patches mainly on flowers and fruit; the fungus can spread into the stalks"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "metodyka zapobiega chorobom m.in. zdrowymi sadzonkami, nawadnianiem kroplowym i ściółkowaniem",
+            "en": "the methodology prevents diseases with healthy plants, drip irrigation and mulching, among others"
+          },
+          "pestKind": "disease",
+          "latin": "Botrytis cinerea",
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 21, 23"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Przędziorek chmielowiec",
+            "en": "Two-spotted spider mite"
+          },
+          "value": {
+            "pl": "drobny roztocz; letnie osobniki są żółtozielone, zimujące ceglastopomarańczowe",
+            "en": "a tiny mite; summer forms are yellow-green, overwintering ones brick-orange"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "roztocz z rodziny przędziorkowatych",
+            "en": "a spider mite"
+          },
+          "pestKind": "pest",
+          "latin": "Tetranychus urticae",
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 27"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Opuchlaki",
+            "en": "Root weevils"
+          },
+          "value": {
+            "pl": "larwy niszczą korzenie, a uszkodzone rośliny łatwo wyrwać z gleby",
+            "en": "the larvae destroy the roots, so damaged plants pull out easily"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "częściej po truskawce, koniczynie i lucernie; chrząszcze zwalcza się po zbiorze, koniec czerwca – początek lipca",
+            "en": "more common after strawberry, clover and lucerne; beetles are controlled after harvest, late June – early July"
+          },
+          "pestKind": "pest",
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 6, 27, 30"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Szara pleśń",
+            "en": "Grey mould"
+          },
+          "value": {
+            "pl": "od początku kwitnienia, co 5–7 dni",
+            "en": "from the start of flowering, every 5–7 days"
+          },
+          "unit": "days",
+          "context": {
+            "pl": "ochrona kwiatów i owoców; liczba zabiegów zależy od odmiany, wieku plantacji i pogody",
+            "en": "flower and fruit protection; how many depends on variety, planting age and weather"
+          },
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 23; zał. 2, s. 42"
+        },
+        {
+          "topic": "protection",
+          "label": {
+            "pl": "Biała plamistość liści",
+            "en": "Leaf spot"
+          },
+          "value": {
+            "pl": "lustracja wiosną, w kwitnieniu i po zbiorze",
+            "en": "check in spring, at flowering and after harvest"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "na odmianach podatnych zabieg już wczesną wiosną przy pierwszych objawach",
+            "en": "on susceptible varieties treat early in spring at the first signs"
+          },
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 23"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Ściółka ze słomy",
+            "en": "Straw mulch"
+          },
+          "value": {
+            "pl": "5–10 cm słomy",
+            "en": "5–10 cm of straw"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "rozłóż, gdy przekwitnie ok. 80% kwiatów",
+            "en": "spread it when about 80% of the flowers have faded"
+          },
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 19"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Odchwaszczanie",
+            "en": "Weeding"
+          },
+          "value": {
+            "pl": "przed kwitnieniem (do początku maja) oraz w lipcu–sierpniu",
+            "en": "before flowering (until early May) and in July–August"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "najważniejsze okresy usuwania chwastów",
+            "en": "the key weeding periods"
+          },
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 17"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Przedplon",
+            "en": "Previous crop"
+          },
+          "value": {
+            "pl": "nie sadź po truskawce, malinie, pomidorze, ziemniaku, ogórku ani po wieloletnich roślinach bobowatych",
+            "en": "do not plant after strawberry, raspberry, tomato, potato, cucumber or perennial legumes"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "po koniczynie i lucernie grożą larwy opuchlaków",
+            "en": "after clover and lucerne, weevil larvae are a risk"
+          },
+          "sourceId": "mip-strawberry-2023",
+          "page": "s. 5–6"
+        }
+      ]
+    },
+    {
+      "id": "flower_meadow",
+      "names": {
+        "pl": "Łąka kwietna",
+        "en": "Flower meadow"
+      },
+      "group": "meadow",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Zapisuj mieszankę nasion, datę siewu i każde koszenie. Łąkę jednoroczną i wieloletnią prowadzi się inaczej.",
+        "en": "Record the seed mix, sowing date and each mowing. Annual and perennial meadows are managed differently."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew mieszanki jednorocznej",
+            "en": "Sowing an annual mix"
+          },
+          "value": {
+            "pl": "wiosną",
+            "en": "in spring"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "rośliny jednoroczne",
+            "en": "annual plants"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 34 (krok 2)"
+        },
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew mieszanki wieloletniej",
+            "en": "Sowing a perennial mix"
+          },
+          "value": {
+            "pl": "maj – wrzesień, najczęściej jesienią",
+            "en": "May – September, most often in autumn"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "rośliny wieloletnie; siej rzutowo na powierzchnię",
+            "en": "perennial plants; broadcast onto the surface"
+          },
+          "months": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "sourceId": "zpe-meadow",
+          "page": "fot. 34 (krok 2)"
+        },
+        {
+          "topic": "seedingRate",
+          "label": {
+            "pl": "Ilość nasion",
+            "en": "Seed rate"
+          },
+          "value": {
+            "pl": "2–3 g/m²",
+            "en": "2–3 g/m²"
+          },
+          "unit": "g/m²",
+          "context": {
+            "pl": "siew na oczyszczoną glebę, a także punktowe podsiewanie w trawniku; rzadziej niż trawnik",
+            "en": "sowing on cleared soil, and spot sowing into a lawn; thinner than a lawn"
+          },
+          "sourceId": "kapler-meadows-2022",
+          "page": "s. 41"
+        },
+        {
+          "topic": "sun",
+          "label": {
+            "pl": "Nasłonecznienie",
+            "en": "Sunlight"
+          },
+          "value": {
+            "pl": "co najmniej 6 godzin słońca dziennie",
+            "en": "at least 6 hours of sun a day"
+          },
+          "unit": "hours",
+          "context": {
+            "pl": "stanowisko widne",
+            "en": "an open site"
+          },
+          "sourceId": "kapler-meadows-2022",
+          "page": "s. 39"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Gleba",
+            "en": "Soil"
+          },
+          "value": {
+            "pl": "umiarkowanie żyzna, najlepiej mało żyzna i przepuszczalna; odczyn zbliżony do obojętnego, najlepiej lekko kwaśny",
+            "en": "moderately fertile, best rather poor and free-draining; near neutral, best slightly acidic"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "częste błędy to zbyt żyzna gleba, nawożenie i wapnowanie",
+            "en": "common mistakes are too rich soil, fertilising and liming"
+          },
+          "sourceId": "kapler-meadows-2022",
+          "page": "s. 39"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Przygotowanie gleby",
+            "en": "Soil preparation"
+          },
+          "value": {
+            "pl": "spulchnij glebę na 10–20 cm",
+            "en": "loosen the soil to 10–20 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "najpierw zdejmij darń z korzeniami i usuń chwasty wieloletnie, np. perz i powój",
+            "en": "first lift the turf with its roots and remove perennial weeds such as couch grass and bindweed"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 33 (krok 1)"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Podlewanie po siewie",
+            "en": "Watering after sowing"
+          },
+          "value": {
+            "pl": "ok. 2–3 tygodnie, aż rośliny się ukorzenią",
+            "en": "about 2–3 weeks, until the plants root"
+          },
+          "unit": "weeks",
+          "context": {
+            "pl": "podlewaj regularnie drobnym strumieniem; później tylko w czasie długiej suszy",
+            "en": "water regularly with a fine spray; later only during a long drought"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 36 (krok 4)"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Pora podlewania",
+            "en": "Time to water"
+          },
+          "value": {
+            "pl": "nocą albo o świcie, do 6:00",
+            "en": "at night or at dawn, before 6:00"
+          },
+          "unit": "time of day",
+          "context": {
+            "pl": "przy siewach letnich podlewaj obficie, by gleba nasiąkła na 3–5 cm",
+            "en": "after summer sowing water deeply, so the soil is wet to 3–5 cm"
+          },
+          "sourceId": "kapler-meadows-2022",
+          "page": "s. 43"
+        },
+        {
+          "topic": "mowing",
+          "label": {
+            "pl": "Łąka wieloletnia",
+            "en": "Perennial meadow"
+          },
+          "value": {
+            "pl": "2 razy w roku: czerwiec lub lipiec oraz sierpień lub wrzesień",
+            "en": "2 times a year: June or July, and August or September"
+          },
+          "unit": "times/year",
+          "context": {
+            "pl": "po przekwitnięciu; kosą lub kosiarką listwową na ok. 10 cm; pokos zostaw co najmniej na kilka dni, by nasiona się osypały",
+            "en": "after flowering; with a scythe or bar mower to about 10 cm; leave the cut for at least a few days so seeds can drop"
+          },
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "sourceId": "zpe-meadow",
+          "page": "fot. 37"
+        },
+        {
+          "topic": "mowing",
+          "label": {
+            "pl": "Łąka jednoroczna",
+            "en": "Annual meadow"
+          },
+          "value": {
+            "pl": "1 raz, pod koniec sezonu",
+            "en": "1 time, at the end of the season"
+          },
+          "unit": "times/year",
+          "context": {
+            "pl": "po przekwitnięciu",
+            "en": "after flowering"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 37"
+        },
+        {
+          "topic": "mowing",
+          "label": {
+            "pl": "Termin koszenia",
+            "en": "Mowing time"
+          },
+          "value": {
+            "pl": "od początku lipca do połowy sierpnia",
+            "en": "from early July to mid August"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "gdy przekwitnie większość gatunków; na bujnych łąkach wieloletnich dopuszczalne drugie koszenie we wrześniu; zostaw najwyżej 5–8 cm",
+            "en": "once most species have flowered; a second cut in September is allowed on lush perennial meadows; leave at most 5–8 cm"
+          },
+          "months": [
+            7,
+            8
+          ],
+          "sourceId": "kapler-meadows-2022",
+          "page": "s. 42"
+        },
+        {
+          "topic": "mowing",
+          "label": {
+            "pl": "Trawnik zamieniany w łąkę",
+            "en": "Turning a lawn into a meadow"
+          },
+          "value": {
+            "pl": "2–3 razy w roku (gleba bardzo żyzna), 1–2 razy (uboga)",
+            "en": "2–3 times a year (very fertile ground), 1–2 times (poor ground)"
+          },
+          "unit": "times/year",
+          "context": {
+            "pl": "zamiast 10–12 koszeń trawnika w roku",
+            "en": "instead of 10–12 lawn mowings a year"
+          },
+          "sourceId": "kapler-meadows-2022",
+          "page": "s. 41"
+        },
+        {
+          "topic": "mowing",
+          "label": {
+            "pl": "Siano z łąki",
+            "en": "Meadow hay"
+          },
+          "value": {
+            "pl": "rozrzuć pokos i zostaw na 1–2 tygodnie, potem zgrab",
+            "en": "spread the cut, leave it for 1–2 weeks, then rake it off"
+          },
+          "unit": "weeks",
+          "context": {
+            "pl": "nasiona zdążą się wysypać, a z sianem usuwa się nadmiar azotu",
+            "en": "seeds have time to drop, and raking removes surplus nitrogen"
+          },
+          "sourceId": "kapler-meadows-2022",
+          "page": "s. 43"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Nasiona z piaskiem",
+            "en": "Seed with sand"
+          },
+          "value": {
+            "pl": "nasiona : piasek lub wermikulit = 1 : 3",
+            "en": "seed : sand or vermiculite = 1 : 3"
+          },
+          "unit": "ratio",
+          "context": {
+            "pl": "ułatwia równy siew; po siewie ubij glebę",
+            "en": "helps even sowing; firm the soil after sowing"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 34–35 (kroki 2–3)"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Bez nawozów",
+            "en": "No fertiliser"
+          },
+          "value": {
+            "pl": "łąki kwietnej nie nawoź, za to regularnie ją odchwaszczaj",
+            "en": "do not fertilise a flower meadow, but weed it regularly"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "nawożenie jest wręcz niewskazane",
+            "en": "fertilising is actually discouraged"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 37"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Odchwaszczanie",
+            "en": "Weeding"
+          },
+          "value": {
+            "pl": "nawet 1 raz w miesiącu",
+            "en": "as often as once a month"
+          },
+          "unit": "times/month",
+          "context": {
+            "pl": "ręcznie albo przez wykaszanie niechcianych roślin",
+            "en": "by hand or by mowing unwanted plants"
+          },
+          "sourceId": "kapler-meadows-2022",
+          "page": "s. 43"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Łąka jednoroczna co roku",
+            "en": "Annual meadow each year"
+          },
+          "value": {
+            "pl": "co roku uprawa gleby i dosiew nasion",
+            "en": "cultivate and resow every year"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "inaczej łąkę zarastają chwasty wieloletnie, np. perz",
+            "en": "otherwise perennial weeds such as couch grass take over"
+          },
+          "sourceId": "kapler-meadows-2022",
+          "page": "s. 43"
+        }
+      ]
+    },
+    {
+      "id": "corn_poppy",
+      "names": {
+        "pl": "Mak polny",
+        "en": "Corn poppy"
+      },
+      "latin": "Papaver rhoeas",
+      "group": "flower",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Roślina jednoroczna. Zapisuj datę siewu i początek kwitnienia.",
+        "en": "An annual. Record the sowing date and when flowering starts."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew",
+            "en": "Sowing"
+          },
+          "value": {
+            "pl": "wiosną",
+            "en": "in spring"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "jak inne rośliny jednoroczne w mieszance łąkowej",
+            "en": "like other annuals in a meadow mix"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 34 (krok 2)"
+        },
+        {
+          "topic": "sun",
+          "label": {
+            "pl": "Stanowisko",
+            "en": "Site"
+          },
+          "value": {
+            "pl": "słoneczne, umiarkowanie suche",
+            "en": "sunny and moderately dry"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "roślina jednoroczna",
+            "en": "an annual plant"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 21"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Gleba",
+            "en": "Soil"
+          },
+          "value": {
+            "pl": "bez szczególnych wymagań",
+            "en": "no special needs"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "wymagania glebowe",
+            "en": "soil needs"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 21"
+        },
+        {
+          "topic": "height",
+          "label": {
+            "pl": "Wysokość",
+            "en": "Height"
+          },
+          "value": {
+            "pl": "20–90 cm",
+            "en": "20–90 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "dorosłe rośliny",
+            "en": "mature plants"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 21"
+        },
+        {
+          "topic": "flowering",
+          "label": {
+            "pl": "Kwitnienie",
+            "en": "Flowering"
+          },
+          "value": {
+            "pl": "maj – sierpień",
+            "en": "May – August"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "okres kwitnienia",
+            "en": "flowering period"
+          },
+          "months": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "sourceId": "zpe-meadow",
+          "page": "fot. 21"
+        }
+      ]
+    },
+    {
+      "id": "cornflower",
+      "names": {
+        "pl": "Chaber bławatek",
+        "en": "Cornflower"
+      },
+      "latin": "Centaurea cyanus",
+      "group": "flower",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Roślina jednoroczna. Zapisuj datę siewu i początek kwitnienia.",
+        "en": "An annual. Record the sowing date and when flowering starts."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew",
+            "en": "Sowing"
+          },
+          "value": {
+            "pl": "wiosną",
+            "en": "in spring"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "jak inne rośliny jednoroczne w mieszance łąkowej",
+            "en": "like other annuals in a meadow mix"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 34 (krok 2)"
+        },
+        {
+          "topic": "sun",
+          "label": {
+            "pl": "Stanowisko",
+            "en": "Site"
+          },
+          "value": {
+            "pl": "słoneczne",
+            "en": "sunny"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "roślina jednoroczna",
+            "en": "an annual plant"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 22"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Gleba",
+            "en": "Soil"
+          },
+          "value": {
+            "pl": "przepuszczalna, raczej uboga",
+            "en": "free-draining, rather poor"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "wymagania glebowe",
+            "en": "soil needs"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 22"
+        },
+        {
+          "topic": "height",
+          "label": {
+            "pl": "Wysokość",
+            "en": "Height"
+          },
+          "value": {
+            "pl": "30–90 cm",
+            "en": "30–90 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "dorosłe rośliny",
+            "en": "mature plants"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 22"
+        },
+        {
+          "topic": "flowering",
+          "label": {
+            "pl": "Kwitnienie",
+            "en": "Flowering"
+          },
+          "value": {
+            "pl": "czerwiec – wrzesień, czasem jeszcze w październiku",
+            "en": "June – September, sometimes into October"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "okres kwitnienia",
+            "en": "flowering period"
+          },
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "sourceId": "zpe-meadow",
+          "page": "fot. 22"
+        }
+      ]
+    },
+    {
+      "id": "cosmos",
+      "names": {
+        "pl": "Kosmos podwójnie pierzasty (onętek)",
+        "en": "Garden cosmos"
+      },
+      "latin": "Cosmos bipinnatus",
+      "group": "flower",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Roślina jednoroczna. Zapisuj datę siewu i początek kwitnienia.",
+        "en": "An annual. Record the sowing date and when flowering starts."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew",
+            "en": "Sowing"
+          },
+          "value": {
+            "pl": "wiosną",
+            "en": "in spring"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "jak inne rośliny jednoroczne w mieszance łąkowej",
+            "en": "like other annuals in a meadow mix"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 34 (krok 2)"
+        },
+        {
+          "topic": "sun",
+          "label": {
+            "pl": "Stanowisko",
+            "en": "Site"
+          },
+          "value": {
+            "pl": "słoneczne",
+            "en": "sunny"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "roślina jednoroczna",
+            "en": "an annual plant"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 23"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Gleba",
+            "en": "Soil"
+          },
+          "value": {
+            "pl": "lekka, przepuszczalna, raczej uboga i niezbyt wilgotna",
+            "en": "light, free-draining, rather poor and not too moist"
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "wymagania glebowe",
+            "en": "soil needs"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 23"
+        },
+        {
+          "topic": "height",
+          "label": {
+            "pl": "Wysokość",
+            "en": "Height"
+          },
+          "value": {
+            "pl": "80–120 cm",
+            "en": "80–120 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "dorosłe rośliny",
+            "en": "mature plants"
+          },
+          "sourceId": "zpe-meadow",
+          "page": "fot. 23"
+        },
+        {
+          "topic": "flowering",
+          "label": {
+            "pl": "Kwitnienie",
+            "en": "Flowering"
+          },
+          "value": {
+            "pl": "lipiec – październik",
+            "en": "July – October"
+          },
+          "unit": "date",
+          "context": {
+            "pl": "okres kwitnienia",
+            "en": "flowering period"
+          },
+          "months": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "sourceId": "zpe-meadow",
+          "page": "fot. 23"
+        }
+      ]
+    },
+    {
+      "id": "rose",
+      "names": {
+        "pl": "Róża",
+        "en": "Rose"
+      },
+      "latin": "Rosa",
+      "group": "flower",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Karta w przygotowaniu: nie znaleźliśmy jeszcze wolnego publicznego źródła z zaleceniami uprawy. Zapisuj termin sadzenia i kwitnienia.",
+        "en": "Card in preparation: no free public source with growing advice has been found yet. Record planting and flowering dates."
+      },
+      "status": "draft",
+      "facts": []
+    },
+    {
+      "id": "tulip",
+      "names": {
+        "pl": "Tulipan",
+        "en": "Tulip"
+      },
+      "latin": "Tulipa",
+      "group": "flower",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Karta w przygotowaniu: nie znaleźliśmy jeszcze wolnego publicznego źródła z zaleceniami uprawy. Zapisuj termin sadzenia i kwitnienia.",
+        "en": "Card in preparation: no free public source with growing advice has been found yet. Record planting and flowering dates."
+      },
+      "status": "draft",
+      "facts": []
+    },
+    {
+      "id": "dahlia",
+      "names": {
+        "pl": "Dalia",
+        "en": "Dahlia"
+      },
+      "latin": "Dahlia",
+      "group": "flower",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Karta w przygotowaniu: nie znaleźliśmy jeszcze wolnego publicznego źródła z zaleceniami uprawy. Zapisuj termin sadzenia i kwitnienia.",
+        "en": "Card in preparation: no free public source with growing advice has been found yet. Record planting and flowering dates."
       },
       "status": "draft",
       "facts": []

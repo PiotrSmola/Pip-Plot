@@ -274,6 +274,39 @@ void main() {
     await tester.pump();
   }
 
+  testWidgets(
+    'group chips filter fruit trees, soft fruit, flowers and meadows',
+    (tester) async {
+      await pumpGuide(tester);
+      await tapChip(tester, 'Fruit trees');
+      for (final name in [
+        'Apple',
+        'Sour cherry',
+        'Plum',
+        'Pear',
+        'Sweet cherry',
+      ]) {
+        expect(find.text(name), findsOneWidget, reason: name);
+      }
+      expect(find.text('Carrot'), findsNothing);
+      expect(find.text('Strawberry'), findsNothing);
+
+      await tapChip(tester, 'Soft fruit');
+      expect(find.text('Strawberry'), findsOneWidget);
+      expect(find.text('Blackcurrant'), findsOneWidget);
+      expect(find.text('Apple'), findsNothing);
+
+      await tapChip(tester, 'Flowers');
+      expect(find.text('Corn poppy'), findsOneWidget);
+      expect(find.text('Rose'), findsOneWidget);
+      expect(find.text('Flower meadow'), findsNothing);
+
+      await tapChip(tester, 'Flower meadows');
+      expect(find.text('Flower meadow'), findsOneWidget);
+      expect(find.text('Corn poppy'), findsNothing);
+    },
+  );
+
   testWidgets('chips row scrolls at 200% text without overflow', (
     tester,
   ) async {
@@ -281,10 +314,62 @@ void main() {
     expect(tester.takeException(), isNull);
     await tapChip(tester, 'Łąki kwietne');
     expect(tester.takeException(), isNull);
+    expect(find.text('Łąka kwietna'), findsOneWidget);
     expect(find.text('Marchew'), findsNothing);
     final chip = tester.getSize(
       find.widgetWithText(ChoiceChip, 'Łąki kwietne'),
     );
     expect(chip.height, greaterThanOrEqualTo(48));
+  });
+
+  testWidgets(
+    'apple sheet shows planting, pruning and the protection calendar',
+    (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pumpGuide(tester);
+      await tapChip(tester, 'Fruit trees');
+      await openCard(tester, 'Apple');
+      expect(find.text('Malus domestica'), findsWidgets);
+      for (final finder in [
+        find.text('Planting'),
+        find.text('Pruning'),
+        find.text('Summer pruning'),
+        find.bySemanticsLabel('Fruit harvest: August, September, October'),
+        find.text('Protection calendar'),
+        find.textContaining('use only a product registered for this crop'),
+        find.text('Codling moth traps'),
+        find.text('Fruitlet thinning'),
+      ]) {
+        await tester.scrollUntilVisible(
+          finder,
+          300,
+          scrollable: sheetScrollable(),
+        );
+        expect(finder, findsOneWidget);
+      }
+      semantics.dispose();
+    },
+  );
+
+  testWidgets('meadow sheet shows mowing and a source without a year', (
+    tester,
+  ) async {
+    await pumpGuide(tester, locale: 'pl');
+    await tapChip(tester, 'Łąki kwietne');
+    await openCard(tester, 'Łąka kwietna');
+    for (final text in [
+      'Koszenie',
+      'Łąka wieloletnia',
+      'Źródła',
+      'Zintegrowana Platforma Edukacyjna (zpe.gov.pl), Ministerstwo Edukacji',
+      'Ojcowski Park Narodowy, 2022',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(text),
+        300,
+        scrollable: sheetScrollable(),
+      );
+      expect(find.text(text), findsOneWidget, reason: text);
+    }
   });
 }

@@ -19,23 +19,34 @@ const cropIds = [
   'tomato',
   'potato',
   'spring_wheat',
+  ...perennialIds,
+  ...flowerIds,
+  'flower_meadow',
 ];
 
-const fruitTreeIds = <String>[];
+const fruitTreeIds = ['apple', 'sour_cherry', 'plum', 'pear', 'sweet_cherry'];
 
-const fruitShrubIds = <String>[];
+const fruitShrubIds = [
+  'blackcurrant',
+  'redcurrant',
+  'raspberry',
+  'highbush_blueberry',
+  'gooseberry',
+  'strawberry',
+];
 
 const perennialIds = [...fruitTreeIds, ...fruitShrubIds];
 
-const verifiedFlowerIds = <String>[];
+const verifiedFlowerIds = ['corn_poppy', 'cornflower', 'cosmos'];
 
-const flowerIds = [...verifiedFlowerIds];
+const flowerIds = [...verifiedFlowerIds, 'rose', 'tulip', 'dahlia'];
 
 const verifiedIds = {
   'carrot',
   'winter_wheat',
   ...perennialIds,
   ...verifiedFlowerIds,
+  'flower_meadow',
 };
 
 Map<String, Object?> minimalGuide() => {
@@ -289,7 +300,7 @@ void main() {
       CropGroup.fruitTree: fruitTreeIds,
       CropGroup.fruitShrub: fruitShrubIds,
       CropGroup.flower: flowerIds,
-      CropGroup.meadow: <String>[],
+      CropGroup.meadow: ['flower_meadow'],
     };
     for (final MapEntry(key: group, value: ids) in groups.entries) {
       expect(
@@ -372,6 +383,9 @@ void main() {
       expect(crop.factsOf(FactTopic.flowering).single.months, isNotEmpty);
       expect(crop.factsOf(FactTopic.height).single.unit, 'cm');
     }
+    final meadow = guide.byId('flower_meadow')!;
+    expect(meadow.factsOf(FactTopic.mowing), isNotEmpty);
+    expect(meadow.factsOf(FactTopic.seedingRate).single.unit, 'g/m²');
   });
 
   test('protection facts give timing only and name no product', () {
