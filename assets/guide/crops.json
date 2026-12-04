@@ -1,203 +1,1491 @@
 {
-  "version": 1,
-  "source": {
-    "title": "Allen et al. (1998) · FAO Irrigation and Drainage Paper 56",
-    "height": "Table 12",
-    "roots": "Table 22",
-    "url": "https://www.fao.org/4/X0490E/X0490E00.htm"
-  },
+  "version": 2,
+  "sources": [
+    {
+      "id": "mip-carrot-2023",
+      "title": "Metodyka Integrowanej Produkcji Marchwi (wyd. 5)",
+      "publisher": "Główny Inspektorat Ochrony Roślin i Nasiennictwa; Instytut Ogrodnictwa – PIB",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/2b811735-41f9-4c04-a61b-7f939594c0f8",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "mip-wheat-2023",
+      "title": "Metodyka Integrowanej Produkcji pszenicy ozimej i jarej (wyd. 4)",
+      "publisher": "Główny Inspektorat Ochrony Roślin i Nasiennictwa; Instytut Ochrony Roślin – PIB",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/1f795512-1153-42da-956c-d922e1de56a1",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "mio-wheat-2014",
+      "title": "Metodyka integrowanej ochrony pszenicy ozimej i jarej dla producentów",
+      "publisher": "Instytut Ochrony Roślin – PIB, Poznań",
+      "year": 2014,
+      "url": "https://www.ior.poznan.pl/plik,1749,metodyka-integrowanej-ochrony-pszenicy-ozimej-i-jarej-dla-producentow-pdf.pdf",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "ior-mycotoxins-2013",
+      "title": "Zapobieganie powstawaniu mikotoksyn – rośliny rolnicze",
+      "publisher": "Instytut Ochrony Roślin – PIB, Poznań",
+      "year": 2013,
+      "url": "https://www.gov.pl/attachment/f3cc1b87-1cda-4f29-9515-f2e3cdc47951",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "iung-podolska-2018",
+      "title": "Plon i jakość ziarna pszenicy ozimej uprawianej w warunkach wysokiej temperatury oraz stresu suszy",
+      "publisher": "Studia i Raporty IUNG-PIB 57(11)",
+      "year": 2018,
+      "url": "https://bc.iung.pl/bitstreams/e53ed774-979b-418c-b2db-835d7eff5016/download",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    },
+    {
+      "id": "coboru-pdo-235",
+      "title": "Wyniki porejestrowych doświadczeń odmianowych – Zboża ozime 2025 (nr 235)",
+      "publisher": "Centralny Ośrodek Badania Odmian Roślin Uprawnych",
+      "year": 2026,
+      "url": "https://coboru.gov.pl/Publikacje_COBORU/Wyniki_PDO/WPDO_235_Zboza_ozime_2025.pdf",
+      "licence": {
+        "pl": "Brak informacji o licencji w dokumencie. Cytujemy tylko fakty i liczby; opisy są napisane własnymi słowami.",
+        "en": "The document states no licence. Only facts and numbers are cited; descriptions are in our own words."
+      }
+    }
+  ],
   "crops": [
     {
       "id": "carrot",
-      "pl": "Marchew",
-      "en": "Carrot",
+      "names": {
+        "pl": "Marchew",
+        "en": "Carrot"
+      },
       "latin": "Daucus carota",
-      "group": "veg",
-      "height": 0.3,
-      "roots": [
-        0.5,
-        1.0
-      ],
+      "group": "vegetable",
+      "tracksGrainMoisture": false,
       "notes": {
         "pl": "Zapisz odmianę i przeznaczenie zbioru, np. na pęczki lub do przechowania. Każde wyrywanie korzeni możesz zapisać osobno.",
         "en": "Record the variety and intended use, such as bunching or storage. Log each lifting of roots separately."
-      }
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew na zbiór do końca lipca",
+            "en": "Sowing for harvest by end of July"
+          },
+          "value": {
+            "pl": "koniec lutego – początek kwietnia",
+            "en": "end of February – early April"
+          },
+          "context": {
+            "pl": "marchew pęczkowa; korzenie o średnicy powyżej 1,5 cm",
+            "en": "bunching carrot; roots over 1.5 cm across"
+          },
+          "months": [
+            2,
+            3,
+            4
+          ],
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 10, tab. 3"
+        },
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew na zbiór od sierpnia",
+            "en": "Sowing for harvest from August"
+          },
+          "value": {
+            "pl": "kwiecień – połowa lipca",
+            "en": "April – mid July"
+          },
+          "context": {
+            "pl": "marchew pęczkowa; przy najwcześniejszych i najpóźniejszych siewach tylko odmiany o krótkim okresie wegetacji",
+            "en": "bunching carrot; for the earliest and latest sowings use only short-season varieties"
+          },
+          "months": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 9–10, tab. 3"
+        },
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew na zbiór letni i jesienny",
+            "en": "Sowing for summer and autumn harvest"
+          },
+          "value": {
+            "pl": "kwiecień – czerwiec",
+            "en": "April – June"
+          },
+          "context": {
+            "pl": "marchew do bieżącego spożycia; bez nawadniania pewniejsze wschody dają wcześniejsze siewy, gdy gleba jest jeszcze wilgotna po zimie",
+            "en": "carrot for fresh use; without irrigation, earlier sowings emerge more reliably while the soil is still moist after winter"
+          },
+          "months": [
+            4,
+            5,
+            6
+          ],
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 10, tab. 3"
+        },
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew na długie przechowywanie",
+            "en": "Sowing for long-term storage"
+          },
+          "value": {
+            "pl": "maj",
+            "en": "May"
+          },
+          "context": {
+            "pl": "marchew przeznaczona do przechowywania przez zimę",
+            "en": "carrot meant to be stored over winter"
+          },
+          "months": [
+            5
+          ],
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 10, tab. 3"
+        },
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Temperatura kiełkowania",
+            "en": "Germination temperature"
+          },
+          "value": {
+            "pl": "od 5 °C",
+            "en": "from 5 °C"
+          },
+          "context": {
+            "pl": "nasiona zaczynają kiełkować już w tej temperaturze",
+            "en": "seeds already start to germinate at this temperature"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "coverSowing",
+          "label": {
+            "pl": "Okrycie wczesnych siewów",
+            "en": "Covering early sowings"
+          },
+          "value": {
+            "pl": "zbiór wcześniej o 7–14 dni",
+            "en": "harvest 7–14 days earlier"
+          },
+          "context": {
+            "pl": "marchew pęczkowa pod agrowłókniną, folią perforowaną lub w tunelu foliowym",
+            "en": "bunching carrot under fleece, perforated film or a plastic tunnel"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 9"
+        },
+        {
+          "topic": "coverSowing",
+          "label": {
+            "pl": "Zdjęcie folii perforowanej",
+            "en": "Removing perforated film"
+          },
+          "value": {
+            "pl": "przy wysokości roślin 5–8 cm",
+            "en": "at a plant height of 5–8 cm"
+          },
+          "context": {
+            "pl": "folia położona płasko na zasiewie",
+            "en": "film laid flat over the sown rows"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 9"
+        },
+        {
+          "topic": "coverSowing",
+          "label": {
+            "pl": "Zdjęcie agrowłókniny",
+            "en": "Removing fleece"
+          },
+          "value": {
+            "pl": "do wysokości roślin ok. 15–18 cm",
+            "en": "up to a plant height of about 15–18 cm"
+          },
+          "context": {
+            "pl": "agrowłóknina może zostać dłużej niż folia",
+            "en": "fleece can stay on longer than film"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 10"
+        },
+        {
+          "topic": "coverSowing",
+          "label": {
+            "pl": "Uprawa w tunelu",
+            "en": "Growing in a tunnel"
+          },
+          "value": {
+            "pl": "zbiór już od kwietnia",
+            "en": "harvest from April"
+          },
+          "context": {
+            "pl": "odmiany o drobnych korzeniach i karotki; podczas mrozów dodatkowe okrycie agrowłókniną",
+            "en": "small-rooted varieties and baby carrots; add fleece during frost"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 10"
+        },
+        {
+          "topic": "sowingDepth",
+          "label": {
+            "pl": "Głębokość siewu",
+            "en": "Sowing depth"
+          },
+          "value": {
+            "pl": "1,5–2,5 cm",
+            "en": "1.5–2.5 cm"
+          },
+          "context": {
+            "pl": "głębiej na glebach lżejszych, płycej na cięższych",
+            "en": "deeper on lighter soils, shallower on heavier soils"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 10"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa rzędów",
+            "en": "Row spacing"
+          },
+          "value": {
+            "pl": "30 lub 45 cm",
+            "en": "30 or 45 cm"
+          },
+          "context": {
+            "pl": "siew na płask w regularnych rzędach",
+            "en": "sowing on flat ground in regular rows"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 9"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Najmniejsza rozstawa rzędów",
+            "en": "Minimum row spacing"
+          },
+          "value": {
+            "pl": "20 cm",
+            "en": "20 cm"
+          },
+          "context": {
+            "pl": "przy węższych rzędach trudno pielić, także ręcznie",
+            "en": "narrower rows make weeding hard, even by hand"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 10–11"
+        },
+        {
+          "topic": "seedingRate",
+          "label": {
+            "pl": "Gęstość siewu",
+            "en": "Sowing density"
+          },
+          "value": {
+            "pl": "200–250 nasion/m²",
+            "en": "200–250 seeds/m²"
+          },
+          "context": {
+            "pl": "marchew pęczkowa na zbiór do końca lipca; zbyt gęsty siew zniekształca korzenie",
+            "en": "bunching carrot for harvest by end of July; sowing too densely deforms roots"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 10, tab. 3; s. 15"
+        },
+        {
+          "topic": "seedingRate",
+          "label": {
+            "pl": "Gęstość siewu",
+            "en": "Sowing density"
+          },
+          "value": {
+            "pl": "150–200 nasion/m²",
+            "en": "150–200 seeds/m²"
+          },
+          "context": {
+            "pl": "marchew pęczkowa na zbiór od sierpnia",
+            "en": "bunching carrot for harvest from August"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 10, tab. 3"
+        },
+        {
+          "topic": "seedingRate",
+          "label": {
+            "pl": "Gęstość siewu",
+            "en": "Sowing density"
+          },
+          "value": {
+            "pl": "120–180 nasion/m²",
+            "en": "120–180 seeds/m²"
+          },
+          "context": {
+            "pl": "marchew do bieżącego spożycia i do długiego przechowywania",
+            "en": "carrot for fresh use and for long-term storage"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 10, tab. 3"
+        },
+        {
+          "topic": "sun",
+          "label": {
+            "pl": "Stanowisko",
+            "en": "Site"
+          },
+          "value": {
+            "pl": "unikaj miejsc zacienionych",
+            "en": "avoid shaded sites"
+          },
+          "context": {
+            "pl": "w cieniu drzew i krzewów rośnie ryzyko chorób i połyśnicy marchwianki, która lubi cień; źródło nie podaje liczby godzin słońca",
+            "en": "near trees and shrubs the risk of diseases and of the shade-loving carrot fly rises; the source gives no hours of sun"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 33, s. 37"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Najlepsza gleba",
+            "en": "Best soil"
+          },
+          "value": {
+            "pl": "lekka lub średnio ciężka gleba piaszczysto-gliniasta, próchniczna, przepuszczalna",
+            "en": "light or medium sandy loam, rich in humus, with a permeable subsoil"
+          },
+          "context": {
+            "pl": "na takiej glebie korzenie są najbardziej kształtne",
+            "en": "roots grow best shaped in such soil"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Gleba nieodpowiednia",
+            "en": "Unsuitable soil"
+          },
+          "value": {
+            "pl": "bardzo ciężka, zaskorupiająca się, kamienista, zlewna, podmokła lub bardzo kwaśna",
+            "en": "very heavy, crusting, stony, slaking, waterlogged or very acid"
+          },
+          "context": {
+            "pl": "na takich glebach marchwi się nie uprawia",
+            "en": "carrot is not grown on such soils"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn gleby",
+            "en": "Soil pH"
+          },
+          "value": {
+            "pl": "pH 6–7",
+            "en": "pH 6–7"
+          },
+          "context": {
+            "pl": "gleba mineralna; świeżo wapnowana gleba nie sprzyja marchwi",
+            "en": "mineral soil; carrot does poorly on freshly limed soil"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 12"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn gleby",
+            "en": "Soil pH"
+          },
+          "value": {
+            "pl": "pH 5,5–6",
+            "en": "pH 5.5–6"
+          },
+          "context": {
+            "pl": "gleba torfowa",
+            "en": "peat soil"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 12"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Obornik",
+            "en": "Manure"
+          },
+          "value": {
+            "pl": "nie w pierwszym roku po oborniku",
+            "en": "not in the first year after manure"
+          },
+          "context": {
+            "pl": "świeży obornik sprzyja rozwidlaniu korzeni, połyśnicy i gromadzeniu azotanów",
+            "en": "fresh manure leads to forked roots, carrot fly and nitrate build-up"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 7, s. 12"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Zmianowanie",
+            "en": "Crop rotation"
+          },
+          "value": {
+            "pl": "na tym samym miejscu nie częściej niż co 4 lata",
+            "en": "in the same place no more often than every 4 years"
+          },
+          "context": {
+            "pl": "wymóg integrowanej produkcji; nie siej po marchwi, pietruszce, selerze, buraku, pasternaku ani ziemniaku",
+            "en": "an integrated production requirement; do not sow after carrot, parsley, celery, beet, parsnip or potato"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Potrzeby wodne",
+            "en": "Water needs"
+          },
+          "value": {
+            "pl": "umiarkowane",
+            "en": "moderate"
+          },
+          "context": {
+            "pl": "przez cały okres uprawy",
+            "en": "over the whole growing period"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 14"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Największe zapotrzebowanie",
+            "en": "Peak water demand"
+          },
+          "value": {
+            "pl": "ok. 2 miesiące przed zbiorem",
+            "en": "about 2 months before harvest"
+          },
+          "context": {
+            "pl": "okres intensywnego przyrostu masy korzeni",
+            "en": "the period of fast root growth"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 14"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Wrażliwość na suszę",
+            "en": "Drought sensitivity"
+          },
+          "value": {
+            "pl": "okres wschodów",
+            "en": "emergence"
+          },
+          "context": {
+            "pl": "brak wody w glebie szkodzi też młodym siewkom",
+            "en": "lack of soil water also harms young seedlings"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 14"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Nadmiar wody",
+            "en": "Excess water"
+          },
+          "value": {
+            "pl": "nie znosi długiego zalania",
+            "en": "does not tolerate long waterlogging"
+          },
+          "context": {
+            "pl": "korzenie są wtedy krótkie, rozwidlone i słabo wybarwione; nadmiar wilgoci pod koniec sezonu sprzyja pękaniu",
+            "en": "roots then grow short, forked and pale; too much moisture late in the season causes cracking"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 6, s. 14"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór pęczkowy wczesny",
+            "en": "Early bunching harvest"
+          },
+          "value": {
+            "pl": "czerwiec – lipiec",
+            "en": "June – July"
+          },
+          "context": {
+            "pl": "po siewie od końca lutego do początku kwietnia",
+            "en": "after sowing from end of February to early April"
+          },
+          "months": [
+            6,
+            7
+          ],
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 10, tab. 3"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór pęczkowy późniejszy",
+            "en": "Later bunching harvest"
+          },
+          "value": {
+            "pl": "sierpień – październik",
+            "en": "August – October"
+          },
+          "context": {
+            "pl": "po siewie od kwietnia do połowy lipca",
+            "en": "after sowing from April to mid July"
+          },
+          "months": [
+            8,
+            9,
+            10
+          ],
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 10, tab. 3"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór do bieżącego spożycia",
+            "en": "Harvest for fresh use"
+          },
+          "value": {
+            "pl": "sierpień – październik",
+            "en": "August – October"
+          },
+          "context": {
+            "pl": "po siewie od kwietnia do czerwca",
+            "en": "after sowing from April to June"
+          },
+          "months": [
+            8,
+            9,
+            10
+          ],
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 10, tab. 3"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór do przechowywania",
+            "en": "Harvest for storage"
+          },
+          "value": {
+            "pl": "druga połowa września – połowa października",
+            "en": "second half of September – mid October"
+          },
+          "context": {
+            "pl": "przed silniejszymi przymrozkami i w suchą pogodę; opóźniony zbiór skraca przechowywanie",
+            "en": "before harder frosts and in dry weather; a late harvest shortens storage life"
+          },
+          "months": [
+            9,
+            10
+          ],
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 50"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Warunki przechowywania",
+            "en": "Storage conditions"
+          },
+          "value": {
+            "pl": "0–1 °C, wilgotność powietrza 97–98%",
+            "en": "0–1 °C, relative humidity 97–98%"
+          },
+          "context": {
+            "pl": "nie przechowuj razem z jabłkami, gruszkami ani pomidorami – marchew może gorzknieć",
+            "en": "do not store with apples, pears or tomatoes – carrot may turn bitter"
+          },
+          "sourceId": "mip-carrot-2023",
+          "page": "s. 51"
+        }
+      ]
     },
     {
       "id": "winter_wheat",
-      "pl": "Pszenica ozima",
-      "en": "Winter wheat",
+      "names": {
+        "pl": "Pszenica ozima",
+        "en": "Winter wheat"
+      },
       "latin": "Triticum aestivum",
       "group": "field",
-      "height": 1.0,
-      "roots": [
-        1.5,
-        1.8
-      ],
+      "tracksGrainMoisture": true,
       "notes": {
         "pl": "Jesienny siew przypisz do roku przyszłych żniw. Podczas żniw możesz zapisać masę i własny pomiar wilgotności ziarna.",
         "en": "Assign an autumn sowing to the following harvest year. At harvest, record grain weight and your measured grain moisture."
-      }
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Optymalny termin siewu",
+            "en": "Optimal sowing date"
+          },
+          "value": {
+            "pl": "15–25 września",
+            "en": "15–25 September"
+          },
+          "context": {
+            "pl": "północny wschód i wschód Polski",
+            "en": "north-eastern and eastern Poland"
+          },
+          "months": [
+            9
+          ],
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 24, rozdz. 5.2"
+        },
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Optymalny termin siewu",
+            "en": "Optimal sowing date"
+          },
+          "value": {
+            "pl": "20–30 września",
+            "en": "20–30 September"
+          },
+          "context": {
+            "pl": "centrum i południowy wschód Polski",
+            "en": "central and south-eastern Poland"
+          },
+          "months": [
+            9
+          ],
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 24, rozdz. 5.2"
+        },
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Optymalny termin siewu",
+            "en": "Optimal sowing date"
+          },
+          "value": {
+            "pl": "20 września – 5 października",
+            "en": "20 September – 5 October"
+          },
+          "context": {
+            "pl": "północny zachód i zachód Polski",
+            "en": "north-western and western Poland"
+          },
+          "months": [
+            9,
+            10
+          ],
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 24, rozdz. 5.2"
+        },
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Optymalny termin siewu",
+            "en": "Optimal sowing date"
+          },
+          "value": {
+            "pl": "25 września – 10 października",
+            "en": "25 September – 10 October"
+          },
+          "context": {
+            "pl": "Dolny Śląsk",
+            "en": "Lower Silesia"
+          },
+          "months": [
+            9,
+            10
+          ],
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 24, rozdz. 5.2"
+        },
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew późny",
+            "en": "Late sowing"
+          },
+          "value": {
+            "pl": "koniec października",
+            "en": "end of October"
+          },
+          "context": {
+            "pl": "rośliny nie zdążą się rozkrzewić przed zimą; mniej kłosów i niższy plon",
+            "en": "plants do not reach tillering before winter; fewer ears and lower yield"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 23–24, tab. 4–5"
+        },
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Rozwój przed zimą",
+            "en": "Development before winter"
+          },
+          "value": {
+            "pl": "co najmniej 4–5 liści",
+            "en": "at least 4–5 leaves"
+          },
+          "context": {
+            "pl": "stan roślin wchodzących w zimę",
+            "en": "plant stage when going into winter"
+          },
+          "sourceId": "mio-wheat-2014",
+          "page": "s. 12, rozdz. 5A"
+        },
+        {
+          "topic": "sowingDepth",
+          "label": {
+            "pl": "Głębokość siewu",
+            "en": "Sowing depth"
+          },
+          "value": {
+            "pl": "3–4 cm",
+            "en": "3–4 cm"
+          },
+          "context": {
+            "pl": "pszenica ozima",
+            "en": "winter wheat"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 25"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa rzędów",
+            "en": "Row spacing"
+          },
+          "value": {
+            "pl": "10–15 cm, najwyżej 20 cm",
+            "en": "10–15 cm, at most 20 cm"
+          },
+          "context": {
+            "pl": "zboża są najczęściej siane w rzędach 10–15 cm; dla pszenicy ozimej nie więcej niż 20 cm",
+            "en": "cereals are usually sown in 10–15 cm rows; for winter wheat no more than 20 cm"
+          },
+          "sourceId": "mio-wheat-2014",
+          "page": "s. 17"
+        },
+        {
+          "topic": "seedingRate",
+          "label": {
+            "pl": "Obsada ziaren",
+            "en": "Grain density"
+          },
+          "value": {
+            "pl": "250–400 kiełkujących ziaren/m²",
+            "en": "250–400 germinating grains/m²"
+          },
+          "context": {
+            "pl": "zależnie od odmiany",
+            "en": "depending on the variety"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 27, tab. 8"
+        },
+        {
+          "topic": "seedingRate",
+          "label": {
+            "pl": "Norma wysiewu",
+            "en": "Seeding rate"
+          },
+          "value": {
+            "pl": "3,5–4,5 mln ziaren/ha",
+            "en": "3.5–4.5 million grains/ha"
+          },
+          "context": {
+            "pl": "skala polowa; dobre gleby pszenne po dobrym przedplonie, w innych warunkach o ok. 5–10% więcej",
+            "en": "field scale; good wheat soils after a good preceding crop, about 5–10% more in other conditions"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 25"
+        },
+        {
+          "topic": "seedingRate",
+          "label": {
+            "pl": "Norma wysiewu",
+            "en": "Seeding rate"
+          },
+          "value": {
+            "pl": "190–215 kg/ha",
+            "en": "190–215 kg/ha"
+          },
+          "context": {
+            "pl": "skala polowa; kompleks pszenny bardzo dobry i dobry",
+            "en": "field scale; very good and good wheat soil complex"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 26, tab. 6"
+        },
+        {
+          "topic": "seedingRate",
+          "label": {
+            "pl": "Norma wysiewu",
+            "en": "Seeding rate"
+          },
+          "value": {
+            "pl": "195–220 kg/ha",
+            "en": "195–220 kg/ha"
+          },
+          "context": {
+            "pl": "skala polowa; kompleks żytni bardzo dobry i zbożowo-pastewny mocny",
+            "en": "field scale; very good rye and strong cereal-fodder soil complex"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 26, tab. 6"
+        },
+        {
+          "topic": "seedingRate",
+          "label": {
+            "pl": "Norma wysiewu",
+            "en": "Seeding rate"
+          },
+          "value": {
+            "pl": "205–228 kg/ha",
+            "en": "205–228 kg/ha"
+          },
+          "context": {
+            "pl": "skala polowa; kompleks żytni dobry i pszenny wadliwy",
+            "en": "field scale; good rye and faulty wheat soil complex"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 26, tab. 6"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Jesień",
+            "en": "Autumn"
+          },
+          "value": {
+            "pl": "małe potrzeby wodne",
+            "en": "low water needs"
+          },
+          "context": {
+            "pl": "okres od siewu do zimy",
+            "en": "from sowing until winter"
+          },
+          "sourceId": "mio-wheat-2014",
+          "page": "s. 7"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Zapas wody z zimy",
+            "en": "Winter water reserve"
+          },
+          "value": {
+            "pl": "150–200 mm",
+            "en": "150–200 mm"
+          },
+          "context": {
+            "pl": "suma opadów deszczu i śniegu zimą; zapas zwykle wystarcza do początku strzelania w źdźbło",
+            "en": "total winter rain and snow; the reserve usually lasts until stem elongation begins"
+          },
+          "sourceId": "mio-wheat-2014",
+          "page": "s. 7"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Okresy krytyczne",
+            "en": "Critical periods"
+          },
+          "value": {
+            "pl": "strzelanie w źdźbło – kłoszenie; kwitnienie – formowanie ziarniaka",
+            "en": "stem elongation – heading; flowering – grain formation"
+          },
+          "context": {
+            "pl": "fazy najbardziej wrażliwe na niedobór wody",
+            "en": "the stages most sensitive to water shortage"
+          },
+          "sourceId": "iung-podolska-2018",
+          "page": "s. 11"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Dobowe zapotrzebowanie",
+            "en": "Daily water need"
+          },
+          "value": {
+            "pl": "1–4 mm na dobę",
+            "en": "1–4 mm per day"
+          },
+          "context": {
+            "pl": "w fazach krytycznych",
+            "en": "in the critical stages"
+          },
+          "sourceId": "iung-podolska-2018",
+          "page": "s. 11"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Najszkodliwsza susza",
+            "en": "Most damaging drought"
+          },
+          "value": {
+            "pl": "od kłoszenia do dojrzałości mlecznej",
+            "en": "from heading to milk ripeness"
+          },
+          "context": {
+            "pl": "w doświadczeniach wazonowych IUNG obniżała plon ziarna nawet o 33%",
+            "en": "in IUNG pot experiments it reduced grain yield by up to 33%"
+          },
+          "sourceId": "iung-podolska-2018",
+          "page": "s. 11"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Potrzeby wodne w sezonie",
+            "en": "Seasonal water needs"
+          },
+          "value": {
+            "pl": "270–300 mm",
+            "en": "270–300 mm"
+          },
+          "context": {
+            "pl": "okres wiosenno-letni",
+            "en": "spring and summer growth"
+          },
+          "sourceId": "iung-podolska-2018",
+          "page": "s. 10, tab. 1"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Potrzebne opady w sezonie",
+            "en": "Seasonal rainfall needs"
+          },
+          "value": {
+            "pl": "230–250 mm",
+            "en": "230–250 mm"
+          },
+          "context": {
+            "pl": "okres wiosenno-letni; gleby lekkie potrzebują o 15–60 mm więcej, ciężkie o 20–40 mm mniej",
+            "en": "spring and summer growth; light soils need 15–60 mm more, heavy soils 20–40 mm less"
+          },
+          "sourceId": "iung-podolska-2018",
+          "page": "s. 10, tab. 1"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Czerwiec",
+            "en": "June"
+          },
+          "value": {
+            "pl": "najlepiej wilgotno i dość chłodno",
+            "en": "best moist and fairly cool"
+          },
+          "context": {
+            "pl": "w czerwcu kształtuje się ziarno; upał i susza w czerwcu i lipcu często obniżają plon",
+            "en": "grain forms in June; heat and drought in June and July often reduce yield"
+          },
+          "sourceId": "mio-wheat-2014",
+          "page": "s. 7"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Termin zbioru",
+            "en": "When to harvest"
+          },
+          "value": {
+            "pl": "od dojrzałości pełnej (BBCH 89) do dojrzałości martwej (BBCH 92)",
+            "en": "from full ripeness (BBCH 89) to dead ripeness (BBCH 92)"
+          },
+          "context": {
+            "pl": "najlepiej w dojrzałości martwej; zbiór przeprowadzić możliwie szybko",
+            "en": "best at dead ripeness; finish the harvest as quickly as possible"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 85, s. 89–91"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Okres wegetacji",
+            "en": "Growing period"
+          },
+          "value": {
+            "pl": "307 dni",
+            "en": "307 days"
+          },
+          "context": {
+            "pl": "przy siewie w optymalnym terminie; 299 dni przy siewie opóźnionym, 287 przy późnym",
+            "en": "when sown at the optimal date; 299 days when sowing is delayed, 287 when late"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 24, tab. 4"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór w doświadczeniach COBORU 2024",
+            "en": "Harvest in COBORU trials, 2024"
+          },
+          "value": {
+            "pl": "11 lipca – 12 sierpnia",
+            "en": "11 July – 12 August"
+          },
+          "context": {
+            "pl": "zakres dat zbioru w doświadczeniach odmianowych; to obserwacja, nie zalecany termin",
+            "en": "range of harvest dates in variety trials; an observation, not a recommended window"
+          },
+          "sourceId": "coboru-pdo-235",
+          "page": "s. 36, tab. 2"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór w doświadczeniach COBORU 2025",
+            "en": "Harvest in COBORU trials, 2025"
+          },
+          "value": {
+            "pl": "23 lipca – 23 sierpnia",
+            "en": "23 July – 23 August"
+          },
+          "context": {
+            "pl": "zakres dat zbioru w doświadczeniach odmianowych; to obserwacja, nie zalecany termin",
+            "en": "range of harvest dates in variety trials; an observation, not a recommended window"
+          },
+          "sourceId": "coboru-pdo-235",
+          "page": "s. 36, tab. 2"
+        },
+        {
+          "topic": "grainMoistureHarvest",
+          "label": {
+            "pl": "Najwcześniejszy zbiór",
+            "en": "Earliest harvest"
+          },
+          "value": {
+            "pl": "poniżej 17%",
+            "en": "below 17%"
+          },
+          "context": {
+            "pl": "dojrzałość pełna: ziarno twarde, trudno je przeciąć paznokciem",
+            "en": "full ripeness: kernels hard and difficult to split with a fingernail"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 85"
+        },
+        {
+          "topic": "grainMoistureHarvest",
+          "label": {
+            "pl": "Najlepszy moment zbioru",
+            "en": "Best harvest moment"
+          },
+          "value": {
+            "pl": "poniżej 14%",
+            "en": "below 14%"
+          },
+          "context": {
+            "pl": "dojrzałość martwa",
+            "en": "dead ripeness"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 85"
+        },
+        {
+          "topic": "grainMoistureHarvest",
+          "label": {
+            "pl": "Dosuszanie",
+            "en": "Drying needed"
+          },
+          "value": {
+            "pl": "powyżej 14,5%",
+            "en": "above 14.5%"
+          },
+          "context": {
+            "pl": "ziarno o takiej wilgotności trzeba po zbiorze dosuszyć",
+            "en": "grain this moist must be dried after harvest"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 85"
+        },
+        {
+          "topic": "grainMoistureHarvest",
+          "label": {
+            "pl": "Zbyt suche ziarno",
+            "en": "Grain too dry"
+          },
+          "value": {
+            "pl": "ok. 12% i mniej",
+            "en": "about 12% or less"
+          },
+          "context": {
+            "pl": "przy omłocie powstaje wtedy najwięcej uszkodzeń ziarna",
+            "en": "threshing then damages the most kernels"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 85"
+        },
+        {
+          "topic": "grainMoistureHarvest",
+          "label": {
+            "pl": "Typowa wilgotność przy zbiorze",
+            "en": "Typical moisture at harvest"
+          },
+          "value": {
+            "pl": "12–16%",
+            "en": "12–16%"
+          },
+          "context": {
+            "pl": "najczęściej spotykane wartości w czasie żniw",
+            "en": "the most common values during harvest"
+          },
+          "sourceId": "mio-wheat-2014",
+          "page": "s. 61"
+        },
+        {
+          "topic": "grainMoistureHarvest",
+          "label": {
+            "pl": "Typowa najwyższa wilgotność przy zbiorze",
+            "en": "Typical maximum moisture at harvest"
+          },
+          "value": {
+            "pl": "20%",
+            "en": "20%"
+          },
+          "context": {
+            "pl": "pszenica i inne podstawowe zboża",
+            "en": "wheat and other main cereals"
+          },
+          "sourceId": "ior-mycotoxins-2013",
+          "page": "s. 49, tab. 8"
+        },
+        {
+          "topic": "grainMoistureHarvest",
+          "label": {
+            "pl": "Deszcz w czasie żniw",
+            "en": "Rain during harvest"
+          },
+          "value": {
+            "pl": "+1% w ciągu 2 godzin",
+            "en": "+1% within 2 hours"
+          },
+          "context": {
+            "pl": "wzrost wilgotności ziarna podczas ciągłego, słabego deszczu",
+            "en": "rise in grain moisture during continuous light rain"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 86"
+        },
+        {
+          "topic": "grainMoistureStorage",
+          "label": {
+            "pl": "Przechowywanie do 6 miesięcy",
+            "en": "Storage up to 6 months"
+          },
+          "value": {
+            "pl": "14%",
+            "en": "14%"
+          },
+          "context": {
+            "pl": "bezpieczna wilgotność ziarna pszenicy",
+            "en": "safe moisture for wheat grain"
+          },
+          "sourceId": "ior-mycotoxins-2013",
+          "page": "s. 49, tab. 8"
+        },
+        {
+          "topic": "grainMoistureStorage",
+          "label": {
+            "pl": "Przechowywanie ponad 6 miesięcy",
+            "en": "Storage over 6 months"
+          },
+          "value": {
+            "pl": "13%",
+            "en": "13%"
+          },
+          "context": {
+            "pl": "bezpieczna wilgotność ziarna pszenicy",
+            "en": "safe moisture for wheat grain"
+          },
+          "sourceId": "ior-mycotoxins-2013",
+          "page": "s. 49, tab. 8"
+        },
+        {
+          "topic": "grainMoistureStorage",
+          "label": {
+            "pl": "Długie składowanie bez suszenia",
+            "en": "Long storage without drying"
+          },
+          "value": {
+            "pl": "11–12%",
+            "en": "11–12%"
+          },
+          "context": {
+            "pl": "suche ziarno; każdy wzrost wilgotności o 1–2% ponad tę wartość skraca bezpieczny okres przechowywania",
+            "en": "dry grain; every 1–2% above this shortens the safe storage time"
+          },
+          "sourceId": "mio-wheat-2014",
+          "page": "s. 61"
+        },
+        {
+          "topic": "grainMoistureStorage",
+          "label": {
+            "pl": "Przechowywanie ze schłodzeniem",
+            "en": "Cooled storage"
+          },
+          "value": {
+            "pl": "14% i 5 °C – do 150 tygodni",
+            "en": "14% and 5 °C – up to 150 weeks"
+          },
+          "context": {
+            "pl": "tylko gdy cała partia ziarna ma taką wilgotność i temperaturę",
+            "en": "only if the whole grain lot has this moisture and temperature"
+          },
+          "sourceId": "ior-mycotoxins-2013",
+          "page": "s. 45"
+        },
+        {
+          "topic": "grainMoistureStorage",
+          "label": {
+            "pl": "Próg zagrożenia",
+            "en": "Danger threshold"
+          },
+          "value": {
+            "pl": "powyżej 16%",
+            "en": "above 16%"
+          },
+          "context": {
+            "pl": "nawet 1% więcej grozi pleśnią i mykotoksynami",
+            "en": "even 1% more risks mould and mycotoxins"
+          },
+          "sourceId": "mio-wheat-2014",
+          "page": "s. 61"
+        },
+        {
+          "topic": "grainMoistureStorage",
+          "label": {
+            "pl": "Ziarno siewne",
+            "en": "Seed grain"
+          },
+          "value": {
+            "pl": "poniżej 15%",
+            "en": "below 15%"
+          },
+          "context": {
+            "pl": "ziarno przeznaczone do siewu",
+            "en": "grain kept for sowing"
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 25"
+        }
+      ]
     },
     {
       "id": "radish",
-      "pl": "Rzodkiewka",
-      "en": "Radish",
+      "names": {
+        "pl": "Rzodkiewka",
+        "en": "Radish"
+      },
       "latin": "Raphanus sativus",
-      "group": "veg",
-      "height": 0.3,
-      "roots": [
-        0.3,
-        0.5
-      ],
+      "group": "vegetable",
+      "tracksGrainMoisture": false,
       "notes": {
         "pl": "Zapisuj kolejne partie siewu osobno. Po ostatnim zbiorze zakończ uprawę, aby zwolnić miejsce.",
         "en": "Track sowings in separate batches. Finish the crop after the last harvest to free the bed."
-      }
+      },
+      "status": "draft",
+      "facts": []
     },
     {
       "id": "lettuce",
-      "pl": "Sałata",
-      "en": "Lettuce",
+      "names": {
+        "pl": "Sałata",
+        "en": "Lettuce"
+      },
       "latin": "Lactuca sativa",
-      "group": "veg",
-      "height": 0.3,
-      "roots": [
-        0.3,
-        0.5
-      ],
+      "group": "vegetable",
+      "tracksGrainMoisture": false,
       "notes": {
         "pl": "Główki możesz liczyć w sztukach. Zebrane liście możesz ważyć i zapisywać w gramach.",
         "en": "Count heads in pieces. Weigh loose leaves and record them in grams."
-      }
+      },
+      "status": "draft",
+      "facts": []
     },
     {
       "id": "bush_bean",
-      "pl": "Fasola karłowa",
-      "en": "Bush bean",
+      "names": {
+        "pl": "Fasola karłowa",
+        "en": "Bush bean"
+      },
       "latin": "Phaseolus vulgaris",
-      "group": "veg",
-      "height": 0.4,
-      "roots": [
-        0.5,
-        0.7
-      ],
+      "group": "vegetable",
+      "tracksGrainMoisture": false,
       "notes": {
-        "pl": "Przy zbiorze na zielone strąki zapisz masę każdej partii oddzielnie. Parametry FAO dotyczą fasoli zbieranej na zielono.",
-        "en": "For green beans, record each picking separately. The FAO reference values describe beans harvested green."
-      }
+        "pl": "Przy zbiorze na zielone strąki zapisz masę każdej partii oddzielnie.",
+        "en": "For green beans, record the weight of each picking separately."
+      },
+      "status": "draft",
+      "facts": []
     },
     {
       "id": "pea",
-      "pl": "Groch",
-      "en": "Pea",
+      "names": {
+        "pl": "Groch",
+        "en": "Pea"
+      },
       "latin": "Pisum sativum",
-      "group": "veg",
-      "height": 0.5,
-      "roots": [
-        0.6,
-        1.0
-      ],
+      "group": "vegetable",
+      "tracksGrainMoisture": false,
       "notes": {
-        "pl": "W notatce do zbioru zaznacz, czy ważysz strąki, czy wyłuskane nasiona. Parametry dotyczą grochu na zielono.",
-        "en": "Note whether you weighed pods or shelled peas. The reference values refer to fresh peas."
-      }
+        "pl": "W notatce do zbioru zaznacz, czy ważysz strąki, czy wyłuskane nasiona.",
+        "en": "Note whether you weighed pods or shelled peas."
+      },
+      "status": "draft",
+      "facts": []
     },
     {
       "id": "beet",
-      "pl": "Burak ćwikłowy",
-      "en": "Beetroot",
+      "names": {
+        "pl": "Burak ćwikłowy",
+        "en": "Beetroot"
+      },
       "latin": "Beta vulgaris",
-      "group": "veg",
-      "height": 0.4,
-      "roots": [
-        0.6,
-        1.0
-      ],
+      "group": "vegetable",
+      "tracksGrainMoisture": false,
       "notes": {
         "pl": "Zapisuj masę kolejnych partii korzeni. Liście możesz oznaczyć osobną notatką przy zbiorze.",
         "en": "Weigh each lifting of roots. Use a harvest note to identify any leaf harvest."
-      }
+      },
+      "status": "draft",
+      "facts": []
     },
     {
       "id": "onion",
-      "pl": "Cebula",
-      "en": "Onion",
+      "names": {
+        "pl": "Cebula",
+        "en": "Onion"
+      },
       "latin": "Allium cepa",
-      "group": "veg",
-      "height": 0.4,
-      "roots": [
-        0.3,
-        0.6
-      ],
+      "group": "vegetable",
+      "tracksGrainMoisture": false,
       "notes": {
-        "pl": "Oznacz odmianę i datę zbioru. Dane odniesienia dotyczą produkcji suchych cebul.",
-        "en": "Record the variety and lifting date. The reference values apply to dry bulb onions."
-      }
+        "pl": "Oznacz odmianę i datę zbioru.",
+        "en": "Record the variety and lifting date."
+      },
+      "status": "draft",
+      "facts": []
     },
     {
       "id": "cucumber",
-      "pl": "Ogórek gruntowy",
-      "en": "Outdoor cucumber",
+      "names": {
+        "pl": "Ogórek gruntowy",
+        "en": "Outdoor cucumber"
+      },
       "latin": "Cucumis sativus",
-      "group": "veg",
-      "height": 0.3,
-      "roots": [
-        0.7,
-        1.2
-      ],
+      "group": "vegetable",
+      "tracksGrainMoisture": false,
       "notes": {
-        "pl": "Kolejne zbiory owoców z tej samej grządki dodawaj do jednego nasadzenia. Parametry dotyczą ogórków na świeży rynek.",
-        "en": "Attach successive pickings from the same bed to one planting. Reference values are for fresh-market cucumbers."
-      }
+        "pl": "Kolejne zbiory owoców z tej samej grządki dodawaj do jednego nasadzenia.",
+        "en": "Attach successive pickings from the same bed to one planting."
+      },
+      "status": "draft",
+      "facts": []
     },
     {
       "id": "tomato",
-      "pl": "Pomidor gruntowy",
-      "en": "Outdoor tomato",
+      "names": {
+        "pl": "Pomidor gruntowy",
+        "en": "Outdoor tomato"
+      },
       "latin": "Solanum lycopersicum",
-      "group": "veg",
-      "height": 0.6,
-      "roots": [
-        0.7,
-        1.5
-      ],
+      "group": "vegetable",
+      "tracksGrainMoisture": false,
       "notes": {
         "pl": "Prowadź odmiany osobno, aby porównać ich zbiory. Przy każdym zbiorze możesz dodać notatkę o dojrzałości.",
         "en": "Track varieties separately to compare yields. Add a ripeness note to each picking."
-      }
+      },
+      "status": "draft",
+      "facts": []
     },
     {
       "id": "potato",
-      "pl": "Ziemniak",
-      "en": "Potato",
+      "names": {
+        "pl": "Ziemniak",
+        "en": "Potato"
+      },
       "latin": "Solanum tuberosum",
-      "group": "veg",
-      "height": 0.6,
-      "roots": [
-        0.4,
-        0.6
-      ],
+      "group": "vegetable",
+      "tracksGrainMoisture": false,
       "notes": {
         "pl": "Zapisz odmianę i datę sadzenia. Próbne wykopki możesz oznaczyć jako częściowy zbiór.",
         "en": "Record the variety and planting date. Log a trial lifting as a partial harvest."
-      }
+      },
+      "status": "draft",
+      "facts": []
     },
     {
       "id": "spring_wheat",
-      "pl": "Pszenica jara",
-      "en": "Spring wheat",
+      "names": {
+        "pl": "Pszenica jara",
+        "en": "Spring wheat"
+      },
       "latin": "Triticum aestivum",
       "group": "field",
-      "height": 1.0,
-      "roots": [
-        1.0,
-        1.5
-      ],
+      "tracksGrainMoisture": true,
       "notes": {
         "pl": "Wpisz datę wiosennego siewu i odmianę. Wilgotność ziarna zapisz jako pomiar przy konkretnym zbiorze.",
         "en": "Record the spring sowing date and variety. Attach grain moisture readings to the harvest where they were measured."
-      }
+      },
+      "status": "draft",
+      "facts": []
     }
   ]
 }
