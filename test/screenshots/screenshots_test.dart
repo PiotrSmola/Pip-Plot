@@ -1,7 +1,9 @@
 // Visual screenshot tests, skipped unless SCREENSHOTS=1: render the seeded
 // app with the bundled fonts on phone, landscape, tablet and foldable sizes,
-// in English and Polish, dark mode and 200% text, write PNG files to
-// build/screenshots and fail on any Flutter layout overflow.
+// in English and Polish, every palette in light and dark, 200% text, the
+// first-launch picker, settings and the "More" drawer, plus a sheet of all
+// seasonal scenes; write PNG files to build/screenshots and fail on any
+// Flutter layout overflow.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -18,6 +20,8 @@ import 'package:pip_plot/data/garden_repository.dart';
 import 'package:pip_plot/data/grid.dart';
 import 'package:pip_plot/data/providers.dart';
 import 'package:pip_plot/main.dart';
+import 'package:pip_plot/ui/common/garden_bars.dart';
+import 'package:pip_plot/ui/common/season_scene.dart';
 import 'package:pip_plot/guide/crop_guide.dart';
 
 final screenshotsEnabled = Platform.environment['SCREENSHOTS'] == '1';
@@ -72,7 +76,10 @@ enum Screen {
   journal(Icons.menu_book_outlined),
   harvests(Icons.shopping_basket_outlined),
   guide(Icons.eco_outlined),
-  placeSheet(Icons.grid_view_outlined);
+  placeSheet(Icons.grid_view_outlined),
+  picker(Icons.grid_view_outlined),
+  settings(Icons.grid_view_outlined),
+  more(Icons.grid_view_outlined);
 
   const Screen(this.icon);
 
@@ -86,6 +93,7 @@ class Shot {
     this.screen, {
     this.dark = false,
     this.textScale = 1,
+    this.palette = GardenPalette.summer,
   });
 
   final Device device;
@@ -93,10 +101,13 @@ class Shot {
   final Screen screen;
   final bool dark;
   final double textScale;
+  final GardenPalette palette;
 
   String get name => [
     device.name,
     language,
+    if (palette != GardenPalette.summer && screen != Screen.picker)
+      palette.name,
     if (dark) 'dark',
     if (textScale != 1) 'text${(textScale * 100).round()}',
     switch (screen) {
@@ -108,7 +119,7 @@ class Shot {
 
 final shots = [
   for (final language in ['en', 'pl'])
-    for (final screen in Screen.values) Shot(phone, language, screen),
+    for (final screen in mainScreens) Shot(phone, language, screen),
   Shot(phone, 'en', Screen.plan, dark: true),
   Shot(phone, 'en', Screen.journal, dark: true),
   Shot(phone, 'en', Screen.placeSheet, dark: true),
@@ -122,8 +133,28 @@ final shots = [
   for (final screen in [Screen.plan, Screen.journal, Screen.placeSheet])
     Shot(foldable, 'en', screen),
   Shot(foldableBook, 'pl', Screen.placeSheet),
-  for (final screen in Screen.values)
+  for (final screen in mainScreens)
     Shot(smallPhone, 'pl', screen, textScale: 2),
+  for (final palette in GardenPalette.values)
+    for (final dark in [false, true]) ...[
+      Shot(phone, 'en', Screen.plan, palette: palette, dark: dark),
+      Shot(phone, 'pl', Screen.journal, palette: palette, dark: dark),
+    ],
+  Shot(phone, 'en', Screen.picker),
+  Shot(phone, 'pl', Screen.picker, dark: true),
+  Shot(smallPhone, 'pl', Screen.picker, textScale: 2),
+  Shot(phone, 'pl', Screen.settings, palette: GardenPalette.spring),
+  Shot(phone, 'en', Screen.settings, dark: true),
+  Shot(smallPhone, 'pl', Screen.more, textScale: 2),
+  Shot(landscape, 'pl', Screen.plan, palette: GardenPalette.autumn, dark: true),
+];
+
+const mainScreens = [
+  Screen.plan,
+  Screen.journal,
+  Screen.harvests,
+  Screen.guide,
+  Screen.placeSheet,
 ];
 
 bool fontsLoaded = false;
@@ -277,6 +308,10 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
   final repository = GardenRepository(db);
   await seedGarden(repository);
   await repository.setLanguage(shot.language);
+  await repository.setBrightness(
+    shot.dark ? BrightnessMode.dark : BrightnessMode.light,
+  );
+  if (shot.screen != Screen.picker) await repository.setPalette(shot.palette);
   addTearDown(() async {
     await tester.pumpWidget(const SizedBox());
     await db.close();
@@ -296,16 +331,38 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
     ),
   );
   await settle(tester);
-  await tester.tap(
-    find.descendant(
-      of: find.byType(NavigationBar),
-      matching: find.byIcon(shot.screen.icon),
-    ),
+  if (shot.screen == Screen.picker) {
+    await capture(tester, boundaryKey, shot.name);
+    return;
+  }
+  final inDock = find.descendant(
+    of: find.byType(GardenDock),
+    matching: find.byIcon(shot.screen.icon),
   );
+  if (inDock.evaluate().isNotEmpty) {
+    await tester.tap(inDock);
+  } else {
+    await tester.tap(find.byIcon(Icons.more_horiz));
+    await settle(tester);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(Drawer),
+        matching: find.byIcon(shot.screen.icon),
+      ),
+    );
+  }
   await settle(tester);
+  if (shot.screen == Screen.settings) {
+    await tester.tap(find.byIcon(Icons.tune).first);
+    await settle(tester);
+  }
+  if (shot.screen == Screen.more) {
+    await tester.tap(find.byIcon(Icons.more_horiz));
+    await settle(tester);
+  }
   if (shot.screen == Screen.placeSheet) {
     final bed = find.textContaining('Przy płocie').first;
-    await tester.ensureVisible(bed);
+    Scrollable.ensureVisible(tester.element(bed), alignment: .5);
     await settle(tester);
     await tester.tap(bed);
     await settle(tester);
@@ -319,6 +376,35 @@ void main() {
     'Screenshots',
     skip: screenshotsEnabled ? false : 'Set SCREENSHOTS=1 to render them',
     () {
+      testWidgets('scenes', (tester) async {
+        tester.view.physicalSize = const Size(960, 1200);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final key = GlobalKey();
+        await tester.pumpWidget(
+          RepaintBoundary(
+            key: key,
+            child: Column(
+              textDirection: TextDirection.ltr,
+              children: [
+                for (final palette in GardenPalette.values)
+                  Expanded(
+                    child: Row(
+                      textDirection: TextDirection.ltr,
+                      children: [
+                        for (final dark in [false, true])
+                          Expanded(
+                            child: SeasonScene(palette: palette, dark: dark),
+                          ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        );
+        await capture(tester, key, 'scenes');
+      });
       for (final shot in shots) {
         testWidgets(shot.name, (tester) async {
           await renderShot(tester, shot);
