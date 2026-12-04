@@ -12,6 +12,7 @@ enum GardenProblem {
   invalidPlotSize,
   plotTooSmall,
   cellSizeMismatch,
+  unknownPlot,
 }
 
 class GardenException implements Exception {

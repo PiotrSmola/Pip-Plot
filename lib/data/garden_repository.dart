@@ -121,7 +121,8 @@ class GardenRepository {
     _requireGrid(columns, rows, cellCm);
     final plot = await (db.select(
       db.plots,
-    )..where((t) => t.id.equals(plotId))).getSingle();
+    )..where((t) => t.id.equals(plotId))).getSingleOrNull();
+    if (plot == null) throw const GardenException(GardenProblem.unknownPlot);
     final seasonIds = (await (db.select(
       db.seasons,
     )..where((t) => t.plotId.equals(plotId))).get()).map((season) => season.id);

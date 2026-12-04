@@ -1,12 +1,15 @@
 // Interactive grid plan of one season that pans and zooms for fields of any
 // size: tap a bed to open it; in edit mode drag on empty cells to draw a bed,
-// drag a bed to move it or its corner to resize it, move the view with two
-// fingers and keep cells large enough to touch. View mode only pans and
-// zooms.
+// drag a bed by its label area or after a long press to move it, drag its
+// corner handle to resize it, move the view with two fingers and keep cells
+// large enough to touch. Off-screen beds stay reachable for TalkBack. View
+// mode only pans and zooms.
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
@@ -23,6 +26,10 @@ const _minLineGap = 6.0;
 const _edgeZone = 32.0;
 const _edgeSpeed = 6.0;
 const _zoomStep = 1.5;
+const _handleSize = 48.0;
+const _tapTolerance = 24.0;
+const _gripSize = Size(160, 72);
+const _semanticPanShare = .8;
 
 class GardenMapController {
   _GardenMapState? _state;
@@ -93,6 +100,8 @@ class _GardenMapState extends State<GardenMap>
   math.Point<int>? _start;
   Bed? _moving;
   bool _resizing = false;
+  bool _pendingMove = false;
+  Timer? _hold;
   GridRect? _preview;
 
   List<Bed> get _beds => widget.snapshot.currentBeds;
@@ -138,6 +147,7 @@ class _GardenMapState extends State<GardenMap>
   @override
   void dispose() {
     if (widget.controller?._state == this) widget.controller!._state = null;
+    _hold?.cancel();
     _edgePan.dispose();
     super.dispose();
   }
@@ -168,6 +178,7 @@ class _GardenMapState extends State<GardenMap>
             onPointerCancel: _pointerUp,
             child: RawGestureDetector(
               behavior: HitTestBehavior.opaque,
+              excludeFromSemantics: true,
               gestures: {
                 TapGestureRecognizer:
                     GestureRecognizerFactoryWithHandlers<TapGestureRecognizer>(
@@ -185,22 +196,47 @@ class _GardenMapState extends State<GardenMap>
                         ..onEnd = (_) => _scaleEnd(context),
                     ),
               },
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: CustomPaint(
-                      painter: GridPainter(
-                        columns: _columns,
-                        rows: _rows,
-                        cell: _cell,
-                        origin: _offset,
+              child: Semantics(
+                container: true,
+                onScrollLeft: _offset.dx + _columns * _cell > _viewport.width
+                    ? () => _panBy(
+                        Offset(-_viewport.width * _semanticPanShare, 0),
+                      )
+                    : null,
+                onScrollRight: _offset.dx < 0
+                    ? () =>
+                          _panBy(Offset(_viewport.width * _semanticPanShare, 0))
+                    : null,
+                onScrollUp: _offset.dy + _rows * _cell > _viewport.height
+                    ? () => _panBy(
+                        Offset(0, -_viewport.height * _semanticPanShare),
+                      )
+                    : null,
+                onScrollDown: _offset.dy < 0
+                    ? () => _panBy(
+                        Offset(0, _viewport.height * _semanticPanShare),
+                      )
+                    : null,
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: CustomPaint(
+                        painter: GridPainter(
+                          columns: _columns,
+                          rows: _rows,
+                          cell: _cell,
+                          origin: _offset,
+                        ),
                       ),
                     ),
-                  ),
-                  for (final bed in _beds)
-                    if (_visible(bed.rect)) _bedTile(bed),
-                  if (_preview case final preview?) _previewTile(preview),
-                ],
+                    for (final bed in _beds)
+                      if (_visible(bed.rect))
+                        _bedTile(bed)
+                      else
+                        _bedSemantics(bed),
+                    if (_preview case final preview?) _previewTile(preview),
+                  ],
+                ),
               ),
             ),
           ),
@@ -259,6 +295,12 @@ class _GardenMapState extends State<GardenMap>
 
   void _fit() => setState(() => _untouched = true);
 
+  void _panBy(Offset delta) => setState(() {
+    _offset += delta;
+    _clampOffset();
+    _untouched = false;
+  });
+
   bool _visible(GridRect rect) =>
       _offset.dx + (rect.left + rect.width) * _cell > 0 &&
       _offset.dy + (rect.top + rect.height) * _cell > 0 &&
@@ -293,8 +335,59 @@ class _GardenMapState extends State<GardenMap>
         .firstOrNull;
   }
 
+  Bed? _bedNear(Offset position) {
+    if (_bedAt(position) case final bed?) return bed;
+    double distance(Bed bed) {
+      final box = _screenRect(bed.rect, 0);
+      return Offset(
+        math.max(0, math.max(box.left - position.dx, position.dx - box.right)),
+        math.max(0, math.max(box.top - position.dy, position.dy - box.bottom)),
+      ).distance;
+    }
+
+    final near = _beds.where((bed) => distance(bed) <= _tapTolerance).toList()
+      ..sort((a, b) => distance(a).compareTo(distance(b)));
+    return near.firstOrNull;
+  }
+
+  Offset _cornerOf(Bed bed) =>
+      _offset +
+      Offset((bed.x + bed.width).toDouble(), (bed.y + bed.height).toDouble()) *
+          _cell;
+
+  Rect _handleOf(Bed bed) {
+    final inside = (math.min(bed.width, bed.height) * _cell * .35).clamp(
+      12.0,
+      _handleSize / 2,
+    );
+    final corner = _cornerOf(bed);
+    return Rect.fromLTWH(
+      corner.dx - inside,
+      corner.dy - inside,
+      _handleSize,
+      _handleSize,
+    );
+  }
+
+  Bed? _handleAt(Offset position) {
+    double distance(Bed bed) => (_cornerOf(bed) - position).distanceSquared;
+    final hits =
+        _beds.where((bed) => _handleOf(bed).contains(position)).toList()
+          ..sort((a, b) => distance(a).compareTo(distance(b)));
+    return hits.firstOrNull;
+  }
+
+  Rect _gripOf(Bed bed) {
+    final shown = _screenRect(bed.rect, 0).intersect(Offset.zero & _viewport);
+    return Rect.fromCenter(
+      center: shown.center,
+      width: math.min(shown.width, _gripSize.width),
+      height: math.min(shown.height, _gripSize.height),
+    );
+  }
+
   void _tapAt(Offset position) {
-    if (_bedAt(position) case final bed?) widget.onBedTap(bed);
+    if (_bedNear(position) case final bed?) widget.onBedTap(bed);
   }
 
   void _pointerDown(PointerDownEvent event) {
@@ -330,12 +423,18 @@ class _GardenMapState extends State<GardenMap>
     _lastFocal = details.localFocalPoint;
     final travelled = (details.localFocalPoint - _downAt).distance;
     if (_gesture == _Gesture.edit) {
-      if (_moved || travelled >= kTouchSlop) {
+      if (!_moved && travelled < kTouchSlop) return;
+      if (!_pendingMove) {
         _moved = true;
         _updateEdit(details.localFocalPoint);
         if (!_edgePan.isActive) _edgePan.start();
+        return;
       }
-      return;
+      _cancelEdit();
+      _gesture = _Gesture.navigate;
+      _gestureCell = _cell;
+      _gestureOffset = _offset;
+      _gestureFocal = _downAt;
     }
     if (_gesture != _Gesture.navigate) return;
     if (travelled >= kTouchSlop || details.pointerCount > 1) _moved = true;
@@ -359,6 +458,8 @@ class _GardenMapState extends State<GardenMap>
         setState(_cancelEdit);
       } else if (_moved) {
         _endEdit(context);
+      } else if (_preview != null) {
+        setState(_cancelEdit);
       } else {
         setState(_cancelEdit);
         _tapAt(_downAt);
@@ -372,22 +473,27 @@ class _GardenMapState extends State<GardenMap>
   }
 
   void _beginEdit(Offset position) {
-    final bed = _bedAt(position);
+    _cancelEdit();
     _downAt = position;
     _moved = false;
     _start = _cellAt(position);
-    _moving = bed;
-    if (bed == null) {
-      _resizing = false;
+    if (_handleAt(position) case final bed?) {
+      _moving = bed;
+      _resizing = true;
       return;
     }
-    final handle = (math.min(bed.width, bed.height) * _cell * .35).clamp(
-      12.0,
-      24.0,
-    );
-    _resizing =
-        position.dx > _offset.dx + (bed.x + bed.width) * _cell - handle &&
-        position.dy > _offset.dy + (bed.y + bed.height) * _cell - handle;
+    final bed = _bedAt(position);
+    _moving = bed;
+    if (bed == null || _gripOf(bed).contains(position)) return;
+    _pendingMove = true;
+    _hold = Timer(kLongPressTimeout, () {
+      if (!_pendingMove || _moved || _gesture != _Gesture.edit) return;
+      HapticFeedback.selectionClick();
+      setState(() {
+        _pendingMove = false;
+        _preview = bed.rect;
+      });
+    });
   }
 
   void _updateEdit(Offset position) {
@@ -449,6 +555,8 @@ class _GardenMapState extends State<GardenMap>
     _start = null;
     _moving = null;
     _resizing = false;
+    _pendingMove = false;
+    _hold?.cancel();
     _edgePan.stop();
   }
 
@@ -456,7 +564,7 @@ class _GardenMapState extends State<GardenMap>
     final preview = _preview;
     final bed = _moving;
     setState(_cancelEdit);
-    if (preview == null) return;
+    if (preview == null || preview == bed?.rect) return;
     if (!widget.snapshot.fits(_seasonId, preview, exceptBedId: bed?.id)) {
       showMessage(context, context.t.occupied);
       return;
@@ -524,6 +632,27 @@ class _GardenMapState extends State<GardenMap>
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _bedSemantics(Bed bed) {
+    final box = _screenRect(bed.rect, 0);
+    final left = box.left.clamp(0.0, _viewport.width - 1);
+    final top = box.top.clamp(0.0, _viewport.height - 1);
+    return Positioned.fromRect(
+      rect: Rect.fromLTRB(
+        left,
+        top,
+        box.right.clamp(left + 1, _viewport.width),
+        box.bottom.clamp(top + 1, _viewport.height),
+      ),
+      child: Semantics(
+        container: true,
+        button: true,
+        label: widget.labelOf(bed),
+        onTap: () => widget.onBedTap(bed),
+        child: const SizedBox.expand(),
       ),
     );
   }

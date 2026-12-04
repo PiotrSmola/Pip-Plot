@@ -278,4 +278,48 @@ void main() {
     );
     expect(await garden.backup.exportJson(), before);
   });
+
+  test(
+    'A finer cell rescales the beds of every season and keeps places',
+    () async {
+      final next = await garden.repository.startNextSeason(garden.season);
+      var snapshot = await garden.repository.loadSnapshot();
+      final placesBefore = {
+        for (final bed in snapshot.beds) bed.id: bed.placeId,
+      };
+      await garden.repository.updatePlot(
+        garden.plot,
+        name: 'Za domem',
+        columns: 24,
+        rows: 24,
+        cellCm: 25,
+      );
+      snapshot = await garden.repository.loadSnapshot();
+      expect({
+        for (final bed in snapshot.beds) bed.id: bed.placeId,
+      }, placesBefore);
+      for (final season in [garden.season, next]) {
+        expect(
+          {for (final bed in snapshot.bedsOfSeason(season)) bed.name: bed.rect},
+          {
+            'Przy płocie': const GridRect(0, 0, 6, 4),
+            'Pole': const GridRect(6, 0, 6, 4),
+          },
+        );
+      }
+    },
+  );
+
+  test('Updating an unknown plot is a domain error', () async {
+    await expectLater(
+      garden.repository.updatePlot(
+        999,
+        name: 'Nowa',
+        columns: 12,
+        rows: 12,
+        cellCm: 50,
+      ),
+      throwsProblem(GardenProblem.unknownPlot),
+    );
+  });
 }

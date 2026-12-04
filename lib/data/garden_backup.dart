@@ -189,11 +189,6 @@ class GardenBackup {
     if (snapshot.plots.any((plot) => plot.name.trim().isEmpty)) {
       _reject('plot name');
     }
-    if (snapshot.plots.any(
-      (plot) => !validPlotSize(plot.gridColumns, plot.gridRows, plot.cellCm),
-    )) {
-      _reject('plot size');
-    }
     if (snapshot.seasons.any(
       (season) => season.harvestYear < 1900 || season.harvestYear > 2200,
     )) {

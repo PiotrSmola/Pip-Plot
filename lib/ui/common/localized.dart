@@ -39,6 +39,7 @@ String problemMessage(Object error, Strings t) => switch (error) {
   GardenException(problem: GardenProblem.plotTooSmall) => t.plotTooSmall,
   GardenException(problem: GardenProblem.cellSizeMismatch) =>
     t.cellSizeMismatch,
+  GardenException(problem: GardenProblem.unknownPlot) => t.unknownPlot,
   _ => t.invalid,
 };
 
