@@ -137,7 +137,7 @@ fence, when it was sown and how much was harvested.
 ### Stage 2 — first two guide cards
 
 - [x] New card format: value, context, source (title, page/section, URL); see `docs/guide-sources.md`
-- [ ] Structured `unit` field on every fact (units are still part of the value text)
+- [x] Structured `unit` field on every fact, validated by the parser
 - [x] Carrot card from IOR-PIB / other public sources, PL and EN
 - [x] Winter wheat card (sowing, water needs by growth stage, grain moisture at harvest vs. storage)
 - [x] 12-month bar with text equivalent; Source Serif titles
@@ -172,8 +172,14 @@ fence, when it was sown and how much was harvested.
 
 - [ ] Start view summarising the selected season: what may be ready to harvest, days since the last
       sowing per place, recent work
-- [ ] Crop tips, recommended fertiliser types for organic growing and for growing focused on disease
+- [x] Crop tips, recommended fertiliser types for organic growing and for growing focused on disease
       and pest resistance, and the main pests of each crop; all sourced like the other guide facts
+      (carrot and winter wheat; guide format 3)
+- [ ] Owner checks the new care facts against their pages; decide on the onion-before-carrot tip that
+      warns against brassicas while MIP-M tab. 1 lists them as good preceding crops
+- [ ] MIP-P tab. 4 states 307 days to harvest but its phase durations add up to about 267–280 days; the
+      card publishes the stated totals
+- [ ] Care topics for the 10 draft crops
 - [ ] Bottom navigation: the selected item's highlight covers icon and label with proper padding
 - [ ] When destinations do not fit (narrow screen, large text), the dock shows a "More" item that slides
       out a side panel with the rest
