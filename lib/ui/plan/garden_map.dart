@@ -617,6 +617,7 @@ class _GardenMapState extends State<GardenMap>
                           style: const TextStyle(
                             fontWeight: FontWeight.w600,
                             fontSize: 12,
+                            color: ink,
                           ),
                         ),
                       ),
@@ -626,7 +627,7 @@ class _GardenMapState extends State<GardenMap>
                   const Positioned(
                     right: 0,
                     bottom: 0,
-                    child: Icon(Icons.south_east, size: 12),
+                    child: Icon(Icons.south_east, size: 12, color: ink),
                   ),
               ],
             ),

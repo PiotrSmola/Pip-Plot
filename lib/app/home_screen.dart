@@ -33,6 +33,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final guideValue = ref.watch(cropGuideProvider);
     final snapshot = snapshotValue.valueOrNull;
     final guide = guideValue.valueOrNull;
+    final colors = Theme.of(context).colorScheme;
     final titles = [
       context.t.overview,
       context.t.gardenTitle,
@@ -43,20 +44,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 20,
-        title: const FittedBox(
+        title: FittedBox(
           fit: BoxFit.scaleDown,
           alignment: AlignmentDirectional.centerStart,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.spa_outlined, color: moss),
-              SizedBox(width: 8),
+              Icon(Icons.spa_outlined, color: colors.primary),
+              const SizedBox(width: 8),
               Text(
                 'Pip & Plot',
                 style: TextStyle(
                   fontFamily: serifFamily,
                   fontSize: 25,
-                  color: ink,
+                  color: colors.onSurface,
                 ),
               ),
             ],
@@ -129,8 +130,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
       ),
       bottomNavigationBar: DecoratedBox(
-        decoration: const BoxDecoration(
-          border: Border(top: BorderSide(color: line)),
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(color: colors.outlineVariant)),
         ),
         child: NavigationBar(
           selectedIndex: tab,

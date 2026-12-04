@@ -2,7 +2,6 @@
 // work, split into home garden and small field when both apply.
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/theme.dart';
 import 'job_tools.dart';
 import 'localized.dart';
 
@@ -21,8 +20,11 @@ class JobToolsSection extends StatelessWidget {
       expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
       shape: const Border(),
       collapsedShape: const Border(),
-      leading: const ExcludeSemantics(
-        child: Icon(Icons.handyman_outlined, color: moss),
+      leading: ExcludeSemantics(
+        child: Icon(
+          Icons.handyman_outlined,
+          color: Theme.of(context).colorScheme.primary,
+        ),
       ),
       title: Text(t.usefulTools),
       children: [
@@ -66,7 +68,12 @@ class _ToolRow extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ExcludeSemantics(child: Icon(tool.category.icon, color: moss)),
+            ExcludeSemantics(
+              child: Icon(
+                tool.category.icon,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(

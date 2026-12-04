@@ -3,7 +3,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/calendar_day.dart';
-import '../../app/theme.dart';
 import 'localized.dart';
 
 typedef FieldBuilder = List<Widget> Function(
@@ -194,7 +193,7 @@ class QuietState extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 12),
     child: Column(
       children: [
-        Icon(icon, size: 40, color: moss),
+        Icon(icon, size: 40, color: Theme.of(context).colorScheme.primary),
         const SizedBox(height: 12),
         Text(label, textAlign: TextAlign.center),
       ],

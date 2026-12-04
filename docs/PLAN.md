@@ -151,7 +151,7 @@ fence, when it was sown and how much was harvested.
 
 ### Themes and look (owner request, 2026-12-04)
 
-- [ ] Brightness: light, dark, follow system (default)
+- [x] Brightness: light, dark, follow system (default); the original garden colours and fonts carry through both modes
 - [ ] Header and bottom dock separated from content by colour, floating with a soft shadow (tonal
       elevation in dark), content scrolls underneath
 - [ ] Seasonal palettes chosen on first launch and changeable in settings: spring (flowers), summer
