@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pip_plot/data/garden.dart';
 import 'package:pip_plot/data/providers.dart';
-import 'package:pip_plot/l10n/strings.dart';
+import 'package:pip_plot/main.dart';
 import 'package:pip_plot/screens/plan.dart';
 
 void main() {
@@ -38,7 +38,7 @@ void main() {
     Future<void> mount(bool edit) async {
       await tester.pumpWidget(
         MaterialApp(
-          localizationsDelegates: Strings.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           home: Scaffold(
             body: Align(
               alignment: Alignment.topLeft,

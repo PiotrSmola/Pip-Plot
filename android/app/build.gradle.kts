@@ -8,7 +8,7 @@ plugins {
 
 val signingProperties = Properties()
 val signingFile = rootProject.file("key.properties")
-if (signingFile.exists()) signingFile.inputStream().use { signingProperties.load(it) }
+if (signingFile.exists()) signingFile.reader(Charsets.UTF_8).use { signingProperties.load(it) }
 
 android {
     namespace = "pl.pipplot.pip_plot"

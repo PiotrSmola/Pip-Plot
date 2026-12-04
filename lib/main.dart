@@ -14,6 +14,13 @@ import 'screens/forms.dart';
 import 'screens/plan.dart';
 import 'screens/records.dart';
 
+const appLocalizationsDelegates = <LocalizationsDelegate<Object?>>[
+  Strings.delegate,
+  GlobalMaterialLocalizations.delegate,
+  GlobalCupertinoLocalizations.delegate,
+  GlobalWidgetsLocalizations.delegate,
+];
+
 void main() => runApp(const ProviderScope(child: PipPlot()));
 
 class PipPlot extends ConsumerWidget {
@@ -65,12 +72,7 @@ class PipPlot extends ConsumerWidget {
       title: 'Pip & Plot',
       debugShowCheckedModeBanner: false,
       locale: language == null ? null : Locale(language),
-      localizationsDelegates: const [
-        Strings.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
+      localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: const [Locale('en'), Locale('pl')],
       theme: theme.copyWith(
         textTheme: theme.textTheme.copyWith(

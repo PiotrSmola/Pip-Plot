@@ -20,7 +20,7 @@ Offline Android garden planner and growing journal (Flutter). Scope, data model 
 
 - One topic per branch: issue → branch → commits → draft PR → CI green → review → merge. The owner merges.
 - Commits: Conventional Commits in English (`feat:`, `fix:`, `build:`, `ci:`, `docs:`, `test:`,
-  `refactor:`, `chore:`). Author `Piotr Smoła <piotrsmola2002@gmail.com>`. Never add `Co-Authored-By`
+  `refactor:`, `style:`, `chore:`). Author `Piotr Smoła <piotrsmola2002@gmail.com>`. Never add `Co-Authored-By`
   lines or any mention of AI tools in commits, PR titles or PR bodies.
 - Quality gate before each commit:
   1. `flutter pub get` (and `dart run build_runner build --delete-conflicting-outputs` once codegen exists)
