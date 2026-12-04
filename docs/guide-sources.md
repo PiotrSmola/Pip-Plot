@@ -4,8 +4,9 @@ This log records where each published value in `assets/guide/crops.json` comes f
 the source and page so that a reviewer can check the passage; no source text is copied here or into
 the app. Card text is written in our own words. Research date: 2026-12-04.
 
-> **Owner review required.** The carrot and winter wheat cards are marked `verified` in the data, but the
-> owner must still read them against the source pages below before the release that ships them.
+> **Owner review required.** The carrot, winter wheat, fruit, flower and meadow cards are marked `verified`
+> in the data, but the owner must still read them against the source pages below before the release that
+> ships them.
 
 ## Sources
 
@@ -20,6 +21,18 @@ the app. Card text is written in our own words. Research date: 2026-12-04.
 | `io-carrot-organic-2024` | *Poradnik sygnalizatora ochrony marchwi w uprawie ekologicznej*, Instytut Ogrodnictwa – PIB, Skierniewice 2024 (gov.pl attachment) | printed page = PDF page |
 | `iung-wheat-organic-2016` | K. Jończyk, J. Kuś, B. Feledyn-Szewczyk, *Zboża w uprawie ekologicznej. Pszenica ozima*, IUNG-PIB, Puławy 2016 | printed page = PDF page |
 | `ior-wheat-organic-2010` | *Ochrona pszenicy ozimej przed szkodnikami, chorobami i chwastami w gospodarstwach ekologicznych*, IOR-PIB, Poznań 2010 (6-page leaflet) | no printed numbers; "s." = PDF page |
+| `mip-apple-2023` | *Metodyka Integrowanej Produkcji Jabłek*, 7th ed., GIORiN / Instytut Ogrodnictwa – PIB, 2023 | printed page = PDF page |
+| `mip-sourcherry-2023` | *Metodyka Integrowanej Produkcji Wiśni*, GIORiN / IO-PIB, 2023 | printed page = PDF page |
+| `mip-plum-2023` | *Metodyka Integrowanej Produkcji Śliwek*, GIORiN / IO-PIB, 2023 | printed page = PDF page |
+| `mip-pear-2023` | *Metodyka Integrowanej Produkcji Gruszek*, GIORiN / IO-PIB, 2023 | printed page = PDF page |
+| `mip-sweetcherry-2023` | *Metodyka Integrowanej Produkcji Czereśni*, GIORiN / IO-PIB, 2023 | printed page = PDF page |
+| `mip-currant-2023` | *Metodyka Integrowanej Produkcji Porzeczki Czarnej i Czerwonej*, GIORiN / IO-PIB, 2023 | printed page = PDF page |
+| `mip-raspberry-2023` | *Metodyka Integrowanej Produkcji Malin*, GIORiN / IO-PIB, 2023 | printed page = PDF page |
+| `mip-blueberry-2023` | *Metodyka Integrowanej Produkcji Borówki Wysokiej*, GIORiN / IO-PIB, 2023 | printed page = PDF page − 1 |
+| `mip-gooseberry-2023` | *Metodyka Integrowanej Produkcji Agrestu*, GIORiN / IO-PIB, 2023 | printed page = PDF page |
+| `mip-strawberry-2023` | *Metodyka Integrowanej Produkcji Truskawek*, GIORiN / IO-PIB, 2023 | printed page = PDF page |
+| `zpe-meadow` | *Łąki kwietne w Polsce i na świecie – planowanie prac … na przykładzie łąki kwietnej*, Zintegrowana Platforma Edukacyjna (zpe.gov.pl), no year stated | no pages; cited by photo number ("fot. 21") and step in the lesson's gallery |
+| `kapler-meadows-2022` | A. Kapler, *Tworzenie i utrzymanie łąk kwietnych jako metoda czynnej ochrony różnorodności biologicznej*, Prądnik 32: 31–64, Ojcowski Park Narodowy, 2022 | printed page = PDF page + 30 |
 
 None of the PDFs carries a licence statement. The gov.pl footer gives CC BY-SA 4.0 for site text, but it
 is unclear whether it covers attachments, so the guide and this log cite facts, numbers and page
@@ -218,10 +231,329 @@ Rules applied to these topics:
 | tip | Variety mixtures | descriptive | `ior-wheat-organic-2010` | s. 6 |
 | tip | Avoid shade and waterlogged spots | descriptive | `ior-wheat-organic-2010` | s. 5 |
 
+## Fruit, flowers and meadows (format version 4)
+
+Format version 4 adds the groups `fruitTree`, `fruitShrub` (soft fruit, strawberry included as a
+perennial), `flower` and `meadow`, and the topics `planting`, `pruning`, `flowering`, `mowing`,
+`protection` and `height`. Months are allowed on `planting`, `pruning`, `flowering`, `mowing` and
+`protection` as well as on sowing and harvest. New units: m, mm/year, g/m², g N/m², times/year,
+times/month, time of day, shoots and buds. A source may omit `year` (the ZPE lesson states none), and a
+`meadow` card has no Latin name, because a meadow is a mix of species; every other card must have one.
+
+Rules applied to these cards:
+
+- All fruit cards come from the GIORiN-approved integrated production methodologies (Instytut
+  Ogrodnictwa – PIB, January 2023 editions, gov.pl attachments). They describe commercial orchards and
+  plantations. Tree and bush spacings are published with the context "commercial orchard scale" or
+  "commercial planting" and are not converted for a home garden. The only per-hectare value (apple
+  nitrogen, 20–80 kg N/ha) carries "field scale". The young-tree nitrogen rate is given per m² of
+  fertilised area, as the source states it.
+- `protection` facts give timing only (growth stage, interval, months) for the treatments the
+  methodologies schedule. The section shows a note that only a product registered for the crop may be
+  used, exactly as its label says. No product names, product groups or doses are published.
+- Months are set only where the source names months or calendar periods ("end of January to end of
+  March", "second half of April"). Seasons alone ("in spring", "second half of winter") get no months.
+- Pest values describe damage, overwintering or prevention from the cited page; flight periods appear in
+  the context. Latin names are those printed in the source.
+- Flower cards use only the ZPE lesson's plant boards (photos 21–23); the meadow card combines the ZPE
+  lesson (steps 1–4 and care, photos 33–37) with Kapler (2022). Their figures sometimes differ (mowing
+  height about 10 cm in ZPE, at most 5–8 cm stubble in Kapler); both are shown with their sources.
+- Kapler is affiliated with a meadow seed company as well as the PAN Botanical Garden; only factual
+  site, sowing and mowing figures are taken from the article, no product or supplier advice.
+
+### Apple (`apple`, fruitTree, *Malus domestica*)
+
+| Topic | Fact (EN label) | Unit | Months | Source | Page |
+|---|---|---|---|---|---|
+| planting | Planting time | date | – | `mip-apple-2023` | s. 9 |
+| spacing | Spacing of dwarf trees | m | – | `mip-apple-2023` | s. 9 |
+| spacing | Spacing of semi-dwarf trees | m | – | `mip-apple-2023` | s. 9 |
+| soil | Soil pH | pH | – | `mip-apple-2023` | s. 6 |
+| soil | Groundwater level | cm | – | `mip-apple-2023` | s. 6 |
+| water | Rainfall need | mm/year | – | `mip-apple-2023` | s. 26 |
+| water | Peak water use | mm/day | – | `mip-apple-2023` | s. 26 |
+| harvest | Fruit harvest | date | 8, 9, 10 | `mip-apple-2023` | s. 10, tab. 1 |
+| pruning | Pruning after planting | date | – | `mip-apple-2023` | s. 30 |
+| pruning | Winter pruning | date | – | `mip-apple-2023` | s. 31 |
+| pruning | Summer pruning | weeks | 7, 8 | `mip-apple-2023` | s. 31 |
+| fertiliserOrganic | Manure before planting | descriptive | – | `mip-apple-2023` | s. 14 |
+| fertiliserConventional | Liming | years | – | `mip-apple-2023` | s. 15 |
+| fertiliserConventional | Nitrogen for young trees | g N/m² | – | `mip-apple-2023` | s. 15, tab. 7 |
+| fertiliserConventional | Nitrogen in a bearing orchard | kg N/ha | – | `mip-apple-2023` | s. 15 |
+| pest | Apple scab | descriptive | – | `mip-apple-2023` | s. 33, 40–41 |
+| pest | Apple powdery mildew | descriptive | – | `mip-apple-2023` | s. 34, 40–41 |
+| pest | Fire blight | descriptive | – | `mip-apple-2023` | s. 32–33, 40–41 |
+| pest | Codling moth | weeks | – | `mip-apple-2023` | s. 44 |
+| pest | Green apple aphid | descriptive | – | `mip-apple-2023` | s. 46 |
+| protection | Scab – protection window | descriptive | 4, 5, 6 | `mip-apple-2023` | s. 33; zał. 1, s. 69 |
+| protection | Powdery mildew – start of protection | descriptive | – | `mip-apple-2023` | zał. 1, s. 69 |
+| protection | Codling moth traps | date | 5 | `mip-apple-2023` | zał. 3, s. 74 |
+| tip | Fruitlet thinning | cm | – | `mip-apple-2023` | s. 32 |
+| tip | Previous crop | descriptive | – | `mip-apple-2023` | s. 7 |
+
+### Sour cherry (`sour_cherry`, fruitTree, *Prunus cerasus*)
+
+| Topic | Fact (EN label) | Unit | Months | Source | Page |
+|---|---|---|---|---|---|
+| planting | Planting time | date | – | `mip-sourcherry-2023` | s. 8 |
+| spacing | Spacing of weak-growing varieties | m | – | `mip-sourcherry-2023` | s. 7 |
+| spacing | Spacing of strong-growing varieties | m | – | `mip-sourcherry-2023` | s. 7 |
+| soil | Soil pH | pH | – | `mip-sourcherry-2023` | s. 6 |
+| soil | Groundwater level | cm | – | `mip-sourcherry-2023` | s. 6 |
+| water | Rainfall need | mm/year | – | `mip-sourcherry-2023` | s. 21 |
+| water | Peak water use | mm/day | – | `mip-sourcherry-2023` | s. 21 |
+| harvest | Harvest of Łutówka | date | 7, 8 | `mip-sourcherry-2023` | s. 8 |
+| pruning | Pruning after planting | date | – | `mip-sourcherry-2023` | s. 20–21 |
+| pruning | Pruning bearing trees | date | 7, 8 | `mip-sourcherry-2023` | s. 20–21, 28 |
+| pest | Cherry leaf spot | descriptive | – | `mip-sourcherry-2023` | s. 25 |
+| pest | Brown rot | descriptive | – | `mip-sourcherry-2023` | s. 26 |
+| pest | Cherry fruit flies | descriptive | – | `mip-sourcherry-2023` | s. 30–31 |
+| pest | Black cherry aphid | descriptive | – | `mip-sourcherry-2023` | s. 31 |
+| protection | Pruning wounds | descriptive | – | `mip-sourcherry-2023` | zał. 3, s. 50 |
+| protection | Cherry leaf spot | days | – | `mip-sourcherry-2023` | zał. 3, s. 50 |
+| protection | Blossom brown rot | descriptive | – | `mip-sourcherry-2023` | zał. 3, s. 50 |
+| protection | Fruit fly traps | date | 5, 6, 7 | `mip-sourcherry-2023` | zał. 3, s. 51 |
+| tip | Previous crop | descriptive | – | `mip-sourcherry-2023` | s. 6 |
+| tip | Distance from old orchards | descriptive | – | `mip-sourcherry-2023` | s. 28 |
+
+### Plum (`plum`, fruitTree, *Prunus domestica*)
+
+| Topic | Fact (EN label) | Unit | Months | Source | Page |
+|---|---|---|---|---|---|
+| planting | Planting time | date | – | `mip-plum-2023` | s. 10 |
+| spacing | Spacing on Węgierka Wangenheima rootstock | m | – | `mip-plum-2023` | s. 9 |
+| spacing | Spacing on myrobalan rootstock | m | – | `mip-plum-2023` | s. 9 |
+| soil | Soil pH | pH | – | `mip-plum-2023` | s. 12 |
+| soil | Groundwater level | m | – | `mip-plum-2023` | s. 6 |
+| water | Rainfall need | mm/year | – | `mip-plum-2023` | s. 6 |
+| harvest | Fruit harvest | date | 7, 8, 9, 10 | `mip-plum-2023` | zał. 1, s. 47–48 |
+| pruning | Winter pruning | date | 1, 2, 3 | `mip-plum-2023` | s. 21–22 |
+| pruning | Summer pruning | date | 6 | `mip-plum-2023` | s. 22 |
+| fertiliserOrganic | Manure for young trees | cm | – | `mip-plum-2023` | s. 10 |
+| pest | Brown rot | descriptive | – | `mip-plum-2023` | s. 25 |
+| pest | Sharka (plum pox) | descriptive | – | `mip-plum-2023` | s. 10, 22, 28 |
+| pest | Plum fruit moth | descriptive | – | `mip-plum-2023` | s. 32 |
+| protection | Pocket plum | descriptive | – | `mip-plum-2023` | zał. 2, s. 49 |
+| protection | Brown rot of fruit | weeks | – | `mip-plum-2023` | zał. 2, s. 49 |
+| protection | Aphid checks | date | 4, 5, 6, 7 | `mip-plum-2023` | zał. 3, s. 50 |
+
+### Pear (`pear`, fruitTree, *Pyrus communis*)
+
+| Topic | Fact (EN label) | Unit | Months | Source | Page |
+|---|---|---|---|---|---|
+| planting | Planting time | date | – | `mip-pear-2023` | s. 9 |
+| spacing | Spacing on quince rootstock | m | – | `mip-pear-2023` | s. 9 |
+| spacing | Spacing on Caucasian pear rootstock | m | – | `mip-pear-2023` | s. 9 |
+| soil | Soil pH | pH | – | `mip-pear-2023` | s. 6 |
+| water | Rainfall need | mm/year | – | `mip-pear-2023` | s. 24 |
+| water | Peak water use | mm/day | – | `mip-pear-2023` | s. 25 |
+| pruning | Winter pruning | date | 1, 2, 3 | `mip-pear-2023` | s. 22–23 |
+| pruning | Summer pruning | date | – | `mip-pear-2023` | s. 24 |
+| pest | Pear scab | descriptive | – | `mip-pear-2023` | s. 28 |
+| pest | Pear rust | descriptive | – | `mip-pear-2023` | s. 29 |
+| pest | Pear psylla | descriptive | – | `mip-pear-2023` | s. 32 |
+| pest | Fire blight | descriptive | – | `mip-pear-2023` | s. 23–24 |
+| protection | Pear scab | days | – | `mip-pear-2023` | zał. 2, s. 50 |
+| tip | Fruitlet thinning | descriptive | – | `mip-pear-2023` | s. 24 |
+| tip | Pollinators | descriptive | – | `mip-pear-2023` | zał. 1, s. 49 |
+
+### Sweet cherry (`sweet_cherry`, fruitTree, *Prunus avium*)
+
+| Topic | Fact (EN label) | Unit | Months | Source | Page |
+|---|---|---|---|---|---|
+| planting | Planting time | date | 4 | `mip-sweetcherry-2023` | s. 10–11 |
+| spacing | Spacing of strong-growing varieties | m | – | `mip-sweetcherry-2023` | s. 10 |
+| spacing | Spacing on dwarfing rootstocks | m | – | `mip-sweetcherry-2023` | s. 10 |
+| soil | Groundwater level | m | – | `mip-sweetcherry-2023` | s. 8 |
+| water | Rainfall need | mm/year | – | `mip-sweetcherry-2023` | s. 30–31 |
+| water | Peak water use | mm/day | – | `mip-sweetcherry-2023` | s. 30–31 |
+| harvest | Start of harvest | date | 5, 6 | `mip-sweetcherry-2023` | zał. 1, s. 67–68 |
+| pruning | Pruning young trees | date | 4 | `mip-sweetcherry-2023` | s. 30 |
+| pruning | Pruning established trees | date | – | `mip-sweetcherry-2023` | s. 30 |
+| pest | Cherry leaf spot | descriptive | – | `mip-sweetcherry-2023` | s. 34 |
+| pest | Black cherry aphid | descriptive | – | `mip-sweetcherry-2023` | s. 41–42 |
+| pest | Cherry fruit flies | descriptive | – | `mip-sweetcherry-2023` | s. 42 |
+| protection | Bacterial canker | descriptive | – | `mip-sweetcherry-2023` | zał. 3, s. 69 |
+| protection | Cherry leaf spot | descriptive | – | `mip-sweetcherry-2023` | zał. 3, s. 69 |
+| protection | Brown rot of fruit | weeks | – | `mip-sweetcherry-2023` | zał. 3, s. 69 |
+| tip | Pollinators | descriptive | – | `mip-sweetcherry-2023` | s. 11; zał. 2 |
+| tip | Protection from birds | descriptive | – | `mip-sweetcherry-2023` | s. 56 |
+
+### Blackcurrant (`blackcurrant`, fruitShrub, *Ribes nigrum*)
+
+| Topic | Fact (EN label) | Unit | Months | Source | Page |
+|---|---|---|---|---|---|
+| planting | Planting time | date | – | `mip-currant-2023` | s. 7 |
+| planting | Planting depth | cm | – | `mip-currant-2023` | s. 7 |
+| spacing | Spacing in the row | cm | – | `mip-currant-2023` | s. 7 |
+| soil | Soil pH | pH | – | `mip-currant-2023` | s. 6 |
+| soil | Groundwater level | cm | – | `mip-currant-2023` | s. 6 |
+| water | Single watering | mm | – | `mip-currant-2023` | s. 25 |
+| pruning | Pruning after planting | buds | – | `mip-currant-2023` | s. 7 |
+| pest | Currant leaf spot | descriptive | – | `mip-currant-2023` | s. 27–28 |
+| protection | Leaf spot | days | – | `mip-currant-2023` | zał. 1, s. 49 |
+| protection | Rust | date | 6 | `mip-currant-2023` | zał. 1, s. 49 |
+| pruning | Pruning bearing bushes | years | – | `mip-currant-2023` | s. 26 |
+| pest | Blackcurrant reversion | descriptive | – | `mip-currant-2023` | s. 27 |
+| pest | Blackcurrant big bud mite | descriptive | – | `mip-currant-2023` | s. 7, 27, 32 |
+| pest | American gooseberry mildew | descriptive | – | `mip-currant-2023` | s. 28 |
+| pest | White pine blister rust | descriptive | – | `mip-currant-2023` | s. 28 |
+| protection | Powdery mildew | weeks | – | `mip-currant-2023` | zał. 1, s. 49 |
+
+### Redcurrant (`redcurrant`, fruitShrub, *Ribes rubrum*)
+
+| Topic | Fact (EN label) | Unit | Months | Source | Page |
+|---|---|---|---|---|---|
+| planting | Planting time | date | – | `mip-currant-2023` | s. 7 |
+| planting | Planting depth | cm | – | `mip-currant-2023` | s. 7 |
+| spacing | Spacing in the row | cm | – | `mip-currant-2023` | s. 7 |
+| soil | Soil pH | pH | – | `mip-currant-2023` | s. 6 |
+| soil | Groundwater level | cm | – | `mip-currant-2023` | s. 6 |
+| water | Single watering | mm | – | `mip-currant-2023` | s. 25 |
+| pruning | Pruning after planting | buds | – | `mip-currant-2023` | s. 7 |
+| pest | Currant leaf spot | descriptive | – | `mip-currant-2023` | s. 27–28 |
+| protection | Leaf spot | days | – | `mip-currant-2023` | zał. 1, s. 49 |
+| protection | Rust | date | 6 | `mip-currant-2023` | zał. 1, s. 49 |
+| pruning | Pruning bearing bushes | years | – | `mip-currant-2023` | s. 26 |
+| pest | White pine blister rust | descriptive | – | `mip-currant-2023` | s. 28 |
+| tip | Growing on a trellis | descriptive | – | `mip-currant-2023` | s. 26 |
+
+### Raspberry (`raspberry`, fruitShrub, *Rubus idaeus*)
+
+| Topic | Fact (EN label) | Unit | Months | Source | Page |
+|---|---|---|---|---|---|
+| planting | Planting time | date | – | `mip-raspberry-2023` | s. 8 |
+| planting | Planting depth | cm | – | `mip-raspberry-2023` | s. 8 |
+| spacing | Spacing in the row | cm | – | `mip-raspberry-2023` | s. 8 |
+| soil | Soil pH | pH | – | `mip-raspberry-2023` | s. 6 |
+| soil | Groundwater level | cm | – | `mip-raspberry-2023` | s. 6 |
+| harvest | Summer crop | date | 7 | `mip-raspberry-2023` | s. 9 |
+| harvest | Start of the autumn crop | date | 8 | `mip-raspberry-2023` | s. 9; s. 11, tab. 2 |
+| pruning | New planting | descriptive | – | `mip-raspberry-2023` | s. 29 |
+| pruning | Summer raspberries after harvest | shoots | – | `mip-raspberry-2023` | s. 29–30 |
+| pruning | Autumn raspberries | descriptive | – | `mip-raspberry-2023` | s. 30 |
+| pest | Cane dieback | descriptive | – | `mip-raspberry-2023` | s. 31 |
+| pest | Raspberry beetle | descriptive | – | `mip-raspberry-2023` | s. 41 |
+| pest | Spotted wing drosophila | descriptive | – | `mip-raspberry-2023` | s. 44 |
+| protection | Cane dieback | cm | – | `mip-raspberry-2023` | zał. 1, s. 58 |
+| protection | Grey mould | descriptive | – | `mip-raspberry-2023` | zał. 1, s. 58 |
+| tip | Wild brambles | descriptive | – | `mip-raspberry-2023` | zał. 1, s. 58 |
+
+### Highbush blueberry (`highbush_blueberry`, fruitShrub, *Vaccinium corymbosum*)
+
+| Topic | Fact (EN label) | Unit | Months | Source | Page |
+|---|---|---|---|---|---|
+| planting | Planting depth | cm | – | `mip-blueberry-2023` | s. 6 |
+| spacing | Spacing | m | – | `mip-blueberry-2023` | s. 6 |
+| soil | Soil pH | pH | – | `mip-blueberry-2023` | s. 4 |
+| soil | Acidifying before planting | years | – | `mip-blueberry-2023` | s. 5 |
+| soil | Groundwater level | cm | – | `mip-blueberry-2023` | s. 4 |
+| water | Rainfall need | mm/year | – | `mip-blueberry-2023` | s. 17 |
+| water | Single watering | mm | – | `mip-blueberry-2023` | s. 17 |
+| harvest | First picking of Bluecrop | date | 7 | `mip-blueberry-2023` | s. 8 |
+| pruning | Pruning | date | 2, 3 | `mip-blueberry-2023` | s. 19 |
+| pest | Godronia canker | descriptive | – | `mip-blueberry-2023` | s. 19, 22–23 |
+| pest | Spotted wing drosophila | descriptive | – | `mip-blueberry-2023` | s. 25 |
+| pest | Grey mould | descriptive | – | `mip-blueberry-2023` | s. 20 |
+| protection | Aphids | descriptive | – | `mip-blueberry-2023` | s. 29; zał. 2, s. 41 |
+| tip | Pollination | descriptive | – | `mip-blueberry-2023` | s. 6 |
+| tip | Disease prevention | descriptive | – | `mip-blueberry-2023` | s. 17, 22–23 |
+
+### Gooseberry (`gooseberry`, fruitShrub, *Ribes uva-crispa*)
+
+| Topic | Fact (EN label) | Unit | Months | Source | Page |
+|---|---|---|---|---|---|
+| planting | Planting time | date | – | `mip-gooseberry-2023` | s. 7 |
+| spacing | Spacing in the row | cm | – | `mip-gooseberry-2023` | s. 7 |
+| soil | Soil pH | pH | – | `mip-gooseberry-2023` | s. 6 |
+| soil | Groundwater level | cm | – | `mip-gooseberry-2023` | s. 6 |
+| water | Rainfall need | mm/year | – | `mip-gooseberry-2023` | s. 21 |
+| pruning | Pruning after planting | buds | – | `mip-gooseberry-2023` | s. 23 |
+| pruning | Pruning bearing bushes | date | 2, 3 | `mip-gooseberry-2023` | s. 23 |
+| pruning | Shoots to keep | shoots | – | `mip-gooseberry-2023` | s. 23 |
+| pest | American gooseberry mildew | descriptive | – | `mip-gooseberry-2023` | s. 23, 26 |
+| pest | Gooseberry sawflies | descriptive | – | `mip-gooseberry-2023` | s. 28 |
+| protection | Powdery mildew | days | – | `mip-gooseberry-2023` | zał. 1, s. 42 |
+| protection | Leaf spot | descriptive | – | `mip-gooseberry-2023` | zał. 1, s. 42 |
+
+### Strawberry (`strawberry`, fruitShrub, *Fragaria × ananassa*)
+
+| Topic | Fact (EN label) | Unit | Months | Source | Page |
+|---|---|---|---|---|---|
+| planting | Autumn planting | date | 9, 10 | `mip-strawberry-2023` | s. 7 |
+| planting | Summer planting | date | 7, 8 | `mip-strawberry-2023` | s. 7 |
+| spacing | Spacing | cm | – | `mip-strawberry-2023` | s. 7 |
+| soil | Soil pH | pH | – | `mip-strawberry-2023` | s. 5–6 |
+| soil | Groundwater level | cm | – | `mip-strawberry-2023` | s. 5–6 |
+| water | When water matters | date | – | `mip-strawberry-2023` | s. 19 |
+| harvest | Fruit harvest | date | 6, 7 | `mip-strawberry-2023` | s. 23 |
+| mowing | Leaf mowing | weeks | – | `mip-strawberry-2023` | s. 7–8 |
+| mowing | Mowing height | cm | – | `mip-strawberry-2023` | s. 7 |
+| pest | Grey mould | descriptive | – | `mip-strawberry-2023` | s. 21, 23 |
+| pest | Two-spotted spider mite | descriptive | – | `mip-strawberry-2023` | s. 27 |
+| pest | Root weevils | descriptive | – | `mip-strawberry-2023` | s. 6, 27, 30 |
+| protection | Grey mould | days | – | `mip-strawberry-2023` | s. 23; zał. 2, s. 42 |
+| protection | Leaf spot | descriptive | – | `mip-strawberry-2023` | s. 23 |
+| tip | Straw mulch | cm | – | `mip-strawberry-2023` | s. 19 |
+| tip | Weeding | date | – | `mip-strawberry-2023` | s. 17 |
+| tip | Previous crop | descriptive | – | `mip-strawberry-2023` | s. 5–6 |
+
+### Flower meadow (`flower_meadow`, meadow)
+
+| Topic | Fact (EN label) | Unit | Months | Source | Page |
+|---|---|---|---|---|---|
+| sowing | Sowing an annual mix | date | – | `zpe-meadow` | fot. 34 (krok 2) |
+| sowing | Sowing a perennial mix | date | 5, 6, 7, 8, 9 | `zpe-meadow` | fot. 34 (krok 2) |
+| seedingRate | Seed rate | g/m² | – | `kapler-meadows-2022` | s. 41 |
+| sun | Sunlight | hours | – | `kapler-meadows-2022` | s. 39 |
+| soil | Soil | descriptive | – | `kapler-meadows-2022` | s. 39 |
+| soil | Soil preparation | cm | – | `zpe-meadow` | fot. 33 (krok 1) |
+| water | Watering after sowing | weeks | – | `zpe-meadow` | fot. 36 (krok 4) |
+| water | Time to water | time of day | – | `kapler-meadows-2022` | s. 43 |
+| mowing | Perennial meadow | times/year | 6, 7, 8, 9 | `zpe-meadow` | fot. 37 |
+| mowing | Annual meadow | times/year | – | `zpe-meadow` | fot. 37 |
+| mowing | Mowing time | date | 7, 8 | `kapler-meadows-2022` | s. 42 |
+| mowing | Turning a lawn into a meadow | times/year | – | `kapler-meadows-2022` | s. 41 |
+| mowing | Meadow hay | weeks | – | `kapler-meadows-2022` | s. 43 |
+| tip | Seed with sand | ratio | – | `zpe-meadow` | fot. 34–35 (kroki 2–3) |
+| tip | No fertiliser | descriptive | – | `zpe-meadow` | fot. 37 |
+| tip | Weeding | times/month | – | `kapler-meadows-2022` | s. 43 |
+| tip | Annual meadow each year | descriptive | – | `kapler-meadows-2022` | s. 43 |
+
+### Corn poppy (`corn_poppy`, flower, *Papaver rhoeas*)
+
+| Topic | Fact (EN label) | Unit | Months | Source | Page |
+|---|---|---|---|---|---|
+| sowing | Sowing | date | – | `zpe-meadow` | fot. 34 (krok 2) |
+| sun | Site | descriptive | – | `zpe-meadow` | fot. 21 |
+| soil | Soil | descriptive | – | `zpe-meadow` | fot. 21 |
+| height | Height | cm | – | `zpe-meadow` | fot. 21 |
+| flowering | Flowering | date | 5, 6, 7, 8 | `zpe-meadow` | fot. 21 |
+
+### Cornflower (`cornflower`, flower, *Centaurea cyanus*)
+
+| Topic | Fact (EN label) | Unit | Months | Source | Page |
+|---|---|---|---|---|---|
+| sowing | Sowing | date | – | `zpe-meadow` | fot. 34 (krok 2) |
+| sun | Site | descriptive | – | `zpe-meadow` | fot. 22 |
+| soil | Soil | descriptive | – | `zpe-meadow` | fot. 22 |
+| height | Height | cm | – | `zpe-meadow` | fot. 22 |
+| flowering | Flowering | date | 6, 7, 8, 9 | `zpe-meadow` | fot. 22 |
+
+### Garden cosmos (`cosmos`, flower, *Cosmos bipinnatus*)
+
+| Topic | Fact (EN label) | Unit | Months | Source | Page |
+|---|---|---|---|---|---|
+| sowing | Sowing | date | – | `zpe-meadow` | fot. 34 (krok 2) |
+| sun | Site | descriptive | – | `zpe-meadow` | fot. 23 |
+| soil | Soil | descriptive | – | `zpe-meadow` | fot. 23 |
+| height | Height | cm | – | `zpe-meadow` | fot. 23 |
+| flowering | Flowering | date | 7, 8, 9, 10 | `zpe-meadow` | fot. 23 |
 ## Draft cards
 
 Radish, lettuce, bush bean, pea, beetroot, onion, outdoor cucumber, outdoor tomato, potato and spring wheat
-are `draft` with no facts. The FAO-56 crop height and rooting depth values from the prototype were dropped:
+are `draft` with no facts. Rose (*Rosa*), tulip (*Tulipa*) and dahlia (*Dahlia*) were added as `draft`
+flower cards with names only: no free public source with care facts for them was found. The FAO-56 crop height and rooting depth values from the prototype were dropped:
 they are irrigation-model inputs, not gardener advice. Notes that referred to FAO values were reworded.
 
 ## Not found / omitted
@@ -244,6 +576,22 @@ Not found in the sources (left out, to be recorded in `docs/PLAN.md`):
   official lists of allowed fertilisers.
 - Winter wheat pests: the sources give no Latin names for aphids, cereal leaf beetles, frit fly or slugs,
   so those facts carry none.
+
+- Pear: harvest timing. The methodology gives no calendar harvest window, so the card has no harvest
+  fact.
+- Strawberry: a dedicated harvest window. The June–July months come from the wet rot inspection note
+  (p. 23); the planting, mowing and water sections give no other harvest months.
+- Sweet cherry: harvest end. Annex 1 gives relative ripening weeks; only the start of the earliest
+  varieties (last ten days of May or first ten days of June) is published.
+- Blackcurrant, redcurrant and gooseberry: harvest months.
+- Highbush blueberry: a protection calendar for diseases (only aphid timing in Annex 2 was found).
+- Raspberry autumn crop: an end month ("until the first frosts"), so only August is marked.
+- Fruit trees: planting months; the methodologies say only "autumn or early spring" (sweet cherry
+  excepted: early April).
+- Flower meadow: a seed rate in the ZPE lesson (Kapler gives 2–3 g/m²).
+- Flowers: care facts for roses, tulips and dahlias from a free public source; sowing depth and spacing
+  for poppy, cornflower and cosmos.
+- ZPE lesson: publication year and a licence statement for the lesson page.
 
 Found but deliberately omitted:
 
@@ -282,3 +630,14 @@ Found but deliberately omitted:
   source, so it is not used.
 - Winter wheat seed rate 450–600 grains/m² (IOR 2010 p. 6): differs from the newer MIP-P tab. 8 range
   already on the card.
+- Fruit: rootstock tables, variety lists, tree training systems, fertigation programmes, leaf-analysis
+  limits, foliar urea and other spray concentrations, herbicide timings and pesticide tables (all
+  methodologies): commercial orchard practice or tied to named products.
+- Apple: grey mould timing at petal fall (Annex 1 p. 69) and the codling moth thresholds (Annex 3).
+- Gooseberry: the anthracnose treatment product named in Annex 1 (only the timing is kept).
+- Strawberry: green manure seed rates per hectare (p. 6) and fertigation dates (p. 12): field values.
+- Currant: about 5000 bushes per hectare (p. 7) is mentioned only as the context of the row layout.
+- Kapler: carrier ratio of 1 l of filler per 100 g of seed and spot-sowing circle sizes (p. 41); the
+  ZPE 1:3 ratio is kept instead.
+- RDOŚ Warszawa web page on mowing and biodiversity (gov.pl, CC BY-SA 4.0): generic, no figures; not
+  cited.
