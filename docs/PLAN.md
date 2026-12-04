@@ -121,7 +121,8 @@ fence, when it was sown and how much was harvested.
 
 - [x] Flutter 3.50.1 + `material_ui`, analysis clean with infos
 - [x] Flutter app `.gitignore`; release build falls back to the debug key
-- [x] CI (`ci.yml`) and tagged release (`release.yml`) workflows
+- [x] CI (`ci.yml`: format, codegen, analyze, tests on every PR), APK build (`apk.yml`: main, manual and
+      Android-build PRs, Gradle cached; keeps private-repo Actions minutes low) and tagged release (`release.yml`)
 - [x] `CLAUDE.md`, this plan, `rules-reviewer` agent
 
 ### Stage 1 — typed data layer

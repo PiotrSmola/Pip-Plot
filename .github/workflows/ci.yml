@@ -1,4 +1,4 @@
-# Verifies formatting, analysis and tests, then builds a release APK for every push to main and every pull request.
+# Verifies formatting, code generation, analysis and tests for every push to main and every pull request.
 name: CI
 
 on:
@@ -40,9 +40,3 @@ jobs:
           fi
       - run: flutter analyze --no-pub
       - run: flutter test --no-pub --timeout 60s
-      - run: flutter build apk --release --no-pub
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pip-plot-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
-          retention-days: 14
