@@ -1,8 +1,8 @@
 # Crop guide editorial log
 
-This log records where each published value in `assets/guide/crops.json` comes from. Quotes are short
-verbatim excerpts (at most 25 words) kept only so that a reviewer can find and check the passage; they
-are not shown in the app. Card text is written in our own words. Research date: 2026-12-04.
+This log records where each published value in `assets/guide/crops.json` comes from. Each entry gives
+the source and page so that a reviewer can check the passage; no source text is copied here or into
+the app. Card text is written in our own words. Research date: 2026-12-04.
 
 > **Owner review required.** The carrot and winter wheat cards are marked `verified` in the data, but the
 > owner must still read them against the source pages below before the release that ships them.
@@ -96,7 +96,6 @@ with the context "field scale".
 | water | Seasonal rainfall needs 230–250 mm | `iung-podolska-2018` | p. 10, tab. 1 |
 | water | June best moist and fairly cool | `mio-wheat-2014` | p. 7 |
 | harvest | Full ripeness (BBCH 89) to dead ripeness (BBCH 92) | `mip-wheat-2023` | p. 85, p. 89–91 |
-| harvest | Growing period 307 days | `mip-wheat-2023` | p. 24, tab. 4 |
 | harvest | COBORU trials 2024: 11 July – 12 August | `coboru-pdo-235` | p. 36, tab. 2 |
 | harvest | COBORU trials 2025: 23 July – 23 August | `coboru-pdo-235` | p. 36, tab. 2 |
 | grainMoistureHarvest | Earliest harvest, below 17% | `mip-wheat-2023` | p. 85 |
@@ -140,8 +139,8 @@ Rules applied to these topics:
 - Per-hectare fertiliser and lime rates are published with the context "field scale, per hectare" and
   are not converted to bed sizes. The one home-scale measure published as such (wireworm bait traps) is
   described by the source as suitable for small areas.
-- The winter wheat harvest fact "Growing period" (MIP-P p. 24, tab. 4) moved to `daysToHarvest` as three
-  facts: 307, 299 and 287 days for optimal, delayed and late sowing. The table's sum of interphase
+- The former winter wheat harvest fact "Growing period" (MIP-P p. 24, tab. 4) moved to `daysToHarvest`
+  as three facts: 307, 299 and 287 days for optimal, delayed and late sowing. The table's sum of interphase
   durations for the optimal date (about 267–280 days) is lower than its stated total of 307 days; the
   card publishes the stated totals. To be checked by the owner.
 - The tip "Onion before carrot" (IO poradnik p. 21–22) advises against beds after broccoli and

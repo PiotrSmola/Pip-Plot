@@ -171,18 +171,17 @@
             "en": "Sowing for summer and autumn harvest"
           },
           "value": {
-            "pl": "kwiecień – czerwiec",
-            "en": "April – June"
+            "pl": "kwiecień – maj (do końca czerwca z nawadnianiem)",
+            "en": "April – May (until end of June with irrigation)"
           },
           "unit": "date",
           "context": {
-            "pl": "marchew do bieżącego spożycia; bez nawadniania pewniejsze wschody dają wcześniejsze siewy, gdy gleba jest jeszcze wilgotna po zimie",
-            "en": "carrot for fresh use; without irrigation, earlier sowings emerge more reliably while the soil is still moist after winter"
+            "pl": "marchew do bieżącego spożycia; najlepiej w kwietniu i maju, w czerwcu tylko przy nawadnianiu; bez nawadniania pewniejsze wschody dają wcześniejsze siewy, gdy gleba jest jeszcze wilgotna po zimie",
+            "en": "carrot for fresh use; best in April and May, in June only with irrigation; without irrigation, earlier sowings emerge more reliably while the soil is still moist after winter"
           },
           "months": [
             4,
-            5,
-            6
+            5
           ],
           "sourceId": "mip-carrot-2023",
           "page": "s. 10, tab. 3"
@@ -319,24 +318,6 @@
         {
           "topic": "spacing",
           "label": {
-            "pl": "Rozstawa rzędów",
-            "en": "Row spacing"
-          },
-          "value": {
-            "pl": "30 lub 45 cm",
-            "en": "30 or 45 cm"
-          },
-          "unit": "cm",
-          "context": {
-            "pl": "siew na płask w regularnych rzędach",
-            "en": "sowing on flat ground in regular rows"
-          },
-          "sourceId": "mip-carrot-2023",
-          "page": "s. 9"
-        },
-        {
-          "topic": "spacing",
-          "label": {
             "pl": "Najmniejsza rozstawa rzędów",
             "en": "Minimum row spacing"
           },
@@ -364,8 +345,8 @@
           },
           "unit": "seeds/m²",
           "context": {
-            "pl": "marchew pęczkowa na zbiór do końca lipca; zbyt gęsty siew zniekształca korzenie",
-            "en": "bunching carrot for harvest by end of July; sowing too densely deforms roots"
+            "pl": "marchew pęczkowa na zbiór do końca lipca; zbyt gęsty siew zniekształca korzenie; wartość z integrowanej produkcji towarowej, ale gęstość na m² przenosi się na grządkę każdej wielkości",
+            "en": "bunching carrot for harvest by end of July; sowing too densely deforms roots; figure from commercial integrated production, but a density per m² applies to a bed of any size"
           },
           "sourceId": "mip-carrot-2023",
           "page": "s. 10, tab. 3; s. 15"
@@ -382,8 +363,8 @@
           },
           "unit": "seeds/m²",
           "context": {
-            "pl": "marchew pęczkowa na zbiór od sierpnia",
-            "en": "bunching carrot for harvest from August"
+            "pl": "marchew pęczkowa na zbiór od sierpnia; wartość z integrowanej produkcji towarowej, ale gęstość na m² przenosi się na grządkę każdej wielkości",
+            "en": "bunching carrot for harvest from August; figure from commercial integrated production, but a density per m² applies to a bed of any size"
           },
           "sourceId": "mip-carrot-2023",
           "page": "s. 10, tab. 3"
@@ -400,8 +381,8 @@
           },
           "unit": "seeds/m²",
           "context": {
-            "pl": "marchew do bieżącego spożycia i do długiego przechowywania",
-            "en": "carrot for fresh use and for long-term storage"
+            "pl": "marchew do bieżącego spożycia i do długiego przechowywania; wartość z integrowanej produkcji towarowej, ale gęstość na m² przenosi się na grządkę każdej wielkości",
+            "en": "carrot for fresh use and for long-term storage; figure from commercial integrated production, but a density per m² applies to a bed of any size"
           },
           "sourceId": "mip-carrot-2023",
           "page": "s. 10, tab. 3"
@@ -526,11 +507,11 @@
           },
           "unit": "years",
           "context": {
-            "pl": "wymóg integrowanej produkcji; nie siej po marchwi, pietruszce, selerze, buraku, pasternaku ani ziemniaku",
-            "en": "an integrated production requirement; do not sow after carrot, parsley, celery, beet, parsnip or potato"
+            "pl": "wymóg integrowanej produkcji; nie siej po marchwi, pietruszce, selerze, buraku, pasternaku, ziemniaku, pomidorze ani papryce",
+            "en": "an integrated production requirement; do not sow after carrot, parsley, celery, beet, parsnip, potato, tomato or pepper"
           },
           "sourceId": "mip-carrot-2023",
-          "page": "s. 7"
+          "page": "s. 6, tab. 1; s. 7"
         },
         {
           "topic": "water",
@@ -1404,8 +1385,8 @@
           },
           "unit": "grains/m²",
           "context": {
-            "pl": "zależnie od odmiany",
-            "en": "depending on the variety"
+            "pl": "zależnie od odmiany; przy bardzo dobrych warunkach uprawy i optymalnym terminie siewu",
+            "en": "depending on the variety; under very good growing conditions and at the optimal sowing date"
           },
           "sourceId": "mip-wheat-2023",
           "page": "s. 27, tab. 8"
