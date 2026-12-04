@@ -27,6 +27,7 @@
   "emptyBeds": "Dodaj pierwszą grządkę lub kwaterę.",
   "editHint": "Przeciągnij po pustych polach, aby rysować. Przesuń miejsce lub przeciągnij jego dolny narożnik, aby zmienić rozmiar.",
   "occupied": "Prostokąt nie mieści się w wolnym obszarze.",
+  "placeOccupied": "W tym dniu miejsce ma jeszcze aktywną uprawę.",
   "empty": "Wolne pod uprawę",
   "cancel": "Anuluj",
   "save": "Zapisz",

@@ -175,6 +175,7 @@ class GardenBackup {
     for (final planting in snapshot.plantings) {
       final custom = planting.customName?.trim() ?? '';
       if ((planting.cropId == null) == custom.isEmpty ||
+          (planting.cropId != null && planting.customName != null) ||
           (planting.cropId != null && planting.cropId!.trim().isEmpty) ||
           (planting.endDay != null &&
               planting.endDay!.compareTo(planting.startDay) < 0)) {

@@ -1,6 +1,8 @@
 // Garden operations with their domain rules: harvest-year seasons, one active
 // planting per bed, non-overlapping layouts, multi-bed jobs and harvests in
 // grams, kilograms or pieces. Every write runs in one transaction.
+import 'dart:async';
+
 import 'package:drift/drift.dart';
 
 import 'calendar_day.dart';
@@ -47,11 +49,19 @@ class GardenRepository {
     );
   });
 
-  Stream<GardenSnapshot> watchSnapshot() async* {
-    yield await loadSnapshot();
-    await for (final _ in db.tableUpdates()) {
-      yield await loadSnapshot();
-    }
+  Stream<GardenSnapshot> watchSnapshot() {
+    StreamSubscription<GardenSnapshot>? updates;
+    final controller = StreamController<GardenSnapshot>();
+    controller
+      ..onListen = () {
+        updates = db
+            .tableUpdates()
+            .asyncMap((_) => loadSnapshot())
+            .listen(controller.add, onError: controller.addError);
+        loadSnapshot().then(controller.add, onError: controller.addError);
+      }
+      ..onCancel = () => updates?.cancel();
+    return controller.stream;
   }
 
   Future<void> selectSeason(int seasonId) => db
@@ -200,7 +210,8 @@ class GardenRepository {
       throw const GardenException(GardenProblem.invalidDate);
     }
     final custom = customName?.trim();
-    if ((cropId == null) == (custom == null || custom.isEmpty)) {
+    if ((cropId == null) == (custom == null || custom.isEmpty) ||
+        (cropId != null && cropId.trim().isEmpty)) {
       throw const GardenException(GardenProblem.invalidName);
     }
     final bed = await (db.select(

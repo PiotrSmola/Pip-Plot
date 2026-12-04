@@ -1,6 +1,7 @@
 // Domain rules of the garden repository: succession on one bed, harvest-year
 // seasons with autumn sowing, layout copies between seasons, multi-bed jobs
 // and separate mass and count totals.
+import 'package:async/async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pip_plot/data/garden_database.dart';
 import 'package:pip_plot/data/garden_exception.dart';
@@ -172,15 +173,18 @@ void main() {
   });
 
   test('Every write is reflected in the snapshot stream', () async {
-    final names = garden.repository.watchSnapshot().map(
-      (snapshot) => snapshot.currentBeds.length,
+    final names = StreamQueue(
+      garden.repository.watchSnapshot().map(
+        (snapshot) => snapshot.currentBeds.length,
+      ),
     );
-    final expectation = expectLater(names, emitsThrough(3));
+    expect(await names.next, 2);
     await garden.repository.saveBed(
       seasonId: garden.season,
       name: 'Zioła',
       rect: const GridRect(0, 4, 2, 2),
     );
-    await expectation;
+    expect(await names.next, 3);
+    await names.cancel();
   });
 }
