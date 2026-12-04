@@ -18,7 +18,7 @@ import 'package:pip_plot/data/garden_repository.dart';
 import 'package:pip_plot/data/grid.dart';
 import 'package:pip_plot/data/providers.dart';
 import 'package:pip_plot/main.dart';
-import 'package:pip_plot/ui/guide/prototype_guide.dart';
+import 'package:pip_plot/guide/crop_guide.dart';
 
 final screenshotsEnabled = Platform.environment['SCREENSHOTS'] == '1';
 const outputDirectory = 'build/screenshots';
@@ -269,7 +269,9 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
 
   final guide = await tester.runAsync(() async {
     await loadFonts();
-    return Guide.parse(await rootBundle.loadString('assets/guide/crops.json'));
+    return CropGuide.parse(
+      await rootBundle.loadString('assets/guide/crops.json'),
+    );
   });
   final db = GardenDatabase(NativeDatabase.memory());
   final repository = GardenRepository(db);
@@ -287,7 +289,7 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
       child: ProviderScope(
         overrides: [
           databaseProvider.overrideWithValue(db),
-          guideProvider.overrideWith((ref) async => guide!),
+          cropGuideProvider.overrideWith((ref) async => guide!),
         ],
         child: const PipPlot(),
       ),
