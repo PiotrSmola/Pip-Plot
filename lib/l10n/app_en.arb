@@ -226,5 +226,15 @@
   "guideTopicHarvest": "Harvest",
   "guideTopicGrainMoistureHarvest": "Grain moisture at harvest",
   "guideTopicGrainMoistureStorage": "Grain moisture for storage",
-  "guideTopicSeedingRate": "Seeding rate"
+  "guideTopicSeedingRate": "Seeding rate",
+  "guideTopicDaysToHarvest": "Sowing to harvest",
+  "guideTopicFertiliserOrganic": "Organic fertilising",
+  "guideTopicFertiliserConventional": "Conventional fertilising",
+  "guideTopicPest": "Pests and diseases",
+  "guideTopicTip": "Tips",
+  "guideNoteFertiliserOrganic": "Manure, compost, green manure, crop rotation and fertilisers allowed in organic farming.",
+  "guideNoteFertiliserConventional": "Mineral fertilising in integrated production, aimed at yield and plant resistance.",
+  "guideNotePest": "Prevention comes first. If chemical control is needed, use only a plant protection product registered for this crop, exactly as its label says. The guide names no products or doses.",
+  "guidePestKindPest": "Pest",
+  "guidePestKindDisease": "Disease"
 }

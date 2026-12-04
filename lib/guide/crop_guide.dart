@@ -1,4 +1,4 @@
-// Typed, immutable model of the bundled crop guide (assets/guide/crops.json, format version 2),
+// Typed, immutable model of the bundled crop guide (assets/guide/crops.json, format version 3),
 // its validating parser and the Riverpod provider that loads it from the asset bundle.
 import 'dart:convert';
 
@@ -26,10 +26,70 @@ enum FactTopic {
   harvest,
   grainMoistureHarvest,
   grainMoistureStorage,
-  seedingRate;
+  seedingRate,
+  daysToHarvest,
+  fertiliserOrganic,
+  fertiliserConventional,
+  pest,
+  tip;
 
   bool get allowsMonths =>
       this == sowing || this == coverSowing || this == harvest;
+
+  bool get requiresDuration => this == daysToHarvest;
+
+  bool get requiresPestKind => this == pest;
+}
+
+enum PestKind { pest, disease }
+
+const descriptiveUnit = 'descriptive';
+
+const factUnits = {
+  descriptiveUnit,
+  'date',
+  'days',
+  'weeks',
+  'months',
+  'years',
+  'hours',
+  '°C',
+  'cm',
+  'mm',
+  'mm/day',
+  '%',
+  'pH',
+  'mg/dm³',
+  'seeds/m²',
+  'grains/m²',
+  'million grains/ha',
+  'kg/ha',
+  'kg N/ha',
+  't/ha',
+  't CaO/ha',
+  'leaves',
+  'BBCH',
+  'ratio',
+};
+
+enum DurationUnit { days, weeks }
+
+class DurationRange {
+  const DurationRange({
+    required this.min,
+    required this.max,
+    required this.unit,
+  });
+
+  final int min;
+  final int max;
+  final DurationUnit unit;
+
+  int get _daysPerUnit => unit == DurationUnit.weeks ? 7 : 1;
+
+  int get minDays => min * _daysPerUnit;
+
+  int get maxDays => max * _daysPerUnit;
 }
 
 class LocalizedText {
@@ -64,19 +124,29 @@ class CropFact {
     required this.topic,
     required this.label,
     required this.value,
+    required this.unit,
     required this.context,
     required List<int> months,
     required this.sourceId,
     required this.page,
+    this.duration,
+    this.pestKind,
+    this.latin,
   }) : months = List.unmodifiable(months);
 
   final FactTopic topic;
   final LocalizedText label;
   final LocalizedText value;
+  final String unit;
   final LocalizedText context;
   final List<int> months;
   final String sourceId;
   final String page;
+  final DurationRange? duration;
+  final PestKind? pestKind;
+  final String? latin;
+
+  bool get isDescriptive => unit == descriptiveUnit;
 }
 
 class CropProfile {
@@ -117,7 +187,45 @@ class CropGuide {
        _cropsById = {for (final crop in crops) crop.id: crop},
        _sourcesById = {for (final source in sources) source.id: source};
 
-  static const formatVersion = 2;
+  static const formatVersion = 3;
+
+  static final _digit = RegExp(r'\d');
+
+  static const _sourceKeys = {
+    'id',
+    'title',
+    'publisher',
+    'year',
+    'url',
+    'licence',
+  };
+
+  static const _cropKeys = {
+    'id',
+    'names',
+    'latin',
+    'group',
+    'tracksGrainMoisture',
+    'notes',
+    'status',
+    'facts',
+  };
+
+  static const _factKeys = {
+    'topic',
+    'label',
+    'value',
+    'unit',
+    'context',
+    'months',
+    'sourceId',
+    'page',
+    'duration',
+    'pestKind',
+    'latin',
+  };
+
+  static const _durationKeys = {'min', 'max', 'unit'};
 
   final List<CropProfile> crops;
   final List<GuideSource> sources;
@@ -167,21 +275,24 @@ class CropGuide {
     return CropGuide(crops: crops, sources: sources);
   }
 
-  static GuideSource _source(Map<String, Object?> json, String path) =>
-      GuideSource(
-        id: _string(json['id'], '$path.id'),
-        title: _string(json['title'], '$path.title'),
-        publisher: _string(json['publisher'], '$path.publisher'),
-        year: _int(json['year'], '$path.year'),
-        url: _string(json['url'], '$path.url'),
-        licence: _text(json['licence'], '$path.licence'),
-      );
+  static GuideSource _source(Map<String, Object?> json, String path) {
+    _knownKeys(json, _sourceKeys, path);
+    return GuideSource(
+      id: _string(json['id'], '$path.id'),
+      title: _string(json['title'], '$path.title'),
+      publisher: _string(json['publisher'], '$path.publisher'),
+      year: _int(json['year'], '$path.year'),
+      url: _string(json['url'], '$path.url'),
+      licence: _text(json['licence'], '$path.licence'),
+    );
+  }
 
   static CropProfile _crop(
     Map<String, Object?> json,
     String path,
     Set<String> sourceIds,
   ) {
+    _knownKeys(json, _cropKeys, path);
     final tracks = json['tracksGrainMoisture'];
     if (tracks is! bool) {
       throw FormatException('$path.tracksGrainMoisture must be a boolean');
@@ -210,6 +321,7 @@ class CropGuide {
     String path,
     Set<String> sourceIds,
   ) {
+    _knownKeys(json, _factKeys, path);
     final topic = _enum(FactTopic.values, json['topic'], '$path.topic');
     final months = [
       for (final (index, month) in _list(
@@ -230,14 +342,71 @@ class CropGuide {
     if (!sourceIds.contains(sourceId)) {
       throw FormatException('$path.sourceId "$sourceId" is not a known source');
     }
+    final hasDuration = json.containsKey('duration');
+    if (hasDuration != topic.requiresDuration) {
+      throw FormatException(
+        hasDuration
+            ? '$path.duration is not allowed for ${topic.name}'
+            : '$path.duration is required for ${topic.name}',
+      );
+    }
+    final hasPestKind = json.containsKey('pestKind');
+    if (hasPestKind != topic.requiresPestKind) {
+      throw FormatException(
+        hasPestKind
+            ? '$path.pestKind is not allowed for ${topic.name}'
+            : '$path.pestKind is required for ${topic.name}',
+      );
+    }
+    if (json.containsKey('latin') && topic != FactTopic.pest) {
+      throw FormatException('$path.latin is not allowed for ${topic.name}');
+    }
+    final value = _text(json['value'], '$path.value');
+    final unit = _string(json['unit'], '$path.unit');
+    if (!factUnits.contains(unit)) {
+      throw FormatException('$path.unit has unknown value "$unit"');
+    }
+    if (unit == descriptiveUnit && _digit.hasMatch(value.pl + value.en)) {
+      throw FormatException(
+        '$path.value contains a number, so its unit cannot be $unit',
+      );
+    }
+    final duration = hasDuration
+        ? _duration(json['duration'], '$path.duration')
+        : null;
+    if (duration != null && duration.unit.name != unit) {
+      throw FormatException('$path.unit must match $path.duration.unit');
+    }
     return CropFact(
       topic: topic,
       label: _text(json['label'], '$path.label'),
-      value: _text(json['value'], '$path.value'),
+      value: value,
+      unit: unit,
       context: _text(json['context'], '$path.context'),
       months: months,
       sourceId: sourceId,
       page: _string(json['page'], '$path.page'),
+      duration: duration,
+      pestKind: hasPestKind
+          ? _enum(PestKind.values, json['pestKind'], '$path.pestKind')
+          : null,
+      latin: json.containsKey('latin')
+          ? _string(json['latin'], '$path.latin')
+          : null,
+    );
+  }
+
+  static DurationRange _duration(Object? value, String path) {
+    final json = _map(value, path);
+    _knownKeys(json, _durationKeys, path);
+    final min = _int(json['min'], '$path.min');
+    final max = _int(json['max'], '$path.max');
+    if (min < 1) throw FormatException('$path.min must be at least 1');
+    if (max < min) throw FormatException('$path.max must not be below min');
+    return DurationRange(
+      min: min,
+      max: max,
+      unit: _enum(DurationUnit.values, json['unit'], '$path.unit'),
     );
   }
 
@@ -246,6 +415,18 @@ class CropGuide {
       throw FormatException('$path must be an object');
     }
     return value;
+  }
+
+  static void _knownKeys(
+    Map<String, Object?> json,
+    Set<String> allowed,
+    String path,
+  ) {
+    for (final key in json.keys) {
+      if (!allowed.contains(key)) {
+        throw FormatException('$path has unknown key "$key"');
+      }
+    }
   }
 
   static List<Object?> _list(Object? value, String path) {

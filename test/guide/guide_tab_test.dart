@@ -1,5 +1,6 @@
 // Widget tests for the crop guide tab: search, group filter, detail sheet facts, month bar
-// semantics, draft cards, the "Add to a place" callback and Polish texts.
+// semantics, care sections (fertilising, pests and diseases, tips), italic Latin names, draft
+// cards, the "Add to a place" callback and Polish texts.
 import 'dart:io';
 
 import 'package:cupertino_ui/cupertino_ui.dart'
@@ -154,6 +155,8 @@ void main() {
     await openCard(tester, 'Carrot');
     final button = find.text('Add to a place');
     await tester.scrollUntilVisible(button, 400, scrollable: sheetScrollable());
+    await tester.ensureVisible(button);
+    await tester.pump();
     await tester.tap(button);
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
@@ -201,5 +204,78 @@ void main() {
       );
       expect(find.text(heading), findsOneWidget);
     }
+  });
+
+  testWidgets('carrot sheet shows fertilising, pests and tips sections', (
+    tester,
+  ) async {
+    await pumpGuide(tester);
+    await openCard(tester, 'Carrot');
+    for (final text in [
+      'Organic fertilising',
+      'Green manure instead of fresh manure',
+      'Conventional fertilising',
+      'Nitrogen by intended use',
+      'Pests and diseases',
+      'registered for this crop, exactly as its label',
+      'Carrot fly',
+      'Pest · Chamaepsila rosae',
+      'Disease · Botrytis cinerea',
+      'Tips',
+      'Stale seedbed',
+    ]) {
+      final finder = find.textContaining(text);
+      await tester.scrollUntilVisible(
+        finder,
+        300,
+        scrollable: sheetScrollable(),
+        continuous: true,
+      );
+      expect(finder, findsOneWidget, reason: text);
+    }
+  });
+
+  testWidgets('Polish care sections and wheat sowing-to-harvest days', (
+    tester,
+  ) async {
+    await pumpGuide(tester, locale: 'pl');
+    await openCard(tester, 'Pszenica ozima');
+    for (final text in [
+      'Od siewu do zbioru',
+      '307 dni',
+      'Nawożenie ekologiczne',
+      'Nawożenie konwencjonalne',
+      'Szkodniki i choroby',
+      'Choroba · Puccinia striiformis',
+      'Porady',
+      'Sprawdź kiełkowanie w domu',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(text),
+        300,
+        scrollable: sheetScrollable(),
+      );
+      expect(find.text(text), findsOneWidget, reason: text);
+    }
+  });
+
+  testWidgets('only the Latin name of a pest is italic, "spp." is not', (
+    tester,
+  ) async {
+    await pumpGuide(tester);
+    await openCard(tester, 'Winter wheat');
+    final finder = find.text('Disease · Fusarium spp.');
+    await tester.scrollUntilVisible(finder, 300, scrollable: sheetScrollable());
+    final spans = (tester.widget<Text>(finder).textSpan! as TextSpan).children!
+        .cast<TextSpan>();
+    expect(
+      [for (final span in spans) (span.text, span.style?.fontStyle)],
+      [
+        ('Disease', null),
+        (' · ', null),
+        ('Fusarium', FontStyle.italic),
+        (' spp.', null),
+      ],
+    );
   });
 }
