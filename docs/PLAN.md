@@ -198,7 +198,15 @@ fence, when it was sown and how much was harvested.
 - [x] Guide rows: full-height crop icon tile and a crop scene behind the name (owner request)
 - [x] Icons are our own SVG files under `assets/icons/` (CC0, licence file next to them), rendered with
       `flutter_svg` (MIT); custom crops get a generic plant icon
+- [x] Crop scenes: layered perspective fields with a varied sky per crop (day, morning, golden hour,
+      sunset, winter dusk); text stays readable through a tint in the crop's own deep colour and a thin
+      outline, no white mask; dark theme turns the scene to dusk
+- [x] Asset budget: all of `assets/icons/` at most 2 MB uncompressed (now about 1.9 MB, about 0.35 MB
+      compressed), one crop scene at most 200 KB with coordinates rounded to 0.1, no embedded rasters,
+      filters or blurs; icons stay under 6 KB each. Scenes are parsed once at startup and rasterized
+      once per size, so scrolling only draws cached images; each guide row has its own repaint boundary
 - [ ] Owner checks the icons on a phone, also at 24 dp
+- [ ] Owner checks guide scrolling smoothness on a low-end phone
 - [ ] Dropdown items have a fixed height; icon and text can clip at 200% text
 
 ### UI fixes from the screenshot review
