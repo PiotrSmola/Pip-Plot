@@ -152,8 +152,9 @@ fence, when it was sown and how much was harvested.
 ### Themes and look (owner request, 2026-12-04)
 
 - [x] Brightness: light, dark, follow system (default); the original garden colours and fonts carry through both modes
-- [x] Header and bottom dock float above the scrollable content with inset edges and tonal elevation.
-      Portrait, landscape and hinged layouts respect system insets and text scaling.
+- [x] Use full-width header and dock surfaces with directional shadows. Preserve system insets and
+      text scaling on phones, landscape screens and hinged devices.
+- [x] Use seasonal scenes as full-page backgrounds behind the garden screens.
 - [x] Optional seasonal palettes on first launch and in settings: spring (flowers), summer
       (green meadow with cows, sheep and pigs in the background), autumn (golden grain)
 - [x] Detailed vector illustrations per palette drawn in code (`CustomPainter`), no third-party art
@@ -228,9 +229,10 @@ fence, when it was sown and how much was harvested.
 
 - [x] Detailed icon for every guide crop (30) and every job kind, used on the map, in lists, journal,
       harvests and guide cards, so crops are recognised by picture, not only by text
-- [x] Crop scenes appear behind the guide rows. Work and crop choices use the same illustrations as
-      the garden records. The offline SVG artwork in `assets/icons/` is CC0 and custom crops get a
-      generic plant icon.
+- [x] Extend the guide icon strip to the full card height and widen it by 20%. Keep the scene visible
+      at the right edge, with a fade behind the text.
+- [x] Work and crop choices use the same illustrations as the garden records. The offline SVG
+      artwork in `assets/icons/` is CC0 and custom crops get a generic plant icon.
 
 ### UI fixes from the screenshot review
 
@@ -240,7 +242,7 @@ fence, when it was sown and how much was harvested.
 
 - [x] Map labels only show when the zoom leaves enough height at the current text size; full names remain available in the list and TalkBack
 - [ ] Long map labels can still be abbreviated in narrow beds until zoomed
-- [x] Guide at 200% on 360 dp: crop names take the full card width and search instructions wrap
+- [x] Guide at 200% on 360 dp: crop names stay readable beside the icon strip and search instructions wrap
 - [x] Season chip "▾" glyph missing in DM Sans; use an icon
 - [x] Landscape: the rail replaces the dock on short, wide screens
 - [x] Tablet: the plan uses a wider column on large displays

@@ -158,49 +158,52 @@ class _CropCard extends StatelessWidget {
           ),
       ],
     );
-    final badge = Container(
-      width: 48,
-      height: 48,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        color: crop.group == CropGroup.field
-            ? colors.tertiaryContainer
-            : colors.secondaryContainer,
-      ),
-      child: CropIcon(crop.id, size: 36),
-    );
+    const iconWidth = 48.0 * 1.2;
     return Card(
       clipBehavior: Clip.antiAlias,
       child: Stack(
         children: [
-          Positioned.fill(child: CropBackdrop(crop.id)),
+          PositionedDirectional(
+            start: iconWidth,
+            end: 0,
+            top: 0,
+            bottom: 0,
+            child: CropBackdrop(crop.id),
+          ),
+          PositionedDirectional(
+            start: 0,
+            width: iconWidth,
+            top: 0,
+            bottom: 0,
+            child: ColoredBox(
+              color: crop.group == CropGroup.field
+                  ? colors.tertiaryContainer
+                  : colors.secondaryContainer,
+              child: Center(child: CropIcon(crop.id, size: 36)),
+            ),
+          ),
           Material(
             type: MaterialType.transparency,
             child: InkWell(
               onTap: onTap,
               child: Padding(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsetsDirectional.fromSTEB(
+                  iconWidth + 10,
+                  14,
+                  8,
+                  14,
+                ),
                 child: LayoutBuilder(
                   builder: (context, constraints) {
-                    final scaledTitle = MediaQuery.textScalerOf(context)
+                    final titleSize = MediaQuery.textScalerOf(context)
                         .scale(22);
-                    if (constraints.maxWidth < scaledTitle * 10 + 84) {
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          badge,
-                          const SizedBox(height: 10),
-                          cropTitle,
-                        ],
-                      );
-                    }
                     return Row(
                       children: [
-                        badge,
-                        const SizedBox(width: 12),
                         Expanded(child: cropTitle),
-                        const Icon(Icons.chevron_right),
+                        if (constraints.maxWidth >= titleSize * 8 + 28) ...[
+                          const SizedBox(width: 4),
+                          const Icon(Icons.chevron_right),
+                        ],
                       ],
                     );
                   },

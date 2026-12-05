@@ -66,24 +66,31 @@ class CropBackdrop extends StatelessWidget {
   final String? cropId;
 
   @override
-  Widget build(BuildContext context) => IgnorePointer(
-    child: Opacity(
-      opacity: Theme.of(context).brightness == Brightness.dark ? .24 : .28,
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return IgnorePointer(
       child: ShaderMask(
         blendMode: BlendMode.dstIn,
-        shaderCallback: (bounds) => const LinearGradient(
-          colors: [Colors.transparent, Colors.white],
-          stops: [.28, .9],
-        ).createShader(bounds),
+        shaderCallback: (bounds) => LinearGradient(
+          begin: AlignmentDirectional.centerStart,
+          end: AlignmentDirectional.centerEnd,
+          colors: [
+            Colors.transparent,
+            Colors.white.withValues(alpha: .10),
+            Colors.white.withValues(alpha: dark ? .31 : .41),
+            Colors.white.withValues(alpha: dark ? .62 : .86),
+          ],
+          stops: const [0, .43, .73, 1],
+        ).createShader(bounds, textDirection: Directionality.of(context)),
         child: SvgPicture.asset(
           cropBackdropAsset(cropId),
           fit: BoxFit.cover,
-          alignment: Alignment.centerRight,
+          alignment: AlignmentDirectional.centerEnd,
           excludeFromSemantics: true,
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class WorkIcon extends StatelessWidget {

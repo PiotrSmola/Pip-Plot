@@ -1,30 +1,39 @@
-// Home navigation with an inset surface, compact dock and overflow drawer.
+// Home navigation with full-width surfaces, a compact dock and overflow drawer.
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
 typedef GardenDestination = ({IconData icon, String label});
 
-const gardenBarInset = 12.0;
-
 class GardenBarSurface extends StatelessWidget {
-  const GardenBarSurface({super.key, required this.child});
+  const GardenBarSurface({super.key, required this.child, this.bottom = false});
 
   final Widget child;
+  final bool bottom;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Material(
-      color: colors.surfaceContainerHigh,
-      elevation: 3,
-      shadowColor: colors.shadow.withValues(alpha: .19),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(22),
-        side: BorderSide(color: colors.outlineVariant),
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        boxShadow: [
+          BoxShadow(
+            color: colors.shadow.withValues(
+              alpha: theme.brightness == Brightness.dark ? .40 : .17,
+            ),
+            blurRadius: 9,
+            offset: Offset(0, bottom ? -3 : 3),
+          ),
+        ],
       ),
-      clipBehavior: Clip.antiAlias,
-      child: child,
+      child: Material(
+        color: Color.alphaBlend(
+          colors.secondaryContainer.withValues(alpha: .48),
+          colors.surfaceContainerHigh,
+        ),
+        child: child,
+      ),
     );
   }
 }
@@ -51,7 +60,7 @@ class GardenDock extends StatelessWidget {
   static int slots(BuildContext context, double width, int destinations) {
     final scale = MediaQuery.textScalerOf(context).scale(12) / 12;
     final slotWidth = (64 * scale).clamp(64.0, 108.0);
-    final surfaceWidth = (width - 2 * gardenBarInset).clamp(0, _maxWidth);
+    final surfaceWidth = width.clamp(0, _maxWidth);
     return ((surfaceWidth - 2 * _innerInset) / slotWidth).floor().clamp(
       2,
       destinations,
@@ -76,39 +85,37 @@ class GardenDock extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => SafeArea(
-    top: false,
-    child: Padding(
-      padding: const EdgeInsets.fromLTRB(gardenBarInset, 4, gardenBarInset, 8),
+  Widget build(BuildContext context) => GardenBarSurface(
+    bottom: true,
+    child: SafeArea(
+      top: false,
       child: Align(
         heightFactor: 1,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: _maxWidth),
-          child: GardenBarSurface(
-            child: Padding(
-              padding: const EdgeInsets.all(_innerInset),
-              child: Row(
-                children: [
-                  for (var index = 0; index < visibleCount; index++)
-                    Expanded(
-                      flex: _labelWidth(context, destinations[index].label),
-                      child: _DockButton(
-                        destination: destinations[index],
-                        selected: selected == index,
-                        onTap: () => onSelect(index),
-                      ),
+          child: Padding(
+            padding: const EdgeInsets.all(_innerInset),
+            child: Row(
+              children: [
+                for (var index = 0; index < visibleCount; index++)
+                  Expanded(
+                    flex: _labelWidth(context, destinations[index].label),
+                    child: _DockButton(
+                      destination: destinations[index],
+                      selected: selected == index,
+                      onTap: () => onSelect(index),
                     ),
-                  if (visibleCount < destinations.length)
-                    Expanded(
-                      flex: _labelWidth(context, moreLabel),
-                      child: _DockButton(
-                        destination: (icon: Icons.more_horiz, label: moreLabel),
-                        selected: selected >= visibleCount,
-                        onTap: () => Scaffold.of(context).openEndDrawer(),
-                      ),
+                  ),
+                if (visibleCount < destinations.length)
+                  Expanded(
+                    flex: _labelWidth(context, moreLabel),
+                    child: _DockButton(
+                      destination: (icon: Icons.more_horiz, label: moreLabel),
+                      selected: selected >= visibleCount,
+                      onTap: () => Scaffold.of(context).openEndDrawer(),
                     ),
-                ],
-              ),
+                  ),
+              ],
             ),
           ),
         ),

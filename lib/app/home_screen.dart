@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/garden_snapshot.dart';
 import '../data/providers.dart';
 import '../ui/common/localized.dart';
+import '../ui/common/season_scene.dart';
 import '../ui/forms/planting_forms.dart';
 import '../guide/crop_guide.dart';
 import '../guide/guide_tab.dart';
@@ -51,6 +52,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final guideValue = ref.watch(cropGuideProvider);
     final snapshot = snapshotValue.valueOrNull;
     final guide = guideValue.valueOrNull;
+    final palette = snapshot?.preferences.palette;
     final theme = Theme.of(context);
     final titles = [
       context.t.overview,
@@ -150,38 +152,49 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ? null
               : () => showSettingsSheet(context, ref, snapshot),
         ),
-        body: SafeArea(
-          top: false,
-          bottom: false,
-          child: rail
-              ? Row(
-                  children: [
-                    SafeArea(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          NavigationRail(
-                            labelType: NavigationRailLabelType.selected,
-                            selectedIndex: tab,
-                            scrollable: true,
-                            onDestinationSelected: (index) =>
-                                setState(() => tab = index),
-                            destinations: [
-                              for (final destination in destinations)
-                                NavigationRailDestination(
-                                  icon: Icon(destination.icon),
-                                  label: Text(destination.label),
-                                ),
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (palette != null)
+              SeasonPageBackground(
+                palette: palette,
+                welcome:
+                    snapshot?.selectedPlot == null && (tab == 0 || tab == 1),
+              ),
+            SafeArea(
+              top: false,
+              bottom: false,
+              child: rail
+                  ? Row(
+                      children: [
+                        SafeArea(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              NavigationRail(
+                                labelType: NavigationRailLabelType.selected,
+                                selectedIndex: tab,
+                                scrollable: true,
+                                onDestinationSelected: (index) =>
+                                    setState(() => tab = index),
+                                destinations: [
+                                  for (final destination in destinations)
+                                    NavigationRailDestination(
+                                      icon: Icon(destination.icon),
+                                      label: Text(destination.label),
+                                    ),
+                                ],
+                              ),
+                              const VerticalDivider(width: 1),
                             ],
                           ),
-                          const VerticalDivider(width: 1),
-                        ],
-                      ),
-                    ),
-                    Expanded(child: content),
-                  ],
-                )
-              : content,
+                        ),
+                        Expanded(child: content),
+                      ],
+                    )
+                  : content,
+            ),
+          ],
         ),
         endDrawer: more
             ? Drawer(
@@ -243,59 +256,51 @@ class _GardenHeader extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback? onSettings;
 
   @override
-  Size get preferredSize => const Size.fromHeight(68);
+  Size get preferredSize => const Size.fromHeight(58);
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return SafeArea(
-      bottom: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          gardenBarInset,
-          8,
-          gardenBarInset,
-          4,
-        ),
+    return GardenBarSurface(
+      child: SafeArea(
+        bottom: false,
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 980),
-            child: GardenBarSurface(
-              child: Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(14, 4, 4, 4),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: FittedBox(
-                        alignment: AlignmentDirectional.centerStart,
-                        fit: BoxFit.scaleDown,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.spa_outlined, color: colors.primary),
-                            const SizedBox(width: 8),
-                            Text(
-                              'Pip & Plot',
-                              style: TextStyle(
-                                fontFamily: serifFamily,
-                                fontSize: 25,
-                                color: colors.onSurface,
-                              ),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 8, 4),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: FittedBox(
+                      alignment: AlignmentDirectional.centerStart,
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.spa_outlined, color: colors.primary),
+                          const SizedBox(width: 8),
+                          Text(
+                            'Pip & Plot',
+                            style: TextStyle(
+                              fontFamily: serifFamily,
+                              fontSize: 25,
+                              color: colors.onSurface,
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
-                    SizedBox.square(
-                      dimension: 48,
-                      child: IconButton(
-                        tooltip: context.t.settings,
-                        onPressed: onSettings,
-                        icon: const Icon(Icons.tune),
-                      ),
+                  ),
+                  SizedBox.square(
+                    dimension: 48,
+                    child: IconButton(
+                      tooltip: context.t.settings,
+                      onPressed: onSettings,
+                      icon: const Icon(Icons.tune),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),

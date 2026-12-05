@@ -32,7 +32,7 @@ void main() {
   });
 
   testWidgets(
-    'A seasonal choice is available before the first plot and saved',
+    'A saved seasonal style paints behind the whole page across tabs',
     (tester) async {
       final db = await pumpApp(tester, await loadGuide(tester));
       final appearance = find.text('Garden style');
@@ -51,6 +51,17 @@ void main() {
       expect(
         tester.widget<SeasonScene>(find.byType(SeasonScene)).palette,
         GardenPalette.autumn,
+      );
+      final background = find.byType(SeasonPageBackground);
+      final screen = Offset.zero & const Size(412, 915);
+      expect(tester.getRect(background), screen);
+      await tester.tap(find.text('Crop guide'));
+      await tester.pumpAndSettle();
+      expect(tester.getRect(background), screen);
+      expect(find.byType(SeasonScene), findsOneWidget);
+      expect(
+        find.ancestor(of: background, matching: find.byType(ListView)),
+        findsNothing,
       );
     },
   );

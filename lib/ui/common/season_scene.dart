@@ -9,6 +9,51 @@ import 'scene_parts.dart';
 import 'spring_scene.dart';
 import 'summer_scene.dart';
 
+class SeasonPageBackground extends StatelessWidget {
+  const SeasonPageBackground({
+    super.key,
+    required this.palette,
+    required this.welcome,
+  });
+
+  final GardenPalette palette;
+  final bool welcome;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final surface = theme.scaffoldBackgroundColor;
+    final alignment = switch (palette) {
+      GardenPalette.spring => const Alignment(-.28, 0),
+      GardenPalette.summer => const Alignment(.12, 0),
+      GardenPalette.autumn => const Alignment(.24, 0),
+    };
+    return IgnorePointer(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          SeasonScene(palette: palette, dark: dark, alignment: alignment),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  surface.withValues(alpha: dark ? .85 : .80),
+                  surface.withValues(alpha: dark ? .76 : .74),
+                  surface.withValues(alpha: welcome ? .36 : (dark ? .70 : .65)),
+                ],
+                stops: const [0, .45, 1],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class SeasonScene extends StatelessWidget {
   const SeasonScene({
     required this.palette,

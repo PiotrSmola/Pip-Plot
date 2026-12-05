@@ -15,7 +15,10 @@
 
 ## Seasonal appearance
 
-Choose a seasonal style on the welcome screen or in Settings. Change light and dark mode in Settings.
+Choose a seasonal style on the welcome screen or in Settings. The landscape fills the page across the
+welcome screen and garden tabs. Change light and dark mode in Settings.
+
+<img src="phone_pl_autumn_overview.png" width="230" alt="Jesienne tło strony przeglądu ogrodu">
 
 | Season | English · light | English · dark | Polski · jasny | Polski · ciemny |
 | --- | --- | --- | --- | --- |

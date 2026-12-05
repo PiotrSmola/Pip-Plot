@@ -1,11 +1,12 @@
-Second Android beta of Pip & Plot.
+Android beta with the updated garden interface and the expanded offline atlas.
 
-- The offline guide now has 30 illustrated profiles, including fruit trees, soft fruit, flowers and
-  meadows. New cards cite freely accessible growing and care references by page or section.
-- The atlas supports group filters and includes planting, pruning, flowering and mowing guidance.
-- The header and bottom navigation float above the garden screens. The dock and journal filters
-  accommodate Polish labels at 200% text on a compact phone.
-- Crop scenes and illustrations help identify records in the guide, gardening forms and journal.
+- The header and bottom dock run edge to edge. Their seasonal colours and shadows separate them
+  from the scrolling content.
+- Spring, summer and autumn illustrations fill the garden page in light and dark mode.
+- Crop cards use a wider, full-height icon strip. The crop scene is clearer on the right, with a
+  soft fade behind the card text.
+- The atlas bundles 30 illustrated profiles, including fruit trees, soft fruit, flowers and meadows.
+  The crop data and citations are available offline in Polish and English.
 
 Download the APK for Android 7.0 or newer. The `.sha256` file verifies the download.
 This beta uses a temporary Android debug certificate. If Android refuses an update, export a garden
