@@ -8,6 +8,49 @@ import 'package:pip_plot/app/garden_dock.dart';
 import 'app_flow_test.dart' show loadGuide, pumpApp;
 
 void main() {
+  testWidgets('The inset bars stay fixed while the guide scrolls under them', (
+    tester,
+  ) async {
+    final guide = await loadGuide(tester);
+    tester.view.physicalSize = const Size(412, 700);
+    tester.view.padding = const FakeViewPadding(top: 24, bottom: 20);
+    await pumpApp(tester, guide);
+    final dock = find.descendant(
+      of: find.byType(GardenDock),
+      matching: find.byType(GardenBarSurface),
+    );
+    final header = find.ancestor(
+      of: find.text('Pip & Plot'),
+      matching: find.byType(GardenBarSurface),
+    );
+    final headerRect = tester.getRect(header);
+    final dockRect = tester.getRect(dock);
+    expect(headerRect.left, gardenBarInset);
+    expect(headerRect.top, greaterThan(24));
+    expect(dockRect.left, gardenBarInset);
+    expect(dockRect.bottom, lessThan(680));
+    await tester.tap(
+      find.descendant(of: dock, matching: find.text('Crop guide')),
+    );
+    await tester.pumpAndSettle();
+    final list = find.byType(ListView);
+    final viewport = tester.getRect(list);
+    expect(tester.widget<ListView>(list).clipBehavior, Clip.none);
+    expect(viewport.top, greaterThan(headerRect.bottom));
+    expect(viewport.bottom, lessThan(dockRect.top));
+    final search = find.byType(TextField);
+    expect(tester.getTopLeft(search).dy, greaterThan(headerRect.bottom));
+    await tester.drag(list, const Offset(0, -350));
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(search).dy, lessThan(headerRect.bottom));
+    expect(tester.getRect(header), headerRect);
+    expect(tester.getRect(dock), dockRect);
+    await tester.ensureVisible(search);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(search).dy, greaterThan(headerRect.bottom));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'A narrow screen at 200% keeps Plan and reveals the guide in More',
     (tester) async {

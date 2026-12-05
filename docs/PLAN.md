@@ -152,8 +152,8 @@ fence, when it was sown and how much was harvested.
 ### Themes and look (owner request, 2026-12-04)
 
 - [x] Brightness: light, dark, follow system (default); the original garden colours and fonts carry through both modes
-- [ ] Header and bottom dock separated from content by colour, floating with a soft shadow (tonal
-      elevation in dark), content scrolls underneath
+- [x] Header and bottom dock float above the scrollable content with inset edges and tonal elevation.
+      Portrait, landscape and hinged layouts respect system insets and text scaling.
 - [x] Optional seasonal palettes on first launch and in settings: spring (flowers), summer
       (green meadow with cows, sheep and pigs in the background), autumn (golden grain)
 - [x] Detailed vector illustrations per palette drawn in code (`CustomPainter`), no third-party art

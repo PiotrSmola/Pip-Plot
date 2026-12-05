@@ -1,7 +1,31 @@
-// Home navigation with a compact dock, overflow drawer and landscape rail.
+// Home navigation with an inset surface, compact dock and overflow drawer.
 import 'package:material_ui/material_ui.dart';
 
 typedef GardenDestination = ({IconData icon, String label});
+
+const gardenBarInset = 12.0;
+
+class GardenBarSurface extends StatelessWidget {
+  const GardenBarSurface({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Material(
+      color: colors.surfaceContainerHigh,
+      elevation: 3,
+      shadowColor: colors.shadow.withValues(alpha: .28),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: BorderSide(color: colors.outlineVariant),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: child,
+    );
+  }
+}
 
 class GardenDock extends StatelessWidget {
   const GardenDock({
@@ -19,44 +43,57 @@ class GardenDock extends StatelessWidget {
   final int selected;
   final ValueChanged<int> onSelect;
 
+  static const _maxWidth = 640.0;
+  static const _innerInset = 6.0;
+
   static int slots(BuildContext context, double width, int destinations) {
     final scale = MediaQuery.textScalerOf(context).scale(12) / 12;
-    final slotWidth = (68 * scale).clamp(64.0, 112.0);
-    return ((width - 16) / slotWidth).floor().clamp(2, destinations);
+    final slotWidth = (64 * scale).clamp(64.0, 108.0);
+    final surfaceWidth = (width - 2 * gardenBarInset).clamp(0, _maxWidth);
+    return ((surfaceWidth - 2 * _innerInset) / slotWidth).floor().clamp(
+      2,
+      destinations,
+    );
   }
 
   @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Material(
-      color: colors.surface,
-      elevation: 3,
-      child: SafeArea(
-        top: false,
-        minimum: const EdgeInsets.fromLTRB(8, 6, 8, 6),
-        child: Row(
-          children: [
-            for (var index = 0; index < visibleCount; index++)
-              Expanded(
-                child: _DockButton(
-                  destination: destinations[index],
-                  selected: selected == index,
-                  onTap: () => onSelect(index),
-                ),
+  Widget build(BuildContext context) => SafeArea(
+    top: false,
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(gardenBarInset, 4, gardenBarInset, 8),
+      child: Align(
+        heightFactor: 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: _maxWidth),
+          child: GardenBarSurface(
+            child: Padding(
+              padding: const EdgeInsets.all(_innerInset),
+              child: Row(
+                children: [
+                  for (var index = 0; index < visibleCount; index++)
+                    Expanded(
+                      child: _DockButton(
+                        destination: destinations[index],
+                        selected: selected == index,
+                        onTap: () => onSelect(index),
+                      ),
+                    ),
+                  if (visibleCount < destinations.length)
+                    Expanded(
+                      child: _DockButton(
+                        destination: (icon: Icons.more_horiz, label: moreLabel),
+                        selected: selected >= visibleCount,
+                        onTap: () => Scaffold.of(context).openEndDrawer(),
+                      ),
+                    ),
+                ],
               ),
-            if (visibleCount < destinations.length)
-              Expanded(
-                child: _DockButton(
-                  destination: (icon: Icons.more_horiz, label: moreLabel),
-                  selected: selected >= visibleCount,
-                  onTap: () => Scaffold.of(context).openEndDrawer(),
-                ),
-              ),
-          ],
+            ),
+          ),
         ),
       ),
-    );
-  }
+    ),
+  );
 }
 
 class _DockButton extends StatelessWidget {
