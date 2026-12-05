@@ -40,9 +40,9 @@ class SeasonPageBackground extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  surface.withValues(alpha: dark ? .85 : .80),
-                  surface.withValues(alpha: dark ? .76 : .74),
-                  surface.withValues(alpha: welcome ? .36 : (dark ? .70 : .65)),
+                  surface.withValues(alpha: dark ? .82 : .76),
+                  surface.withValues(alpha: welcome ? .66 : .74),
+                  surface.withValues(alpha: welcome ? .26 : (dark ? .70 : .65)),
                 ],
                 stops: const [0, .45, 1],
               ),
@@ -72,6 +72,7 @@ class SeasonScene extends StatelessWidget {
       child: CustomPaint(
         painter: SeasonScenePainter(palette, dark: dark, alignment: alignment),
         size: Size.infinite,
+        isComplex: true,
       ),
     ),
   );

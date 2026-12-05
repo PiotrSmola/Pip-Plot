@@ -30,6 +30,7 @@ void paintSpringScene(Canvas canvas, bool dark) {
       const [Color(0xff16122e), duskSky, Color(0xff6a4373), Color(0xffb7798e)],
       const [0, .4, .8, 1],
     );
+    paintCirrus(canvas, tone, seed: 11);
     paintStars(
       canvas,
       random,
@@ -50,6 +51,7 @@ void paintSpringScene(Canvas canvas, bool dark) {
       const [Color(0xffa9d6f0), Color(0xffd7ecf4), Color(0xfffbe6ec)],
       const [0, .55, 1],
     );
+    paintCirrus(canvas, tone, seed: 11);
     paintSun(canvas, const Offset(88, 34), 12, const Color(0xfffff1b8));
     paintCloud(
       canvas,
@@ -100,7 +102,7 @@ void paintSpringScene(Canvas canvas, bool dark) {
     canvas.drawPath(stripe, fill(tone(stripes[i % stripes.length])));
   }
   canvas.restore();
-  for (var x = 6.0; x < 240; x += 10 + random.nextDouble() * 12) {
+  for (var x = 6.0; x < 240; x += 7 + random.nextDouble() * 10) {
     paintDistantTree(
       canvas,
       Offset(x, 100 + math.sin(x / 30) * 3),
@@ -117,6 +119,7 @@ void paintSpringScene(Canvas canvas, bool dark) {
   );
   for (final (x, y, s, seed) in const [
     (54.0, 146.0, 1.15, 2),
+    (222.0, 121.0, .40, 6),
     (168.0, 124.0, .62, 4),
     (430.0, 142.0, 1.0, 9),
   ]) {
@@ -130,8 +133,45 @@ void paintSpringScene(Canvas canvas, bool dark) {
       shadow: tone(const Color(0xffd98fae)),
       seed: seed,
       blossoms: [tone(const Color(0xffffffff)), tone(const Color(0xfffaa8c6))],
-      blossomCount: 46,
+      blossomCount: 72,
     );
+  }
+  final petals = Path();
+  for (final (baseX, baseY, spread) in const [
+    (54.0, 107.0, 40.0),
+    (168.0, 102.0, 26.0),
+    (222.0, 104.0, 15.0),
+    (430.0, 109.0, 38.0),
+  ]) {
+    for (var i = 0; i < 22; i++) {
+      final drift = random.nextDouble();
+      final x = baseX + (drift * 1.6 - .35) * spread;
+      final y = baseY + drift * 18 + random.nextDouble() * 12;
+      petals
+        ..moveTo(x, y)
+        ..quadraticBezierTo(x + .4, y - 1.5, x + 2.4, y - 1.4)
+        ..quadraticBezierTo(x + 1.7, y + .5, x, y)
+        ..close();
+    }
+  }
+  canvas.drawPath(petals, fill(tone(const Color(0xfff8c3d2))));
+  for (var i = 0; i < 54; i++) {
+    final x = random.nextDouble() * sceneWidth;
+    final y = 124 + random.nextDouble() * 39;
+    final petal = tone(_petals[random.nextInt(_petals.length)]);
+    for (var flower = 0; flower < 5; flower++) {
+      final head = Offset(
+        x + random.nextDouble() * 10,
+        y + random.nextDouble() * 3,
+      );
+      paintTinyFlower(
+        canvas,
+        head,
+        .34 + (y - 124) * .014,
+        petal,
+        tone(const Color(0xffe6be65)),
+      );
+    }
   }
   for (var i = 0; i < 220; i++) {
     final depth = math.pow(random.nextDouble(), .8).toDouble();
@@ -147,8 +187,8 @@ void paintSpringScene(Canvas canvas, bool dark) {
   paintGrass(
     canvas,
     random,
-    count: 140,
-    top: 150,
+    count: 170,
+    top: 144,
     bottom: 200,
     colors: [
       tone(const Color(0xff6aaa48)),
@@ -164,8 +204,8 @@ void paintSpringScene(Canvas canvas, bool dark) {
     Color(0xff9b6bd6),
     Color(0xfff27ea9),
   ];
-  for (var i = 0; i < 18; i++) {
-    final x = 12.0 + i * 26 + random.nextDouble() * 12;
+  for (var i = 0; i < 26; i++) {
+    final x = 12.0 + i * 18.5 + random.nextDouble() * 12;
     final y = 186 + random.nextDouble() * 16;
     paintTulip(
       canvas,
@@ -176,22 +216,22 @@ void paintSpringScene(Canvas canvas, bool dark) {
       lean: (random.nextDouble() - .5) * 6,
     );
   }
-  for (var i = 0; i < 12; i++) {
+  for (var i = 0; i < 19; i++) {
     _paintGrapeHyacinth(
       canvas,
       Offset(
-        20 + i * 40 + random.nextDouble() * 14,
+        20 + i * 25 + random.nextDouble() * 14,
         196 + random.nextDouble() * 4,
       ),
       .8 + random.nextDouble() * .3,
       tone,
     );
   }
-  for (var i = 0; i < 14; i++) {
+  for (var i = 0; i < 21; i++) {
     paintDaisy(
       canvas,
       Offset(
-        6 + i * 35 + random.nextDouble() * 15,
+        6 + i * 23 + random.nextDouble() * 14,
         178 + random.nextDouble() * 18,
       ),
       2.2 + random.nextDouble() * 1.4,

@@ -1,8 +1,8 @@
-Android beta with two visual improvements to the crop guide and bottom navigation.
+The seasonal backgrounds have more detail across the sky, distant hills and foreground.
 
-- Crop illustrations in atlas cards are 20% larger, growing from 36 to 43.2 dp.
-- The active dock destination uses a stronger green fill with a contrasting icon and label in both
-  light and dark mode.
+- Spring orchards shed petals over clusters of meadow flowers and thicker grass.
+- Clover patches and fine blades fill the summer pasture around the grazing animals.
+- Cut stalks follow the autumn furrows, with fallen leaves, wheat ears and cornflowers in front.
 
 Download the APK for Android 7.0 or newer. The `.sha256` file verifies the download.
 This beta uses a temporary Android debug certificate. If Android refuses an update, export a garden

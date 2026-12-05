@@ -28,6 +28,7 @@ void paintAutumnScene(Canvas canvas, bool dark) {
       const [Color(0xff1a1430), Color(0xff3e2740), Color(0xff8a4a3a)],
       const [0, .55, 1],
     );
+    paintCirrus(canvas, tone, seed: 51);
     paintStars(
       canvas,
       random,
@@ -48,6 +49,7 @@ void paintAutumnScene(Canvas canvas, bool dark) {
       const [Color(0xff9fc7dc), Color(0xfff3dca8), Color(0xfff2b473)],
       const [0, .55, 1],
     );
+    paintCirrus(canvas, tone, seed: 51);
     paintSun(canvas, const Offset(360, 74), 18, const Color(0xfffff0c0));
     paintCloud(
       canvas,
@@ -107,16 +109,28 @@ void paintAutumnScene(Canvas canvas, bool dark) {
       fill(tone(const Color(0xffc99f4e))),
     );
   }
-  for (var i = 0; i < 260; i++) {
-    final y = 108 + math.pow(random.nextDouble(), .7).toDouble() * 60;
-    final x = random.nextDouble() * sceneWidth;
-    final h = 1 + (y - 108) / 60 * 2.5;
-    canvas.drawLine(
-      Offset(x, y),
-      Offset(x + (random.nextDouble() - .5), y - h),
-      stroke(tone(const Color(0xffb88f3e)), .5),
-    );
+  final cutStems = Path();
+  final looseStraw = Path();
+  for (var row = -38; row <= 38; row++) {
+    for (var y = 107.0; y < sceneHeight; y += 1.2 + (y - 104) * .075) {
+      final depth = (y - 104) / (sceneHeight - 104);
+      final x =
+          240 + row * (6 + depth * 28) + random.nextDouble() * (1 + depth * 4);
+      if (x < 0 || x > sceneWidth) continue;
+      final base = y + (random.nextDouble() - .5) * (1 + depth * 5);
+      final h = (.65 + depth * 2.8) * (.65 + random.nextDouble() * .7);
+      final lean = (random.nextDouble() - .6) * h;
+      cutStems
+        ..moveTo(x + lean - h * .4, base - h * .7)
+        ..lineTo(x, base)
+        ..lineTo(x + lean + h * .17, base - h);
+      looseStraw
+        ..moveTo(x + h * .4, base)
+        ..lineTo(x + h * 1.7, base - h * .55);
+    }
   }
+  canvas.drawPath(cutStems, stroke(tone(const Color(0xffac8137)), .45));
+  canvas.drawPath(looseStraw, stroke(tone(const Color(0xfff2d48a)), .5));
   canvas.restore();
   _paintBale(canvas, const Offset(84, 120), .55, tone);
   _paintBale(canvas, const Offset(108, 122), .6, tone);
@@ -176,23 +190,31 @@ void paintAutumnScene(Canvas canvas, bool dark) {
     blossoms: [tone(const Color(0xffe9c040)), tone(const Color(0xffb8402a))],
     blossomCount: 20,
   );
-  for (var i = 0; i < 16; i++) {
-    final at = Offset(
-      10 + random.nextDouble() * 140,
-      70 + random.nextDouble() * 110,
-    );
+  final leaf = Path()
+    ..moveTo(-2.8, .2)
+    ..quadraticBezierTo(-1.9, -1.6, -.4, -1.4)
+    ..lineTo(.2, -1.9)
+    ..quadraticBezierTo(1.7, -1.4, 2.8, -.3)
+    ..quadraticBezierTo(.3, 1.9, -2.8, .2)
+    ..close();
+  final vein = stroke(tone(const Color(0xff9a5c2c)), .26);
+  for (var i = 0; i < 105; i++) {
+    final x = random.nextDouble() * sceneWidth;
+    final y = x < 128
+        ? 76 + random.nextDouble() * 106
+        : 108 + random.nextDouble() * 73;
+    final size = .35 + (y - 76) * .006;
     canvas.save();
-    canvas.translate(at.dx, at.dy);
-    canvas.rotate(random.nextDouble() * math.pi);
-    canvas.drawOval(
-      const Rect.fromLTWH(-2, -1, 4, 2),
-      fill(tone(_foliage[i % _foliage.length])),
-    );
+    canvas.translate(x, y);
+    canvas.rotate((random.nextDouble() - .5) * 2.9);
+    canvas.scale(size);
+    canvas.drawPath(leaf, fill(tone(_foliage[i % _foliage.length])));
+    canvas.drawLine(const Offset(-3.4, .45), const Offset(2.1, -.2), vein);
     canvas.restore();
   }
-  for (var i = 0; i < 30; i++) {
-    final x = -4.0 + i * 16.5 + random.nextDouble() * 8;
-    final y = 196.0 + random.nextDouble() * 8;
+  for (var i = 0; i < 52; i++) {
+    final x = -4.0 + i * 9.4 + random.nextDouble() * 6;
+    final y = 192.0 + random.nextDouble() * 15;
     _paintEar(
       canvas,
       Offset(x, y),
@@ -201,11 +223,11 @@ void paintAutumnScene(Canvas canvas, bool dark) {
       tone,
     );
   }
-  for (var i = 0; i < 4; i++) {
+  for (var i = 0; i < 9; i++) {
     _paintCornflower(
       canvas,
       Offset(
-        60 + i * 110 + random.nextDouble() * 30,
+        12 + i * 55 + random.nextDouble() * 22,
         186 + random.nextDouble() * 8,
       ),
       tone,

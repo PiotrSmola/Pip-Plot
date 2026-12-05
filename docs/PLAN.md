@@ -157,6 +157,8 @@ fence, when it was sown and how much was harvested.
 - [x] Use seasonal scenes as full-page backgrounds behind the garden screens.
 - [x] Optional seasonal palettes on first launch and in settings: spring (flowers), summer
       (green meadow with cows, sheep and pigs in the background), autumn (golden grain)
+- [x] Layer finer sky, foliage and field textures into all three seasonal illustrations, including
+      the central crops visible on a portrait phone.
 - [x] Detailed vector illustrations per palette drawn in code (`CustomPainter`), no third-party art
 - [x] `preferences` gains palette and brightness; together with plot sizes this is schema 1 → 2 and
       backup format 2, which still imports format 1
