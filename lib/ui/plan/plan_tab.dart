@@ -39,6 +39,31 @@ class _PlanTabState extends ConsumerState<PlanTab> {
       final planting? => plantingName(planting, widget.guide, context.lang),
       null => context.t.empty,
     };
+    final zoomControls = Wrap(
+      alignment: WrapAlignment.end,
+      children: [
+        IconButton(
+          tooltip: context.t.zoomOut,
+          icon: const Icon(Icons.zoom_out),
+          onPressed: mapController.zoomOut,
+        ),
+        IconButton(
+          tooltip: context.t.zoomIn,
+          icon: const Icon(Icons.zoom_in),
+          onPressed: mapController.zoomIn,
+        ),
+        IconButton(
+          tooltip: context.t.zoomFit,
+          icon: const Icon(Icons.fit_screen_outlined),
+          onPressed: mapController.fit,
+        ),
+      ],
+    );
+    final addPlace = OutlinedButton.icon(
+      onPressed: () => showBedForm(context, ref, snapshot),
+      icon: const Icon(Icons.add),
+      label: Text(context.t.addBed),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -75,11 +100,14 @@ class _PlanTabState extends ConsumerState<PlanTab> {
           ],
         ),
         const SizedBox(height: 14),
-        if (editing)
+        if (editing) ...[
+          zoomControls,
+          addPlace,
           Padding(
-            padding: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.symmetric(vertical: 12),
             child: Text(context.t.editHint),
           ),
+        ],
         if (!showList)
           GardenMap(
             key: ValueKey(snapshot.selectedSeason!.id),
@@ -110,28 +138,8 @@ class _PlanTabState extends ConsumerState<PlanTab> {
               }
             },
           ),
-        if (!showList)
-          Wrap(
-            alignment: WrapAlignment.end,
-            children: [
-              IconButton(
-                tooltip: context.t.zoomOut,
-                icon: const Icon(Icons.zoom_out),
-                onPressed: mapController.zoomOut,
-              ),
-              IconButton(
-                tooltip: context.t.zoomIn,
-                icon: const Icon(Icons.zoom_in),
-                onPressed: mapController.zoomIn,
-              ),
-              IconButton(
-                tooltip: context.t.zoomFit,
-                icon: const Icon(Icons.fit_screen_outlined),
-                onPressed: mapController.fit,
-              ),
-            ],
-          )
-        else
+        if (!showList && !editing) zoomControls,
+        if (showList)
           for (final bed in beds)
             Card(
               child: ListTile(
@@ -153,12 +161,7 @@ class _PlanTabState extends ConsumerState<PlanTab> {
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Text(context.t.emptyBeds),
           ),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: () => showBedForm(context, ref, snapshot),
-          icon: const Icon(Icons.add),
-          label: Text(context.t.addBed),
-        ),
+        if (!editing) ...[const SizedBox(height: 12), addPlace],
       ],
     );
   }

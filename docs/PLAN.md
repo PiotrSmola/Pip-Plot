@@ -175,8 +175,7 @@ fence, when it was sown and how much was harvested.
   not tapped, and 48 dp cells would show only about seven cells across a phone, too few to lay out rows.
   Taps hit the nearest bed within 24 dp and every resize handle has a 48 dp hit zone that extends past
   the bed corner. Off-screen beds keep their TalkBack buttons and the map offers scroll actions.
-- [ ] On large fields in edit mode the map takes up to 62% of the height; zoom buttons and "Add a place"
-      scroll out of view
+- [x] On large fields in edit mode zoom and "Add a place" sit above the map, before the drawing area
 - [x] Numeric bed sizes in metres, with a snapped size preview and overlap validation
 - [x] Existing plots migrate as 12×12 cells of 0.5 m
 
@@ -217,11 +216,12 @@ fence, when it was sown and how much was harvested.
 - [ ] Whole UI reviewed against Material 3 and accessibility guidelines: hierarchy, spacing, contrast,
       touch targets, states, TalkBack (owner request)
 
-- [ ] Map labels clipped at 200% text and on 360 dp phones; long Polish crop names truncated at 100%
+- [x] Map labels only show when the zoom leaves enough height at the current text size; full names remain available in the list and TalkBack
+- [ ] Long map labels can still be abbreviated in narrow beds until zoomed
 - [x] Guide at 200% on 360 dp: crop names take the full card width and search instructions wrap
 - [x] Season chip "▾" glyph missing in DM Sans; use an icon
 - [x] Landscape: the rail replaces the dock on short, wide screens
-- [ ] Tablet: content capped at 720 dp and the map still scrolls; labels too small on large beds
+- [x] Tablet: the plan uses a wider column on large displays
 - [x] Foldable book posture: the main layout stays within one pane and avoids the hinge
 - [x] Place sheet: space between "Record harvest" and "Add work"
 - [x] Separate icons for custom work and feeding

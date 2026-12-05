@@ -589,11 +589,13 @@ class _GardenMapState extends State<GardenMap>
     final box = _screenRect(bed.rect, math.min(1.5, _cell * .15));
     final shown = box.intersect(Offset.zero & _viewport);
     final planting = widget.snapshot.activePlanting(bed.id);
-    final roomy = shown.width >= 28 && shown.height >= 16;
-    final showCrop =
-        planting != null && shown.width >= 96 && shown.height >= 32;
-    final labelHeight = MediaQuery.textScalerOf(context).scale(12) * 1.2;
+    final labelHeight = MediaQuery.textScalerOf(context).scale(12) * 1.25;
+    final labelFits = shown.width >= 28 && shown.height >= labelHeight + 4;
     final labelLines = shown.height >= labelHeight * 2 + 4 ? 2 : 1;
+    final showCrop =
+        planting != null &&
+        shown.height >= 26 &&
+        (labelFits ? shown.width >= 96 : shown.width >= 28);
     return Positioned.fromRect(
       rect: box,
       child: Semantics(
@@ -609,7 +611,7 @@ class _GardenMapState extends State<GardenMap>
             ),
             child: Stack(
               children: [
-                if (roomy)
+                if (labelFits || showCrop)
                   Positioned.fromRect(
                     rect: shown.shift(-box.topLeft),
                     child: Center(
@@ -620,27 +622,28 @@ class _GardenMapState extends State<GardenMap>
                           children: [
                             if (showCrop) ...[
                               CropIcon(planting.cropId, size: 22),
-                              const SizedBox(width: 4),
+                              if (labelFits) const SizedBox(width: 4),
                             ],
-                            Flexible(
-                              child: Text(
-                                label,
-                                maxLines: labelLines,
-                                overflow: TextOverflow.ellipsis,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 12,
-                                  color: ink,
+                            if (labelFits)
+                              Flexible(
+                                child: Text(
+                                  label,
+                                  maxLines: labelLines,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 12,
+                                    color: ink,
+                                  ),
                                 ),
                               ),
-                            ),
                           ],
                         ),
                       ),
                     ),
                   ),
-                if (widget.editing && roomy)
+                if (widget.editing && shown.width >= 28 && shown.height >= 16)
                   const Positioned(
                     right: 0,
                     bottom: 0,

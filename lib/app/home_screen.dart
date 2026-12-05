@@ -84,7 +84,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           )
         : Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 720),
+              constraints: BoxConstraints(
+                maxWidth: tab == 1 && constraints.maxWidth >= 900 ? 980 : 720,
+              ),
               child: ListView(
                 key: PageStorageKey((tab, snapshot.selectedSeason?.id)),
                 padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
