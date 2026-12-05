@@ -1,0 +1,9 @@
+<!-- Pip & Plot illustration: apple. Original artwork made for Pip & Plot, CC0-1.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><radialGradient id="color" cx="34%" cy="30%" r="78%"><stop stop-color="#faab83"/><stop offset=".62" stop-color="#dc5a46"/><stop offset="1" stop-color="#a33233"/></radialGradient><linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#83af56"/><stop offset="1" stop-color="#386339"/></linearGradient></defs>
+  <ellipse cx="24" cy="43" rx="15" ry="2.4" fill="#243225" opacity=".15"/>
+  <path d="M23 18q-1-8 3-13" fill="none" stroke="#71503b" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M24 13C24 5 31 2 38 4c-1 7-7 11-14 9Z" fill="url(#leaf)"/>
+  <path d="M24 17c-8-7-19-2-18 9 1 10 8 17 13 16 3 0 4-2 5-2s3 2 6 2c5 1 12-6 13-16 0-11-11-16-19-9Z" fill="url(#color)" stroke="#a33c36" stroke-width=".7"/>
+  <path d="M11 26c0-5 4-8 8-7" fill="none" stroke="#ffd6a2" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+</svg>

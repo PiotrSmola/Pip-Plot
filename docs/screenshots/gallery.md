@@ -7,6 +7,12 @@
 | English | <img src="phone_en_overview.png" width="185" alt="Season overview"> | <img src="phone_en_plan.png" width="185" alt="Plot plan"> | <img src="phone_en_guide.png" width="185" alt="Crop guide"> |
 | Polski | <img src="phone_pl_overview.png" width="185" alt="Przegląd sezonu"> | <img src="phone_pl_plan.png" width="185" alt="Plan działki"> | <img src="phone_pl_guide.png" width="185" alt="Atlas upraw"> |
 
+## Atlas categories
+
+| Fruit trees | Kwiaty | Łąka kwietna, tekst 200% |
+| --- | --- | --- |
+| <img src="phone_en_guide_fruit_trees.png" width="185" alt="Fruit trees in the English guide"> | <img src="phone_pl_dark_guide_flowers.png" width="185" alt="Kwiaty w atlasie w trybie ciemnym"> | <img src="small_phone_pl_text200_guide_meadow.png" width="185" alt="Łąka kwietna przy tekście powiększonym do 200%"> |
+
 ## Seasonal appearance
 
 Choose a seasonal style on the welcome screen or in Settings. Change light and dark mode in Settings.

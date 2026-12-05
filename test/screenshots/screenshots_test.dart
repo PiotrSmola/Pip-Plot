@@ -97,6 +97,7 @@ class Shot {
     this.dark = false,
     this.textScale = 1,
     this.palette,
+    this.guideGroup,
   });
 
   final Device device;
@@ -105,6 +106,7 @@ class Shot {
   final bool dark;
   final double textScale;
   final GardenPalette? palette;
+  final CropGroup? guideGroup;
 
   String get name => [
     device.name,
@@ -119,6 +121,7 @@ class Shot {
       Screen.plotForm => 'plot_form',
       _ => screen.name,
     },
+    if (guideGroup case final group?) group.name,
   ].join('_');
 }
 
@@ -139,6 +142,15 @@ final shots = [
   Shot(phone, 'en', Screen.plan, dark: true),
   Shot(phone, 'en', Screen.journal, dark: true),
   Shot(phone, 'en', Screen.guide, dark: true),
+  Shot(phone, 'en', Screen.guide, guideGroup: CropGroup.fruitTree),
+  Shot(phone, 'pl', Screen.guide, dark: true, guideGroup: CropGroup.flower),
+  Shot(
+    smallPhone,
+    'pl',
+    Screen.guide,
+    textScale: 2,
+    guideGroup: CropGroup.meadow,
+  ),
   Shot(phone, 'en', Screen.placeSheet, dark: true),
   for (final language in ['en', 'pl'])
     for (final screen in [
@@ -161,7 +173,7 @@ final shots = [
 
 bool screenshotAssetsLoaded = false;
 
-Future<void> loadScreenshotAssets() async {
+Future<void> loadScreenshotAssets(CropGuide guide) async {
   if (screenshotAssetsLoaded) return;
   final manifest = jsonDecode(
     await rootBundle.loadString('FontManifest.json'),
@@ -173,13 +185,13 @@ Future<void> loadScreenshotAssets() async {
     }
     await loader.load();
   }
-  for (final path in [
-    for (final id in illustratedCropIds) cropIconAsset(id),
+  for (final path in {
+    for (final crop in guide.crops) cropIconAsset(crop.id),
     cropIconAsset(null),
-    for (final id in illustratedCropIds) cropBackdropAsset(id),
+    for (final crop in guide.crops) cropBackdropAsset(crop.id),
     cropBackdropAsset(null),
     for (final kind in WorkKind.values) workIconAsset(kind),
-  ]) {
+  }) {
     final loader = SvgAssetLoader(path);
     await svg.cache.putIfAbsent(
       loader.cacheKey(null),
@@ -345,10 +357,9 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
   addTearDown(tester.platformDispatcher.clearAllTestValues);
 
   final guide = await tester.runAsync(() async {
-    await loadScreenshotAssets();
-    return CropGuide.parse(
-      await rootBundle.loadString('assets/guide/crops.json'),
-    );
+    final guide = CropGuide.parse(await rootBundle.loadString(cropGuideAsset));
+    await loadScreenshotAssets(guide);
+    return guide;
   });
   final db = GardenDatabase(NativeDatabase.memory());
   final repository = GardenRepository(db);
@@ -426,6 +437,13 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
     await tester.ensureVisible(bed);
     await settle(tester);
     await tester.tap(bed);
+    await settle(tester);
+  }
+  if (shot.guideGroup case final group?) {
+    final choice = find.byType(ChoiceChip).at(group.index + 1);
+    await tester.ensureVisible(choice);
+    await settle(tester);
+    await tester.tap(choice);
     await settle(tester);
   }
   await capture(tester, boundaryKey, shot.name);

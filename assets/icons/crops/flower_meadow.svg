@@ -1,0 +1,17 @@
+<!-- Pip & Plot illustration: flower meadow. Original artwork made for Pip & Plot, CC0-1.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><radialGradient id="color" cx="34%" cy="30%" r="78%"><stop stop-color="#ffeaa0"/><stop offset=".62" stop-color="#dfa64e"/><stop offset="1" stop-color="#a77444"/></radialGradient><linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#83af56"/><stop offset="1" stop-color="#386339"/></linearGradient></defs>
+  <ellipse cx="24" cy="43" rx="15" ry="2.4" fill="#243225" opacity=".15"/>
+  <path d="M7 42q19-7 34 0Z" fill="url(#leaf)"/>
+  <path d="M13 41q2-11-2-17m12 18q0-12 3-29m6 29q0-10 5-17m-3 13q3-4 8-5M20 40q-3-5-8-5" fill="none" stroke="#4b794a" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="11" cy="23" r="5.8" fill="#d7796f"/>
+  <circle cx="37" cy="25" r="5.5" fill="#7b8cc7"/>
+  <circle cx="11" cy="23" r="2" fill="#f4c477"/>
+  <circle cx="37" cy="25" r="1.7" fill="#f3d288"/>
+  <ellipse cx="26" cy="7.7" rx="3.3" ry="5.2" fill="url(#color)" transform="rotate(0 26 13)"/>
+  <ellipse cx="26" cy="7.7" rx="3.3" ry="5.2" fill="url(#color)" transform="rotate(72 26 13)"/>
+  <ellipse cx="26" cy="7.7" rx="3.3" ry="5.2" fill="url(#color)" transform="rotate(144 26 13)"/>
+  <ellipse cx="26" cy="7.7" rx="3.3" ry="5.2" fill="url(#color)" transform="rotate(216 26 13)"/>
+  <ellipse cx="26" cy="7.7" rx="3.3" ry="5.2" fill="url(#color)" transform="rotate(288 26 13)"/>
+  <circle cx="26" cy="13" r="3.5" fill="#ad793f"/>
+</svg>

@@ -4,27 +4,44 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/garden_database.dart';
 
-const illustratedCropIds = {
-  'carrot',
-  'radish',
-  'lettuce',
-  'bush_bean',
-  'pea',
-  'beet',
-  'onion',
-  'cucumber',
-  'tomato',
-  'potato',
-  'spring_wheat',
-  'winter_wheat',
+const _cropBackdrops = {
+  'carrot': 'carrot',
+  'radish': 'radish',
+  'lettuce': 'lettuce',
+  'bush_bean': 'bush_bean',
+  'pea': 'pea',
+  'beet': 'beet',
+  'onion': 'onion',
+  'cucumber': 'cucumber',
+  'tomato': 'tomato',
+  'potato': 'potato',
+  'spring_wheat': 'spring_wheat',
+  'winter_wheat': 'winter_wheat',
+  'apple': 'orchard',
+  'sour_cherry': 'orchard',
+  'plum': 'orchard',
+  'pear': 'orchard',
+  'sweet_cherry': 'orchard',
+  'blackcurrant': 'berry_rows',
+  'redcurrant': 'berry_rows',
+  'raspberry': 'berry_rows',
+  'highbush_blueberry': 'berry_rows',
+  'gooseberry': 'berry_rows',
+  'strawberry': 'berry_rows',
+  'corn_poppy': 'flower_bed',
+  'cornflower': 'flower_bed',
+  'cosmos': 'flower_bed',
+  'rose': 'flower_bed',
+  'tulip': 'flower_bed',
+  'dahlia': 'flower_bed',
+  'flower_meadow': 'wildflower_meadow',
 };
 
-String _artId(String? id) => illustratedCropIds.contains(id) ? id! : 'generic';
-
-String cropIconAsset(String? id) => 'assets/icons/crops/${_artId(id)}.svg';
+String cropIconAsset(String? id) =>
+    'assets/icons/crops/${_cropBackdrops.containsKey(id) ? id : 'generic'}.svg';
 
 String cropBackdropAsset(String? id) =>
-    'assets/icons/backgrounds/${_artId(id)}.svg';
+    'assets/icons/backgrounds/${_cropBackdrops[id] ?? 'generic'}.svg';
 
 String workIconAsset(WorkKind kind) => 'assets/icons/work/${kind.name}.svg';
 

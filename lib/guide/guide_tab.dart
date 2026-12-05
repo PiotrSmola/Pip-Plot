@@ -8,8 +8,6 @@ import '../ui/common/garden_icons.dart';
 import '../l10n/strings.dart';
 import 'crop_guide.dart';
 
-enum _GroupFilter { all, vegetable, field }
-
 class GuideTab extends StatefulWidget {
   const GuideTab({super.key, required this.guide, required this.onAddToPlace});
 
@@ -22,21 +20,16 @@ class GuideTab extends StatefulWidget {
 
 class _GuideTabState extends State<GuideTab> {
   String _query = '';
-  _GroupFilter _filter = _GroupFilter.all;
+  CropGroup? _filter;
 
   bool _matches(CropProfile crop) {
-    final groupOk = switch (_filter) {
-      _GroupFilter.all => true,
-      _GroupFilter.vegetable => crop.group == CropGroup.vegetable,
-      _GroupFilter.field => crop.group == CropGroup.field,
-    };
     final query = _query.trim().toLowerCase();
-    return groupOk &&
+    return (_filter == null || crop.group == _filter) &&
         (query.isEmpty ||
             [
               crop.names.pl,
               crop.names.en,
-              crop.latin,
+              ?crop.latin,
             ].any((name) => name.toLowerCase().contains(query)));
   }
 
@@ -61,22 +54,28 @@ class _GuideTabState extends State<GuideTab> {
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            for (final filter in _GroupFilter.values)
-              ChoiceChip(
-                materialTapTargetSize: MaterialTapTargetSize.padded,
-                selected: _filter == filter,
-                onSelected: (_) => setState(() => _filter = filter),
-                label: Text(switch (filter) {
-                  _GroupFilter.all => t.guideFilterAll,
-                  _GroupFilter.vegetable => t.guideFilterVegetables,
-                  _GroupFilter.field => t.guideFilterField,
-                }),
-              ),
-          ],
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            spacing: 8,
+            children: [
+              for (final filter in <CropGroup?>[null, ...CropGroup.values])
+                ChoiceChip(
+                  materialTapTargetSize: MaterialTapTargetSize.padded,
+                  selected: _filter == filter,
+                  onSelected: (_) => setState(() => _filter = filter),
+                  label: Text(switch (filter) {
+                    null => t.guideFilterAll,
+                    CropGroup.vegetable => t.guideFilterVegetables,
+                    CropGroup.field => t.guideFilterField,
+                    CropGroup.fruitTree => t.guideFilterFruitTrees,
+                    CropGroup.fruitShrub => t.guideFilterFruitShrubs,
+                    CropGroup.flower => t.guideFilterFlowers,
+                    CropGroup.meadow => t.guideFilterMeadows,
+                  }),
+                ),
+            ],
+          ),
         ),
         const SizedBox(height: 8),
         if (crops.isEmpty)
@@ -148,7 +147,8 @@ class _CropCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(crop.name(language), style: theme.textTheme.titleLarge),
-        Text(crop.latin, style: const TextStyle(fontStyle: FontStyle.italic)),
+        if (crop.latin case final latin?)
+          Text(latin, style: const TextStyle(fontStyle: FontStyle.italic)),
         if (!crop.isVerified)
           Text(
             t.guideDraftBadge,
@@ -241,7 +241,8 @@ class _CropDetails extends StatelessWidget {
             ),
           ],
         ),
-        Text(crop.latin, style: const TextStyle(fontStyle: FontStyle.italic)),
+        if (crop.latin case final latin?)
+          Text(latin, style: const TextStyle(fontStyle: FontStyle.italic)),
         const Divider(height: 28),
         Text(t.guideNotes, style: theme.textTheme.titleLarge),
         const SizedBox(height: 4),
@@ -292,7 +293,12 @@ class _CropDetails extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(source.title, style: theme.textTheme.titleSmall),
-                  Text('${source.publisher}, ${source.year}'),
+                  Text(
+                    [
+                      source.publisher,
+                      if (source.year case final year?) '$year',
+                    ].join(', '),
+                  ),
                   SelectableText(source.url),
                   Text(
                     source.licence.of(language),
@@ -450,6 +456,7 @@ class MonthBar extends StatelessWidget {
 const _topicOrder = [
   FactTopic.sowing,
   FactTopic.coverSowing,
+  FactTopic.planting,
   FactTopic.sowingDepth,
   FactTopic.spacing,
   FactTopic.seedingRate,
@@ -458,6 +465,9 @@ const _topicOrder = [
   FactTopic.height,
   FactTopic.rootDepth,
   FactTopic.water,
+  FactTopic.flowering,
+  FactTopic.pruning,
+  FactTopic.mowing,
   FactTopic.harvest,
   FactTopic.daysToHarvest,
   FactTopic.grainMoistureHarvest,
@@ -465,6 +475,7 @@ const _topicOrder = [
   FactTopic.fertiliserOrganic,
   FactTopic.fertiliserConventional,
   FactTopic.pest,
+  FactTopic.protection,
   FactTopic.tip,
 ];
 
@@ -487,12 +498,18 @@ String _topicLabel(Strings t, FactTopic topic) => switch (topic) {
   FactTopic.fertiliserConventional => t.guideTopicFertiliserConventional,
   FactTopic.pest => t.guideTopicPest,
   FactTopic.tip => t.guideTopicTip,
+  FactTopic.planting => t.guideTopicPlanting,
+  FactTopic.pruning => t.guideTopicPruning,
+  FactTopic.flowering => t.guideTopicFlowering,
+  FactTopic.mowing => t.guideTopicMowing,
+  FactTopic.protection => t.guideTopicProtection,
 };
 
 String? _topicNote(Strings t, FactTopic topic) => switch (topic) {
   FactTopic.fertiliserOrganic => t.guideNoteFertiliserOrganic,
   FactTopic.fertiliserConventional => t.guideNoteFertiliserConventional,
   FactTopic.pest => t.guideNotePest,
+  FactTopic.protection => t.guideNoteProtection,
   _ => null,
 };
 

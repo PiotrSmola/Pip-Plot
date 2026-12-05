@@ -12,20 +12,22 @@ void main() {
 
   test('Every crop and work kind loads its illustrations from the installed bundle', () async {
     final guide = CropGuide.parse(File(cropGuideAsset).readAsStringSync());
-    expect(illustratedCropIds, containsAll(guide.crops.map((crop) => crop.id)));
+    final cropIcons = guide.crops.map((crop) => cropIconAsset(crop.id)).toSet();
+    final cropBackdrops = guide.crops
+        .map((crop) => cropBackdropAsset(crop.id))
+        .toSet();
+    expect(cropIcons, hasLength(guide.crops.length));
+    expect(cropIcons, isNot(contains(cropIconAsset(null))));
+    expect(cropBackdrops, isNot(contains(cropBackdropAsset(null))));
     expect(cropIconAsset(null), cropIconAsset('unrecognised_crop'));
     expect(cropBackdropAsset(null), cropBackdropAsset('unrecognised_crop'));
     final assets = {
-      for (final crop in guide.crops) cropIconAsset(crop.id),
+      ...cropIcons,
       cropIconAsset(null),
-      for (final crop in guide.crops) cropBackdropAsset(crop.id),
+      ...cropBackdrops,
       cropBackdropAsset(null),
       for (final kind in WorkKind.values) workIconAsset(kind),
     };
-    expect(
-      assets.length,
-      2 * (guide.crops.length + 1) + WorkKind.values.length,
-    );
     for (final asset in assets) {
       final picture = await vg.loadPicture(SvgAssetLoader(asset), null);
       expect(picture.size.isEmpty, isFalse, reason: asset);

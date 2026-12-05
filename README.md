@@ -17,8 +17,8 @@ place and see what you sowed, tended and harvested in previous seasons. Availabl
 - **Journal** — record work for several places at once. Filter by place or task, and edit or delete entries.
 - **Harvests** — log individual pickings, varieties and optional grain moisture for wheat. Totals
   combine grams and kilograms and keep counts separate.
-- **Crop guide** — browse 12 crop profiles, search by English, Polish or botanical name, and start a
-  sowing from a card.
+- **Crop guide** — browse 30 illustrated profiles for vegetables, field crops, fruit, flowers and
+  meadows. Search by English, Polish or botanical name and add a crop to a place from its card.
 - **Backup** — export and restore a versioned JSON file with Android's file picker. Preview the record
   counts before confirming replacement.
 - **Appearance** — choose a seasonal style and light, dark or system mode. Layouts support large text,
@@ -115,8 +115,9 @@ keystore and signing configuration outside version control.
 Garden records live in the app's private SQLite database. The release APK runs entirely offline and
 Android Auto Backup is disabled. The JSON backup goes to the location you choose in the system file picker.
 
-The carrot and winter wheat cards cover growing in Poland. The other ten cards contain FAO field
-reference data, with Polish growing calendars and care guidance still in review.
+Carrot, winter wheat, fruit, flower and meadow cards include cited growing or care information. Ten
+vegetable and field crop profiles include FAO field reference values. The guide cites freely accessible
+sources and uses original illustrations.
 
 [Guide sources](docs/guide-sources.md) · [Icon licence](assets/icons/LICENSE.txt) ·
 [DM Sans licence](assets/fonts/DM-Sans-OFL.txt) · [Source Serif licence](assets/fonts/Source-Serif-OFL.txt)
