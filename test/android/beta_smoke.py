@@ -29,8 +29,11 @@ def shell(*args, timeout=30):
 
 def get_nodes():
     remote = "/sdcard/pipplot-ui.xml"
-    shell("uiautomator", "dump", remote)
-    return list(ET.fromstring(shell("cat", remote)).iter("node"))
+    result = shell(f"uiautomator dump {remote} && cat {remote}")
+    header, _, document = result.partition("\n")
+    if not header.endswith(f"dumped to: {remote}"):
+        raise ET.ParseError(header)
+    return list(ET.fromstring(document).iter("node"))
 
 
 def labels(node):
@@ -42,8 +45,7 @@ def labels(node):
     }
 
 
-def wait_node(label, starts_with=False, timeout=30):
-    expected = label.casefold()
+def wait_for(predicate, description, timeout=45):
     deadline = time.monotonic() + timeout
     seen = set()
     while time.monotonic() < deadline:
@@ -53,24 +55,47 @@ def wait_node(label, starts_with=False, timeout=30):
             time.sleep(0.5)
             continue
         seen = {value for node in nodes for value in labels(node)}
-        for node in nodes:
-            if any(
-                value.startswith(expected) if starts_with else value == expected
-                for value in labels(node)
-            ):
-                return node
+        matches = [node for node in nodes if predicate(node)]
+        if matches:
+            return next(
+                (node for node in matches if node.get("clickable") == "true"),
+                matches[0],
+            )
         time.sleep(0.5)
-    raise AssertionError(f"Could not find {label!r}. On-screen labels: {sorted(seen)!r}")
+    raise AssertionError(
+        f"Could not find {description}. On-screen labels: {sorted(seen)!r}"
+    )
 
 
-def tap(label, starts_with=False):
-    node = wait_node(label, starts_with=starts_with)
+def wait_node(label, starts_with=False, timeout=45):
+    expected = label.casefold()
+    return wait_for(
+        lambda node: any(
+            value.startswith(expected) if starts_with else value == expected
+            for value in labels(node)
+        ),
+        repr(label),
+        timeout,
+    )
+
+
+def tap_node(node):
     left, top, right, bottom = map(int, re.findall(r"\d+", node.attrib["bounds"]))
     shell("input", "tap", str((left + right) // 2), str((top + bottom) // 2))
 
 
-def type_in(label, value):
-    tap(label)
+def tap(label, starts_with=False):
+    tap_node(wait_node(label, starts_with=starts_with))
+
+
+def type_in_empty_field(value):
+    # Android 11's hierarchy dump omits the hint of an empty Flutter input.
+    field = wait_for(
+        lambda node: node.get("class") == "android.widget.EditText"
+        and not node.get("text"),
+        "the first empty text field",
+    )
+    tap_node(field)
     shell("input", "text", value.replace(" ", "%s"))
     if "mInputShown=true" in shell("dumpsys", "input_method"):
         shell("input", "keyevent", "KEYCODE_BACK")
@@ -83,6 +108,19 @@ def launch():
 def settings_action(label):
     tap("Settings")
     tap(label)
+
+
+def record_work_and_harvest():
+    tap("Journal")
+    tap("Add work")
+    tap("Save")
+    wait_node("Watering", starts_with=True)
+    tap("Harvests")
+    tap("Record harvest")
+    type_in_empty_field("1.5")
+    tap("Save")
+    wait_node("1.5 kg", starts_with=True)
+    tap("Overview")
 
 
 def assert_offline():
@@ -98,6 +136,8 @@ def check_backup():
     assert len(tables["seasons"]) == 2, tables["seasons"]
     assert [bed["name"] for bed in tables["beds"]] == [BED, BED]
     assert tables["plants"][0]["crop"] == "carrot", tables["plants"]
+    assert tables["jobs"][0]["kind"] == "water", tables["jobs"]
+    assert tables["harvests"][0]["amount"] == 1.5, tables["harvests"]
 
 
 def select_download(name):
@@ -124,10 +164,10 @@ def smoke(apk):
 
     print("Creating a garden and recording a sowing offline", flush=True)
     tap("Create a plot")
-    type_in("Plot name", PLOT)
+    type_in_empty_field(PLOT)
     tap("Save")
     tap("Add a place")
-    type_in("Place name", BED)
+    type_in_empty_field(BED)
     tap("Save")
     tap("Crop guide")
     tap("Carrot", starts_with=True)
@@ -138,6 +178,9 @@ def smoke(apk):
     shell("am", "force-stop", PACKAGE)
     launch()
     wait_node(f"Carrot · {BED}", starts_with=True)
+
+    print("Recording work and a partial harvest offline", flush=True)
+    record_work_and_harvest()
 
     print("Copying the layout and exporting through the document picker", flush=True)
     tap(PLOT, starts_with=True)
@@ -164,6 +207,11 @@ def smoke(apk):
     tap(PLOT, starts_with=True)
     tap("Previous season", starts_with=True)
     wait_node(f"Carrot · {BED}", starts_with=True)
+    tap("Journal")
+    wait_node("Watering", starts_with=True)
+    tap("Harvests")
+    wait_node("1.5 kg", starts_with=True)
+    tap("Overview")
 
     with tempfile.TemporaryDirectory() as temp:
         broken = Path(temp, "pip-plot-invalid.json")
