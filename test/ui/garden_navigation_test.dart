@@ -1,6 +1,7 @@
 // Home navigation remains reachable in compact, landscape and hinged layouts.
 import 'dart:ui' as ui;
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pip_plot/app/garden_dock.dart';
@@ -71,6 +72,41 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('Polish dock and journal labels fit at 200% text', (
+    tester,
+  ) async {
+    final guide = await loadGuide(tester);
+    final font = FontLoader('DM Sans')
+      ..addFont(rootBundle.load('assets/fonts/DMSans.ttf'));
+    await tester.runAsync(font.load);
+    tester.view.physicalSize = const Size(360, 640);
+    tester.platformDispatcher.localesTestValue = const [Locale('pl')];
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    await pumpApp(tester, guide);
+
+    final overview = find.descendant(
+      of: find.byType(GardenDock),
+      matching: find.text('Przegląd'),
+    );
+    final style = tester.widget<Text>(overview).style;
+    final painter = TextPainter(
+      text: TextSpan(text: 'Przegląd', style: style),
+      textDirection: TextDirection.ltr,
+      textScaler: TextScaler.linear(2),
+    )..layout();
+    expect(tester.getSize(overview).width, greaterThanOrEqualTo(painter.width));
+    painter.dispose();
+    await tester.tap(find.text('Więcej'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, 'Dziennik'));
+    await tester.pumpAndSettle();
+    final places = find.text('Wszystkie miejsca');
+    expect(tester.widget<Text>(places).maxLines, 2);
+    expect(tester.getSize(places).height, greaterThan(48));
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('A short landscape screen places destinations in a rail', (
     tester,

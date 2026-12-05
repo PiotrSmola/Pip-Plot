@@ -17,4 +17,8 @@ Choose a seasonal style on the welcome screen or in Settings. Change light and d
 | Summer · Lato | <img src="gallery_en_summer_welcome.png" width="155" alt="Summer welcome in light mode"> | <img src="gallery_en_dark_summer_welcome.png" width="155" alt="Summer welcome in dark mode"> | <img src="gallery_pl_summer_welcome.png" width="155" alt="Letni ekran startowy w trybie jasnym"> | <img src="gallery_pl_dark_summer_welcome.png" width="155" alt="Letni ekran startowy w trybie ciemnym"> |
 | Autumn · Jesień | <img src="gallery_en_autumn_welcome.png" width="155" alt="Autumn welcome in light mode"> | <img src="gallery_en_dark_autumn_welcome.png" width="155" alt="Autumn welcome in dark mode"> | <img src="gallery_pl_autumn_welcome.png" width="155" alt="Jesienny ekran startowy w trybie jasnym"> | <img src="gallery_pl_dark_autumn_welcome.png" width="155" alt="Jesienny ekran startowy w trybie ciemnym"> |
 
+## Large text
+
+<img src="small_phone_pl_text200_journal.png" width="230" alt="Polish journal on a 360 dp phone with text set to 200%">
+
 [Screenshot test instructions](../screenshots.md)

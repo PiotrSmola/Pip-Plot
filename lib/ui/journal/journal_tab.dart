@@ -53,7 +53,7 @@ class _JournalTabState extends ConsumerState<JournalTab> {
           allBeds: context.t.allBeds,
           for (final bed in beds) bed.id: bed.name,
         }, (value) => setState(() => bedFilter = value)),
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         choiceInput(
           context.t.workType,
           kindFilter?.name ?? allKinds,

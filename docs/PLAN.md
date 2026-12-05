@@ -227,7 +227,8 @@ fence, when it was sown and how much was harvested.
 - [x] Place sheet: space between "Record harvest" and "Add work"
 - [x] Separate icons for custom work and feeding
 - [ ] Adjacent places can share a colour
-- [ ] Journal cards and page titles wrap badly at 200%
+- [ ] Review journal cards and page titles at 200% text
+- [x] Dock labels stay whole and journal filter values can wrap at 200% text
 
 ### Later stages
 

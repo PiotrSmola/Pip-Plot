@@ -1,4 +1,6 @@
 // Home navigation with an inset surface, compact dock and overflow drawer.
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 typedef GardenDestination = ({IconData icon, String label});
@@ -16,7 +18,7 @@ class GardenBarSurface extends StatelessWidget {
     return Material(
       color: colors.surfaceContainerHigh,
       elevation: 3,
-      shadowColor: colors.shadow.withValues(alpha: .28),
+      shadowColor: colors.shadow.withValues(alpha: .19),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(22),
         side: BorderSide(color: colors.outlineVariant),
@@ -56,6 +58,23 @@ class GardenDock extends StatelessWidget {
     );
   }
 
+  static int _labelWidth(BuildContext context, String label) {
+    final style = Theme.of(context).textTheme.labelMedium;
+    final painter = TextPainter(
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    );
+    var width = 0.0;
+    for (final word in label.split(' ')) {
+      painter.text = TextSpan(text: word, style: style);
+      painter.layout();
+      width = math.max(width, painter.width);
+    }
+    painter.dispose();
+    return math.max(64, width.ceil() + 12);
+  }
+
   @override
   Widget build(BuildContext context) => SafeArea(
     top: false,
@@ -72,6 +91,7 @@ class GardenDock extends StatelessWidget {
                 children: [
                   for (var index = 0; index < visibleCount; index++)
                     Expanded(
+                      flex: _labelWidth(context, destinations[index].label),
                       child: _DockButton(
                         destination: destinations[index],
                         selected: selected == index,
@@ -80,6 +100,7 @@ class GardenDock extends StatelessWidget {
                     ),
                   if (visibleCount < destinations.length)
                     Expanded(
+                      flex: _labelWidth(context, moreLabel),
                       child: _DockButton(
                         destination: (icon: Icons.more_horiz, label: moreLabel),
                         selected: selected >= visibleCount,
@@ -140,6 +161,8 @@ class _DockButton extends StatelessWidget {
                     Text(
                       destination.label,
                       textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelMedium?.copyWith(
                         color: foreground,
                       ),
