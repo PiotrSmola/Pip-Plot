@@ -3,15 +3,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/theme.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
+import '../common/garden_icons.dart';
+import '../common/garden_welcome.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../forms/garden_forms.dart';
 import '../../guide/crop_guide.dart';
-import 'garden_illustration.dart';
 import 'garden_map.dart';
 import 'place_sheet.dart';
 
@@ -33,12 +33,37 @@ class _PlanTabState extends ConsumerState<PlanTab> {
   @override
   Widget build(BuildContext context) {
     final snapshot = widget.snapshot;
-    if (snapshot.selectedPlot == null) return _Welcome(ref: ref);
+    if (snapshot.selectedPlot == null) return const GardenWelcome();
     final beds = snapshot.currentBeds;
     String cropOf(Bed bed) => switch (snapshot.activePlanting(bed.id)) {
       final planting? => plantingName(planting, widget.guide, context.lang),
       null => context.t.empty,
     };
+    final zoomControls = Wrap(
+      alignment: WrapAlignment.end,
+      children: [
+        IconButton(
+          tooltip: context.t.zoomOut,
+          icon: const Icon(Icons.zoom_out),
+          onPressed: mapController.zoomOut,
+        ),
+        IconButton(
+          tooltip: context.t.zoomIn,
+          icon: const Icon(Icons.zoom_in),
+          onPressed: mapController.zoomIn,
+        ),
+        IconButton(
+          tooltip: context.t.zoomFit,
+          icon: const Icon(Icons.fit_screen_outlined),
+          onPressed: mapController.fit,
+        ),
+      ],
+    );
+    final addPlace = OutlinedButton.icon(
+      onPressed: () => showBedForm(context, ref, snapshot),
+      icon: const Icon(Icons.add),
+      label: Text(context.t.addBed),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -75,11 +100,14 @@ class _PlanTabState extends ConsumerState<PlanTab> {
           ],
         ),
         const SizedBox(height: 14),
-        if (editing)
+        if (editing) ...[
+          zoomControls,
+          addPlace,
           Padding(
-            padding: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.symmetric(vertical: 12),
             child: Text(context.t.editHint),
           ),
+        ],
         if (!showList)
           GardenMap(
             key: ValueKey(snapshot.selectedSeason!.id),
@@ -110,35 +138,18 @@ class _PlanTabState extends ConsumerState<PlanTab> {
               }
             },
           ),
-        if (!showList)
-          Wrap(
-            alignment: WrapAlignment.end,
-            children: [
-              IconButton(
-                tooltip: context.t.zoomOut,
-                icon: const Icon(Icons.zoom_out),
-                onPressed: mapController.zoomOut,
-              ),
-              IconButton(
-                tooltip: context.t.zoomIn,
-                icon: const Icon(Icons.zoom_in),
-                onPressed: mapController.zoomIn,
-              ),
-              IconButton(
-                tooltip: context.t.zoomFit,
-                icon: const Icon(Icons.fit_screen_outlined),
-                onPressed: mapController.fit,
-              ),
-            ],
-          )
-        else
+        if (!showList && !editing) zoomControls,
+        if (showList)
           for (final bed in beds)
             Card(
               child: ListTile(
-                leading: Icon(
-                  Icons.grass,
-                  color: bedColors[bed.placeId % bedColors.length],
-                ),
+                leading: switch (snapshot.activePlanting(bed.id)) {
+                  final planting? => CropIcon(planting.cropId),
+                  null => Icon(
+                    Icons.crop_square_outlined,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                },
                 title: Text(bed.name),
                 subtitle: Text(cropOf(bed)),
                 trailing: const Icon(Icons.chevron_right),
@@ -150,46 +161,11 @@ class _PlanTabState extends ConsumerState<PlanTab> {
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Text(context.t.emptyBeds),
           ),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: () => showBedForm(context, ref, snapshot),
-          icon: const Icon(Icons.add),
-          label: Text(context.t.addBed),
-        ),
+        if (!editing) ...[const SizedBox(height: 12), addPlace],
       ],
     );
   }
 
   void _openBed(Bed bed) =>
       showPlaceSheet(context, ref, widget.snapshot, widget.guide, bed);
-}
-
-class _Welcome extends StatelessWidget {
-  const _Welcome({required this.ref});
-
-  final WidgetRef ref;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const ClipRRect(
-        borderRadius: BorderRadius.all(Radius.circular(18)),
-        child: AspectRatio(
-          aspectRatio: 1.9,
-          child: CustomPaint(painter: GardenIllustration()),
-        ),
-      ),
-      const SizedBox(height: 24),
-      Text(context.t.welcome, style: Theme.of(context).textTheme.headlineSmall),
-      const SizedBox(height: 8),
-      Text(context.t.welcomeText),
-      const SizedBox(height: 18),
-      FilledButton.icon(
-        onPressed: () => showPlotForm(context, ref),
-        icon: const Icon(Icons.add),
-        label: Text(context.t.newPlot),
-      ),
-    ],
-  );
 }

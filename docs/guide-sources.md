@@ -555,9 +555,9 @@ Rules applied to these cards:
 ## Draft cards
 
 Radish, lettuce, bush bean, pea, beetroot, onion, outdoor cucumber, outdoor tomato, potato and spring wheat
-are `draft` with no facts. Rose (*Rosa*), tulip (*Tulipa*) and dahlia (*Dahlia*) were added as `draft`
-flower cards with names only: no free public source with care facts for them was found. The FAO-56 crop height and rooting depth values from the prototype were dropped:
-they are irrigation-model inputs, not gardener advice. Notes that referred to FAO values were reworded.
+are `draft` while their Polish growing guidance is under review. They include the FAO field-model
+parameters documented at the end of this log.
+Rose (*Rosa*), tulip (*Tulipa*) and dahlia (*Dahlia*) have draft cards with names only.
 
 ## Not found / omitted
 
@@ -644,3 +644,14 @@ Found but deliberately omitted:
   ZPE 1:3 ratio is kept instead.
 - RDOŚ Warszawa web page on mowing and biodiversity (gov.pl, CC BY-SA 4.0): generic, no figures; not
   cited.
+
+
+## Field reference data for the remaining ten cards
+
+FAO Irrigation and Drainage Paper 56 (Allen, Pereira, Raes and Smith, 1998) supplies the average
+maximum plant height and the mid-season Kc coefficient in table 12, and the effective rooting depth
+range in table 22. These are model parameters for reference field conditions. The guide keeps the
+unverified Polish calendar, spacing, fertiliser and pest advice out of those cards.
+
+Table rows are recorded on every fact. The field assumptions and figures were cross-checked against the
+[pyfao56 transcription](https://github.com/kthorp/pyfao56/blob/1d242ee985be0edbc4946f06e7e94a487d4bc0c9/src/pyfao56/tools/tables.py).

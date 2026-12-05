@@ -1,6 +1,6 @@
 # Screenshot tests
 
-`test/screenshots/screenshots_test.dart` renders the app with a seeded garden on several screen sizes and
+`test/screenshots/screenshots_test.dart` renders the welcome screen and a seeded garden on several screen sizes and
 writes one PNG per case to `build/screenshots/`. It is meant for looking at the UI without a device and
 for catching layout overflows. The tests are skipped unless `SCREENSHOTS=1` is set, so the normal
 `flutter test` run in CI reports them as skipped.
@@ -8,9 +8,8 @@ for catching layout overflows. The tests are skipped unless `SCREENSHOTS=1` is s
 ## Running
 
 ```sh
-export PATH=/opt/sdk/flutter/bin:$PATH ANDROID_HOME=/opt/sdk/android
-flutter pub get
-dart run build_runner build --delete-conflicting-outputs
+flutter pub get --enforce-lockfile
+dart run build_runner build
 SCREENSHOTS=1 flutter test --timeout 120s test/screenshots
 ```
 
@@ -25,22 +24,25 @@ written before that check, so the broken screen can still be inspected.
 - Fonts: DM Sans, Source Serif 3 and MaterialIcons are loaded from `FontManifest.json` with
   `FontLoader`, so text and icons are real glyphs instead of test boxes. Characters missing from those
   fonts (for example `▾`) render as a box here, while a phone would use a system fallback font.
+- Crop and work illustrations are loaded before rendering so the captures include the same vectors as
+  the app.
 - Data: an in-memory drift database seeded through `GardenRepository`: plot "Za domem", season 2026 with
   "Przy płocie" (carrot), "Grządka 2" (radish finished, then bush bean), "Pole" (winter wheat sown
   2025-10-01, harvest with grain moisture), "Pod oknem" (outdoor tomato) and an empty "Zioła"; four jobs
   (one watering for two beds, one custom job for two beds) and harvests in g, kg and pieces.
 - Language comes from the stored preference (`setLanguage`) and the system locale; dark mode sets
-  `platformBrightness`; large text sets `textScaleFactor`.
+  `platformBrightness`; the seasonal welcome cases select a stored palette; large text sets `textScaleFactor`.
 - Display sizes are logical pixels (dp) multiplied by the device pixel ratio; the PNG is captured at that
   ratio, so its size equals the physical screen.
 
 ## Files
 
-Names follow `<device>_<language>[_dark][_text200]_<screen>.png`. Screens: `plan`, `journal`,
-`harvests`, `guide` (crop guide tab) and `place_sheet` (plan tab with the "Przy płocie" bed sheet open).
+Names follow `<device>_<language>[_dark][_<palette>][_text200]_<screen>.png`. The
+[gallery](screenshots/gallery.md) shows a selection of screens in both languages.
 
 | Device | Size | Cases |
 | --- | --- | --- |
+| `gallery` | 412×915 dp, DPR 1.5 | welcome screen in `en` and `pl`, all three seasonal palettes and two brightness modes |
 | `phone` | 412×915 dp, DPR 2.625 | every screen in `en` and `pl`; `en` dark plan, journal and place sheet; `en` and `pl` at 200% text for plan, journal and place sheet |
 | `small_phone` | 360×640 dp, DPR 3 | every screen in `pl` at 200% text |
 | `landscape` | 915×412 dp, DPR 2.625 | `en` plan, journal, place sheet |

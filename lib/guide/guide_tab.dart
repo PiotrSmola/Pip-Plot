@@ -1,22 +1,12 @@
-// The crop guide tab: searchable list of crop cards with a scrollable row of group chips, and a
-// detail sheet that shows sourced facts, a 12-month bar for calendar topics (sowing, planting,
-// pruning, flowering, mowing, protection, harvest), care sections, the sources used and
-// "Add to a place".
+// The crop guide tab: searchable, filterable list of crop cards with a detail sheet that shows
+// sourced facts, a 12-month bar for sowing and harvest windows, care sections (fertilising, pests
+// and diseases, tips), the sources used and "Add to a place".
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../ui/common/garden_icons.dart';
 import '../l10n/strings.dart';
 import 'crop_guide.dart';
-
-enum _GroupFilter {
-  all,
-  vegetable,
-  field,
-  fruitTree,
-  fruitShrub,
-  flower,
-  meadow,
-}
 
 class GuideTab extends StatefulWidget {
   const GuideTab({super.key, required this.guide, required this.onAddToPlace});
@@ -30,20 +20,11 @@ class GuideTab extends StatefulWidget {
 
 class _GuideTabState extends State<GuideTab> {
   String _query = '';
-  _GroupFilter _filter = _GroupFilter.all;
+  CropGroup? _filter;
 
   bool _matches(CropProfile crop) {
-    final groupOk = switch (_filter) {
-      _GroupFilter.all => true,
-      _GroupFilter.vegetable => crop.group == CropGroup.vegetable,
-      _GroupFilter.field => crop.group == CropGroup.field,
-      _GroupFilter.fruitTree => crop.group == CropGroup.fruitTree,
-      _GroupFilter.fruitShrub => crop.group == CropGroup.fruitShrub,
-      _GroupFilter.flower => crop.group == CropGroup.flower,
-      _GroupFilter.meadow => crop.group == CropGroup.meadow,
-    };
     final query = _query.trim().toLowerCase();
-    return groupOk &&
+    return (_filter == null || crop.group == _filter) &&
         (query.isEmpty ||
             [
               crop.names.pl,
@@ -66,25 +47,31 @@ class _GuideTabState extends State<GuideTab> {
             labelText: t.guideSearchLabel,
           ),
         ),
-        const SizedBox(height: 8),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Text(
+            t.guideSearchHint,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
             spacing: 8,
             children: [
-              for (final filter in _GroupFilter.values)
+              for (final filter in <CropGroup?>[null, ...CropGroup.values])
                 ChoiceChip(
                   materialTapTargetSize: MaterialTapTargetSize.padded,
                   selected: _filter == filter,
                   onSelected: (_) => setState(() => _filter = filter),
                   label: Text(switch (filter) {
-                    _GroupFilter.all => t.guideFilterAll,
-                    _GroupFilter.vegetable => t.guideFilterVegetables,
-                    _GroupFilter.field => t.guideFilterField,
-                    _GroupFilter.fruitTree => t.guideFilterFruitTrees,
-                    _GroupFilter.fruitShrub => t.guideFilterFruitShrubs,
-                    _GroupFilter.flower => t.guideFilterFlowers,
-                    _GroupFilter.meadow => t.guideFilterMeadows,
+                    null => t.guideFilterAll,
+                    CropGroup.vegetable => t.guideFilterVegetables,
+                    CropGroup.field => t.guideFilterField,
+                    CropGroup.fruitTree => t.guideFilterFruitTrees,
+                    CropGroup.fruitShrub => t.guideFilterFruitShrubs,
+                    CropGroup.flower => t.guideFilterFlowers,
+                    CropGroup.meadow => t.guideFilterMeadows,
                   }),
                 ),
             ],
@@ -102,26 +89,47 @@ class _GuideTabState extends State<GuideTab> {
     );
   }
 
-  void _openDetails(CropProfile crop) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      builder: (sheetContext) => FractionallySizedBox(
-        heightFactor: 0.9,
-        child: _CropDetails(
-          guide: widget.guide,
-          crop: crop,
-          onAddToPlace: () {
-            Navigator.pop(sheetContext);
-            widget.onAddToPlace(crop.id);
-          },
-        ),
-      ),
-    );
-  }
+  void _openDetails(CropProfile crop) =>
+      showCropCard(context, widget.guide, crop, widget.onAddToPlace);
 }
+
+Future<void> showCropCard(
+  BuildContext context,
+  CropGuide guide,
+  CropProfile crop,
+  void Function(String cropId) onAddToPlace,
+) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  showDragHandle: true,
+  builder: (sheetContext) => FractionallySizedBox(
+    heightFactor: 0.9,
+    child: Column(
+      children: [
+        Expanded(
+          child: _CropDetails(guide: guide, crop: crop),
+        ),
+        SafeArea(
+          top: false,
+          minimum: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+          child: SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+              onPressed: () {
+                Navigator.pop(sheetContext);
+                onAddToPlace(crop.id);
+              },
+              icon: const Icon(Icons.add_location_alt_outlined),
+              label: Text(Strings.of(sheetContext)!.guideAddToPlace),
+            ),
+          ),
+        ),
+      ],
+    ),
+  ),
+);
 
 class _CropCard extends StatelessWidget {
   const _CropCard({required this.crop, required this.onTap});
@@ -135,57 +143,82 @@ class _CropCard extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final language = Localizations.localeOf(context).languageCode;
-    final field = crop.group == CropGroup.field;
+    final cropTitle = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(crop.name(language), style: theme.textTheme.titleLarge),
+        if (crop.latin case final latin?)
+          Text(latin, style: const TextStyle(fontStyle: FontStyle.italic)),
+        if (!crop.isVerified)
+          Text(
+            t.guideDraftBadge,
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+      ],
+    );
+    final badge = Container(
+      width: 48,
+      height: 48,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: crop.group == CropGroup.field
+            ? colors.tertiaryContainer
+            : colors.secondaryContainer,
+      ),
+      child: CropIcon(crop.id, size: 36),
+    );
     return Card(
-      child: ListTile(
-        minTileHeight: 72,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        leading: Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            color: field ? colors.tertiaryContainer : colors.secondaryContainer,
-          ),
-          child: Icon(
-            field ? Icons.grass : Icons.eco_outlined,
-            color: field
-                ? colors.onTertiaryContainer
-                : colors.onSecondaryContainer,
-          ),
-        ),
-        title: Text(crop.name(language), style: theme.textTheme.headlineSmall),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (crop.latin case final latin?)
-              Text(latin, style: const TextStyle(fontStyle: FontStyle.italic)),
-            if (!crop.isVerified)
-              Text(
-                t.guideDraftBadge,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: colors.onSurfaceVariant,
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        children: [
+          Positioned.fill(child: CropBackdrop(crop.id)),
+          Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final scaledTitle = MediaQuery.textScalerOf(context)
+                        .scale(22);
+                    if (constraints.maxWidth < scaledTitle * 10 + 84) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          badge,
+                          const SizedBox(height: 10),
+                          cropTitle,
+                        ],
+                      );
+                    }
+                    return Row(
+                      children: [
+                        badge,
+                        const SizedBox(width: 12),
+                        Expanded(child: cropTitle),
+                        const Icon(Icons.chevron_right),
+                      ],
+                    );
+                  },
                 ),
               ),
-          ],
-        ),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: onTap,
+            ),
+          ),
+        ],
       ),
     );
   }
 }
 
 class _CropDetails extends StatelessWidget {
-  const _CropDetails({
-    required this.guide,
-    required this.crop,
-    required this.onAddToPlace,
-  });
+  const _CropDetails({required this.guide, required this.crop});
 
   final CropGuide guide;
   final CropProfile crop;
-  final VoidCallback onAddToPlace;
 
   @override
   Widget build(BuildContext context) {
@@ -196,7 +229,18 @@ class _CropDetails extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
       children: [
-        Text(crop.name(language), style: theme.textTheme.headlineSmall),
+        Row(
+          children: [
+            CropIcon(crop.id, size: 30),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                crop.name(language),
+                style: theme.textTheme.titleLarge,
+              ),
+            ),
+          ],
+        ),
         if (crop.latin case final latin?)
           Text(latin, style: const TextStyle(fontStyle: FontStyle.italic)),
         const Divider(height: 28),
@@ -204,38 +248,41 @@ class _CropDetails extends StatelessWidget {
         const SizedBox(height: 4),
         Text(crop.notes.of(language)),
         const SizedBox(height: 16),
-        if (crop.isVerified) ...[
-          for (final topic in _topicOrder)
-            if (crop.factsOf(topic).isNotEmpty) ...[
-              Semantics(
-                header: true,
-                child: Text(
-                  _topicLabel(t, topic),
-                  style: theme.textTheme.titleLarge,
-                ),
-              ),
-              if (_topicNote(t, topic) case final note?)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Text(
-                    note,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-              const SizedBox(height: 4),
-              for (final fact in crop.factsOf(topic))
-                _FactTile(fact: fact, source: guide.sourceById(fact.sourceId)),
-              const SizedBox(height: 12),
-            ],
-        ] else
+        if (!crop.isVerified) ...[
           Text(
-            t.guideCardInPreparation,
+            crop.facts.isEmpty
+                ? t.guideCardInPreparation
+                : t.guideReferenceOnly,
             style: theme.textTheme.bodyLarge?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
+          const SizedBox(height: 12),
+        ],
+        for (final topic in _topicOrder)
+          if (crop.factsOf(topic).isNotEmpty) ...[
+            Semantics(
+              header: true,
+              child: Text(
+                _topicLabel(t, topic),
+                style: theme.textTheme.titleLarge,
+              ),
+            ),
+            if (_topicNote(t, topic) case final note?)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  note,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            const SizedBox(height: 4),
+            for (final fact in crop.factsOf(topic))
+              _FactTile(fact: fact, source: guide.sourceById(fact.sourceId)),
+            const SizedBox(height: 12),
+          ],
         if (sources.isNotEmpty) ...[
           const Divider(height: 28),
           Text(t.guideSources, style: theme.textTheme.titleLarge),
@@ -263,13 +310,6 @@ class _CropDetails extends StatelessWidget {
               ),
             ),
         ],
-        const SizedBox(height: 20),
-        FilledButton.icon(
-          style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-          onPressed: onAddToPlace,
-          icon: const Icon(Icons.add_location_alt_outlined),
-          label: Text(t.guideAddToPlace),
-        ),
       ],
     );
   }
@@ -422,8 +462,9 @@ const _topicOrder = [
   FactTopic.seedingRate,
   FactTopic.soil,
   FactTopic.sun,
-  FactTopic.water,
   FactTopic.height,
+  FactTopic.rootDepth,
+  FactTopic.water,
   FactTopic.flowering,
   FactTopic.pruning,
   FactTopic.mowing,
@@ -445,6 +486,8 @@ String _topicLabel(Strings t, FactTopic topic) => switch (topic) {
   FactTopic.spacing => t.guideTopicSpacing,
   FactTopic.soil => t.guideTopicSoil,
   FactTopic.sun => t.guideTopicSun,
+  FactTopic.height => t.guideTopicHeight,
+  FactTopic.rootDepth => t.guideTopicRootDepth,
   FactTopic.water => t.guideTopicWater,
   FactTopic.harvest => t.guideTopicHarvest,
   FactTopic.grainMoistureHarvest => t.guideTopicGrainMoistureHarvest,
@@ -460,7 +503,6 @@ String _topicLabel(Strings t, FactTopic topic) => switch (topic) {
   FactTopic.flowering => t.guideTopicFlowering,
   FactTopic.mowing => t.guideTopicMowing,
   FactTopic.protection => t.guideTopicProtection,
-  FactTopic.height => t.guideTopicHeight,
 };
 
 String? _topicNote(Strings t, FactTopic topic) => switch (topic) {

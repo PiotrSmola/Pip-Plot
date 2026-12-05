@@ -8,8 +8,10 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pip_plot/app/theme.dart';
 import 'package:pip_plot/guide/crop_guide.dart';
 import 'package:pip_plot/guide/guide_tab.dart';
 import 'package:pip_plot/l10n/strings.dart';
@@ -20,13 +22,15 @@ Future<void> pumpGuide(
   WidgetTester tester, {
   String locale = 'en',
   double textScale = 1,
+  Size size = const Size(412, 915),
   void Function(String cropId)? onAdd,
 }) async {
-  tester.view.physicalSize = const Size(412, 915);
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
+      theme: buildTheme(),
       locale: Locale(locale),
       supportedLocales: const [Locale('en'), Locale('pl')],
       localizationsDelegates: const [
@@ -89,6 +93,31 @@ void main() {
     expect(find.text('Brak pasujących upraw.'), findsOneWidget);
   });
 
+  testWidgets('The large-text guide gives crop names the full card width', (
+    tester,
+  ) async {
+    await tester.runAsync(() async {
+      final font = FontLoader(serifFamily)
+        ..addFont(rootBundle.load('assets/fonts/SourceSerif3.ttf'));
+      await font.load();
+    });
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await pumpGuide(tester, locale: 'pl', size: const Size(360, 640));
+    expect(find.text('Szukaj uprawy'), findsOneWidget);
+    expect(
+      find.text('Wpisz nazwę polską, angielską lub łacińską.'),
+      findsOneWidget,
+    );
+    await tester.enterText(find.byType(TextField), 'rzodkiewka');
+    await tester.pump();
+    final title = find.text('Rzodkiewka');
+    await tester.ensureVisible(title);
+    await tester.pump();
+    expect(tester.getSize(title).height, lessThan(64));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('group chips filter vegetables and field crops', (tester) async {
     await pumpGuide(tester);
     await tester.ensureVisible(find.text('Field crops'));
@@ -146,14 +175,24 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('draft cards say the card is in preparation', (tester) async {
+  testWidgets('a partial card shows field values and their scope', (
+    tester,
+  ) async {
     await pumpGuide(tester);
     await openCard(tester, 'Radish');
     expect(
-      find.textContaining('Growing facts will appear here'),
+      find.textContaining('Polish growing dates are still under review'),
       findsOneWidget,
     );
-    expect(find.text('Sources'), findsNothing);
+    expect(find.text('Height in the FAO model'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Effective rooting depth'),
+      260,
+      scrollable: sheetScrollable(),
+      continuous: true,
+    );
+    expect(find.text('0.3–0.5 m'), findsOneWidget);
+    expect(find.text('Sowing'), findsNothing);
   });
 
   testWidgets('Add to a place closes the sheet and reports the crop id', (
@@ -263,6 +302,7 @@ void main() {
         find.text(text),
         300,
         scrollable: sheetScrollable(),
+        continuous: true,
       );
       expect(find.text(text), findsOneWidget, reason: text);
     }

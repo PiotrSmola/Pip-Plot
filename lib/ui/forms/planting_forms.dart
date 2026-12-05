@@ -1,13 +1,17 @@
-// Forms for sowing a crop on a free bed, recording a harvest of a planting
-// and finishing a planting so the bed can be sown again.
+// Forms for sowing a crop on a free bed (crops harvested the year after
+// sowing go to the season of their harvest year, which can be started from
+// here), recording a harvest of a planting and finishing a planting so the bed
+// can be sown again.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/calendar_day.dart';
 import '../../data/garden_database.dart';
+import '../../data/garden_repository.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
+import '../common/garden_icons.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../../guide/crop_guide.dart';
@@ -27,7 +31,36 @@ Future<void> showSowForm(
   CropGuide guide, {
   Bed? bed,
   String? cropId,
+  String? day,
+}) => _sowForm(
+  context,
+  ref.read(repositoryProvider),
+  snapshot,
+  guide,
+  bed: bed,
+  cropId: cropId,
+  day: day,
+);
+
+Future<void> _sowForm(
+  BuildContext context,
+  GardenRepository repository,
+  GardenSnapshot snapshot,
+  CropGuide guide, {
+  Bed? bed,
+  String? cropId,
+  String? day,
+  bool offerNextSeason = true,
 }) {
+  final sowingDay = day ?? today();
+  final selected = snapshot.selectedSeason;
+  final harvestYear = parseDay(sowingDay).year + 1;
+  final plotId = bed == null && harvestedNextYear(cropId)
+      ? selected?.plotId
+      : null;
+  final target = plotId == null
+      ? null
+      : snapshot.seasonOfYear(plotId, harvestYear);
   final freeBeds = (bed == null ? snapshot.beds : [bed])
       .where((candidate) => snapshot.activePlanting(candidate.id) == null)
       .toList();
@@ -35,16 +68,27 @@ Future<void> showSowForm(
     showMessage(context, context.t.noFree);
     return Future.value();
   }
-  var bedId =
-      (freeBeds
-                  .where((b) => b.seasonId == snapshot.selectedSeason?.id)
-                  .firstOrNull ??
-              freeBeds.first)
-          .id;
+  if (plotId != null && target == null && offerNextSeason) {
+    final latest = snapshot.seasonsOfPlot(plotId).last;
+    if (latest.harvestYear == harvestYear - 1) {
+      return _offerNextSeason(
+        context,
+        repository,
+        snapshot,
+        guide,
+        latest,
+        cropId!,
+        sowingDay,
+      );
+    }
+  }
+  Bed? freeIn(int? seasonId) =>
+      freeBeds.where((b) => b.seasonId == seasonId).firstOrNull;
+  var bedId = (freeIn(target?.id) ?? freeIn(selected?.id) ?? freeBeds.first).id;
   var crop = cropId ?? guide.crops.map((crop) => crop.id).first;
   var customName = '';
   var variety = '';
-  var day = today();
+  var sowOn = sowingDay;
   return showFormSheet(
     context,
     context.t.addPlant,
@@ -53,11 +97,17 @@ Future<void> showSowForm(
         choiceInput(context.t.choosePlace, bedId, {
           for (final free in freeBeds) free.id: bedLabel(snapshot, free),
         }, (v) => setState(() => bedId = v)),
-      choiceInput(context.t.crop, crop, {
-        for (final id in guide.crops.map((crop) => crop.id))
-          id: guide.nameOf(id, context.lang),
-        customCropOption: context.t.ownCrop,
-      }, (v) => setState(() => crop = v)),
+      choiceInput(
+        context.t.crop,
+        crop,
+        {
+          for (final id in guide.crops.map((crop) => crop.id))
+            id: guide.nameOf(id, context.lang),
+          customCropOption: context.t.ownCrop,
+        },
+        (v) => setState(() => crop = v),
+        iconFor: (id) => CropIcon(id, size: 24),
+      ),
       if (crop == customCropOption)
         textInput(
           context,
@@ -66,17 +116,76 @@ Future<void> showSowForm(
           required: true,
         ),
       textInput(context, context.t.variety, (v) => variety = v, value: variety),
-      dayInput(context, day, (v) => setState(() => day = v)),
+      dayInput(context, sowOn, (v) => setState(() => sowOn = v)),
     ],
-    () => ref
-        .read(repositoryProvider)
-        .sow(
-          bedId: bedId,
-          cropId: crop == customCropOption ? null : crop,
-          customName: crop == customCropOption ? customName : null,
-          variety: variety,
-          day: day,
-        ),
+    () => repository.sow(
+      bedId: bedId,
+      cropId: crop == customCropOption ? null : crop,
+      customName: crop == customCropOption ? customName : null,
+      variety: variety,
+      day: sowOn,
+    ),
+  );
+}
+
+Future<void> _offerNextSeason(
+  BuildContext context,
+  GardenRepository repository,
+  GardenSnapshot snapshot,
+  CropGuide guide,
+  Season latest,
+  String cropId,
+  String day,
+) {
+  final t = context.t;
+  final selectedYear = snapshot.selectedSeason!.harvestYear;
+  return showSheet(
+    context,
+    t.addPlant,
+    Builder(
+      builder: (sheetContext) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(t.sowNextSeasonText('${latest.harvestYear + 1}')),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: () async {
+              final navigator = Navigator.of(context);
+              Navigator.pop(sheetContext);
+              await repository.startNextSeason(latest.id);
+              final fresh = await repository.loadSnapshot();
+              if (!navigator.mounted) return;
+              await _sowForm(
+                navigator.context,
+                repository,
+                fresh,
+                guide,
+                cropId: cropId,
+                day: day,
+              );
+            },
+            icon: const Icon(Icons.calendar_month),
+            label: Text(t.newSeason),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton(
+            onPressed: () {
+              Navigator.pop(sheetContext);
+              _sowForm(
+                context,
+                repository,
+                snapshot,
+                guide,
+                cropId: cropId,
+                day: day,
+                offerNextSeason: false,
+              );
+            },
+            child: Text(t.sowInSeason('$selectedYear')),
+          ),
+        ],
+      ),
+    ),
   );
 }
 
@@ -119,12 +228,18 @@ Future<void> showHarvestForm(
     context,
     context.t.addHarvest,
     (context, setState) => [
-      choiceInput(context.t.crop, selected, {
-        for (final p in plantings)
-          p.id:
-              '${plantingName(p, guide, context.lang)} · '
-              '${snapshot.bed(p.bedId)!.name} · ${context.dayLabel(p.startDay)}',
-      }, (v) => setState(() => selected = v)),
+      choiceInput(
+        context.t.crop,
+        selected,
+        {
+          for (final p in plantings)
+            p.id:
+                '${plantingName(p, guide, context.lang)} · '
+                '${snapshot.bed(p.bedId)!.name} · ${context.dayLabel(p.startDay)}',
+        },
+        (v) => setState(() => selected = v),
+        iconFor: (id) => CropIcon(snapshot.planting(id)?.cropId, size: 24),
+      ),
       dayInput(context, day, (v) => setState(() => day = v)),
       textInput(
         context,

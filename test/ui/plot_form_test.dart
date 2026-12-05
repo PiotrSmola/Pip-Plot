@@ -9,10 +9,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pip_plot/data/garden_database.dart';
 import 'package:pip_plot/data/garden_repository.dart';
+import 'package:pip_plot/data/garden_snapshot.dart';
 import 'package:pip_plot/data/grid.dart';
 import 'package:pip_plot/data/providers.dart';
 import 'package:pip_plot/guide/crop_guide.dart';
 import 'package:pip_plot/main.dart';
+import 'package:pip_plot/ui/plan/garden_map.dart';
 
 Future<GardenDatabase> pumpGarden(
   WidgetTester tester, {
@@ -170,5 +172,87 @@ void main() {
       (plot.name, plot.gridColumns, plot.gridRows, plot.cellCm),
       ('Ogród', 11, 12, 50),
     );
+  });
+
+  testWidgets('A bed typed in metres rounds up and finds a free rectangle', (
+    tester,
+  ) async {
+    final db = await pumpGarden(
+      tester,
+      seed: (repository) async {
+        final season = await repository.addPlot('Za domem', 2026);
+        await repository.saveBed(
+          seasonId: season,
+          name: 'Existing bed',
+          rect: const GridRect(0, 0, 3, 2),
+        );
+      },
+    );
+    await tapText(tester, 'Add a place');
+    await typeInto(tester, 'Place name', 'New bed');
+    await typeInto(tester, 'Width (m)', '7');
+    await tapText(tester, 'Save');
+    expect(
+      find.text('This rectangle does not fit in the free space.'),
+      findsOneWidget,
+    );
+    await typeInto(tester, 'Width (m)', '2,1');
+    await typeInto(tester, 'Length (m)', '1,2');
+    expect(find.text('2.5 × 1.5 m, 3.75 m²'), findsOneWidget);
+    await tapText(tester, 'Save');
+    final beds = (await GardenRepository(db).loadSnapshot()).currentBeds;
+    expect(
+      beds.singleWhere((bed) => bed.name == 'New bed').rect,
+      const GridRect(3, 0, 5, 3),
+    );
+  });
+
+  testWidgets('The previous-season shortcut opens the prior saved layout', (
+    tester,
+  ) async {
+    final db = await pumpGarden(
+      tester,
+      seed: (repository) async {
+        final season = await repository.addPlot('Za domem', 2025);
+        await repository.saveBed(
+          seasonId: season,
+          name: 'Old bed',
+          rect: const GridRect(0, 0, 3, 2),
+        );
+        await repository.startNextSeason(season);
+      },
+    );
+    await tester.tap(find.byIcon(Icons.location_on_outlined));
+    await tester.pumpAndSettle();
+    await tapText(tester, 'Previous season (2025)');
+    final snapshot = await GardenRepository(db).loadSnapshot();
+    expect(snapshot.selectedSeason?.harvestYear, 2025);
+    expect(snapshot.currentBeds.single.name, 'Old bed');
+  });
+  testWidgets('Large-field edit controls appear before the drawing area', (
+    tester,
+  ) async {
+    await pumpGarden(
+      tester,
+      seed: (repository) async {
+        await repository.addPlot(
+          'North field',
+          2026,
+          columns: 60,
+          rows: 60,
+          cellCm: 200,
+        );
+      },
+    );
+    await tapText(tester, 'Edit');
+    final mapTop = tester.getTopLeft(find.byType(GardenMap)).dy;
+    for (final locator in [
+      find.byTooltip('Zoom in'),
+      find.text('Add a place'),
+    ]) {
+      expect(tester.getBottomLeft(locator).dy, lessThan(mapTop));
+      expect(locator.hitTestable(), findsOneWidget);
+    }
+    expect(tester.takeException(), isNull);
   });
 }

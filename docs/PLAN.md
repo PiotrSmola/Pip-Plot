@@ -6,7 +6,7 @@ Stand at a bed, tap it on the plan and see what grows there, when it was last wa
 same spot a year ago. The same mechanism works for a small wheat field.
 
 v1: Android APK, Flutter, Polish and English, fully offline from the first launch, all crop cards bundled,
-user data exportable to a file. No accounts, hosting, commercial maps or paid APIs. The name "Pip & Plot"
+user data exportable to a file. No accounts, hosting, commercial maps or paid APIs. The overview opens first on launch. The name "Pip & Plot"
 is a working name; trademark availability is unchecked.
 
 ## Scope of v1
@@ -49,7 +49,7 @@ wheat, winter wheat. First two cards to verify: **carrot** and **winter wheat**.
   recommendation kept apart).
 - Each value: value or description, unit, context, source with page or section. Polish conditions, with
   region where the source distinguishes it. Values without a source are omitted.
-- Rules for sources and wording: see `CLAUDE.md` → "Crop guide content".
+- Rules for sources and wording: see `CONTRIBUTING.md` → "Crop guide content".
 
 ### Languages and look
 
@@ -93,7 +93,7 @@ sync, iOS.
 
 | Stage | Done when |
 |---|---|
-| 0. Setup | Flutter 3.50.1, `material_ui`, CI and release workflows, project rules and reviewer agent. |
+| 0. Setup | Flutter 3.50.1, `material_ui`, CI and release workflows, project rules. |
 | 1. Typed data layer | Same behaviour as the prototype on typed drift tables with streams; the prototype tests pass unchanged in meaning; retiring a place with history works. |
 | 2. Two cards, one bed | Carrot and winter wheat cards in both languages with verified sources; on a fresh install in airplane mode: read a card, create a place from the list, record a sowing, find it after restart. |
 | 3. Plan under the finger | On a physical phone (owner): adjacent beds, move one, zoom, hit the right place; same entry reachable from the list at large text size. |
@@ -106,7 +106,7 @@ fence, when it was sown and how much was harvested.
 
 ## Progress
 
-### Prototype (PR #1, imported from an earlier assistant)
+### Prototype (PR #1)
 
 - [x] Four tabs, plot and season selection, PL/EN UI with language override
 - [x] Grid plan with edit mode (create, move, resize), overlap check, list view
@@ -123,7 +123,7 @@ fence, when it was sown and how much was harvested.
 - [x] Flutter app `.gitignore`; release build falls back to the debug key
 - [x] CI (`ci.yml`: format, codegen, analyze, tests on every PR), APK build (`apk.yml`: main, manual and
       Android-build PRs, Gradle cached; keeps private-repo Actions minutes low) and tagged release (`release.yml`)
-- [x] `CLAUDE.md`, this plan, `rules-reviewer` agent
+- [x] Contribution guidelines and project plan
 
 ### Stage 1 — typed data layer
 
@@ -151,12 +151,12 @@ fence, when it was sown and how much was harvested.
 
 ### Themes and look (owner request, 2026-12-04)
 
-- [ ] Brightness: light, dark, follow system (default)
+- [x] Brightness: light, dark, follow system (default); the original garden colours and fonts carry through both modes
 - [ ] Header and bottom dock separated from content by colour, floating with a soft shadow (tonal
       elevation in dark), content scrolls underneath
-- [ ] Seasonal palettes chosen on first launch and changeable in settings: spring (flowers), summer
+- [x] Optional seasonal palettes on first launch and in settings: spring (flowers), summer
       (green meadow with cows, sheep and pigs in the background), autumn (golden grain)
-- [ ] Detailed vector illustrations per palette drawn in code (`CustomPainter`), no third-party art
+- [x] Detailed vector illustrations per palette drawn in code (`CustomPainter`), no third-party art
 - [x] `preferences` gains palette and brightness; together with plot sizes this is schema 1 → 2 and
       backup format 2, which still imports format 1
 
@@ -175,15 +175,15 @@ fence, when it was sown and how much was harvested.
   not tapped, and 48 dp cells would show only about seven cells across a phone, too few to lay out rows.
   Taps hit the nearest bed within 24 dp and every resize handle has a 48 dp hit zone that extends past
   the bed corner. Off-screen beds keep their TalkBack buttons and the map offers scroll actions.
-- [ ] On large fields in edit mode the map takes up to 62% of the height; zoom buttons and "Add a place"
-      scroll out of view
-- [ ] Numeric bed size in the bed form, for beds bigger than the viewport
+- [x] On large fields in edit mode zoom and "Add a place" sit above the map, before the drawing area
+- [x] Numeric bed sizes in metres, with a snapped size preview and overlap validation
 - [x] Existing plots migrate as 12×12 cells of 0.5 m
 
 ### Overview screen (owner request, 2026-12-04)
 
-- [ ] Start view summarising the selected season: what may be ready to harvest, days since the last
-      sowing per place, recent work
+- [x] Start view summarising the selected season: what may be ready to harvest, time since sowing,
+      recent work and sourced care notes for crops being grown. The date refreshes at midnight and
+      when the app resumes. Sowing from the overview uses the harvest year for winter wheat.
 - [x] Crop tips, recommended fertiliser types for organic growing and for growing focused on disease
       and pest resistance, and the main pests of each crop; all sourced like the other guide facts
       (carrot and winter wheat; guide format 3)
@@ -194,8 +194,13 @@ fence, when it was sown and how much was harvested.
 - [ ] MIP-P tab. 4 states 307 days to harvest but its phase durations add up to about 267–280 days; the
       card publishes the stated totals
 - [ ] Care topics for the 10 draft crops
-- [ ] Bottom navigation: the selected item's highlight covers icon and label with proper padding
-- [ ] When destinations do not fit (narrow screen, large text), the dock shows a "More" item that slides
+- [x] Useful tools for each kind of work: the job form has an expandable "Useful tools" section with
+      common hand tools for a home garden and, where relevant, a small field, each with a one-line use
+      in PL and EN (`lib/ui/common/job_tools.dart`); general know-how, so no numbers, brands or sources
+- [ ] Tool lists for the planned kinds plough, lime, mow, prune and protect are ready in the catalogue
+      under string ids; show them once the schema change adds those work kinds
+- [x] Bottom navigation: the selected item's highlight covers icon and label with proper padding
+- [x] When destinations do not fit (narrow screen, large text), the dock shows a "More" item that slides
       out a side panel with the rest
 
 ### Fruit, flowers and meadows (owner request, 2026-12-04)
@@ -222,10 +227,11 @@ fence, when it was sown and how much was harvested.
 
 ### Visual identification (owner request, 2026-12-04)
 
-- [ ] Detailed icon for every guide crop (12) and every job kind, used on the map, in lists, journal,
+- [x] Detailed icon for every guide crop (12) and every job kind, used on the map, in lists, journal,
       harvests and guide cards, so crops are recognised by picture, not only by text
-- [ ] Icons are our own SVG files under `assets/icons/` (licence file next to them), rendered with
-      `flutter_svg` (BSD); custom crops get a generic plant icon
+- [x] Crop scenes appear behind the guide rows. Work and crop choices use the same illustrations as
+      the garden records. The offline SVG artwork in `assets/icons/` is CC0 and custom crops get a
+      generic plant icon.
 
 ### UI fixes from the screenshot review
 
@@ -233,27 +239,29 @@ fence, when it was sown and how much was harvested.
 - [ ] Whole UI reviewed against Material 3 and accessibility guidelines: hierarchy, spacing, contrast,
       touch targets, states, TalkBack (owner request)
 
-- [ ] Map labels clipped at 200% text and on 360 dp phones; long Polish crop names truncated at 100%
-- [ ] Guide at 200% on 360 dp: crop names break mid-word, search hint truncated
+- [x] Map labels only show when the zoom leaves enough height at the current text size; full names remain available in the list and TalkBack
+- [ ] Long map labels can still be abbreviated in narrow beds until zoomed
+- [x] Guide at 200% on 360 dp: crop names take the full card width and search instructions wrap
 - [x] Season chip "▾" glyph missing in DM Sans; use an icon
-- [ ] Landscape: header takes two thirds of the height; consider a navigation rail
-- [ ] Tablet: content capped at 720 dp and the map still scrolls; labels too small on large beds
-- [ ] Foldable book posture: plan ignores the hinge
-- [ ] Place sheet: no gap between "Record harvest" and "Add work"
-- [ ] Same icon for "custom" and "feed" jobs; adjacent places can share a colour
+- [x] Landscape: the rail replaces the dock on short, wide screens
+- [x] Tablet: the plan uses a wider column on large displays
+- [x] Foldable book posture: the main layout stays within one pane and avoids the hinge
+- [x] Place sheet: space between "Record harvest" and "Add work"
+- [x] Separate icons for custom work and feeding
+- [ ] Adjacent places can share a colour
 - [ ] Journal cards and page titles wrap badly at 200%
 
 ### Later stages
 
-- [ ] Screenshot tests (`SCREENSHOTS=1`) for PL/EN, dark theme, 200% text, landscape, tablet, foldable
-      (harness in `test/screenshots`; dark variants wait for the dark theme)
-- [ ] Remaining 10 cards
+- [x] Screenshot tests (`SCREENSHOTS=1`) for PL/EN, dark theme, 200% text, landscape, tablet, foldable
+      and the seasonal welcome screen
+- [ ] Verify Polish growing guidance for the remaining 10 cards. Each now has sourced FAO field values
+      for canopy height, effective root depth and mid-season water use.
 - [ ] Physical phone check of the editor (owner)
-- [ ] Clear English README (owner request): what the app does, feature list, a curated screenshot
-      gallery (PL/EN, each palette, light/dark) generated by the screenshot harness into
-      `docs/screenshots/`, install from Releases, build and test commands, data and privacy, sources and
-      licences
-- [ ] Release signing secrets, first `v0.1.0` tag (owner)
+- [x] English README with features, a screenshot gallery (PL/EN, each palette, light/dark), Android
+      beta installation, build and test commands, data and privacy, sources and licences
+- First pre-release tag `v0.1.0-beta.1` uses a temporary Android debug key.
+- [ ] Configure a stable signing key for future updates (owner)
 
 ### Open questions
 

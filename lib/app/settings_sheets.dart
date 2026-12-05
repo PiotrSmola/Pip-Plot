@@ -5,8 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/garden_backup.dart';
+import '../data/garden_database.dart' show BrightnessMode;
 import '../data/garden_snapshot.dart';
 import '../data/providers.dart';
+import '../ui/common/garden_palette_sheet.dart';
 import '../ui/common/localized.dart';
 import '../ui/common/measures.dart';
 import '../ui/common/sheets.dart';
@@ -22,6 +24,12 @@ Future<void> showSeasonSheet(
 ) {
   final repository = ref.read(repositoryProvider);
   final selected = snapshot.selectedSeason;
+  final previous = selected == null
+      ? null
+      : snapshot
+            .seasonsOfPlot(selected.plotId)
+            .where((season) => season.harvestYear < selected.harvestYear)
+            .lastOrNull;
   return showSheet(
     context,
     context.t.seasons,
@@ -69,6 +77,15 @@ Future<void> showSeasonSheet(
               ],
             ),
           ],
+          if (previous != null)
+            OutlinedButton.icon(
+              onPressed: () async {
+                await repository.selectSeason(previous.id);
+                if (sheetContext.mounted) Navigator.pop(sheetContext);
+              },
+              icon: const Icon(Icons.history),
+              label: Text(context.t.previousSeason(previous.harvestYear)),
+            ),
           if (selected != null && selected.harvestYear < 2200)
             OutlinedButton.icon(
               onPressed: () async {
@@ -112,6 +129,28 @@ Future<void> showSettingsSheet(
                 .read(repositoryProvider)
                 .setLanguage(value == systemLanguage ? null : value);
             if (sheetContext.mounted) Navigator.pop(sheetContext);
+          },
+        ),
+        const SizedBox(height: 12),
+        choiceInput(
+          context.t.appearance,
+          snapshot.preferences.brightness,
+          {
+            BrightnessMode.system: context.t.appearanceSystem,
+            BrightnessMode.light: context.t.appearanceLight,
+            BrightnessMode.dark: context.t.appearanceDark,
+          },
+          (value) async {
+            await ref.read(repositoryProvider).setBrightness(value);
+            if (sheetContext.mounted) Navigator.pop(sheetContext);
+          },
+        ),
+        ListTile(
+          leading: const Icon(Icons.palette_outlined),
+          title: Text(context.t.gardenPalette),
+          onTap: () {
+            Navigator.pop(sheetContext);
+            showGardenPaletteSheet(context, ref, snapshot.preferences.palette);
           },
         ),
         ListTile(

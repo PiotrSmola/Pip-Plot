@@ -86,6 +86,16 @@ void main() {
     },
   );
 
+  testWidgets('Unsupported device languages fall back to English', (
+    tester,
+  ) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('ru')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    await pumpApp(tester, await loadGuide(tester));
+    expect(find.text('Create a plot'), findsOneWidget);
+    expect(find.text('Załóż działkę'), findsNothing);
+  });
+
   testWidgets(
     'Polish settings and guide are available on first load without a plot',
     (tester) async {
@@ -115,4 +125,27 @@ void main() {
       expect(find.text('Marchew'), findsNothing);
     },
   );
+  testWidgets('Appearance follows the device and saves the chosen override', (
+    tester,
+  ) async {
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    final db = await pumpApp(tester, await loadGuide(tester));
+    ThemeData currentTheme() =>
+        Theme.of(tester.element(find.byType(Scaffold).first));
+
+    expect(currentTheme().brightness, Brightness.dark);
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Follow device'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Light').last);
+    await tester.pumpAndSettle();
+    expect(currentTheme().brightness, Brightness.light);
+    expect(currentTheme().scaffoldBackgroundColor, const Color(0xfffaf8ef));
+    expect(
+      (await GardenRepository(db).loadSnapshot()).preferences.brightness,
+      BrightnessMode.light,
+    );
+  });
 }

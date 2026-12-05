@@ -142,13 +142,29 @@ void main() {
     }
   });
 
-  test('only the reviewed cards are verified, drafts carry no facts', () {
-    for (final crop in guide.crops) {
-      final verified = verifiedIds.contains(crop.id);
-      expect(crop.isVerified, verified, reason: crop.id);
-      if (!verified) expect(crop.facts, isEmpty, reason: crop.id);
-    }
-  });
+  test(
+    'Garden drafts retain FAO facts and unreviewed flowers have names only',
+    () {
+      for (final crop in guide.crops) {
+        final verified = verifiedIds.contains(crop.id);
+        expect(crop.isVerified, verified, reason: crop.id);
+        if (verified) continue;
+        if (crop.group == CropGroup.flower) {
+          expect(crop.facts, isEmpty, reason: crop.id);
+          continue;
+        }
+        expect(crop.facts.map((fact) => fact.topic), [
+          FactTopic.height,
+          FactTopic.rootDepth,
+          FactTopic.water,
+        ], reason: crop.id);
+        for (final fact in crop.facts) {
+          expect(guide.sourceById(fact.sourceId)?.id, 'fao56-1998');
+          expect(fact.months, isEmpty, reason: crop.id);
+        }
+      }
+    },
+  );
 
   test('only the wheats track grain moisture', () {
     for (final crop in guide.crops) {

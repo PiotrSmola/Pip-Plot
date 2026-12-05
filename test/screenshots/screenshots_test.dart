@@ -11,14 +11,18 @@ import 'package:drift/native.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pip_plot/app/garden_dock.dart';
 import 'package:pip_plot/data/garden_database.dart';
 import 'package:pip_plot/data/garden_repository.dart';
 import 'package:pip_plot/data/grid.dart';
 import 'package:pip_plot/data/providers.dart';
 import 'package:pip_plot/main.dart';
 import 'package:pip_plot/guide/crop_guide.dart';
+import 'package:pip_plot/ui/common/garden_icons.dart';
+import 'package:pip_plot/ui/overview/overview_tab.dart';
 
 final screenshotsEnabled = Platform.environment['SCREENSHOTS'] == '1';
 const outputDirectory = 'build/screenshots';
@@ -33,6 +37,7 @@ class Device {
 }
 
 const phone = Device('phone', Size(412, 915), 2.625);
+const galleryPhone = Device('gallery', Size(412, 915), 1.5);
 const smallPhone = Device('small_phone', Size(360, 640), 3);
 const landscape = Device('landscape', Size(915, 412), 2.625);
 const tablet = Device('tablet', Size(1280, 800), 2);
@@ -68,6 +73,8 @@ final foldableBook = Device(
 );
 
 enum Screen {
+  welcome(Icons.home_outlined),
+  overview(Icons.home_outlined),
   plan(Icons.grid_view_outlined),
   journal(Icons.menu_book_outlined),
   harvests(Icons.shopping_basket_outlined),
@@ -89,6 +96,7 @@ class Shot {
     this.screen, {
     this.dark = false,
     this.textScale = 1,
+    this.palette,
   });
 
   final Device device;
@@ -96,11 +104,13 @@ class Shot {
   final Screen screen;
   final bool dark;
   final double textScale;
+  final GardenPalette? palette;
 
   String get name => [
     device.name,
     language,
     if (dark) 'dark',
+    if (palette case final value?) value.name,
     if (textScale != 1) 'text${(textScale * 100).round()}',
     switch (screen) {
       Screen.placeSheet => 'place_sheet',
@@ -112,14 +122,31 @@ class Shot {
   ].join('_');
 }
 
+final appScreens = Screen.values.where((screen) => screen != Screen.welcome);
 final shots = [
   for (final language in ['en', 'pl'])
-    for (final screen in Screen.values) Shot(phone, language, screen),
+    for (final palette in GardenPalette.values)
+      for (final dark in [false, true])
+        Shot(
+          galleryPhone,
+          language,
+          Screen.welcome,
+          palette: palette,
+          dark: dark,
+        ),
+  for (final language in ['en', 'pl'])
+    for (final screen in appScreens) Shot(phone, language, screen),
   Shot(phone, 'en', Screen.plan, dark: true),
   Shot(phone, 'en', Screen.journal, dark: true),
+  Shot(phone, 'en', Screen.guide, dark: true),
   Shot(phone, 'en', Screen.placeSheet, dark: true),
   for (final language in ['en', 'pl'])
-    for (final screen in [Screen.plan, Screen.journal, Screen.placeSheet])
+    for (final screen in [
+      Screen.overview,
+      Screen.plan,
+      Screen.journal,
+      Screen.placeSheet,
+    ])
       Shot(phone, language, screen, textScale: 2),
   for (final screen in [Screen.plan, Screen.journal, Screen.placeSheet])
     Shot(landscape, 'en', screen),
@@ -128,15 +155,14 @@ final shots = [
   for (final screen in [Screen.plan, Screen.journal, Screen.placeSheet])
     Shot(foldable, 'en', screen),
   Shot(foldableBook, 'pl', Screen.placeSheet),
-  for (final screen in Screen.values)
-    Shot(smallPhone, 'pl', screen, textScale: 2),
+  for (final screen in appScreens) Shot(smallPhone, 'pl', screen, textScale: 2),
   Shot(landscape, 'en', Screen.largeField),
 ];
 
-bool fontsLoaded = false;
+bool screenshotAssetsLoaded = false;
 
-Future<void> loadFonts() async {
-  if (fontsLoaded) return;
+Future<void> loadScreenshotAssets() async {
+  if (screenshotAssetsLoaded) return;
   final manifest = jsonDecode(
     await rootBundle.loadString('FontManifest.json'),
   ) as List<dynamic>;
@@ -147,7 +173,20 @@ Future<void> loadFonts() async {
     }
     await loader.load();
   }
-  fontsLoaded = true;
+  for (final path in [
+    for (final id in illustratedCropIds) cropIconAsset(id),
+    cropIconAsset(null),
+    for (final id in illustratedCropIds) cropBackdropAsset(id),
+    cropBackdropAsset(null),
+    for (final kind in WorkKind.values) workIconAsset(kind),
+  ]) {
+    final loader = SvgAssetLoader(path);
+    await svg.cache.putIfAbsent(
+      loader.cacheKey(null),
+      () => loader.loadBytes(null),
+    );
+  }
+  screenshotAssetsLoaded = true;
 }
 
 Future<void> seedGarden(GardenRepository repository) async {
@@ -306,7 +345,7 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
   addTearDown(tester.platformDispatcher.clearAllTestValues);
 
   final guide = await tester.runAsync(() async {
-    await loadFonts();
+    await loadScreenshotAssets();
     return CropGuide.parse(
       await rootBundle.loadString('assets/guide/crops.json'),
     );
@@ -316,12 +355,13 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
   switch (shot.screen) {
     case Screen.largeField || Screen.largeFieldEdit:
       await seedLargeField(repository);
-    case Screen.plotForm:
+    case Screen.plotForm || Screen.welcome:
       break;
     default:
       await seedGarden(repository);
   }
   await repository.setLanguage(shot.language);
+  if (shot.palette case final palette?) await repository.setPalette(palette);
   addTearDown(() async {
     await tester.pumpWidget(const SizedBox());
     await db.close();
@@ -335,18 +375,29 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
         overrides: [
           databaseProvider.overrideWithValue(db),
           cropGuideProvider.overrideWith((ref) async => guide!),
+          overviewTodayProvider.overrideWithValue('2026-09-10'),
         ],
         child: const PipPlot(),
       ),
     ),
   );
   await settle(tester);
-  await tester.tap(
-    find.descendant(
-      of: find.byType(NavigationBar),
-      matching: find.byIcon(shot.screen.icon),
-    ),
+  final navigation = find.byWidgetPredicate(
+    (widget) => widget is GardenDock || widget is NavigationRail,
   );
+  Finder destination(Finder root) =>
+      find.descendant(of: root, matching: find.byIcon(shot.screen.icon));
+
+  var target = destination(navigation);
+  if (target.evaluate().isEmpty) {
+    await tester.tap(
+      find.descendant(of: navigation, matching: find.byIcon(Icons.more_horiz)),
+    );
+    await settle(tester);
+    target = destination(find.byType(Drawer));
+  }
+  await tester.ensureVisible(target);
+  await tester.tap(target);
   await settle(tester);
   if (shot.screen == Screen.largeFieldEdit) {
     final edit = find.byIcon(Icons.edit_outlined);

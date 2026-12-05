@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
+import '../common/garden_icons.dart';
 import '../common/localized.dart';
 import '../common/measures.dart';
 import '../common/sheets.dart';
@@ -47,6 +48,11 @@ Future<void> showPlaceSheet(
               style: textTheme.titleLarge,
             ),
             if (active != null)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: CropIcon(active.cropId, size: 36),
+              ),
+            if (active != null)
               Text('${context.t.sown} · ${context.dayLabel(active.startDay)}'),
             if (snapshot.plot(snapshot.season(bed.seasonId)?.plotId)
                 case final plot?)
@@ -74,6 +80,7 @@ Future<void> showPlaceSheet(
                 icon: const Icon(Icons.shopping_basket_outlined),
                 label: Text(context.t.addHarvest),
               ),
+            const SizedBox(height: 8),
             OutlinedButton(
               onPressed: () => then(
                 () => showJobForm(context, ref, snapshot, bedId: bed.id),
@@ -92,6 +99,7 @@ Future<void> showPlaceSheet(
               for (final job in jobs.take(3))
                 ListTile(
                   contentPadding: EdgeInsets.zero,
+                  leading: WorkIcon(job.kind),
                   title: Text(workKindLabel(job.kind, context.t)),
                   subtitle: Text(
                     [
@@ -107,6 +115,7 @@ Future<void> showPlaceSheet(
               for (final planting in history)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
+                  leading: CropIcon(planting.cropId),
                   title: Text(plantingTitle(planting)),
                   subtitle: Text(
                     [
@@ -120,7 +129,7 @@ Future<void> showPlaceSheet(
             TextButton(
               onPressed: () =>
                   then(() => showBedForm(context, ref, snapshot, bed: bed)),
-              child: Text(context.t.rename),
+              child: Text(context.t.editBed),
             ),
             if (!snapshot.hasHistory(bed.id))
               TextButton(

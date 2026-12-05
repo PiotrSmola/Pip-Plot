@@ -3,10 +3,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/theme.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
+import '../common/garden_icons.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../forms/job_form.dart';
@@ -64,6 +64,10 @@ class _JournalTabState extends ConsumerState<JournalTab> {
           },
           (value) =>
               setState(() => kindFilter = WorkKind.values.asNameMap()[value]),
+          iconFor: (value) {
+            final kind = WorkKind.values.asNameMap()[value];
+            return kind == null ? null : WorkIcon(kind, size: 24);
+          },
         ),
         const SizedBox(height: 14),
         if (jobs.isEmpty)
@@ -84,12 +88,8 @@ class _JobCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => Card(
     child: ListTile(
       leading: CircleAvatar(
-        backgroundColor: const Color(0xffe6ebda),
-        child: Icon(switch (job.kind) {
-          WorkKind.water => Icons.water_drop_outlined,
-          WorkKind.sow => Icons.grass,
-          _ => Icons.yard_outlined,
-        }, color: moss),
+        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
+        child: WorkIcon(job.kind),
       ),
       title: Text(workKindLabel(job.kind, context.t)),
       subtitle: Text(

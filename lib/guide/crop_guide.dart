@@ -22,6 +22,8 @@ enum FactTopic {
   spacing,
   soil,
   sun,
+  height,
+  rootDepth,
   water,
   harvest,
   grainMoistureHarvest,
@@ -36,8 +38,7 @@ enum FactTopic {
   pruning,
   flowering,
   mowing,
-  protection,
-  height;
+  protection;
 
   bool get allowsMonths => const {
     sowing,
