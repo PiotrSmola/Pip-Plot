@@ -148,28 +148,40 @@ Widget choiceInput<T extends Object>(
   Map<T, String> options,
   ValueChanged<T> onChanged, {
   Widget? Function(T value)? iconFor,
-}) => DropdownButtonFormField<T>(
-  key: ValueKey((label, selected)),
-  isExpanded: true,
-  initialValue: selected,
-  decoration: InputDecoration(labelText: label),
-  items: [
-    for (final MapEntry(:key, :value) in options.entries)
-      DropdownMenuItem(
-        value: key,
-        child: Row(
-          children: [
-            if (iconFor?.call(key) case final icon?) ...[
-              icon,
-              const SizedBox(width: 8),
-            ],
-            Expanded(child: Text(value, overflow: TextOverflow.ellipsis)),
-          ],
-        ),
-      ),
-  ],
-  onChanged: (value) {
-    if (value != null) onChanged(value);
+}) => Builder(
+  builder: (context) {
+    final wrap = MediaQuery.textScalerOf(context).scale(16) >= 26;
+    return DropdownButtonFormField<T>(
+      key: ValueKey((label, selected)),
+      isExpanded: true,
+      isDense: !wrap,
+      initialValue: selected,
+      decoration: InputDecoration(labelText: label),
+      items: [
+        for (final MapEntry(:key, :value) in options.entries)
+          DropdownMenuItem(
+            value: key,
+            child: Row(
+              children: [
+                if (iconFor?.call(key) case final icon?) ...[
+                  icon,
+                  const SizedBox(width: 8),
+                ],
+                Expanded(
+                  child: Text(
+                    value,
+                    maxLines: wrap ? 2 : 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+      onChanged: (value) {
+        if (value != null) onChanged(value);
+      },
+    );
   },
 );
 

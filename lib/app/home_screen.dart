@@ -2,6 +2,7 @@
 // guide), the selected plot and season, and the settings entry in the top bar.
 import 'dart:ui' show DisplayFeatureType;
 
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -50,7 +51,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final guideValue = ref.watch(cropGuideProvider);
     final snapshot = snapshotValue.valueOrNull;
     final guide = guideValue.valueOrNull;
-    final colors = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
     final titles = [
       context.t.overview,
       context.t.gardenTitle,
@@ -74,22 +75,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
     final visibleCount = slots < destinations.length ? slots - 1 : slots;
     final more = !rail && visibleCount < destinations.length;
-    final content = snapshot == null || guide == null
-        ? _Loading(
-            failed: snapshotValue.hasError || guideValue.hasError,
-            onRetry: () {
-              ref.invalidate(snapshotProvider);
-              ref.invalidate(cropGuideProvider);
-            },
-          )
-        : Center(
+    final content = Builder(
+      builder: (context) {
+        if (snapshot == null || guide == null) {
+          return SafeArea(
+            child: _Loading(
+              failed: snapshotValue.hasError || guideValue.hasError,
+              onRetry: () {
+                ref.invalidate(snapshotProvider);
+                ref.invalidate(cropGuideProvider);
+              },
+            ),
+          );
+        }
+        final insets = MediaQuery.paddingOf(context);
+        return Padding(
+          padding: EdgeInsets.only(top: insets.top, bottom: insets.bottom),
+          child: Center(
             child: ConstrainedBox(
               constraints: BoxConstraints(
                 maxWidth: tab == 1 && constraints.maxWidth >= 900 ? 980 : 720,
               ),
               child: ListView(
                 key: PageStorageKey((tab, snapshot.selectedSeason?.id)),
-                padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
+                clipBehavior: Clip.none,
+                padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
                 children: [
                   if (snapshot.selectedPlot case final plot?
                       when tab != guideTab)
@@ -114,107 +124,100 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                       ),
                     ),
-                  Text(
-                    titles[tab],
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
+                  Text(titles[tab], style: theme.textTheme.headlineMedium),
                   const SizedBox(height: 18),
                   _tabBody(snapshot, guide),
                 ],
               ),
             ),
-          );
-    return Scaffold(
-      appBar: AppBar(
-        titleSpacing: 20,
-        title: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.spa_outlined, color: colors.primary),
-              const SizedBox(width: 8),
-              Text(
-                'Pip & Plot',
-                style: TextStyle(
-                  fontFamily: serifFamily,
-                  fontSize: 25,
-                  color: colors.onSurface,
-                ),
-              ),
-            ],
           ),
-        ),
-        actions: [
-          IconButton(
-            tooltip: context.t.settings,
-            onPressed: snapshot == null
-                ? null
-                : () => showSettingsSheet(context, ref, snapshot),
-            icon: const Icon(Icons.tune),
-          ),
-          const SizedBox(width: 8),
-        ],
+        );
+      },
+    );
+    final systemIcons = theme.brightness == Brightness.dark
+        ? Brightness.light
+        : Brightness.dark;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle(
+        statusBarIconBrightness: systemIcons,
+        systemNavigationBarIconBrightness: systemIcons,
       ),
-      body: SafeArea(
-        child: rail
-            ? Row(
-                children: [
-                  NavigationRail(
-                    labelType: NavigationRailLabelType.selected,
-                    selectedIndex: tab,
-                    scrollable: true,
-                    onDestinationSelected: (index) =>
-                        setState(() => tab = index),
-                    destinations: [
-                      for (final destination in destinations)
-                        NavigationRailDestination(
-                          icon: Icon(destination.icon),
-                          label: Text(destination.label),
+      child: Scaffold(
+        extendBody: true,
+        extendBodyBehindAppBar: true,
+        appBar: _GardenHeader(
+          onSettings: snapshot == null
+              ? null
+              : () => showSettingsSheet(context, ref, snapshot),
+        ),
+        body: SafeArea(
+          top: false,
+          bottom: false,
+          child: rail
+              ? Row(
+                  children: [
+                    SafeArea(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          NavigationRail(
+                            labelType: NavigationRailLabelType.selected,
+                            selectedIndex: tab,
+                            scrollable: true,
+                            onDestinationSelected: (index) =>
+                                setState(() => tab = index),
+                            destinations: [
+                              for (final destination in destinations)
+                                NavigationRailDestination(
+                                  icon: Icon(destination.icon),
+                                  label: Text(destination.label),
+                                ),
+                            ],
+                          ),
+                          const VerticalDivider(width: 1),
+                        ],
+                      ),
+                    ),
+                    Expanded(child: content),
+                  ],
+                )
+              : content,
+        ),
+        endDrawer: more
+            ? Drawer(
+                child: SafeArea(
+                  child: ListView(
+                    padding: const EdgeInsets.all(12),
+                    children: [
+                      for (
+                        var index = visibleCount;
+                        index < destinations.length;
+                        index++
+                      )
+                        ListTile(
+                          leading: Icon(destinations[index].icon),
+                          title: Text(destinations[index].label),
+                          selected: tab == index,
+                          onTap: () {
+                            Navigator.pop(context);
+                            setState(() => tab = index);
+                          },
                         ),
                     ],
                   ),
-                  const VerticalDivider(width: 1),
-                  Expanded(child: content),
-                ],
-              )
-            : content,
-      ),
-      endDrawer: more
-          ? Drawer(
-              child: SafeArea(
-                child: ListView(
-                  padding: const EdgeInsets.all(12),
-                  children: [
-                    for (
-                      var index = visibleCount;
-                      index < destinations.length;
-                      index++
-                    )
-                      ListTile(
-                        leading: Icon(destinations[index].icon),
-                        title: Text(destinations[index].label),
-                        selected: tab == index,
-                        onTap: () {
-                          Navigator.pop(context);
-                          setState(() => tab = index);
-                        },
-                      ),
-                  ],
                 ),
+              )
+            : null,
+        bottomNavigationBar: rail
+            ? null
+            : GardenDock(
+                destinations: destinations,
+                visibleCount: visibleCount,
+                moreLabel: context.t.moreDestinations,
+                selected: tab,
+                onSelect: (index) => setState(() => tab = index),
               ),
-            )
-          : null,
-      bottomNavigationBar: rail
-          ? null
-          : GardenDock(
-              destinations: destinations,
-              visibleCount: visibleCount,
-              moreLabel: context.t.moreDestinations,
-              selected: tab,
-              onSelect: (index) => setState(() => tab = index),
-            ),
+      ),
     );
   }
 
@@ -231,6 +234,74 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             showSowForm(context, ref, snapshot, guide, cropId: cropId),
       ),
     };
+  }
+}
+
+class _GardenHeader extends StatelessWidget implements PreferredSizeWidget {
+  const _GardenHeader({required this.onSettings});
+
+  final VoidCallback? onSettings;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(68);
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return SafeArea(
+      bottom: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          gardenBarInset,
+          8,
+          gardenBarInset,
+          4,
+        ),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 980),
+            child: GardenBarSurface(
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(14, 4, 4, 4),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: FittedBox(
+                        alignment: AlignmentDirectional.centerStart,
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.spa_outlined, color: colors.primary),
+                            const SizedBox(width: 8),
+                            Text(
+                              'Pip & Plot',
+                              style: TextStyle(
+                                fontFamily: serifFamily,
+                                fontSize: 25,
+                                color: colors.onSurface,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    SizedBox.square(
+                      dimension: 48,
+                      child: IconButton(
+                        tooltip: context.t.settings,
+                        onPressed: onSettings,
+                        icon: const Icon(Icons.tune),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
