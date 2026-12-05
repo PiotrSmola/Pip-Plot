@@ -19,8 +19,12 @@ const illustratedCropIds = {
   'winter_wheat',
 };
 
-String cropIconAsset(String? id) =>
-    'assets/icons/crops/${illustratedCropIds.contains(id) ? id : 'generic'}.svg';
+String _artId(String? id) => illustratedCropIds.contains(id) ? id! : 'generic';
+
+String cropIconAsset(String? id) => 'assets/icons/crops/${_artId(id)}.svg';
+
+String cropBackdropAsset(String? id) =>
+    'assets/icons/backgrounds/${_artId(id)}.svg';
 
 String workIconAsset(WorkKind kind) => 'assets/icons/work/${kind.name}.svg';
 
@@ -36,6 +40,32 @@ class CropIcon extends StatelessWidget {
     width: size,
     height: size,
     excludeFromSemantics: true,
+  );
+}
+
+class CropBackdrop extends StatelessWidget {
+  const CropBackdrop(this.cropId, {super.key});
+
+  final String? cropId;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: Opacity(
+      opacity: Theme.of(context).brightness == Brightness.dark ? .24 : .28,
+      child: ShaderMask(
+        blendMode: BlendMode.dstIn,
+        shaderCallback: (bounds) => const LinearGradient(
+          colors: [Colors.transparent, Colors.white],
+          stops: [.28, .9],
+        ).createShader(bounds),
+        child: SvgPicture.asset(
+          cropBackdropAsset(cropId),
+          fit: BoxFit.cover,
+          alignment: Alignment.centerRight,
+          excludeFromSemantics: true,
+        ),
+      ),
+    ),
   );
 }
 

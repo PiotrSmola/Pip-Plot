@@ -11,6 +11,7 @@ import '../../data/garden_database.dart';
 import '../../data/garden_repository.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
+import '../common/garden_icons.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../../guide/crop_guide.dart';
@@ -96,11 +97,17 @@ Future<void> _sowForm(
         choiceInput(context.t.choosePlace, bedId, {
           for (final free in freeBeds) free.id: bedLabel(snapshot, free),
         }, (v) => setState(() => bedId = v)),
-      choiceInput(context.t.crop, crop, {
-        for (final id in guide.crops.map((crop) => crop.id))
-          id: guide.nameOf(id, context.lang),
-        customCropOption: context.t.ownCrop,
-      }, (v) => setState(() => crop = v)),
+      choiceInput(
+        context.t.crop,
+        crop,
+        {
+          for (final id in guide.crops.map((crop) => crop.id))
+            id: guide.nameOf(id, context.lang),
+          customCropOption: context.t.ownCrop,
+        },
+        (v) => setState(() => crop = v),
+        iconFor: (id) => CropIcon(id, size: 24),
+      ),
       if (crop == customCropOption)
         textInput(
           context,
@@ -221,12 +228,18 @@ Future<void> showHarvestForm(
     context,
     context.t.addHarvest,
     (context, setState) => [
-      choiceInput(context.t.crop, selected, {
-        for (final p in plantings)
-          p.id:
-              '${plantingName(p, guide, context.lang)} · '
-              '${snapshot.bed(p.bedId)!.name} · ${context.dayLabel(p.startDay)}',
-      }, (v) => setState(() => selected = v)),
+      choiceInput(
+        context.t.crop,
+        selected,
+        {
+          for (final p in plantings)
+            p.id:
+                '${plantingName(p, guide, context.lang)} · '
+                '${snapshot.bed(p.bedId)!.name} · ${context.dayLabel(p.startDay)}',
+        },
+        (v) => setState(() => selected = v),
+        iconFor: (id) => CropIcon(snapshot.planting(id)?.cropId, size: 24),
+      ),
       dayInput(context, day, (v) => setState(() => day = v)),
       textInput(
         context,

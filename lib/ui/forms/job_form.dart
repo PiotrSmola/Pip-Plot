@@ -7,6 +7,7 @@ import '../../data/calendar_day.dart';
 import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
+import '../common/garden_icons.dart';
 import '../common/job_tools.dart';
 import '../common/job_tools_section.dart';
 import '../common/localized.dart';
@@ -36,10 +37,16 @@ Future<void> showJobForm(
     context,
     job == null ? context.t.addJob : context.t.edit,
     (context, setState) => [
-      choiceInput(context.t.workType, kind, {
-        for (final option in WorkKind.values)
-          option: workKindLabel(option, context.t),
-      }, (v) => setState(() => kind = v)),
+      choiceInput(
+        context.t.workType,
+        kind,
+        {
+          for (final option in WorkKind.values)
+            option: workKindLabel(option, context.t),
+        },
+        (v) => setState(() => kind = v),
+        iconFor: (value) => WorkIcon(value, size: 24),
+      ),
       dayInput(context, day, (v) => setState(() => day = v)),
       textInput(
         context,
