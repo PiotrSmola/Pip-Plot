@@ -39,8 +39,11 @@ class PipPlot extends ConsumerWidget {
       locale: language == null ? null : Locale(language),
       localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: supportedLanguages,
-      theme: buildTheme(),
-      darkTheme: buildTheme(brightness: Brightness.dark),
+      theme: buildTheme(palette: preferences?.palette),
+      darkTheme: buildTheme(
+        brightness: Brightness.dark,
+        palette: preferences?.palette,
+      ),
       themeMode: switch (preferences?.brightness) {
         BrightnessMode.light => ThemeMode.light,
         BrightnessMode.dark => ThemeMode.dark,

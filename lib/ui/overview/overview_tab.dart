@@ -16,12 +16,12 @@ import '../../guide/crop_guide.dart';
 import '../../guide/guide_tab.dart';
 import '../../l10n/strings.dart';
 import '../common/garden_icons.dart';
+import '../common/garden_welcome.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../forms/garden_forms.dart';
 import '../forms/job_form.dart';
 import '../forms/planting_forms.dart';
-import '../plan/garden_illustration.dart';
 import 'overview_model.dart';
 
 final overviewTodayProvider = Provider<String>((ref) => today());
@@ -106,7 +106,7 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
         ),
         const SizedBox(height: 6),
         if (!model.hasPlot)
-          _FirstPlot(ref: ref)
+          const GardenWelcome()
         else if (model.bedCount == 0)
           _FirstStep(
             text: t.overviewNoBeds,
@@ -429,37 +429,6 @@ class _Facts extends StatelessWidget {
       ],
     );
   }
-}
-
-class _FirstPlot extends StatelessWidget {
-  const _FirstPlot({required this.ref});
-
-  final WidgetRef ref;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const SizedBox(height: 8),
-      const ClipRRect(
-        borderRadius: BorderRadius.all(Radius.circular(18)),
-        child: AspectRatio(
-          aspectRatio: 1.9,
-          child: CustomPaint(painter: GardenIllustration()),
-        ),
-      ),
-      const SizedBox(height: 24),
-      Text(context.t.welcome, style: Theme.of(context).textTheme.headlineSmall),
-      const SizedBox(height: 8),
-      Text(context.t.welcomeText),
-      const SizedBox(height: 18),
-      FilledButton.icon(
-        onPressed: () => showPlotForm(context, ref),
-        icon: const Icon(Icons.add),
-        label: Text(context.t.newPlot),
-      ),
-    ],
-  );
 }
 
 class _FirstStep extends StatelessWidget {

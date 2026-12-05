@@ -154,9 +154,9 @@ fence, when it was sown and how much was harvested.
 - [x] Brightness: light, dark, follow system (default); the original garden colours and fonts carry through both modes
 - [ ] Header and bottom dock separated from content by colour, floating with a soft shadow (tonal
       elevation in dark), content scrolls underneath
-- [ ] Seasonal palettes chosen on first launch and changeable in settings: spring (flowers), summer
+- [x] Optional seasonal palettes on first launch and in settings: spring (flowers), summer
       (green meadow with cows, sheep and pigs in the background), autumn (golden grain)
-- [ ] Detailed vector illustrations per palette drawn in code (`CustomPainter`), no third-party art
+- [x] Detailed vector illustrations per palette drawn in code (`CustomPainter`), no third-party art
 - [x] `preferences` gains palette and brightness; together with plot sizes this is schema 1 → 2 and
       backup format 2, which still imports format 1
 
