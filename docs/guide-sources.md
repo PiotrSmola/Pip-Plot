@@ -224,8 +224,8 @@ Rules applied to these topics:
 ## Draft cards
 
 Radish, lettuce, bush bean, pea, beetroot, onion, outdoor cucumber, outdoor tomato, potato and spring wheat
-are `draft` with no facts. The FAO-56 crop height and rooting depth values from the prototype were dropped:
-they are irrigation-model inputs, not gardener advice. Notes that referred to FAO values were reworded.
+are `draft` while their Polish growing guidance is under review. They include the FAO field-model
+parameters documented at the end of this log.
 
 ## Not found / omitted
 

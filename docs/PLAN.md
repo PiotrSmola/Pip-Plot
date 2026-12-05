@@ -237,7 +237,8 @@ fence, when it was sown and how much was harvested.
 - [ ] Physical phone check of the editor (owner)
 - [x] English README with features, a screenshot gallery (PL/EN, each palette, light/dark), Android
       beta installation, build and test commands, data and privacy, sources and licences
-- [ ] Release signing secrets, first `v0.1.0` tag (owner)
+- First pre-release tag `v0.1.0-beta.1` uses a temporary Android debug key.
+- [ ] Configure a stable signing key for future updates (owner)
 
 ### Open questions
 

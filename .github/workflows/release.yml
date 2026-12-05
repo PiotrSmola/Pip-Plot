@@ -23,8 +23,8 @@ jobs:
           PUSHED_TAG: ${{ github.event_name == 'push' && github.ref_name || '' }}
         run: |
           version="$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)"
-          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-            echo "::error::Expected a major.minor.patch version in pubspec.yaml."
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'; then
+            echo "::error::Expected a major.minor.patch version with an optional pre-release suffix in pubspec.yaml."
             exit 1
           fi
           if [ -n "$PUSHED_TAG" ] && [ "$PUSHED_TAG" != "v$version" ]; then
@@ -39,6 +39,10 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
+          if [ -z "$KEYSTORE_BASE64$KEYSTORE_PASSWORD$KEY_ALIAS$KEY_PASSWORD" ]; then
+            echo "::notice::The APK will be signed with a temporary Android debug key."
+            exit 0
+          fi
           missing=0
           for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
             if [ -z "${!name}" ]; then
@@ -90,4 +94,8 @@ jobs:
           TAG: ${{ steps.version.outputs.tag }}
         run: |
           gh release create "$TAG" "pip-plot-$TAG.apk" "pip-plot-$TAG.apk.sha256" \
-            --repo "${{ github.repository }}" --prerelease --generate-notes --title "Pip & Plot $TAG"
+            --repo "${{ github.repository }}" --verify-tag --prerelease \
+            --notes-file docs/release-notes.md --title "Pip & Plot ${TAG#v}"
+      - name: Remove signing files
+        if: always()
+        run: rm -f android/key.properties android/app/upload-keystore.jks
