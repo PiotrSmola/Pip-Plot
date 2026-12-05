@@ -1,72 +1,134 @@
+<p align="center"><img src="docs/assets/logo.svg" alt="Pip &amp; Plot logo" width="112"></p>
+
 # Pip & Plot
 
-An offline garden planner and growing journal for Android, available in English and Polish. Create a plot, draw beds on a grid, and record what happens in each place through the seasons.
+An offline garden planner and growing journal for Android. Draw your beds, record what grows in each
+place and see what you sowed, tended and harvested in previous seasons. Available in Polish and English.
 
-## Install the Android beta
+<p align="center"><img src="docs/screenshots/gallery_en_spring_welcome.png" alt="Spring welcome screen" width="320"></p>
 
-Open a successful **APK** workflow run for `main` and download **pip-plot-apk** from its artifacts.
-Extract the ZIP and open `app-release.apk` on an Android device. The Actions build uses test signing.
-Before installing a build signed with a different key, export a backup of any gardens you want to keep.
-
-1. Turn on airplane mode. Open the app and add a plot and a place.
-2. Open the crop guide, select a crop and record a sowing. Close and reopen the app and find the
-   planting in the overview.
-3. Record work and a harvest, then copy the layout into the next season. Use **Previous season** to
-   see the first season's records again.
-4. Export a backup from Settings. To verify recovery without disturbing your original garden, restore
-   the file on a fresh test installation and check both seasons.
-
-[Android APK runs](https://github.com/PiotrSmola/Pip-Plot/actions/workflows/apk.yml) ·
-[English, Polish and seasonal screenshots](docs/screenshots/gallery.md)
-
-## Using the app
+## Features
 
 - **Overview** — see active crops, possible harvest windows and recent work for the selected season.
-- **Plan** — name a plot and select its harvest year. Add places from the list or draw them in edit mode. Tap a place to record a sowing, work or harvest. Finish a crop to clear the place for another sowing.
-- **Journal** — record one task against multiple places. Filter by place or task, then edit or delete an entry.
-- **Harvests** — record individual pickings, varieties and optional grain moisture readings. Totals combine grams and kilograms and keep counts separate.
-- **Crop guide** — browse twelve bundled crop profiles and assign a crop to a free place. Search works with English, Polish and botanical names.
+- **Plot plan** — draw, move and resize places on a grid, or open them from a list. A place shows its
+  active crop, variety, recent work and growing history.
+- **Seasons** — copy a layout while keeping earlier records. Seasons follow the harvest year, so
+  winter wheat sown in autumn belongs to the following year.
+- **Journal** — record work for several places at once. Filter by place or task, and edit or delete entries.
+- **Harvests** — log individual pickings, varieties and optional grain moisture for wheat. Totals
+  combine grams and kilograms and keep counts separate.
+- **Crop guide** — browse 12 crop profiles, search by English, Polish or botanical name, and start a
+  sowing from a card.
+- **Backup** — export and restore a versioned JSON file with Android's file picker. Preview the record
+  counts before confirming replacement.
+- **Appearance** — choose a seasonal style and light, dark or system mode. Layouts support large text,
+  portrait and landscape screens, tablets and foldables.
 
-Seasons use the year of harvest, so winter wheat sown in autumn belongs to the following harvest year. Copy a layout from the plot selector to start the next season. Each place retains its history across copies.
+## Architecture highlights
 
-Use **Settings → Backup** to export a JSON file through the Android document picker. To restore, select the file, check the record counts, and confirm replacement. The app validates the relationships and dates before committing the replacement in SQLite.
+- **Season data in SQLite** — Drift links planting, work and harvest records to the places used in
+  each season. Stable place identities connect records when layouts are copied.
+- **Reactive screens** — Riverpod providers expose the garden snapshot and preferences. A committed
+  write updates the screens that use them.
+- **Backup validation** — the import checks the file format, dates and links between records before
+  replacing the garden in one SQLite transaction.
+- **Offline guide** — the APK bundles translated crop data, illustrations and fonts. Facts include
+  units, growing context and source references.
 
-## Development
+## Tech stack
 
-Use Flutter **3.50.1**, Java **21** and the Android SDK. Contribution guidelines are in `docs/CONTRIBUTING.md` and the v1 plan in `docs/PLAN.md`. From the repository root:
+| Area | Technologies |
+| --- | --- |
+| App | Flutter 3.50.1, Dart 3.14, Material 3 (`material_ui`) |
+| State and storage | Riverpod, Drift and SQLite |
+| Backup | Versioned JSON and Android Storage Access Framework |
+| Languages | `flutter_localizations`, PL and EN ARB files |
+| Quality | Flutter widget and screenshot tests, `flutter analyze`, GitHub Actions |
+
+## Install the beta
+
+1. Open [Releases](https://github.com/PiotrSmola/Pip-Plot/releases) and download the latest
+   `pip-plot-v…apk` from the pre-release assets.
+2. Open the APK on an Android 7.0 or newer phone. If prompted, allow your browser or file manager to
+   install apps from that source.
+3. Open Pip & Plot and create your first plot.
+
+Android requires matching signing keys for upgrades. If Android refuses an update, export a backup
+from the installed app, uninstall it, install the new APK and restore the file.
+
+For a quick offline check, turn on airplane mode, create a plot and sow a crop from the guide. Reopen
+the app to check the sowing, record work and a harvest, then copy the layout into the next season.
+Export a backup from Settings and try restoring it on a fresh test installation.
+
+## Contributing
+
+See the [project plan](docs/PLAN.md) and [contribution rules](docs/CONTRIBUTING.md).
+
+## Prerequisites
+
+- Flutter 3.50.1 with Dart 3.14
+- Android SDK platform 36 and Java 21
+
+## Quick start
 
 ```sh
+git clone https://github.com/PiotrSmola/Pip-Plot.git
+cd Pip-Plot
 flutter pub get --enforce-lockfile
-dart format lib test
 dart run build_runner build
-flutter analyze
-flutter test --timeout 60s
 flutter run
 ```
 
-Build an installable development package with `flutter build apk --debug`. The output is `build/app/outputs/flutter-apk/app-debug.apk`. To sign a distribution build, provide `android/key.properties` with `storeFile` (absolute or relative to `android/app`), `storePassword`, `keyAlias` and `keyPassword`, then run `flutter build apk --release`. Without it the release build is signed with the debug key. Keep the signing key and its configuration outside version control. Pushing a `v*` tag runs `.github/workflows/release.yml`, which signs the APK from the `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` repository secrets and publishes a pre-release.
+## Development commands
 
-## Data and editorial scope
+```sh
+flutter pub get --enforce-lockfile
+git ls-files -z -- '*.dart' | xargs -0 dart format
+dart run build_runner build
+flutter analyze
+flutter test --timeout 60s
+SCREENSHOTS=1 flutter test --timeout 120s test/screenshots
+flutter build apk --release
+```
 
-User records live in a local Drift/SQLite database. The app needs no account or internet connection.
-Guide content, translations, icons and fonts are included in the APK. The carrot and winter wheat
-profiles include growing guidance for Poland. The other ten profiles include FAO field-model
-reference data for height, rooting depth and water use. Their Polish growing calendars and care
-guidance are still under review.
-
-[Guide sources](docs/guide-sources.md) · [Bundled icon licence](assets/icons/LICENSE.txt) ·
-[DM Sans licence](assets/fonts/DM-Sans-OFL.txt) · [Source Serif licence](assets/fonts/Source-Serif-OFL.txt)
-
-The widget tests exercise first launch, crop assignment and language support. Database tests cover crop succession, autumn sowing, multi-place work, mass conversion, preservation of earlier layouts and restoring a two-season backup into a fresh database. Physical-phone gesture and Android document-provider checks are part of release acceptance.
-
-## Android beta verification
-
-Run the end-to-end check on a disposable Android 11 emulator set to English, with a clean
-Downloads folder and Pip & Plot absent. Pass the release APK you intend to verify. The check installs
-it in airplane mode, records a sowing, restarts the app, and records work and a harvest. It copies a
-season, exports through Android's file picker, restores the backup into a clean database and checks
-that a malformed file leaves the saved garden intact.
+Run the end-to-end check on a disposable Android 11 emulator set to English with a clean Downloads
+folder and Pip & Plot absent. The check installs the APK in airplane mode, records work and a harvest,
+copies a season and verifies backup and recovery through the file picker.
 
 ```sh
 python3 test/android/beta_smoke.py build/app/outputs/flutter-apk/app-release.apk
 ```
+
+## Releases
+
+An annotated `v*` tag matching the version before `+` in `pubspec.yaml` triggers the
+[Release workflow](.github/workflows/release.yml). It publishes a GitHub pre-release with the APK and
+its SHA-256 checksum. A manual run builds the APK as a preflight.
+
+The beta uses an Android debug key by default. To use a stable signing key, set all four Actions
+secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`). For a local signed build,
+set `storeFile`, `storePassword`, `keyAlias` and `keyPassword` in `android/key.properties`. Keep the
+keystore and signing configuration outside version control.
+
+## Privacy and sources
+
+Garden records live in the app's private SQLite database. The release APK runs entirely offline and
+Android Auto Backup is disabled. The JSON backup goes to the location you choose in the system file picker.
+
+The carrot and winter wheat cards cover growing in Poland. The other ten cards contain FAO field
+reference data, with Polish growing calendars and care guidance still in review.
+
+[Guide sources](docs/guide-sources.md) · [Icon licence](assets/icons/LICENSE.txt) ·
+[DM Sans licence](assets/fonts/DM-Sans-OFL.txt) · [Source Serif licence](assets/fonts/Source-Serif-OFL.txt)
+
+## Screenshots
+
+| Overview | Plot plan | Crop guide |
+| --- | --- | --- |
+| <img src="docs/screenshots/phone_en_overview.png" width="205" alt="Season overview"> | <img src="docs/screenshots/phone_en_plan.png" width="205" alt="Plot plan"> | <img src="docs/screenshots/phone_en_guide.png" width="205" alt="Crop guide"> |
+
+| Polish overview | Polish plot plan | Autumn in dark mode |
+| --- | --- | --- |
+| <img src="docs/screenshots/phone_pl_overview.png" width="205" alt="Przegląd sezonu"> | <img src="docs/screenshots/phone_pl_plan.png" width="205" alt="Plan działki"> | <img src="docs/screenshots/gallery_pl_dark_autumn_welcome.png" width="205" alt="Jesienny ekran w trybie ciemnym"> |
+
+[Full screenshot gallery](docs/screenshots/gallery.md) · [Screenshot test instructions](docs/screenshots.md)
