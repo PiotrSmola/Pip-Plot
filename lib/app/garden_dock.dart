@@ -139,9 +139,7 @@ class _DockButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final foreground = selected
-        ? colors.onSecondaryContainer
-        : colors.onSurfaceVariant;
+    final foreground = selected ? colors.onPrimary : colors.onSurfaceVariant;
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(14),
     );
@@ -151,7 +149,7 @@ class _DockButton extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 2),
         child: Material(
-          color: selected ? colors.secondaryContainer : Colors.transparent,
+          color: selected ? colors.primary : Colors.transparent,
           shape: shape,
           child: InkWell(
             onTap: onTap,
