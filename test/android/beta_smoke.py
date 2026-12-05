@@ -28,7 +28,7 @@ def shell(*args, timeout=30):
 
 
 def get_nodes():
-    remote = "/sdcard/pipplot-ui.xml"
+    remote = "/data/local/tmp/pipplot-ui.xml"
     result = shell(f"uiautomator dump {remote} && cat {remote}")
     header, _, document = result.partition("\n")
     if not header.endswith(f"dumped to: {remote}"):
@@ -146,7 +146,26 @@ def select_download(name):
     except AssertionError:
         tap("Show roots")
         tap("Downloads")
-    tap(name)
+        wait_node(name)
+
+    nodes = get_nodes()
+    list_view = next((node for node in nodes if "list view" in labels(node)), None)
+    if list_view is not None:
+        tap_node(list_view)
+        nodes = get_nodes()
+
+    # DocumentsUI rows accept keyboard activation even when they ignore
+    # the touchscreen events injected by the Android 11 shell.
+    for _ in range(8):
+        for node in nodes:
+            if node.get("focused") == "true" and any(
+                child.get("text") == name for child in node.iter("node")
+            ):
+                shell("input", "keyevent", "KEYCODE_ENTER")
+                return
+        shell("input", "keyevent", "KEYCODE_DPAD_DOWN")
+        nodes = get_nodes()
+    raise AssertionError(f"Could not focus {name!r} in the Android file picker.")
 
 
 def restore_and_check():
@@ -166,6 +185,9 @@ def restore_and_check():
     wait_node("1.5 kg", starts_with=True)
     tap("Overview")
 
+
+def check_invalid_backup():
+    print("Checking rejection of a malformed backup", flush=True)
     with tempfile.TemporaryDirectory() as temp:
         broken = Path(temp, "pip-plot-invalid.json")
         broken.write_text('{"version":2,"tables":{}}', encoding="utf-8")
@@ -226,6 +248,7 @@ def smoke(apk):
             time.sleep(0.5)
 
     restore_and_check()
+    check_invalid_backup()
     print("Android beta smoke passed.", flush=True)
 
 
