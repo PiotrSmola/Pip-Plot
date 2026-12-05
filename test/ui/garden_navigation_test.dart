@@ -9,7 +9,7 @@ import 'package:pip_plot/app/garden_dock.dart';
 import 'app_flow_test.dart' show loadGuide, pumpApp;
 
 void main() {
-  testWidgets('The inset bars stay fixed while the guide scrolls under them', (
+  testWidgets('Full-width bars stay fixed during guide scrolling', (
     tester,
   ) async {
     final guide = await loadGuide(tester);
@@ -26,10 +26,14 @@ void main() {
     );
     final headerRect = tester.getRect(header);
     final dockRect = tester.getRect(dock);
-    expect(headerRect.left, gardenBarInset);
-    expect(headerRect.top, greaterThan(24));
-    expect(dockRect.left, gardenBarInset);
-    expect(dockRect.bottom, lessThan(680));
+    expect(headerRect.left, 0);
+    expect(headerRect.right, 412);
+    expect(headerRect.top, 0);
+    expect(dockRect.left, 0);
+    expect(dockRect.right, 412);
+    expect(dockRect.bottom, 700);
+    expect(tester.getTopLeft(find.text('Pip & Plot')).dy, greaterThan(24));
+    expect(tester.getBottomLeft(find.text('Overview').last).dy, lessThan(680));
     await tester.tap(
       find.descendant(of: dock, matching: find.text('Crop guide')),
     );
@@ -37,10 +41,13 @@ void main() {
     final list = find.byType(ListView);
     final viewport = tester.getRect(list);
     expect(tester.widget<ListView>(list).clipBehavior, Clip.none);
-    expect(viewport.top, greaterThan(headerRect.bottom));
-    expect(viewport.bottom, lessThan(dockRect.top));
+    expect(viewport.top, greaterThanOrEqualTo(headerRect.bottom));
+    expect(viewport.bottom, lessThanOrEqualTo(dockRect.top));
     final search = find.byType(TextField);
-    expect(tester.getTopLeft(search).dy, greaterThan(headerRect.bottom));
+    expect(
+      tester.getTopLeft(search).dy,
+      greaterThanOrEqualTo(headerRect.bottom),
+    );
     await tester.drag(list, const Offset(0, -350));
     await tester.pumpAndSettle();
     expect(tester.getTopLeft(search).dy, lessThan(headerRect.bottom));
@@ -48,7 +55,10 @@ void main() {
     expect(tester.getRect(dock), dockRect);
     await tester.ensureVisible(search);
     await tester.pumpAndSettle();
-    expect(tester.getTopLeft(search).dy, greaterThan(headerRect.bottom));
+    expect(
+      tester.getTopLeft(search).dy,
+      greaterThanOrEqualTo(headerRect.bottom),
+    );
     expect(tester.takeException(), isNull);
   });
 

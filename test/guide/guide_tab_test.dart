@@ -15,6 +15,7 @@ import 'package:pip_plot/app/theme.dart';
 import 'package:pip_plot/guide/crop_guide.dart';
 import 'package:pip_plot/guide/guide_tab.dart';
 import 'package:pip_plot/l10n/strings.dart';
+import 'package:pip_plot/ui/common/garden_icons.dart';
 
 late CropGuide guide;
 
@@ -93,7 +94,7 @@ void main() {
     expect(find.text('Brak pasujących upraw.'), findsOneWidget);
   });
 
-  testWidgets('The large-text guide gives crop names the full card width', (
+  testWidgets('The guide icon strip fills the card at 200% text', (
     tester,
   ) async {
     await tester.runAsync(() async {
@@ -115,6 +116,21 @@ void main() {
     await tester.ensureVisible(title);
     await tester.pump();
     expect(tester.getSize(title).height, lessThan(64));
+    final card = find.ancestor(of: title, matching: find.byType(Card));
+    final icon = find.descendant(of: card, matching: find.byType(CropIcon));
+    final strip = find
+        .ancestor(of: icon, matching: find.byType(ColoredBox))
+        .first;
+    final illustration = find.descendant(
+      of: card,
+      matching: find.byType(CropBackdrop),
+    );
+    final iconRect = tester.getRect(strip);
+    final illustrationRect = tester.getRect(illustration);
+    expect(iconRect.width, closeTo(57.6, .001));
+    expect(iconRect.top, illustrationRect.top);
+    expect(iconRect.bottom, illustrationRect.bottom);
+    expect(iconRect.right, illustrationRect.left);
     expect(tester.takeException(), isNull);
   });
 

@@ -4,10 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/providers.dart';
 import '../forms/garden_forms.dart';
-import '../plan/garden_illustration.dart';
 import 'garden_palette_sheet.dart';
 import 'localized.dart';
-import 'season_scene.dart';
 
 class GardenWelcome extends ConsumerWidget {
   const GardenWelcome({super.key});
@@ -19,20 +17,9 @@ class GardenWelcome extends ConsumerWidget {
         (value) => value.valueOrNull?.preferences.palette,
       ),
     );
-    final dark = Theme.of(context).brightness == Brightness.dark;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ClipRRect(
-          borderRadius: const BorderRadius.all(Radius.circular(18)),
-          child: AspectRatio(
-            aspectRatio: 1.9,
-            child: palette == null
-                ? const CustomPaint(painter: GardenIllustration())
-                : SeasonScene(palette: palette, dark: dark),
-          ),
-        ),
-        const SizedBox(height: 24),
         Text(
           context.t.welcome,
           style: Theme.of(context).textTheme.headlineSmall,

@@ -139,6 +139,7 @@ final shots = [
         ),
   for (final language in ['en', 'pl'])
     for (final screen in appScreens) Shot(phone, language, screen),
+  Shot(phone, 'pl', Screen.overview, palette: GardenPalette.autumn),
   Shot(phone, 'en', Screen.plan, dark: true),
   Shot(phone, 'en', Screen.journal, dark: true),
   Shot(phone, 'en', Screen.guide, dark: true),
