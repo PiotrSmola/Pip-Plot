@@ -49,6 +49,10 @@ jobs:
             dart run build_runner build
           fi
       - run: flutter build apk --release --no-pub
+      - name: Release resources from the APK build
+        if: inputs.beta_smoke
+        working-directory: android
+        run: ./gradlew --stop
       - name: Enable the Android emulator
         if: inputs.beta_smoke
         run: |
@@ -59,11 +63,16 @@ jobs:
         if: inputs.beta_smoke
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
         with:
-          api-level: 34
+          api-level: 30
+          target: default
           arch: x86_64
           profile: pixel_2
+          ram-size: 2048M
+          emulator-boot-timeout: 240
+          disable-linux-hw-accel: false
+          disable-spellchecker: true
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
           script: python3 test/android/beta_smoke.py build/app/outputs/flutter-apk/app-release.apk
       - uses: actions/upload-artifact@v4
         with:

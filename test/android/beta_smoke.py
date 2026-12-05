@@ -178,4 +178,11 @@ def smoke(apk):
 
 
 if __name__ == "__main__":
-    smoke(sys.argv[1])
+    try:
+        smoke(sys.argv[1])
+    except Exception as error:
+        detail = error.stderr if isinstance(error, subprocess.CalledProcessError) else str(error)
+        message = (detail or str(error))[:3000]
+        escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print(f"::error title=Android beta smoke::{escaped}", file=sys.stderr, flush=True)
+        raise
