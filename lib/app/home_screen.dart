@@ -1,5 +1,7 @@
 // Main scaffold with the five tabs (overview, plan, journal, harvests, crop
 // guide), the selected plot and season, and the settings entry in the top bar.
+import 'dart:ui' show DisplayFeatureType;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,6 +15,7 @@ import '../ui/harvests/harvests_tab.dart';
 import '../ui/journal/journal_tab.dart';
 import '../ui/overview/overview_tab.dart';
 import '../ui/plan/plan_tab.dart';
+import 'garden_dock.dart';
 import 'settings_sheets.dart';
 import 'theme.dart';
 
@@ -29,6 +32,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final layout = LayoutBuilder(
+      builder: (context, constraints) => _buildHome(context, constraints),
+    );
+    final hasHinge = MediaQuery.displayFeaturesOf(context)
+        .any((feature) => feature.type == DisplayFeatureType.hinge);
+    return hasHinge
+        ? ColoredBox(
+            color: Theme.of(context).scaffoldBackgroundColor,
+            child: DisplayFeatureSubScreen(child: layout),
+          )
+        : layout;
+  }
+
+  Widget _buildHome(BuildContext context, BoxConstraints constraints) {
     final snapshotValue = ref.watch(snapshotProvider);
     final guideValue = ref.watch(cropGuideProvider);
     final snapshot = snapshotValue.valueOrNull;
@@ -41,6 +58,70 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       context.t.harvests,
       context.t.atlas,
     ];
+    final destinations = <GardenDestination>[
+      (icon: Icons.home_outlined, label: context.t.overview),
+      (icon: Icons.grid_view_outlined, label: context.t.plan),
+      (icon: Icons.menu_book_outlined, label: context.t.journal),
+      (icon: Icons.shopping_basket_outlined, label: context.t.harvests),
+      (icon: Icons.eco_outlined, label: context.t.atlas),
+    ];
+    final rail = constraints.maxWidth >= 640 && constraints.maxHeight < 500;
+    final padding = MediaQuery.paddingOf(context);
+    final slots = GardenDock.slots(
+      context,
+      constraints.maxWidth - padding.horizontal,
+      destinations.length,
+    );
+    final visibleCount = slots < destinations.length ? slots - 1 : slots;
+    final more = !rail && visibleCount < destinations.length;
+    final content = snapshot == null || guide == null
+        ? _Loading(
+            failed: snapshotValue.hasError || guideValue.hasError,
+            onRetry: () {
+              ref.invalidate(snapshotProvider);
+              ref.invalidate(cropGuideProvider);
+            },
+          )
+        : Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: ListView(
+                key: PageStorageKey((tab, snapshot.selectedSeason?.id)),
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
+                children: [
+                  if (snapshot.selectedPlot case final plot?
+                      when tab != guideTab)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                        onPressed: () =>
+                            showSeasonSheet(context, ref, snapshot),
+                        icon: const Icon(Icons.location_on_outlined, size: 18),
+                        label: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                '${plot.name}  ·  '
+                                '${snapshot.selectedSeason!.harvestYear}',
+                              ),
+                            ),
+                            const Icon(Icons.arrow_drop_down),
+                          ],
+                        ),
+                      ),
+                    ),
+                  Text(
+                    titles[tab],
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                  const SizedBox(height: 18),
+                  _tabBody(snapshot, guide),
+                ],
+              ),
+            ),
+          );
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 20,
@@ -75,91 +156,63 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ],
       ),
       body: SafeArea(
-        child: snapshot == null || guide == null
-            ? _Loading(
-                failed: snapshotValue.hasError || guideValue.hasError,
-                onRetry: () {
-                  ref.invalidate(snapshotProvider);
-                  ref.invalidate(cropGuideProvider);
-                },
-              )
-            : Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 720),
-                  child: ListView(
-                    key: PageStorageKey((tab, snapshot.selectedSeason?.id)),
-                    padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
-                    children: [
-                      if (snapshot.selectedPlot case final plot?
-                          when tab != guideTab)
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: TextButton.icon(
-                            style: TextButton.styleFrom(
-                              padding: EdgeInsets.zero,
-                            ),
-                            onPressed: () =>
-                                showSeasonSheet(context, ref, snapshot),
-                            icon: const Icon(
-                              Icons.location_on_outlined,
-                              size: 18,
-                            ),
-                            label: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Flexible(
-                                  child: Text(
-                                    '${plot.name}  ·  '
-                                    '${snapshot.selectedSeason!.harvestYear}',
-                                  ),
-                                ),
-                                const Icon(Icons.arrow_drop_down),
-                              ],
-                            ),
-                          ),
+        child: rail
+            ? Row(
+                children: [
+                  NavigationRail(
+                    labelType: NavigationRailLabelType.selected,
+                    selectedIndex: tab,
+                    scrollable: true,
+                    onDestinationSelected: (index) =>
+                        setState(() => tab = index),
+                    destinations: [
+                      for (final destination in destinations)
+                        NavigationRailDestination(
+                          icon: Icon(destination.icon),
+                          label: Text(destination.label),
                         ),
-                      Text(
-                        titles[tab],
-                        style: Theme.of(context).textTheme.headlineMedium,
-                      ),
-                      const SizedBox(height: 18),
-                      _tabBody(snapshot, guide),
                     ],
                   ),
+                  const VerticalDivider(width: 1),
+                  Expanded(child: content),
+                ],
+              )
+            : content,
+      ),
+      endDrawer: more
+          ? Drawer(
+              child: SafeArea(
+                child: ListView(
+                  padding: const EdgeInsets.all(12),
+                  children: [
+                    for (
+                      var index = visibleCount;
+                      index < destinations.length;
+                      index++
+                    )
+                      ListTile(
+                        leading: Icon(destinations[index].icon),
+                        title: Text(destinations[index].label),
+                        selected: tab == index,
+                        onTap: () {
+                          Navigator.pop(context);
+                          setState(() => tab = index);
+                        },
+                      ),
+                  ],
                 ),
               ),
-      ),
-      bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: colors.outlineVariant)),
-        ),
-        child: NavigationBar(
-          selectedIndex: tab,
-          onDestinationSelected: (value) => setState(() => tab = value),
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.home_outlined),
-              label: context.t.overview,
+            )
+          : null,
+      bottomNavigationBar: rail
+          ? null
+          : GardenDock(
+              destinations: destinations,
+              visibleCount: visibleCount,
+              moreLabel: context.t.moreDestinations,
+              selected: tab,
+              onSelect: (index) => setState(() => tab = index),
             ),
-            NavigationDestination(
-              icon: const Icon(Icons.grid_view_outlined),
-              label: context.t.plan,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.menu_book_outlined),
-              label: context.t.journal,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.shopping_basket_outlined),
-              label: context.t.harvests,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.eco_outlined),
-              label: context.t.atlas,
-            ),
-          ],
-        ),
-      ),
     );
   }
 

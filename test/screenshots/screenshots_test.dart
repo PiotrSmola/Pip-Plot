@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pip_plot/app/garden_dock.dart';
 import 'package:pip_plot/data/garden_database.dart';
 import 'package:pip_plot/data/garden_repository.dart';
 import 'package:pip_plot/data/grid.dart';
@@ -349,12 +350,22 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
     ),
   );
   await settle(tester);
-  await tester.tap(
-    find.descendant(
-      of: find.byType(NavigationBar),
-      matching: find.byIcon(shot.screen.icon),
-    ),
+  final navigation = find.byWidgetPredicate(
+    (widget) => widget is GardenDock || widget is NavigationRail,
   );
+  Finder destination(Finder root) =>
+      find.descendant(of: root, matching: find.byIcon(shot.screen.icon));
+
+  var target = destination(navigation);
+  if (target.evaluate().isEmpty) {
+    await tester.tap(
+      find.descendant(of: navigation, matching: find.byIcon(Icons.more_horiz)),
+    );
+    await settle(tester);
+    target = destination(find.byType(Drawer));
+  }
+  await tester.ensureVisible(target);
+  await tester.tap(target);
   await settle(tester);
   if (shot.screen == Screen.largeFieldEdit) {
     final edit = find.byIcon(Icons.edit_outlined);
