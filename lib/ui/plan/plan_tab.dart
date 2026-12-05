@@ -7,11 +7,11 @@ import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
 import '../common/garden_icons.dart';
+import '../common/garden_welcome.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../forms/garden_forms.dart';
 import '../../guide/crop_guide.dart';
-import 'garden_illustration.dart';
 import 'garden_map.dart';
 import 'place_sheet.dart';
 
@@ -33,7 +33,7 @@ class _PlanTabState extends ConsumerState<PlanTab> {
   @override
   Widget build(BuildContext context) {
     final snapshot = widget.snapshot;
-    if (snapshot.selectedPlot == null) return _Welcome(ref: ref);
+    if (snapshot.selectedPlot == null) return const GardenWelcome();
     final beds = snapshot.currentBeds;
     String cropOf(Bed bed) => switch (snapshot.activePlanting(bed.id)) {
       final planting? => plantingName(planting, widget.guide, context.lang),
@@ -165,34 +165,4 @@ class _PlanTabState extends ConsumerState<PlanTab> {
 
   void _openBed(Bed bed) =>
       showPlaceSheet(context, ref, widget.snapshot, widget.guide, bed);
-}
-
-class _Welcome extends StatelessWidget {
-  const _Welcome({required this.ref});
-
-  final WidgetRef ref;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const ClipRRect(
-        borderRadius: BorderRadius.all(Radius.circular(18)),
-        child: AspectRatio(
-          aspectRatio: 1.9,
-          child: CustomPaint(painter: GardenIllustration()),
-        ),
-      ),
-      const SizedBox(height: 24),
-      Text(context.t.welcome, style: Theme.of(context).textTheme.headlineSmall),
-      const SizedBox(height: 8),
-      Text(context.t.welcomeText),
-      const SizedBox(height: 18),
-      FilledButton.icon(
-        onPressed: () => showPlotForm(context, ref),
-        icon: const Icon(Icons.add),
-        label: Text(context.t.newPlot),
-      ),
-    ],
-  );
 }
