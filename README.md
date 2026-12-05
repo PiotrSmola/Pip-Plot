@@ -21,8 +21,9 @@ place and see what you sowed, tended and harvested in previous seasons. Availabl
   meadows. Search by English, Polish or botanical name and add a crop to a place from its card.
 - **Backup** — export and restore a versioned JSON file with Android's file picker. Preview the record
   counts before confirming replacement.
-- **Appearance** — choose a seasonal style and light, dark or system mode. Layouts support large text,
-  portrait and landscape screens, tablets and foldables.
+- **Appearance** — choose spring blossoms, a clover pasture or an autumn stubble field as the page
+  background. Each scene has a day and a dusk version that can follow the system setting. Layouts
+  support large text, portrait and landscape screens, tablets and foldables.
 
 ## Architecture highlights
 

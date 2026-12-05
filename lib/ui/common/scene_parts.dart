@@ -43,6 +43,37 @@ void paintSky(Canvas canvas, List<Color> colors, List<double> stops) {
   );
 }
 
+void paintCirrus(Canvas canvas, SceneTone tone, {required int seed}) {
+  final random = math.Random(seed);
+  final wisps = Path();
+  final edges = Path();
+  for (var bank = 0; bank < 9; bank++) {
+    final x = bank * 58.0 - 20 + random.nextDouble() * 18;
+    final y = 21 + random.nextDouble() * 48;
+    final rise = 2 + random.nextDouble() * 6;
+    for (var i = 0; i < 7; i++) {
+      final left = x + random.nextDouble() * 21;
+      final base = y + random.nextDouble() * 6;
+      final length = 12 + random.nextDouble() * 30;
+      final crest = base - rise;
+      wisps
+        ..moveTo(left, base)
+        ..quadraticBezierTo(left + length * .35, base, left + length, crest)
+        ..quadraticBezierTo(left + length * .45, base + 2, left, base)
+        ..close();
+      edges
+        ..moveTo(left + length * .55, base - rise * .28)
+        ..lineTo(left + length, crest);
+    }
+  }
+  final pearl = tone.soft(const Color(0xfffff5e5));
+  canvas.drawPath(wisps, fill(pearl.withValues(alpha: tone.dark ? .16 : .55)));
+  canvas.drawPath(
+    edges,
+    stroke(pearl.withValues(alpha: tone.dark ? .12 : .4), .24),
+  );
+}
+
 void paintGlow(Canvas canvas, Offset center, double radius, Color color) {
   canvas.drawCircle(
     center,
@@ -189,6 +220,32 @@ void paintHill(
         colors: [top, bottom],
       ).createShader(bounds),
   );
+  canvas.save();
+  canvas.clipPath(path);
+  final random = math.Random(bounds.top.round());
+  final shade = Path();
+  final glints = Path();
+  for (var i = 0; i < 340; i++) {
+    final x = random.nextDouble() * sceneWidth;
+    final y = bounds.top + random.nextDouble() * bounds.height;
+    final depth = (y - bounds.top) / bounds.height;
+    final length = (2 + random.nextDouble() * 9) * (.6 + depth);
+    final marks = i.isEven ? shade : glints;
+    marks
+      ..moveTo(x, y)
+      ..quadraticBezierTo(x + length * .4, y - .6, x + length, y - .4)
+      ..quadraticBezierTo(x + length * .45, y + depth + .25, x, y)
+      ..close();
+  }
+  canvas.drawPath(
+    shade,
+    fill(Color.lerp(bottom, Colors.black, .14)!.withValues(alpha: .44)),
+  );
+  canvas.drawPath(
+    glints,
+    fill(Color.lerp(top, Colors.white, .45)!.withValues(alpha: .42)),
+  );
+  canvas.restore();
 }
 
 void paintTree(
@@ -251,10 +308,10 @@ void paintTree(
   for (final (x, y, r) in canopy) {
     canvas.drawCircle(Offset(x - r * .3, y - r * .35), r * .45, fill(light));
   }
-  for (var i = 0; i < 26; i++) {
+  for (var i = 0; i < 64; i++) {
     final (x, y, r) = canopy[random.nextInt(canopy.length)];
     final angle = random.nextDouble() * math.pi * 2;
-    final distance = random.nextDouble() * r * .85;
+    final distance = math.sqrt(random.nextDouble()) * r * .93;
     canvas.drawOval(
       Rect.fromCenter(
         center: Offset(
@@ -356,6 +413,8 @@ void paintGrass(
   double minHeight = 3,
   double maxHeight = 9,
 }) {
+  final blades = List.generate(colors.length, (_) => Path());
+  final veins = Path();
   for (var i = 0; i < count; i++) {
     final depth = random.nextDouble();
     final y = top + depth * (bottom - top);
@@ -363,15 +422,32 @@ void paintGrass(
     final height =
         (minHeight + random.nextDouble() * (maxHeight - minHeight)) *
         (.5 + depth * .7);
-    final lean = (random.nextDouble() - .5) * height * .7;
-    final width = .7 + depth * 1.1;
-    final blade = Path()
-      ..moveTo(x - width, y)
-      ..quadraticBezierTo(x - width * .2, y - height * .6, x + lean, y - height)
-      ..quadraticBezierTo(x + width * .3, y - height * .5, x + width, y)
-      ..close();
-    canvas.drawPath(blade, fill(colors[random.nextInt(colors.length)]));
+    final wind = math.sin(x / 32 + y / 16) * height * .32;
+    final color = random.nextInt(colors.length);
+    for (var blade = -1; blade <= 1; blade++) {
+      final base = x + blade * (.5 + depth);
+      final h = height * (.55 + random.nextDouble() * .52);
+      final tip = base + wind + blade * h * .38;
+      final width = .28 + depth * .48;
+      blades[(color + blade.abs()) % colors.length]
+        ..moveTo(base - width, y)
+        ..quadraticBezierTo(base - width, y - h * .53, tip, y - h)
+        ..quadraticBezierTo(base + width * .7, y - h * .45, base + width, y)
+        ..close();
+      if (blade == 0) {
+        veins
+          ..moveTo(base, y)
+          ..quadraticBezierTo(base, y - h * .42, tip, y - h);
+      }
+    }
   }
+  for (var i = 0; i < colors.length; i++) {
+    canvas.drawPath(blades[i], fill(colors[i]));
+  }
+  canvas.drawPath(
+    veins,
+    stroke(Color.lerp(colors.first, Colors.white, .28)!, .17),
+  );
 }
 
 void paintTinyFlower(

@@ -19,6 +19,7 @@ void paintSummerScene(Canvas canvas, bool dark) {
       const [Color(0xff0b1630), Color(0xff1d3256), Color(0xff3c5a78)],
       const [0, .5, 1],
     );
+    paintCirrus(canvas, tone, seed: 27);
     paintStars(
       canvas,
       random,
@@ -33,6 +34,7 @@ void paintSummerScene(Canvas canvas, bool dark) {
       const [Color(0xff7cc0e6), Color(0xffb6dff0), Color(0xffe9f6f2)],
       const [0, .55, 1],
     );
+    paintCirrus(canvas, tone, seed: 27);
     paintSun(canvas, const Offset(398, 34), 13, const Color(0xfffff0a6));
   }
   final cloud = dark ? const Color(0xff2c4265) : const Color(0xffffffff);
@@ -51,7 +53,7 @@ void paintSummerScene(Canvas canvas, bool dark) {
     tone(const Color(0xffa9cfa6)),
     tone(const Color(0xff97c08e)),
   );
-  for (var x = 8.0; x < sceneWidth; x += 9 + random.nextDouble() * 14) {
+  for (var x = 8.0; x < sceneWidth; x += 6 + random.nextDouble() * 11) {
     final ridgeY = 88 + math.sin(x / 40) * 6;
     paintDistantTree(
       canvas,
@@ -67,6 +69,20 @@ void paintSummerScene(Canvas canvas, bool dark) {
     tone(const Color(0xff9ccb72)),
     tone(const Color(0xff86ba5e)),
   );
+  final swaths = Path();
+  for (var i = 0; i < 13; i++) {
+    final x = i * 42.0 - 20;
+    final y = 110 + math.sin(i * 1.7) * 2;
+    for (var row = 0; row < 3; row++) {
+      final base = y + row * 1.4;
+      swaths
+        ..moveTo(x, base)
+        ..cubicTo(x + 9, base + 1, x + 17, base - 4, x + 39, base - 3)
+        ..quadraticBezierTo(x + 19, base - 4.5, x + 9, base)
+        ..close();
+    }
+  }
+  canvas.drawPath(swaths, fill(tone(const Color(0xff83af60))));
   _paintBarn(canvas, const Offset(96, 103), tone, dark);
   paintTree(
     canvas,
@@ -92,6 +108,7 @@ void paintSummerScene(Canvas canvas, bool dark) {
       fill(tone(const Color(0xff79b351))),
     );
   }
+  _paintClover(canvas, random, tone);
   paintFence(
     canvas,
     fromX: 0,
@@ -191,6 +208,7 @@ void paintSummerScene(Canvas canvas, bool dark) {
       tone(const Color(0xfff2b51c)),
     );
   }
+  _paintMeadowGrasses(canvas, random, tone);
   if (dark) {
     for (var i = 0; i < 16; i++) {
       paintFirefly(
@@ -212,6 +230,99 @@ void paintSummerScene(Canvas canvas, bool dark) {
       .3,
     );
   }
+}
+
+void _paintMeadowGrasses(Canvas canvas, math.Random random, SceneTone tone) {
+  final stems = Path();
+  final husks = Path();
+  final glints = Path();
+  for (var patch = 0; patch < 44; patch++) {
+    final x = patch * 11.0 + random.nextDouble() * 5;
+    final y = 176 + random.nextDouble() * 25;
+    final size = .55 + (y - 176) / 30;
+    for (var stem = 0; stem < 3; stem++) {
+      final base = x + random.nextDouble() * 4;
+      final height = (5 + random.nextDouble() * 9) * size;
+      final lean = (random.nextDouble() - .3) * height * .7;
+      stems
+        ..moveTo(base, y)
+        ..quadraticBezierTo(
+          base + lean * .18,
+          y - height * .7,
+          base + lean,
+          y - height,
+        );
+      for (var grain = 0; grain < 7; grain++) {
+        final t = grain / 7;
+        final nodeX = base + lean * (.55 + t * .45);
+        final nodeY = y - height + (1 - t) * 4.1 * size;
+        final tipX = nodeX + (grain.isEven ? 1 : -1) * (1.7 - t) * size;
+        final tipY = nodeY - size * 2;
+        husks
+          ..moveTo(nodeX, nodeY)
+          ..quadraticBezierTo(tipX, nodeY - size * .2, tipX, tipY)
+          ..quadraticBezierTo(nodeX, tipY + size * .3, nodeX, nodeY)
+          ..close();
+        glints
+          ..moveTo(tipX, tipY)
+          ..lineTo(tipX + (tipX - nodeX) * .5, tipY - size);
+      }
+    }
+  }
+  canvas.drawPath(stems, stroke(tone(const Color(0xff639044)), .38));
+  canvas.drawPath(husks, fill(tone(const Color(0xffb3af61))));
+  canvas.drawPath(glints, stroke(tone(const Color(0xffdbcd86)), .19));
+}
+
+void _paintClover(Canvas canvas, math.Random random, SceneTone tone) {
+  final leaflets = Path();
+  final veins = Path();
+  final heads = Path();
+  final florets = Path();
+  for (var patch = 0; patch < 65; patch++) {
+    final x = random.nextDouble() * sceneWidth;
+    final y = 129 + random.nextDouble() * 66;
+    final size = .5 + (y - 129) / 66;
+    for (var sprig = 0; sprig < 5; sprig++) {
+      final at = Offset(
+        x + random.nextDouble() * 12,
+        y + random.nextDouble() * 5,
+      );
+      for (var leaf = 0; leaf < 3; leaf++) {
+        final angle = leaf * math.pi * 2 / 3 + patch;
+        final tip = Offset(math.cos(angle), math.sin(angle)) * size;
+        final side = Offset(-tip.dy, tip.dx) * .7;
+        final end = at + tip * 1.9;
+        final left = at + tip + side * 1.7;
+        final right = at + tip - side * 1.7;
+        leaflets
+          ..moveTo(at.dx, at.dy)
+          ..quadraticBezierTo(left.dx, left.dy, end.dx, end.dy)
+          ..quadraticBezierTo(right.dx, right.dy, at.dx, at.dy)
+          ..close();
+        veins
+          ..moveTo(at.dx, at.dy)
+          ..lineTo(end.dx, end.dy);
+      }
+      if (sprig == 0) {
+        final head = at.translate(size, -size * 2.7);
+        veins
+          ..moveTo(at.dx, at.dy)
+          ..lineTo(head.dx, head.dy);
+        heads.addOval(Rect.fromCircle(center: head, radius: size));
+        florets.addOval(
+          Rect.fromCircle(
+            center: head.translate(-size * .3, -size * .4),
+            radius: size * .5,
+          ),
+        );
+      }
+    }
+  }
+  canvas.drawPath(leaflets, fill(tone(const Color(0xff63924c))));
+  canvas.drawPath(veins, stroke(tone(const Color(0xffa6c778)), .23));
+  canvas.drawPath(heads, fill(tone(const Color(0xffd697a6))));
+  canvas.drawPath(florets, fill(tone(const Color(0xfff5e5d7))));
 }
 
 void _paintBarn(Canvas canvas, Offset base, SceneTone tone, bool dark) {
