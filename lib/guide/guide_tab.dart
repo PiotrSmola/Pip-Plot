@@ -172,30 +172,43 @@ class _CropCard extends StatelessWidget {
     );
     return Card(
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final scaledTitle = MediaQuery.textScalerOf(context).scale(22);
-              if (constraints.maxWidth < scaledTitle * 10 + 84) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [badge, const SizedBox(height: 10), cropTitle],
-                );
-              }
-              return Row(
-                children: [
-                  badge,
-                  const SizedBox(width: 12),
-                  Expanded(child: cropTitle),
-                  const Icon(Icons.chevron_right),
-                ],
-              );
-            },
+      child: Stack(
+        children: [
+          Positioned.fill(child: CropBackdrop(crop.id)),
+          Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final scaledTitle = MediaQuery.textScalerOf(context)
+                        .scale(22);
+                    if (constraints.maxWidth < scaledTitle * 10 + 84) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          badge,
+                          const SizedBox(height: 10),
+                          cropTitle,
+                        ],
+                      );
+                    }
+                    return Row(
+                      children: [
+                        badge,
+                        const SizedBox(width: 12),
+                        Expanded(child: cropTitle),
+                        const Icon(Icons.chevron_right),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

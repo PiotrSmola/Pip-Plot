@@ -207,8 +207,9 @@ fence, when it was sown and how much was harvested.
 
 - [x] Detailed icon for every guide crop (12) and every job kind, used on the map, in lists, journal,
       harvests and guide cards, so crops are recognised by picture, not only by text
-- [x] Icons are our own SVG files under `assets/icons/` (licence file next to them), rendered with
-      `flutter_svg` (BSD); custom crops get a generic plant icon
+- [x] Crop scenes appear behind the guide rows. Work and crop choices use the same illustrations as
+      the garden records. The offline SVG artwork in `assets/icons/` is CC0 and custom crops get a
+      generic plant icon.
 
 ### UI fixes from the screenshot review
 
