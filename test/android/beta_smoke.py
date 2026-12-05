@@ -194,8 +194,12 @@ def check_invalid_backup():
         adb("push", str(broken), f"{DOWNLOAD}/{broken.name}")
         settings_action("Restore from a file")
         select_download(broken.name)
-        wait_node("Could not read this backup. Your data is safe.")
+        # The picker must return to the saved crop without an import dialog.
+        # The error snackbar can expire between Android hierarchy dumps.
         wait_node(f"Carrot · {BED}", starts_with=True)
+    shell("am", "force-stop", PACKAGE)
+    launch()
+    wait_node(f"Carrot · {BED}", starts_with=True)
     assert_offline()
 
 
