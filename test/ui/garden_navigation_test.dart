@@ -1,6 +1,7 @@
 // Home navigation remains reachable in compact, landscape and hinged layouts.
 import 'dart:ui' as ui;
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pip_plot/app/garden_dock.dart';
@@ -8,6 +9,49 @@ import 'package:pip_plot/app/garden_dock.dart';
 import 'app_flow_test.dart' show loadGuide, pumpApp;
 
 void main() {
+  testWidgets('The inset bars stay fixed while the guide scrolls under them', (
+    tester,
+  ) async {
+    final guide = await loadGuide(tester);
+    tester.view.physicalSize = const Size(412, 700);
+    tester.view.padding = const FakeViewPadding(top: 24, bottom: 20);
+    await pumpApp(tester, guide);
+    final dock = find.descendant(
+      of: find.byType(GardenDock),
+      matching: find.byType(GardenBarSurface),
+    );
+    final header = find.ancestor(
+      of: find.text('Pip & Plot'),
+      matching: find.byType(GardenBarSurface),
+    );
+    final headerRect = tester.getRect(header);
+    final dockRect = tester.getRect(dock);
+    expect(headerRect.left, gardenBarInset);
+    expect(headerRect.top, greaterThan(24));
+    expect(dockRect.left, gardenBarInset);
+    expect(dockRect.bottom, lessThan(680));
+    await tester.tap(
+      find.descendant(of: dock, matching: find.text('Crop guide')),
+    );
+    await tester.pumpAndSettle();
+    final list = find.byType(ListView);
+    final viewport = tester.getRect(list);
+    expect(tester.widget<ListView>(list).clipBehavior, Clip.none);
+    expect(viewport.top, greaterThan(headerRect.bottom));
+    expect(viewport.bottom, lessThan(dockRect.top));
+    final search = find.byType(TextField);
+    expect(tester.getTopLeft(search).dy, greaterThan(headerRect.bottom));
+    await tester.drag(list, const Offset(0, -350));
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(search).dy, lessThan(headerRect.bottom));
+    expect(tester.getRect(header), headerRect);
+    expect(tester.getRect(dock), dockRect);
+    await tester.ensureVisible(search);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(search).dy, greaterThan(headerRect.bottom));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'A narrow screen at 200% keeps Plan and reveals the guide in More',
     (tester) async {
@@ -28,6 +72,41 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('Polish dock and journal labels fit at 200% text', (
+    tester,
+  ) async {
+    final guide = await loadGuide(tester);
+    final font = FontLoader('DM Sans')
+      ..addFont(rootBundle.load('assets/fonts/DMSans.ttf'));
+    await tester.runAsync(font.load);
+    tester.view.physicalSize = const Size(360, 640);
+    tester.platformDispatcher.localesTestValue = const [Locale('pl')];
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    await pumpApp(tester, guide);
+
+    final overview = find.descendant(
+      of: find.byType(GardenDock),
+      matching: find.text('Przegląd'),
+    );
+    final style = tester.widget<Text>(overview).style;
+    final painter = TextPainter(
+      text: TextSpan(text: 'Przegląd', style: style),
+      textDirection: TextDirection.ltr,
+      textScaler: TextScaler.linear(2),
+    )..layout();
+    expect(tester.getSize(overview).width, greaterThanOrEqualTo(painter.width));
+    painter.dispose();
+    await tester.tap(find.text('Więcej'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, 'Dziennik'));
+    await tester.pumpAndSettle();
+    final places = find.text('Wszystkie miejsca');
+    expect(tester.widget<Text>(places).maxLines, 2);
+    expect(tester.getSize(places).height, greaterThan(48));
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('A short landscape screen places destinations in a rail', (
     tester,
