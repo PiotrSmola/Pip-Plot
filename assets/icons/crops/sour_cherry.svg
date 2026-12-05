@@ -1,0 +1,16 @@
+<!-- Pip & Plot illustration: sour cherry. Original artwork made for Pip & Plot, CC0-1.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><radialGradient id="color" cx="34%" cy="30%" r="78%"><stop stop-color="#df7993"/><stop offset=".62" stop-color="#a9355d"/><stop offset="1" stop-color="#641d3b"/></radialGradient><linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#83af56"/><stop offset="1" stop-color="#386339"/></linearGradient></defs>
+  <ellipse cx="24" cy="43" rx="15" ry="2.4" fill="#243225" opacity=".15"/>
+  <path d="M24 10c1 6 0 10-1 14M24 12c-3 5-7 7-11 10m11-10c4 4 9 8 12 13" fill="none" stroke="#467345" stroke-width="2" stroke-linecap="round"/>
+  <path d="M24 13C16 14 10 10 9 4c7-1 14 3 15 9Z" fill="url(#leaf)"/>
+  <path d="M24 11Q12 9 14 20" fill="none" stroke="#526a3e" stroke-width="1.7"/>
+  <path d="M24 11Q22 19 24 30" fill="none" stroke="#526a3e" stroke-width="1.7"/>
+  <path d="M24 11Q33 12 35 23" fill="none" stroke="#526a3e" stroke-width="1.7"/>
+  <circle cx="14" cy="25" r="7.5" fill="url(#color)"/>
+  <ellipse cx="12" cy="22" rx="2.4" ry="1.15" fill="#fff3d4" opacity=".52"/>
+  <circle cx="24" cy="35" r="7.8" fill="url(#color)"/>
+  <ellipse cx="22" cy="32" rx="2.4" ry="1.15" fill="#fff3d4" opacity=".52"/>
+  <circle cx="35" cy="28" r="7.8" fill="url(#color)"/>
+  <ellipse cx="33" cy="25" rx="2.4" ry="1.15" fill="#fff3d4" opacity=".52"/>
+</svg>

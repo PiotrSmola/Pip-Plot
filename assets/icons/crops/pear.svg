@@ -1,0 +1,14 @@
+<!-- Pip & Plot illustration: pear. Original artwork made for Pip & Plot, CC0-1.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><radialGradient id="color" cx="34%" cy="30%" r="78%"><stop stop-color="#f2df8a"/><stop offset=".62" stop-color="#adad55"/><stop offset="1" stop-color="#75803b"/></radialGradient><linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#83af56"/><stop offset="1" stop-color="#386339"/></linearGradient></defs>
+  <ellipse cx="24" cy="43" rx="15" ry="2.4" fill="#243225" opacity=".15"/>
+  <path d="M24 15q1-8 6-10" fill="none" stroke="#765937" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M24 11C17 12 11 8 12 4c7 0 12 3 12 7Z" fill="url(#leaf)"/>
+  <path d="M25 14c6 0 6 8 10 12 11 12 3 17-11 17S4 35 13 26c6-6 5-12 12-12Z" fill="url(#color)" stroke="#798347" stroke-width=".85"/>
+  <path d="M16 28q-4 5-2 8" fill="none" stroke="#fff0ad" stroke-opacity=".72" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="22" cy="33" r="0.65" fill="#777c45"/>
+  <circle cx="28" cy="27" r="0.65" fill="#777c45"/>
+  <circle cx="32" cy="34" r="0.65" fill="#777c45"/>
+  <circle cx="27" cy="38" r="0.65" fill="#777c45"/>
+  <circle cx="20" cy="38" r="0.65" fill="#777c45"/>
+</svg>

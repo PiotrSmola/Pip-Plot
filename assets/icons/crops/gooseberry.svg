@@ -1,0 +1,16 @@
+<!-- Pip & Plot illustration: gooseberry. Original artwork made for Pip & Plot, CC0-1.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><radialGradient id="color" cx="34%" cy="30%" r="78%"><stop stop-color="#e8e59b"/><stop offset=".62" stop-color="#a7b666"/><stop offset="1" stop-color="#668445"/></radialGradient><linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#83af56"/><stop offset="1" stop-color="#386339"/></linearGradient></defs>
+  <ellipse cx="24" cy="43" rx="15" ry="2.4" fill="#243225" opacity=".15"/>
+  <path d="M25 6c-4 13-2 24 0 35m-1-27-8 5m8-3 8 6m-8 8-6 4m7-8 5 6" fill="none" stroke="#607044" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M24 10c-3 2-7 3-11 2L8 9l2-4 6 1 2-3 4 3 2 4Z" fill="url(#leaf)"/>
+  <path d="M24 10c2-7 11-9 17-5-3 6-11 9-17 5Z" fill="url(#leaf)"/>
+  <circle cx="16" cy="25" r="8.4" fill="url(#color)"/>
+  <path d="M16 17.6q-4 8.4 0 14.8" fill="none" stroke="#e8dfa3" stroke-width=".6" opacity=".7"/>
+  <path d="M16 17.6q0 8.4 0 14.8" fill="none" stroke="#e8dfa3" stroke-width=".6" opacity=".7"/>
+  <path d="M16 17.6q4 8.4 0 14.8" fill="none" stroke="#e8dfa3" stroke-width=".6" opacity=".7"/>
+  <circle cx="32" cy="32" r="9.4" fill="url(#color)"/>
+  <path d="M32 23.6q-4 9.4 0 16.8" fill="none" stroke="#e8dfa3" stroke-width=".6" opacity=".7"/>
+  <path d="M32 23.6q0 9.4 0 16.8" fill="none" stroke="#e8dfa3" stroke-width=".6" opacity=".7"/>
+  <path d="M32 23.6q4 9.4 0 16.8" fill="none" stroke="#e8dfa3" stroke-width=".6" opacity=".7"/>
+</svg>

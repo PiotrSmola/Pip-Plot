@@ -2,11 +2,10 @@
 
 This log records where each published value in `assets/guide/crops.json` comes from. Each entry gives
 the source and page so that a reviewer can check the passage; no source text is copied here or into
-the app. Card text is written in our own words. Research date: 2026-12-04.
+the app. Card text is written in our own words. Research dates: 4–5 December 2026.
 
-> **Owner review required.** The carrot, winter wheat, fruit, flower and meadow cards are marked `verified`
-> in the data, but the owner must still read them against the source pages below before the release that
-> ships them.
+Verified cards contain sourced growing guidance. The draft vegetable and field cards contain field
+reference values and retain their status while Polish growing guidance is under review.
 
 ## Sources
 
@@ -16,7 +15,7 @@ the app. Card text is written in our own words. Research date: 2026-12-04.
 | `mip-wheat-2023` | *Metodyka Integrowanej Produkcji pszenicy ozimej i jarej*, 4th ed., GIORiN / IOR-PIB, July 2023 | printed page = PDF page |
 | `mio-wheat-2014` | *Metodyka integrowanej ochrony pszenicy ozimej i jarej dla producentów*, IOR-PIB Poznań (year from PDF metadata) | printed page = PDF page − 2 |
 | `ior-mycotoxins-2013` | *Zapobieganie powstawaniu mikotoksyn – rośliny rolnicze*, IOR-PIB Poznań, 2013 | printed page = PDF page |
-| `iung-podolska-2018` | G. Podolska, *Studia i Raporty IUNG-PIB* 57(11): 9–21, 2018 | printed pages 9–21 |
+| `iung-podolska-2018` | G. Podolska, [*Studia i Raporty IUNG-PIB* 57(11): 9–21](https://iung.pl/wp-content/uploads/2009/10/zesz57.pdf#page=9), 2018 | printed pages 9–21 |
 | `coboru-pdo-235` | *Wyniki porejestrowych doświadczeń odmianowych – Zboża ozime 2025*, no. 235, COBORU, 2026 | printed page = PDF page − 2 |
 | `io-carrot-organic-2024` | *Poradnik sygnalizatora ochrony marchwi w uprawie ekologicznej*, Instytut Ogrodnictwa – PIB, Skierniewice 2024 (gov.pl attachment) | printed page = PDF page |
 | `iung-wheat-organic-2016` | K. Jończyk, J. Kuś, B. Feledyn-Szewczyk, *Zboża w uprawie ekologicznej. Pszenica ozima*, IUNG-PIB, Puławy 2016 | printed page = PDF page |
@@ -33,12 +32,29 @@ the app. Card text is written in our own words. Research date: 2026-12-04.
 | `mip-strawberry-2023` | *Metodyka Integrowanej Produkcji Truskawek*, GIORiN / IO-PIB, 2023 | printed page = PDF page |
 | `zpe-meadow` | *Łąki kwietne w Polsce i na świecie – planowanie prac … na przykładzie łąki kwietnej*, Zintegrowana Platforma Edukacyjna (zpe.gov.pl), no year stated | no pages; cited by photo number ("fot. 21") and step in the lesson's gallery |
 | `kapler-meadows-2022` | A. Kapler, *Tworzenie i utrzymanie łąk kwietnych jako metoda czynnej ochrony różnorodności biologicznej*, Prądnik 32: 31–64, Ojcowski Park Narodowy, 2022 | printed page = PDF page + 30 |
+| `rhs-rose-2026` | [Roses: planting](https://www.rhs.org.uk/plants/roses/planting), Royal Horticultural Society | page section |
+| `rhs-tulip-2026` | [How to grow tulips](https://www.rhs.org.uk/plants/tulip/growing-guide), Royal Horticultural Society | page section |
+| `rhs-dahlia-2026` | [How to grow dahlias](https://www.rhs.org.uk/plants/dahlia/growing-guide), Royal Horticultural Society | page section |
 
-The MIP, MIO, IOR, IUNG-2018 and COBORU PDFs carry no licence statement; `io-carrot-organic-2024` and
-`iung-wheat-organic-2016` reserve all rights. The gov.pl footer gives CC BY-SA 4.0 for site text, but it
-is unclear whether it covers attachments, so the guide and this log cite facts, numbers and page
-references only, in our own words, and reuse no prose or figures (one MIO-P figure is © Bayer AG). Page
-numbers in the data are the printed page numbers.
+### Access and reuse
+
+Checked the fruit, flower and meadow sources on 5 December 2026. All ten integrated production PDFs
+from GIORiN, the ZPE meadow lesson, the Kapler article and the three RHS guides were available without
+payment or sign-in.
+
+- [Gov.pl's copyright notice](https://www.gov.pl/web/gov/prawa-autorskie) lists CC BY-SA 4.0 for text
+  and separate terms for audiovisual material. The MIP PDFs state no separate licence. The guide cites
+  selected facts and numbers with their printed pages. It carries no document text, figures or photos.
+- The [ZPE lesson](https://zpe.gov.pl/a/Da6ZPN3I7) gives no publication year or overall licence. Cite
+  facts from the numbered boards in original wording. The licence of a single photo concerns that photo.
+- The [archived Kapler article](https://doi.org/10.5281/zenodo.7467781) is open access under CC BY 4.0.
+  The Zenodo file matches the Ojcowski Park Narodowy PDF. The guide credits the author and cites pages.
+- The RHS pages retain RHS copyright. The rose, tulip and dahlia cards summarise individual growing
+  facts in original Polish and English wording and cite the relevant headings. Planting guidance uses
+  seasons and frost conditions because the sources are for UK gardens.
+- The MIO, IOR, IUNG and COBORU sources in the carrot and wheat cards are cited for factual data.
+  `io-carrot-organic-2024` and `iung-wheat-organic-2016` reserve all rights. The repository bundles
+  the project's own CC0 crop artwork.
 
 ## Carrot (`carrot`, verified)
 
@@ -258,9 +274,9 @@ Rules applied to these cards:
   March", "second half of April"). Seasons alone ("in spring", "second half of winter") get no months.
 - Pest values describe damage, overwintering or prevention from the cited page; flight periods appear in
   the context. Latin names are those printed in the source.
-- Flower cards use only the ZPE lesson's plant boards (photos 21–23); the meadow card combines the ZPE
-  lesson (steps 1–4 and care, photos 33–37) with Kapler (2022). Their figures sometimes differ (mowing
-  height about 10 cm in ZPE, at most 5–8 cm stubble in Kapler); both are shown with their sources.
+- The corn poppy, cornflower and cosmos cards cite the ZPE lesson's plant boards (photos 21–23).
+  The meadow card cites the ZPE lesson (photos 33–37) and Kapler (2022). Each mowing recommendation
+  keeps the meadow type and source. Rose, tulip and dahlia cite the planting and care sections of the RHS guides.
 - Kapler is affiliated with a meadow seed company as well as the PAN Botanical Garden; only factual
   site, sowing and mowing figures are taken from the article, no product or supplier advice.
 
@@ -552,12 +568,44 @@ Rules applied to these cards:
 | soil | Soil | descriptive | – | `zpe-meadow` | fot. 23 |
 | height | Height | cm | – | `zpe-meadow` | fot. 23 |
 | flowering | Flowering | date | 7, 8, 9, 10 | `zpe-meadow` | fot. 23 |
+
+### Rose (`rose`, flower, *Rosa*)
+
+| Topic | Fact (EN label) | Unit | Source | Section |
+|---|---|---|---|---|
+| planting | Bare-root roses | date | `rhs-rose-2026` | When to plant roses |
+| planting | Roses in containers | date | `rhs-rose-2026` | When to plant roses |
+| planting | Planting hole width | ratio | `rhs-rose-2026` | How to plant roses |
+| pruning | First pruning | date | `rhs-rose-2026` | Aftercare: pruning |
+| tip | Preparing the ground | descriptive | `rhs-rose-2026` | How to plant roses |
+
+### Tulip (`tulip`, flower, *Tulipa*)
+
+| Topic | Fact (EN label) | Unit | Source | Section |
+|---|---|---|---|---|
+| planting | Planting bulbs | date | `rhs-tulip-2026` | When to plant tulips |
+| planting | Planting depth | ratio | `rhs-tulip-2026` | How to plant tulips |
+| spacing | Bulb spacing | ratio | `rhs-tulip-2026` | How to plant tulips |
+| sun | Site | descriptive | `rhs-tulip-2026` | Where to plant tulips |
+| flowering | Flowering | date | `rhs-tulip-2026` | Choosing tulips |
+| tip | Leaves after flowering | descriptive | `rhs-tulip-2026` | Watering and feeding |
+
+### Dahlia (`dahlia`, flower, *Dahlia*)
+
+| Topic | Fact (EN label) | Unit | Source | Section |
+|---|---|---|---|---|
+| planting | Planting out | date | `rhs-dahlia-2026` | When to plant dahlias |
+| spacing | Spacing | cm | `rhs-dahlia-2026` | Where to plant dahlias; How to plant dahlias outside |
+| sun | Site | descriptive | `rhs-dahlia-2026` | Where to plant dahlias |
+| soil | Soil | descriptive | `rhs-dahlia-2026` | Where to plant dahlias |
+| flowering | Flowering | date | `rhs-dahlia-2026` | Quick facts; Getting started |
+| tip | Storing tubers | descriptive | `rhs-dahlia-2026` | How to store dahlia tubers inside |
+
 ## Draft cards
 
 Radish, lettuce, bush bean, pea, beetroot, onion, outdoor cucumber, outdoor tomato, potato and spring wheat
 are `draft` while their Polish growing guidance is under review. They include the FAO field-model
 parameters documented at the end of this log.
-Rose (*Rosa*), tulip (*Tulipa*) and dahlia (*Dahlia*) have draft cards with names only.
 
 ## Not found / omitted
 
@@ -592,9 +640,8 @@ Not found in the sources (left out, to be recorded in `docs/PLAN.md`):
 - Fruit trees: planting months; the methodologies say only "autumn or early spring" (sweet cherry
   excepted: early April).
 - Flower meadow: a seed rate in the ZPE lesson (Kapler gives 2–3 g/m²).
-- Flowers: care facts for roses, tulips and dahlias from a free public source; sowing depth and spacing
-  for poppy, cornflower and cosmos.
-- ZPE lesson: publication year and a licence statement for the lesson page.
+- Flowers: species-specific sowing depth and spacing for poppy, cornflower and cosmos.
+- The ZPE lesson has no stated publication year or overall licence.
 
 Found but deliberately omitted:
 

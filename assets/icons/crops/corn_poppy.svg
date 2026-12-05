@@ -1,0 +1,11 @@
+<!-- Pip & Plot illustration: corn poppy. Original artwork made for Pip & Plot, CC0-1.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs><radialGradient id="color" cx="34%" cy="30%" r="78%"><stop stop-color="#ffbf90"/><stop offset=".62" stop-color="#e9624f"/><stop offset="1" stop-color="#b83b35"/></radialGradient><linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#83af56"/><stop offset="1" stop-color="#386339"/></linearGradient></defs>
+  <ellipse cx="24" cy="43" rx="15" ry="2.4" fill="#243225" opacity=".15"/>
+  <path d="M23 43q3-12 1-25" fill="none" stroke="#486d42" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M24 36Q10 35 9 28c6-1 12 2 15 8Zm0-4q4-9 13-10-2 8-13 10Z" fill="url(#leaf)"/>
+  <path d="M23 16C7 17 7 4 17 5c4 0 6 3 7 5 3-6 8-7 12-3 5 5 0 9-3 10 8 1 6 12-1 12-5 0-7-3-8-6-2 6-8 7-12 3-5-5-1-9 11-10Z" fill="url(#color)"/>
+  <path d="M15 9q5 3 9 7 5-4 10-6m-18 13 8-6 8 7" fill="none" stroke="#af3435" stroke-width=".85" opacity=".66"/>
+  <circle cx="24" cy="17" r="3.5" fill="#533138"/>
+  <circle cx="24" cy="16.4" r="1.4" fill="#efbc64"/>
+</svg>
