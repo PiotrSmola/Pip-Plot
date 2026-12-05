@@ -128,6 +128,8 @@ void main() {
     final iconRect = tester.getRect(strip);
     final illustrationRect = tester.getRect(illustration);
     expect(iconRect.width, closeTo(57.6, .001));
+    expect(tester.getSize(icon).width, closeTo(43.2, .001));
+    expect(tester.getSize(icon).height, closeTo(43.2, .001));
     expect(iconRect.top, illustrationRect.top);
     expect(iconRect.bottom, illustrationRect.bottom);
     expect(iconRect.right, illustrationRect.left);

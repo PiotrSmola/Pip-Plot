@@ -78,6 +78,13 @@ void main() {
       await tester.tap(find.widgetWithText(ListTile, 'Crop guide'));
       await tester.pumpAndSettle();
       expect(find.text('Crop guide'), findsOneWidget);
+      final moreLabel = find.text('More');
+      final colors = Theme.of(tester.element(moreLabel)).colorScheme;
+      final moreSurface = find
+          .ancestor(of: moreLabel, matching: find.byType(Material))
+          .first;
+      expect(tester.widget<Material>(moreSurface).color, colors.primary);
+      expect(tester.widget<Text>(moreLabel).style?.color, colors.onPrimary);
       expect(find.byType(Drawer).hitTestable(), findsNothing);
       expect(tester.takeException(), isNull);
     },

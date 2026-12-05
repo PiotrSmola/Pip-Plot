@@ -179,7 +179,7 @@ class _CropCard extends StatelessWidget {
               color: crop.group == CropGroup.field
                   ? colors.tertiaryContainer
                   : colors.secondaryContainer,
-              child: Center(child: CropIcon(crop.id, size: 36)),
+              child: Center(child: CropIcon(crop.id, size: 43.2)),
             ),
           ),
           Material(

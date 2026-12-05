@@ -201,6 +201,7 @@ fence, when it was sown and how much was harvested.
 - [ ] Tool lists for the planned kinds plough, lime, mow, prune and protect are ready in the catalogue
       under string ids; show them once the schema change adds those work kinds
 - [x] Bottom navigation: the selected item's highlight covers icon and label with proper padding
+- [x] Use a stronger colour for the active dock destination.
 - [x] When destinations do not fit (narrow screen, large text), the dock shows a "More" item that slides
       out a side panel with the rest
 
@@ -231,6 +232,7 @@ fence, when it was sown and how much was harvested.
       harvests and guide cards, so crops are recognised by picture, not only by text
 - [x] Extend the guide icon strip to the full card height and widen it by 20%. Keep the scene visible
       at the right edge, with a fade behind the text.
+- [x] Enlarge the atlas card illustrations by 20%.
 - [x] Work and crop choices use the same illustrations as the garden records. The offline SVG
       artwork in `assets/icons/` is CC0 and custom crops get a generic plant icon.
 
