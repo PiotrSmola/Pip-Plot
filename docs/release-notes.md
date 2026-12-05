@@ -1,10 +1,12 @@
-First Android beta of Pip & Plot, for manual testing.
+Second Android beta of Pip & Plot.
 
-- Draw and name beds, log sowing and work, and record harvests with season totals.
-- Copy the layout into the next season while keeping the earlier garden records.
-- Search 12 crop profiles in Polish and English and sow directly from a card. Carrot and winter wheat
-  have guidance for Poland. The other ten profiles provide sourced field reference data.
-- Work offline, switch between seasonal styles and light or dark mode, and export or restore a JSON backup.
+- The offline guide now has 30 illustrated profiles, including fruit trees, soft fruit, flowers and
+  meadows. New cards cite freely accessible growing and care references by page or section.
+- The atlas supports group filters and includes planting, pruning, flowering and mowing guidance.
+- The header and bottom navigation float above the garden screens. The dock and journal filters
+  accommodate Polish labels at 200% text on a compact phone.
+- Crop scenes and illustrations help identify records in the guide, gardening forms and journal.
 
-Download the APK below and open it on Android 7.0 or newer. The `.sha256` file verifies the download.
-Android may require a fresh installation when switching signing keys. Export a backup before uninstalling.
+Download the APK for Android 7.0 or newer. The `.sha256` file verifies the download.
+This beta uses a temporary Android debug certificate. If Android refuses an update, export a garden
+backup, uninstall the earlier build, install this APK and restore the backup.
