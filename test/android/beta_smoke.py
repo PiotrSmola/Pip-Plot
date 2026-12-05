@@ -1,9 +1,9 @@
 """Exercise the release APK offline on a disposable Android emulator."""
 
+import argparse
 import json
 import re
 import subprocess
-import sys
 import tempfile
 import time
 import xml.etree.ElementTree as ET
@@ -136,7 +136,7 @@ def check_backup():
     assert len(tables["seasons"]) == 2, tables["seasons"]
     assert [bed["name"] for bed in tables["beds"]] == [BED, BED]
     assert tables["plants"][0]["crop"] == "carrot", tables["plants"]
-    assert tables["jobs"][0]["kind"] == "water", tables["jobs"]
+    assert {job["kind"] for job in tables["jobs"]} == {"sow", "water"}, tables["jobs"]
     assert tables["harvests"][0]["amount"] == 1.5, tables["harvests"]
 
 
@@ -147,6 +147,34 @@ def select_download(name):
         tap("Show roots")
         tap("Downloads")
     tap(name)
+
+
+def restore_and_check():
+    print("Restoring two seasons into a clean database", flush=True)
+    assert shell("pm", "clear", PACKAGE) == "Success"
+    launch()
+    wait_node("Create a plot")
+    settings_action("Restore from a file")
+    select_download(BACKUP_NAME)
+    tap("Replace local data")
+    tap(PLOT, starts_with=True)
+    tap("Previous season", starts_with=True)
+    wait_node(f"Carrot · {BED}", starts_with=True)
+    tap("Journal")
+    wait_node("Watering", starts_with=True)
+    tap("Harvests")
+    wait_node("1.5 kg", starts_with=True)
+    tap("Overview")
+
+    with tempfile.TemporaryDirectory() as temp:
+        broken = Path(temp, "pip-plot-invalid.json")
+        broken.write_text('{"version":2,"tables":{}}', encoding="utf-8")
+        adb("push", str(broken), f"{DOWNLOAD}/{broken.name}")
+        settings_action("Restore from a file")
+        select_download(broken.name)
+        wait_node("Could not read this backup. Your data is safe.")
+        wait_node(f"Carrot · {BED}", starts_with=True)
+    assert_offline()
 
 
 def smoke(apk):
@@ -197,40 +225,14 @@ def smoke(apk):
                 raise
             time.sleep(0.5)
 
-    print("Restoring two seasons into a clean database", flush=True)
-    assert shell("pm", "clear", PACKAGE) == "Success"
-    launch()
-    wait_node("Create a plot")
-    settings_action("Restore from a file")
-    select_download(BACKUP_NAME)
-    tap("Replace local data")
-    tap(PLOT, starts_with=True)
-    tap("Previous season", starts_with=True)
-    wait_node(f"Carrot · {BED}", starts_with=True)
-    tap("Journal")
-    wait_node("Watering", starts_with=True)
-    tap("Harvests")
-    wait_node("1.5 kg", starts_with=True)
-    tap("Overview")
-
-    with tempfile.TemporaryDirectory() as temp:
-        broken = Path(temp, "pip-plot-invalid.json")
-        broken.write_text('{"version":2,"tables":{}}', encoding="utf-8")
-        adb("push", str(broken), f"{DOWNLOAD}/{broken.name}")
-        settings_action("Restore from a file")
-        select_download(broken.name)
-        wait_node("Could not read this backup. Your data is safe.")
-        wait_node(f"Carrot · {BED}", starts_with=True)
-    assert_offline()
+    restore_and_check()
     print("Android beta smoke passed.", flush=True)
 
 
 if __name__ == "__main__":
-    try:
-        smoke(sys.argv[1])
-    except Exception as error:
-        detail = error.stderr if isinstance(error, subprocess.CalledProcessError) else str(error)
-        message = (detail or str(error))[:3000]
-        escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-        print(f"::error title=Android beta smoke::{escaped}", file=sys.stderr, flush=True)
-        raise
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("apk", type=Path, help="Path to the release APK to install")
+    args = parser.parse_args()
+    if not args.apk.is_file():
+        parser.error(f"APK file does not exist: {args.apk}")
+    smoke(str(args.apk))

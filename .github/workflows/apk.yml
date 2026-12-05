@@ -11,11 +11,6 @@ on:
       - 'pubspec.lock'
       - '.github/workflows/**'
   workflow_dispatch:
-    inputs:
-      beta_smoke:
-        description: Run the offline beta smoke test on an Android emulator
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -54,27 +49,3 @@ jobs:
           name: pip-plot-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 14
-      - name: Release resources from the APK build
-        if: inputs.beta_smoke
-        working-directory: android
-        run: ./gradlew --stop
-      - name: Verify the release APK offline
-        if: inputs.beta_smoke
-        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
-        env:
-          ANDROID_I_WANT_MY_TCG: 'yes'
-        with:
-          api-level: 30
-          target: default
-          arch: x86_64
-          cores: 2
-          ram-size: 2048M
-          emulator-boot-timeout: 480
-          disable-linux-hw-accel: true
-          disable-spellchecker: true
-          disable-animations: true
-          emulator-options: -no-window -gpu swiftshader -feature -Vulkan -no-snapshot -no-audio -no-boot-anim -skin 720x1280
-          script: |
-            adb shell wm density 280
-            adb shell settings put global hide_error_dialogs 1
-            python3 test/android/beta_smoke.py build/app/outputs/flutter-apk/app-release.apk

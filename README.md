@@ -61,13 +61,11 @@ The widget tests exercise first launch, crop assignment and language support. Da
 
 ## Android beta verification
 
-Run the **APK** workflow manually with **Run the offline beta smoke test on an Android emulator**.
-It installs the release APK in airplane mode, records a sowing, restarts the app, and records work and
-a harvest. It copies a season and exports through Android's file picker, restores the backup into a
-clean database and checks that a malformed file leaves the saved garden intact.
-
-To run the same check locally, connect one disposable English-language Android emulator with a
-clean Downloads folder and Pip & Plot absent. Use the same APK you intend to verify.
+Run the end-to-end check on a disposable Android 11 emulator set to English, with a clean
+Downloads folder and Pip & Plot absent. Pass the release APK you intend to verify. The check installs
+it in airplane mode, records a sowing, restarts the app, and records work and a harvest. It copies a
+season, exports through Android's file picker, restores the backup into a clean database and checks
+that a malformed file leaves the saved garden intact.
 
 ```sh
 python3 test/android/beta_smoke.py build/app/outputs/flutter-apk/app-release.apk
