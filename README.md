@@ -58,3 +58,15 @@ guidance are still under review.
 [DM Sans licence](assets/fonts/DM-Sans-OFL.txt) · [Source Serif licence](assets/fonts/Source-Serif-OFL.txt)
 
 The widget tests exercise first launch, crop assignment and language support. Database tests cover crop succession, autumn sowing, multi-place work, mass conversion, preservation of earlier layouts and restoring a two-season backup into a fresh database. Physical-phone gesture and Android document-provider checks are part of release acceptance.
+
+## Android beta verification
+
+Run the end-to-end check on a disposable Android 11 emulator set to English, with a clean
+Downloads folder and Pip & Plot absent. Pass the release APK you intend to verify. The check installs
+it in airplane mode, records a sowing, restarts the app, and records work and a harvest. It copies a
+season, exports through Android's file picker, restores the backup into a clean database and checks
+that a malformed file leaves the saved garden intact.
+
+```sh
+python3 test/android/beta_smoke.py build/app/outputs/flutter-apk/app-release.apk
+```
