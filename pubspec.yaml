@@ -1,7 +1,7 @@
 name: pip_plot
 description: An offline garden planner and growing journal for Android.
 publish_to: none
-version: 0.1.0-beta.2+3
+version: 0.1.0-beta.3+4
 environment:
   sdk: ^3.14.0
   flutter: '>=3.50.1'
