@@ -234,38 +234,41 @@ class _CropDetails extends StatelessWidget {
         const SizedBox(height: 4),
         Text(crop.notes.of(language)),
         const SizedBox(height: 16),
-        if (crop.isVerified) ...[
-          for (final topic in _topicOrder)
-            if (crop.factsOf(topic).isNotEmpty) ...[
-              Semantics(
-                header: true,
-                child: Text(
-                  _topicLabel(t, topic),
-                  style: theme.textTheme.titleLarge,
-                ),
-              ),
-              if (_topicNote(t, topic) case final note?)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Text(
-                    note,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-              const SizedBox(height: 4),
-              for (final fact in crop.factsOf(topic))
-                _FactTile(fact: fact, source: guide.sourceById(fact.sourceId)),
-              const SizedBox(height: 12),
-            ],
-        ] else
+        if (!crop.isVerified) ...[
           Text(
-            t.guideCardInPreparation,
+            crop.facts.isEmpty
+                ? t.guideCardInPreparation
+                : t.guideReferenceOnly,
             style: theme.textTheme.bodyLarge?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
+          const SizedBox(height: 12),
+        ],
+        for (final topic in _topicOrder)
+          if (crop.factsOf(topic).isNotEmpty) ...[
+            Semantics(
+              header: true,
+              child: Text(
+                _topicLabel(t, topic),
+                style: theme.textTheme.titleLarge,
+              ),
+            ),
+            if (_topicNote(t, topic) case final note?)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  note,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            const SizedBox(height: 4),
+            for (final fact in crop.factsOf(topic))
+              _FactTile(fact: fact, source: guide.sourceById(fact.sourceId)),
+            const SizedBox(height: 12),
+          ],
         if (sources.isNotEmpty) ...[
           const Divider(height: 28),
           Text(t.guideSources, style: theme.textTheme.titleLarge),
@@ -439,6 +442,8 @@ const _topicOrder = [
   FactTopic.seedingRate,
   FactTopic.soil,
   FactTopic.sun,
+  FactTopic.height,
+  FactTopic.rootDepth,
   FactTopic.water,
   FactTopic.harvest,
   FactTopic.daysToHarvest,
@@ -457,6 +462,8 @@ String _topicLabel(Strings t, FactTopic topic) => switch (topic) {
   FactTopic.spacing => t.guideTopicSpacing,
   FactTopic.soil => t.guideTopicSoil,
   FactTopic.sun => t.guideTopicSun,
+  FactTopic.height => t.guideTopicHeight,
+  FactTopic.rootDepth => t.guideTopicRootDepth,
   FactTopic.water => t.guideTopicWater,
   FactTopic.harvest => t.guideTopicHarvest,
   FactTopic.grainMoistureHarvest => t.guideTopicGrainMoistureHarvest,

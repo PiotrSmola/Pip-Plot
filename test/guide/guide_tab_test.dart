@@ -166,14 +166,24 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('draft cards say the card is in preparation', (tester) async {
+  testWidgets('a partial card shows field values and their scope', (
+    tester,
+  ) async {
     await pumpGuide(tester);
     await openCard(tester, 'Radish');
     expect(
-      find.textContaining('Growing facts will appear here'),
+      find.textContaining('Polish growing dates are still under review'),
       findsOneWidget,
     );
-    expect(find.text('Sources'), findsNothing);
+    expect(find.text('Height in the FAO model'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Effective rooting depth'),
+      260,
+      scrollable: sheetScrollable(),
+      continuous: true,
+    );
+    expect(find.text('0.3–0.5 m'), findsOneWidget);
+    expect(find.text('Sowing'), findsNothing);
   });
 
   testWidgets('Add to a place closes the sheet and reports the crop id', (
