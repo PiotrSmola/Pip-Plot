@@ -64,6 +64,10 @@ class _JournalTabState extends ConsumerState<JournalTab> {
           },
           (value) =>
               setState(() => kindFilter = WorkKind.values.asNameMap()[value]),
+          iconFor: (value) {
+            final kind = WorkKind.values.asNameMap()[value];
+            return kind == null ? null : WorkIcon(kind, size: 24);
+          },
         ),
         const SizedBox(height: 14),
         if (jobs.isEmpty)

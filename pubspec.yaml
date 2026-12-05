@@ -31,6 +31,7 @@ flutter:
   assets:
     - assets/guide/crops.json
     - assets/icons/LICENSE.txt
+    - assets/icons/backgrounds/
     - assets/icons/crops/
     - assets/icons/work/
     - assets/fonts/DM-Sans-OFL.txt

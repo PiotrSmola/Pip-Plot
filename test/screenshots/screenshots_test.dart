@@ -138,6 +138,7 @@ final shots = [
     for (final screen in appScreens) Shot(phone, language, screen),
   Shot(phone, 'en', Screen.plan, dark: true),
   Shot(phone, 'en', Screen.journal, dark: true),
+  Shot(phone, 'en', Screen.guide, dark: true),
   Shot(phone, 'en', Screen.placeSheet, dark: true),
   for (final language in ['en', 'pl'])
     for (final screen in [
@@ -175,6 +176,8 @@ Future<void> loadScreenshotAssets() async {
   for (final path in [
     for (final id in illustratedCropIds) cropIconAsset(id),
     cropIconAsset(null),
+    for (final id in illustratedCropIds) cropBackdropAsset(id),
+    cropBackdropAsset(null),
     for (final kind in WorkKind.values) workIconAsset(kind),
   ]) {
     final loader = SvgAssetLoader(path);

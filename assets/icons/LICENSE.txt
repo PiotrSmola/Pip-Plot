@@ -1,6 +1,6 @@
-Pip & Plot icons
+Pip & Plot icons and backgrounds
 
-All SVG files in this folder and its subfolders (crops/ and work/) are original artwork
+All SVG files in this folder and its subfolders (backgrounds/, crops/ and work/) are original artwork
 created for the Pip & Plot app. They contain no third-party artwork.
 
 To the extent possible under law, the author has dedicated all copyright and related and neighbouring
