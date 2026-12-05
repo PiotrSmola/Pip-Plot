@@ -657,6 +657,25 @@ void paintFirefly(Canvas canvas, Offset at, double size) {
   canvas.drawCircle(at, size * .6, fill(const Color(0xfffffbd6)));
 }
 
+void _paintEyes(
+  Canvas canvas,
+  SceneTone tone, {
+  required Offset near,
+  required Offset far,
+  required double radius,
+}) {
+  final rim = fill(tone.soft(const Color(0xfffff2da)));
+  final iris = fill(tone(const Color(0xff352a27)));
+  for (final (center, size) in [(near, radius), (far, radius * .84)]) {
+    canvas.drawCircle(center, size, rim);
+    canvas.drawCircle(
+      center.translate(size * .12, size * .08),
+      size * .65,
+      iris,
+    );
+  }
+}
+
 void paintCow(
   Canvas canvas,
   Offset feet,
@@ -778,16 +797,21 @@ void paintCow(
     ..close();
   canvas.drawPath(
     Path()
-      ..moveTo(19.5, -40)
+      ..moveTo(19.5, -38)
       ..quadraticBezierTo(18.5, -44, 16, -44.5),
     stroke(tone(const Color(0xffeadfc4)), 1.4),
   );
   canvas.drawPath(
     Path()
-      ..moveTo(25.5, -40.5)
+      ..moveTo(25.5, -38.5)
       ..quadraticBezierTo(26, -44.5, 28.5, -45),
     stroke(tone(const Color(0xffeadfc4)), 1.4),
   );
+  canvas.save();
+  canvas.translate(28, -37.5);
+  canvas.rotate(-.4);
+  canvas.drawOval(const Rect.fromLTWH(-1, -1.6, 6, 3.2), fill(bodyShade));
+  canvas.restore();
   canvas.save();
   canvas.translate(16.5, -37);
   canvas.rotate(-.5);
@@ -800,13 +824,18 @@ void paintCow(
   canvas.drawOval(const Rect.fromLTWH(20.5, -42, 9, 9), fill(dark));
   canvas.restore();
   canvas.drawRRect(
-    RRect.fromLTRBR(20, -31.5, 33, -23.5, const Radius.circular(4)),
+    RRect.fromLTRBR(19, -31.5, 32, -23.5, const Radius.circular(4)),
     fill(pink),
   );
-  canvas.drawOval(const Rect.fromLTWH(29.2, -29, 1.6, 1.3), fill(hoof));
-  canvas.drawOval(const Rect.fromLTWH(25.5, -29, 1.6, 1.3), fill(hoof));
-  canvas.drawCircle(const Offset(25, -35), 1.1, fill(tone(Colors.white)));
-  canvas.drawCircle(const Offset(25.3, -35), .7, fill(hoof));
+  canvas.drawOval(const Rect.fromLTWH(28, -29, 1.6, 1.3), fill(hoof));
+  canvas.drawOval(const Rect.fromLTWH(22.5, -29, 1.6, 1.3), fill(hoof));
+  _paintEyes(
+    canvas,
+    tone,
+    near: const Offset(20.8, -34.5),
+    far: const Offset(28, -34.9),
+    radius: 1.55,
+  );
   canvas.restore();
   canvas.restore();
 }
@@ -881,12 +910,22 @@ void paintSheep(
   canvas.save();
   canvas.translate(16, -17);
   canvas.rotate(.35);
+  canvas.drawOval(const Rect.fromLTWH(2.4, -4.7, 5.3, 2.4), fill(face));
   canvas.drawOval(
-    Rect.fromCenter(center: Offset.zero, width: 8, height: 10.5),
+    Rect.fromCenter(center: Offset.zero, width: 9.5, height: 10.5),
     fill(face),
   );
-  canvas.drawCircle(const Offset(.6, -.8), .9, fill(tone(Colors.white)));
-  canvas.drawCircle(const Offset(.8, -.8), .45, fill(Colors.black));
+  _paintEyes(
+    canvas,
+    tone,
+    near: const Offset(-1.7, -.45),
+    far: const Offset(2.6, -.9),
+    radius: 1.28,
+  );
+  canvas.drawOval(
+    const Rect.fromLTWH(.2, 1.4, 2.3, 1.4),
+    fill(tone(const Color(0xff201e21))),
+  );
   canvas.restore();
   canvas.save();
   canvas.translate(12.5, -20.5);
@@ -897,8 +936,8 @@ void paintSheep(
     fill(tone(const Color(0xffc98f8a))),
   );
   canvas.restore();
-  canvas.drawCircle(const Offset(13.5, -22), 3.2, fill(wool));
-  canvas.drawCircle(const Offset(12.6, -22.8), 1.3, fill(woolLight));
+  canvas.drawCircle(const Offset(13.1, -22.6), 3.2, fill(wool));
+  canvas.drawCircle(const Offset(12.2, -23.4), 1.3, fill(woolLight));
   canvas.restore();
   canvas.restore();
 }
@@ -958,6 +997,14 @@ void paintPig(
     );
     canvas.drawRect(Rect.fromLTWH(x, -1.4, 3.6, 1.4), fill(deep));
   }
+  canvas.drawPath(
+    Path()
+      ..moveTo(17, -17.5)
+      ..lineTo(21.3, -21.4)
+      ..quadraticBezierTo(22.3, -17, 19.5, -16)
+      ..close(),
+    fill(shade),
+  );
   canvas.drawCircle(const Offset(15, -12.5), 6.8, fill(skin));
   canvas.drawPath(
     Path()
@@ -976,21 +1023,23 @@ void paintPig(
     fill(deep.withValues(alpha: .45)),
   );
   canvas.drawOval(
-    Rect.fromCenter(center: const Offset(21.2, -11), width: 4.6, height: 5.6),
+    Rect.fromCenter(center: const Offset(18.5, -10.7), width: 7.1, height: 4.5),
     fill(shade),
   );
   canvas.drawOval(
-    Rect.fromCenter(center: const Offset(21.8, -12.3), width: .9, height: 1.4),
+    Rect.fromCenter(center: const Offset(17.2, -10.6), width: .9, height: 1.4),
     fill(deep),
   );
   canvas.drawOval(
-    Rect.fromCenter(center: const Offset(21.8, -9.7), width: .9, height: 1.4),
+    Rect.fromCenter(center: const Offset(20.1, -10.9), width: .9, height: 1.4),
     fill(deep),
   );
-  canvas.drawCircle(
-    const Offset(17, -14.5),
-    .85,
-    fill(tone(const Color(0xff2b2020))),
+  _paintEyes(
+    canvas,
+    tone,
+    near: const Offset(14, -14.6),
+    far: const Offset(19.5, -15.1),
+    radius: 1.19,
   );
   canvas.drawPath(
     Path()
