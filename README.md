@@ -46,6 +46,8 @@ flutter run
 
 Build an installable development package with `flutter build apk --debug`. The output is `build/app/outputs/flutter-apk/app-debug.apk`. To sign a distribution build, provide `android/key.properties` with `storeFile` (absolute or relative to `android/app`), `storePassword`, `keyAlias` and `keyPassword`, then run `flutter build apk --release`. Without it the release build is signed with the debug key. Keep the signing key and its configuration outside version control. Pushing a `v*` tag runs `.github/workflows/release.yml`, which signs the APK from the `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` repository secrets and publishes a pre-release.
 
+Run the **Release** workflow manually on `main` to verify the signing secrets and build a signed APK. A successful manual run is a preflight for tagging. Use an annotated tag matching the version before `+` in `pubspec.yaml` to publish the APK and its SHA-256 checksum.
+
 ## Data and editorial scope
 
 User records live in a local Drift/SQLite database. The app needs no account or internet connection.
