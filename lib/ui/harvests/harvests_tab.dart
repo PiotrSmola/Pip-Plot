@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/garden_snapshot.dart';
 import '../../data/harvest_totals.dart';
+import '../common/garden_icons.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../forms/planting_forms.dart';
@@ -42,6 +43,7 @@ class HarvestsTab extends ConsumerWidget {
           for (final MapEntry(:key, :value) in totals.entries)
             Card(
               child: ListTile(
+                leading: CropIcon(key.cropId),
                 title: Text(
                   [
                     key.customName ??
@@ -64,6 +66,7 @@ class HarvestsTab extends ConsumerWidget {
                 final planting = snapshot.planting(harvest.plantingId)!;
                 return ListTile(
                   contentPadding: EdgeInsets.zero,
+                  leading: CropIcon(planting.cropId),
                   title: Text(
                     '${plantingName(planting, guide, context.lang)} · '
                     '${format.format(harvest.amount)} '

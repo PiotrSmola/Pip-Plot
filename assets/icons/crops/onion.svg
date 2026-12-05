@@ -1,0 +1,36 @@
+<!-- Pip & Plot crop icon: onion. Original artwork made for Pip & Plot, CC0-1.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <radialGradient id="onionBulb" cx="0.38" cy="0.4" r="0.72">
+      <stop offset="0" stop-color="#fbd38a"/>
+      <stop offset="0.55" stop-color="#e09a42"/>
+      <stop offset="1" stop-color="#a8581b"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="24" cy="44.6" rx="13" ry="2" fill="#1b2a1f" opacity="0.16"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M23.4 14 C22 9 20 5.6 16.4 2.4" stroke="#24502a" stroke-width="2.8"/>
+    <path d="M24.6 14 C26.2 9 28.6 5.6 32.4 3" stroke="#24502a" stroke-width="2.8"/>
+    <path d="M24 14 L24.2 3.6" stroke="#24502a" stroke-width="2.8"/>
+    <path d="M23.4 14 C22 9 20 5.6 16.4 2.4" stroke="#76bb4c" stroke-width="1.6"/>
+    <path d="M24.6 14 C26.2 9 28.6 5.6 32.4 3" stroke="#76bb4c" stroke-width="1.6"/>
+    <path d="M24 14 L24.2 3.6" stroke="#8fd05a" stroke-width="1.6"/>
+  </g>
+  <g fill="none" stroke="#b08a5c" stroke-width="0.8" stroke-linecap="round">
+    <path d="M21.6 42.6 Q20.4 44.6 21 46.6"/>
+    <path d="M23.2 43 Q23 45.2 22.6 46.8"/>
+    <path d="M24.6 43 Q25 45 25.6 46.8"/>
+    <path d="M26.2 42.6 Q27.6 44.4 27.4 46.4"/>
+  </g>
+  <path d="M24 12.5 C25.6 18.4 38.2 21 38.2 31 C38.2 38.8 31.4 43 24 43 C16.6 43 9.8 38.8 9.8 31 C9.8 21 22.4 18.4 24 12.5 Z" fill="url(#onionBulb)" stroke="#6e3810" stroke-width="1" stroke-linejoin="round"/>
+  <g fill="none" stroke="#8a4a14" stroke-width="0.7" stroke-linecap="round" opacity="0.55">
+    <path d="M23.6 14.4 C19.4 22 15.6 30 18 42.2"/>
+    <path d="M24.4 14.4 C28.6 22 32.4 30 30 42.2"/>
+    <path d="M23.8 15 C22.4 24 21.8 33 23 42.8"/>
+    <path d="M24.2 15 C25.6 24 26.2 33 25 42.8"/>
+    <path d="M23 16.6 C16 22 12 28 13.6 38"/>
+    <path d="M25 16.6 C32 22 36 28 34.4 38"/>
+  </g>
+  <ellipse cx="17.2" cy="28" rx="2.2" ry="5" fill="#fff6da" opacity="0.5" transform="rotate(18 17.2 28)"/>
+  <path d="M22.6 13 Q24 11.4 25.4 13 L25 15 L23 15 Z" fill="#d9b27a" stroke="#6e3810" stroke-width="0.6"/>
+</svg>

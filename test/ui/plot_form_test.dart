@@ -14,6 +14,7 @@ import 'package:pip_plot/data/grid.dart';
 import 'package:pip_plot/data/providers.dart';
 import 'package:pip_plot/guide/crop_guide.dart';
 import 'package:pip_plot/main.dart';
+import 'package:pip_plot/ui/plan/garden_map.dart';
 
 Future<GardenDatabase> pumpGarden(
   WidgetTester tester, {
@@ -227,5 +228,31 @@ void main() {
     final snapshot = await GardenRepository(db).loadSnapshot();
     expect(snapshot.selectedSeason?.harvestYear, 2025);
     expect(snapshot.currentBeds.single.name, 'Old bed');
+  });
+  testWidgets('Large-field edit controls appear before the drawing area', (
+    tester,
+  ) async {
+    await pumpGarden(
+      tester,
+      seed: (repository) async {
+        await repository.addPlot(
+          'North field',
+          2026,
+          columns: 60,
+          rows: 60,
+          cellCm: 200,
+        );
+      },
+    );
+    await tapText(tester, 'Edit');
+    final mapTop = tester.getTopLeft(find.byType(GardenMap)).dy;
+    for (final locator in [
+      find.byTooltip('Zoom in'),
+      find.text('Add a place'),
+    ]) {
+      expect(tester.getBottomLeft(locator).dy, lessThan(mapTop));
+      expect(locator.hitTestable(), findsOneWidget);
+    }
+    expect(tester.takeException(), isNull);
   });
 }

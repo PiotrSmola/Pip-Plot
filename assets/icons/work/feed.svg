@@ -1,0 +1,35 @@
+<!-- Pip & Plot work icon: feeding. Original artwork made for Pip & Plot, CC0-1.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="sack" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b98a52"/>
+      <stop offset="0.45" stop-color="#e2bd84"/>
+      <stop offset="1" stop-color="#9a6c38"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd05a"/>
+      <stop offset="1" stop-color="#3a8030"/>
+    </linearGradient>
+    <radialGradient id="compost" cx="0.4" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#6e4a2a"/>
+      <stop offset="1" stop-color="#2e1c0e"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="24" cy="44.8" rx="17" ry="1.8" fill="#1b2a1f" opacity="0.16"/>
+  <path d="M15.6 9.6 C14 14 9.4 20 9 30 C8.6 38 11 43.6 17 44.4 L31 44.4 C37 43.6 39.4 38 39 30 C38.6 20 34 14 32.4 9.6 Z" fill="url(#sack)" stroke="#5a3a16" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M15 9.6 C13.6 6.4 15.8 3.6 18.6 5 C20.4 2.4 23 4.4 24 3 C25 4.4 27.6 2.4 29.4 5 C32.2 3.6 34.4 6.4 33 9.6 Z" fill="#d9b07a" stroke="#5a3a16" stroke-width="0.9" stroke-linejoin="round"/>
+  <path d="M14.6 10.4 C20 12.4 28 12.4 33.4 10.4" fill="none" stroke="#7a4f1e" stroke-width="2" stroke-linecap="round"/>
+  <path d="M14.6 10.4 C20 12.4 28 12.4 33.4 10.4" fill="none" stroke="#c99a5a" stroke-width="0.8" stroke-linecap="round"/>
+  <g fill="none" stroke="#8a6232" stroke-width="0.5" opacity="0.6">
+    <path d="M12 22 L36 22 M10.6 28 L37.4 28 M10.4 34 L37.6 34 M11.4 40 L36.6 40"/>
+    <path d="M17 14 L15 43 M24 13 L24 44 M31 14 L33 43"/>
+  </g>
+  <circle cx="24" cy="28" r="7.4" fill="#f6ecd2" stroke="#5a3a16" stroke-width="0.9"/>
+  <path d="M24 33 C24 30 24.2 27.6 25 24.8" fill="none" stroke="#2f6b29" stroke-width="1" stroke-linecap="round"/>
+  <path d="M24.4 28.4 C21 28.8 18.8 26.6 18.6 23.4 C22 23.2 24.2 25.4 24.4 28.4 Z M24.8 27 C28.2 27.2 30.2 25 30.2 21.8 C26.8 21.8 24.8 24 24.8 27 Z" fill="url(#leaf)" stroke="#1f4d22" stroke-width="0.6" stroke-linejoin="round"/>
+  <path d="M19.4 33 L28.6 33" stroke="#8a6232" stroke-width="0.9" stroke-linecap="round"/>
+  <path d="M12.4 20 C11.4 25 11.2 31 12.4 37" fill="none" stroke="#fff0d0" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+  <path d="M2 46 C3 41 7 39.8 11 41.6 C13 40.4 16 41 17 43.4 L17.6 46 Z" fill="url(#compost)" stroke="#1e1208" stroke-width="0.8" stroke-linejoin="round"/>
+  <g fill="#9a6e44"><circle cx="7" cy="43" r="0.7"/><circle cx="11.6" cy="43.6" r="0.6"/><circle cx="14.4" cy="44.4" r="0.6"/><circle cx="5" cy="45" r="0.5"/></g>
+  <g fill="#3a2614"><circle cx="20" cy="45.2" r="0.7"/><circle cx="4.4" cy="39.6" r="0.6"/></g>
+</svg>

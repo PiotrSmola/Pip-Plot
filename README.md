@@ -2,8 +2,26 @@
 
 An offline garden planner and growing journal for Android, available in English and Polish. Create a plot, draw beds on a grid, and record what happens in each place through the seasons.
 
+## Install the Android beta
+
+Open a successful **APK** workflow run for `main` and download **pip-plot-apk** from its artifacts.
+Extract the ZIP and open `app-release.apk` on an Android device. The Actions build uses test signing.
+Before installing a build signed with a different key, export a backup of any gardens you want to keep.
+
+1. Turn on airplane mode. Open the app and add a plot and a place.
+2. Open the crop guide, select a crop and record a sowing. Close and reopen the app and find the
+   planting in the overview.
+3. Record work and a harvest, then copy the layout into the next season. Use **Previous season** to
+   see the first season's records again.
+4. Export a backup from Settings. To verify recovery without disturbing your original garden, restore
+   the file on a fresh test installation and check both seasons.
+
+[Android APK runs](https://github.com/PiotrSmola/Pip-Plot/actions/workflows/apk.yml) ·
+[English, Polish and seasonal screenshots](docs/screenshots/gallery.md)
+
 ## Using the app
 
+- **Overview** — see active crops, possible harvest windows and recent work for the selected season.
 - **Plan** — name a plot and select its harvest year. Add places from the list or draw them in edit mode. Tap a place to record a sowing, work or harvest. Finish a crop to clear the place for another sowing.
 - **Journal** — record one task against multiple places. Filter by place or task, then edit or delete an entry.
 - **Harvests** — record individual pickings, varieties and optional grain moisture readings. Totals combine grams and kilograms and keep counts separate.
@@ -20,6 +38,7 @@ Use Flutter **3.50.1**, Java **21** and the Android SDK. Contribution guidelines
 ```sh
 flutter pub get --enforce-lockfile
 dart format lib test
+dart run build_runner build
 flutter analyze
 flutter test --timeout 60s
 flutter run
@@ -29,7 +48,14 @@ Build an installable development package with `flutter build apk --debug`. The o
 
 ## Data and editorial scope
 
-User records live in a local Drift/SQLite database. The guide, translations and fonts are bundled with the app. Each crop profile includes reference height and rooting depth from FAO Irrigation and Drainage Paper 56, tables 12 and 22. These field-model values describe reference conditions. Polish regional sowing windows and grain storage thresholds await source verification.
+User records live in a local Drift/SQLite database. The app needs no account or internet connection.
+Guide content, translations, icons and fonts are included in the APK. The carrot and winter wheat
+profiles include growing guidance for Poland. The other ten profiles include FAO field-model
+reference data for height, rooting depth and water use. Their Polish growing calendars and care
+guidance are still under review.
+
+[Guide sources](docs/guide-sources.md) · [Bundled icon licence](assets/icons/LICENSE.txt) ·
+[DM Sans licence](assets/fonts/DM-Sans-OFL.txt) · [Source Serif licence](assets/fonts/Source-Serif-OFL.txt)
 
 The widget tests exercise first launch, crop assignment and language support. Database tests cover crop succession, autumn sowing, multi-place work, mass conversion, preservation of earlier layouts and restoring a two-season backup into a fresh database. Physical-phone gesture and Android document-provider checks are part of release acceptance.
 

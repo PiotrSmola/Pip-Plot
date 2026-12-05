@@ -1,0 +1,20 @@
+# Pip & Plot screenshots
+
+## The garden through the season
+
+| Language | Season overview | Plot plan | Crop guide |
+| --- | --- | --- | --- |
+| English | <img src="phone_en_overview.png" width="185" alt="Season overview"> | <img src="phone_en_plan.png" width="185" alt="Plot plan"> | <img src="phone_en_guide.png" width="185" alt="Crop guide"> |
+| Polski | <img src="phone_pl_overview.png" width="185" alt="Przegląd sezonu"> | <img src="phone_pl_plan.png" width="185" alt="Plan działki"> | <img src="phone_pl_guide.png" width="185" alt="Atlas upraw"> |
+
+## Seasonal appearance
+
+Choose a seasonal style on the welcome screen or in Settings. Change light and dark mode in Settings.
+
+| Season | English · light | English · dark | Polski · jasny | Polski · ciemny |
+| --- | --- | --- | --- | --- |
+| Spring · Wiosna | <img src="gallery_en_spring_welcome.png" width="155" alt="Spring welcome in light mode"> | <img src="gallery_en_dark_spring_welcome.png" width="155" alt="Spring welcome in dark mode"> | <img src="gallery_pl_spring_welcome.png" width="155" alt="Wiosenny ekran startowy w trybie jasnym"> | <img src="gallery_pl_dark_spring_welcome.png" width="155" alt="Wiosenny ekran startowy w trybie ciemnym"> |
+| Summer · Lato | <img src="gallery_en_summer_welcome.png" width="155" alt="Summer welcome in light mode"> | <img src="gallery_en_dark_summer_welcome.png" width="155" alt="Summer welcome in dark mode"> | <img src="gallery_pl_summer_welcome.png" width="155" alt="Letni ekran startowy w trybie jasnym"> | <img src="gallery_pl_dark_summer_welcome.png" width="155" alt="Letni ekran startowy w trybie ciemnym"> |
+| Autumn · Jesień | <img src="gallery_en_autumn_welcome.png" width="155" alt="Autumn welcome in light mode"> | <img src="gallery_en_dark_autumn_welcome.png" width="155" alt="Autumn welcome in dark mode"> | <img src="gallery_pl_autumn_welcome.png" width="155" alt="Jesienny ekran startowy w trybie jasnym"> | <img src="gallery_pl_dark_autumn_welcome.png" width="155" alt="Jesienny ekran startowy w trybie ciemnym"> |
+
+[Screenshot test instructions](../screenshots.md)

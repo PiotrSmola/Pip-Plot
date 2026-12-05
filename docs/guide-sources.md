@@ -285,3 +285,14 @@ Found but deliberately omitted:
   source, so it is not used.
 - Winter wheat seed rate 450–600 grains/m² (IOR 2010 p. 6): differs from the newer MIP-P tab. 8 range
   already on the card.
+
+
+## Field reference data for the remaining ten cards
+
+FAO Irrigation and Drainage Paper 56 (Allen, Pereira, Raes and Smith, 1998) supplies the average
+maximum plant height and the mid-season Kc coefficient in table 12, and the effective rooting depth
+range in table 22. These are model parameters for reference field conditions. The guide keeps the
+unverified Polish calendar, spacing, fertiliser and pest advice out of those cards.
+
+Table rows are recorded on every fact. The field assumptions and figures were cross-checked against the
+[pyfao56 transcription](https://github.com/kthorp/pyfao56/blob/1d242ee985be0edbc4946f06e7e94a487d4bc0c9/src/pyfao56/tools/tables.py).
