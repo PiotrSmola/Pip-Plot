@@ -34,6 +34,8 @@ class GardenSnapshot {
     required this.jobTargets,
     required this.harvests,
     required this.preferences,
+    this.tasks = const [],
+    this.photoJobs = const {},
   }) : _plots = {for (final plot in plots) plot.id: plot},
        _seasons = {for (final season in seasons) season.id: season},
        _beds = {for (final bed in beds) bed.id: bed},
@@ -49,6 +51,13 @@ class GardenSnapshot {
   final List<JobTarget> jobTargets;
   final List<Harvest> harvests;
   final Preference preferences;
+  final List<GardenTask> tasks;
+  final Map<int, int> photoJobs;
+
+  List<int> photoIdsOf(int jobId) => [
+    for (final entry in photoJobs.entries)
+      if (entry.value == jobId) entry.key,
+  ];
 
   final Map<int, Plot> _plots;
   final Map<int, Season> _seasons;

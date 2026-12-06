@@ -74,6 +74,9 @@ final foldableBook = Device(
 
 enum Screen {
   welcome(Icons.home_outlined),
+  tasks(Icons.checklist_outlined),
+  compare(Icons.compare_arrows),
+  ornamental(Icons.grid_view_outlined),
   overview(Icons.home_outlined),
   plan(Icons.grid_view_outlined),
   journal(Icons.menu_book_outlined),
@@ -125,7 +128,14 @@ class Shot {
   ].join('_');
 }
 
-final appScreens = Screen.values.where((screen) => screen != Screen.welcome);
+final appScreens = Screen.values.where(
+  (screen) => ![
+    Screen.welcome,
+    Screen.tasks,
+    Screen.compare,
+    Screen.ornamental,
+  ].contains(screen),
+);
 final shots = [
   for (final language in ['en', 'pl'])
     for (final palette in GardenPalette.values)
@@ -140,6 +150,10 @@ final shots = [
   for (final language in ['en', 'pl'])
     for (final screen in appScreens) Shot(phone, language, screen),
   Shot(phone, 'pl', Screen.overview, palette: GardenPalette.autumn),
+  Shot(phone, 'pl', Screen.tasks),
+  Shot(smallPhone, 'pl', Screen.tasks, dark: true, textScale: 2),
+  Shot(phone, 'pl', Screen.compare),
+  Shot(phone, 'pl', Screen.ornamental),
   Shot(phone, 'en', Screen.plan, dark: true),
   Shot(phone, 'en', Screen.journal, dark: true),
   Shot(phone, 'en', Screen.guide, dark: true),
@@ -367,6 +381,72 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
   switch (shot.screen) {
     case Screen.largeField || Screen.largeFieldEdit:
       await seedLargeField(repository);
+    case Screen.ornamental:
+      final season = await repository.addPlot(
+        'Rabata przy wejściu',
+        2026,
+        ornamental: true,
+      );
+      await repository.addOrnamentalPlant(
+        seasonId: season,
+        name: 'Pod oknem',
+        cropId: 'hydrangea',
+        customName: null,
+        variety: 'Nikko Blue',
+        day: '2026-04-04',
+      );
+      await repository.addOrnamentalPlant(
+        seasonId: season,
+        name: 'Przy furtce',
+        cropId: 'forsythia',
+        customName: null,
+        variety: '',
+        day: '2026-04-08',
+      );
+    case Screen.tasks:
+      final season = await repository.addPlot('Za domem', 2026);
+      final bed = await repository.saveBed(
+        seasonId: season,
+        name: 'Przy płocie',
+        rect: const GridRect(0, 0, 2, 1),
+      );
+      await repository.saveTask(
+        seasonId: season,
+        bedId: bed,
+        kind: WorkKind.prune,
+        day: '2027-04-26',
+        note: 'Przyciąć po kwitnieniu',
+        reminderMinute: 600,
+      );
+    case Screen.compare:
+      final first = await repository.addPlot('Za domem', 2025);
+      final firstBed = await repository.saveBed(
+        seasonId: first,
+        name: 'Pod oknem',
+        rect: const GridRect(0, 0, 2, 1),
+      );
+      await repository.startNextSeason(first);
+      final secondBed = (await repository.loadSnapshot()).currentBeds.single.id;
+      for (final (bed, day, harvest, kg) in [
+        (firstBed, '2025-05-18', '2025-07-26', 2.4),
+        (secondBed, '2026-05-12', '2026-07-20', 3.1),
+      ]) {
+        final plant = await repository.sow(
+          bedId: bed,
+          cropId: 'tomato',
+          customName: null,
+          variety: 'Malinowy',
+          day: day,
+        );
+        await repository.recordHarvest(
+          plantingId: plant,
+          day: harvest,
+          amount: kg,
+          unit: HarvestUnit.kg,
+          moisture: null,
+          note: '',
+        );
+      }
     case Screen.plotForm || Screen.welcome:
       break;
     default:

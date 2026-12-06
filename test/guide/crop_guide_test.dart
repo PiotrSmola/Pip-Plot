@@ -22,6 +22,7 @@ const cropIds = [
   ...perennialIds,
   ...flowerIds,
   'flower_meadow',
+  ...ornamentalShrubIds,
 ];
 
 const fruitTreeIds = ['apple', 'sour_cherry', 'plum', 'pear', 'sweet_cherry'];
@@ -41,7 +42,10 @@ const meadowFlowerIds = ['corn_poppy', 'cornflower', 'cosmos'];
 
 const flowerIds = [...meadowFlowerIds, 'rose', 'tulip', 'dahlia'];
 
+const ornamentalShrubIds = ['hydrangea', 'forsythia'];
+
 const verifiedIds = {
+  ...ornamentalShrubIds,
   'carrot',
   'winter_wheat',
   ...perennialIds,
@@ -313,6 +317,7 @@ void main() {
       CropGroup.fruitShrub: fruitShrubIds,
       CropGroup.flower: flowerIds,
       CropGroup.meadow: ['flower_meadow'],
+      CropGroup.ornamentalShrub: ornamentalShrubIds,
     };
     for (final MapEntry(key: group, value: ids) in groups.entries) {
       expect(

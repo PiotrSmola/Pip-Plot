@@ -188,10 +188,11 @@ Widget choiceInput<T extends Object>(
 Widget dayInput(
   BuildContext context,
   String day,
-  ValueChanged<String> onChanged,
-) => OutlinedButton.icon(
+  ValueChanged<String> onChanged, {
+  String? label,
+}) => OutlinedButton.icon(
   icon: const Icon(Icons.calendar_today_outlined),
-  label: Text('${context.t.date} · ${context.dayLabel(day)}'),
+  label: Text('${label ?? context.t.date} · ${context.dayLabel(day)}'),
   onPressed: () async {
     final picked = await showDatePicker(
       context: context,

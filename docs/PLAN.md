@@ -201,7 +201,7 @@ fence, when it was sown and how much was harvested.
 - [x] Useful tools for each kind of work: the job form has an expandable "Useful tools" section with
       common hand tools for a home garden and, where relevant, a small field, each with a one-line use
       in PL and EN (`lib/ui/common/job_tools.dart`); general know-how, so no numbers, brands or sources
-- [ ] Tool lists for the planned kinds plough, lime, mow, prune and protect are ready in the catalogue
+- [ ] Tool lists for the planned kinds plough, lime, mow and protect are ready in the catalogue
       under string ids; show them once the schema change adds those work kinds
 - [x] Bottom navigation: the selected item's highlight covers icon and label with proper padding
 - [x] Use a stronger colour for the active dock destination.
@@ -269,6 +269,20 @@ fence, when it was sown and how much was harvested.
       beta installation, build and test commands, data and privacy, sources and licences
 - First pre-release tag `v0.1.0-beta.1` uses a temporary Android debug key.
 - [ ] Configure a stable signing key for future updates (owner)
+
+### Planning and season review (0.2 beta)
+
+- [x] Plan bed work with optional offline reminders and record a completed task in the journal once.
+- [x] Attach camera and gallery photos to journal entries and carry them in versioned backups.
+- [x] Compare planting starts, first harvest and yield by crop and variety across two seasons.
+- [x] Use four primary dock destinations and More. Move additional destinations into the right-hand
+      drawer on narrow screens and at large text sizes.
+- [x] Keep ornamental flowers and shrubs in a list-based collection with atlas access, work,
+      upcoming tasks and journal photos.
+- [x] Add sourced ornamental-shrub cards for hydrangea and forsythia and make pruning a work type.
+- [x] Prepare the Android 0.2.0-beta.1 tagged release.
+- [ ] Phone check for 0.2 beta. Take a photo and import one from the gallery, restore a photo
+      backup, then verify a local reminder with the screen locked.
 
 ### Open questions
 

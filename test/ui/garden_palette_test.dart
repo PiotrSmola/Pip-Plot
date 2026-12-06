@@ -8,7 +8,7 @@ import 'package:pip_plot/data/garden_database.dart';
 import 'package:pip_plot/data/garden_repository.dart';
 import 'package:pip_plot/ui/common/season_scene.dart';
 
-import 'app_flow_test.dart' show loadGuide, pumpApp;
+import 'app_flow_test.dart' show loadGuide, openOverflow, pumpApp;
 
 void main() {
   test('All seasonal accents preserve the base palette and text contrast', () {
@@ -55,8 +55,7 @@ void main() {
       final background = find.byType(SeasonPageBackground);
       final screen = Offset.zero & const Size(412, 915);
       expect(tester.getRect(background), screen);
-      await tester.tap(find.text('Crop guide'));
-      await tester.pumpAndSettle();
+      await openOverflow(tester, 'Crop guide');
       expect(tester.getRect(background), screen);
       expect(find.byType(SeasonScene), findsOneWidget);
       expect(

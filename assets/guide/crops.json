@@ -274,6 +274,26 @@
         "pl": "Bezpłatny poradnik RHS. Atlas wykorzystuje fakty we własnym opracowaniu, z podaniem źródła.",
         "en": "Free RHS guide. The guide restates selected facts in its own words and cites the source."
       }
+    },
+    {
+      "id": "rhs-hydrangea",
+      "title": "RHS guide to shrubby hydrangeas",
+      "publisher": "Royal Horticultural Society",
+      "url": "https://www.rhs.org.uk/plants/hydrangea/shrubby/growing-guide",
+      "licence": {
+        "pl": "Publiczny poradnik. Fakty opisano własnymi słowami.",
+        "en": "Publicly accessible guide. Facts are restated in original wording."
+      }
+    },
+    {
+      "id": "rhs-forsythia",
+      "title": "RHS guide to forsythia",
+      "publisher": "Royal Horticultural Society",
+      "url": "https://www.rhs.org.uk/plants/forsythia/growing-guide",
+      "licence": {
+        "pl": "Publiczny poradnik. Fakty opisano własnymi słowami.",
+        "en": "Publicly accessible guide. Facts are restated in original wording."
+      }
     }
   ],
   "crops": [
@@ -8095,6 +8115,148 @@
           },
           "sourceId": "rhs-dahlia-2026",
           "page": "How to store dahlia tubers inside"
+        }
+      ]
+    },
+    {
+      "id": "hydrangea",
+      "names": {
+        "pl": "Hortensja ogrodowa",
+        "en": "Bigleaf hydrangea"
+      },
+      "latin": "Hydrangea macrophylla",
+      "group": "ornamentalShrub",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Zapisuj termin cięcia i obserwacje kwitnienia.",
+        "en": "Track pruning dates and flowering observations."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Termin sadzenia",
+            "en": "Planting time"
+          },
+          "value": {
+            "pl": "Wiosną lub jesienią.",
+            "en": "Spring or autumn."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Dla krzewów sadzonych w gruncie. Nie sadź w zamarzniętej ani podmokłej ziemi.",
+            "en": "For shrubs planted outdoors. Avoid frozen or waterlogged ground."
+          },
+          "page": "When to plant",
+          "sourceId": "rhs-hydrangea"
+        },
+        {
+          "topic": "sun",
+          "label": {
+            "pl": "Stanowisko",
+            "en": "Site"
+          },
+          "value": {
+            "pl": "Lekki cień.",
+            "en": "Light shade."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "W słonecznym miejscu ziemia nie powinna przesychać latem.",
+            "en": "A sunnier site is suitable if its soil stays moist in summer."
+          },
+          "page": "Where to plant",
+          "sourceId": "rhs-hydrangea"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Lekkie cięcie",
+            "en": "Light pruning"
+          },
+          "value": {
+            "pl": "W połowie wiosny.",
+            "en": "Mid-spring."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "U hortensji ogrodowej silne cięcie usuwa pędy, z których wyrastają pędy kwiatowe.",
+            "en": "On bigleaf hydrangea, hard pruning removes the stems that support flowering shoots."
+          },
+          "page": "Pruning established mopheads and lacecaps",
+          "sourceId": "rhs-hydrangea"
+        }
+      ]
+    },
+    {
+      "id": "forsythia",
+      "names": {
+        "pl": "Forsycja",
+        "en": "Forsythia"
+      },
+      "latin": "Forsythia",
+      "group": "ornamentalShrub",
+      "tracksGrainMoisture": false,
+      "notes": {
+        "pl": "Zapisuj termin cięcia i obserwacje kwitnienia.",
+        "en": "Track pruning dates and flowering observations."
+      },
+      "status": "verified",
+      "facts": [
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Termin sadzenia",
+            "en": "Planting time"
+          },
+          "value": {
+            "pl": "Wiosną lub jesienią.",
+            "en": "Spring or autumn."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Dla krzewów z pojemników. Unikaj zamarzniętej, podmokłej lub mocno przesuszonej ziemi.",
+            "en": "For container-grown shrubs. Avoid frozen, waterlogged or very dry soil."
+          },
+          "page": "When to plant",
+          "sourceId": "rhs-forsythia"
+        },
+        {
+          "topic": "flowering",
+          "label": {
+            "pl": "Kwitnienie",
+            "en": "Flowering"
+          },
+          "value": {
+            "pl": "Wczesna wiosna.",
+            "en": "Early spring."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "U krzewów rosnących na zewnątrz.",
+            "en": "For shrubs growing outdoors."
+          },
+          "page": "Quick Facts",
+          "sourceId": "rhs-forsythia"
+        },
+        {
+          "topic": "pruning",
+          "label": {
+            "pl": "Cięcie po kwitnieniu",
+            "en": "Pruning after flowering"
+          },
+          "value": {
+            "pl": "Po przekwitnięciu.",
+            "en": "Once flowering finishes."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Regularne cięcie uformowanych krzewów.",
+            "en": "Routine pruning of established shrubs."
+          },
+          "page": "Pruning and Training",
+          "sourceId": "rhs-forsythia"
         }
       ]
     }

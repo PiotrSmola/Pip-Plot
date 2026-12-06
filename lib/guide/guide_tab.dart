@@ -72,6 +72,7 @@ class _GuideTabState extends State<GuideTab> {
                     CropGroup.fruitShrub => t.guideFilterFruitShrubs,
                     CropGroup.flower => t.guideFilterFlowers,
                     CropGroup.meadow => t.guideFilterMeadows,
+                    CropGroup.ornamentalShrub => t.guideFilterOrnamentalShrubs,
                   }),
                 ),
             ],
@@ -97,7 +98,7 @@ Future<void> showCropCard(
   BuildContext context,
   CropGuide guide,
   CropProfile crop,
-  void Function(String cropId) onAddToPlace,
+  void Function(String cropId)? onAddToPlace,
 ) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
@@ -110,22 +111,23 @@ Future<void> showCropCard(
         Expanded(
           child: _CropDetails(guide: guide, crop: crop),
         ),
-        SafeArea(
-          top: false,
-          minimum: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-          child: SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-              onPressed: () {
-                Navigator.pop(sheetContext);
-                onAddToPlace(crop.id);
-              },
-              icon: const Icon(Icons.add_location_alt_outlined),
-              label: Text(Strings.of(sheetContext)!.guideAddToPlace),
+        if (onAddToPlace != null)
+          SafeArea(
+            top: false,
+            minimum: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+                onPressed: () {
+                  Navigator.pop(sheetContext);
+                  onAddToPlace(crop.id);
+                },
+                icon: const Icon(Icons.add_location_alt_outlined),
+                label: Text(Strings.of(sheetContext)!.guideAddToPlace),
+              ),
             ),
           ),
-        ),
       ],
     ),
   ),

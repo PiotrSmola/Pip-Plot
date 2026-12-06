@@ -1,5 +1,5 @@
-// Main scaffold with the five tabs (overview, plan, journal, harvests, crop
-// guide), the selected plot and season, and the settings entry in the top bar.
+// Main garden scaffold, primary destinations and right-hand overflow drawer.
+import 'dart:async';
 import 'dart:ui' show DisplayFeatureType;
 
 import 'package:flutter/services.dart';
@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/garden_snapshot.dart';
+import '../data/garden_device.dart';
 import '../data/providers.dart';
 import '../ui/common/localized.dart';
 import '../ui/common/season_scene.dart';
@@ -17,6 +18,9 @@ import '../ui/harvests/harvests_tab.dart';
 import '../ui/journal/journal_tab.dart';
 import '../ui/overview/overview_tab.dart';
 import '../ui/plan/plan_tab.dart';
+import '../ui/tasks/tasks_tab.dart';
+import '../ui/ornamental/ornamental_tab.dart';
+import '../ui/compare/comparison_tab.dart';
 import 'garden_dock.dart';
 import 'settings_sheets.dart';
 import 'theme.dart';
@@ -29,11 +33,45 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
-  static const guideTab = 4;
-  int tab = 0;
+  _View tab = _View.overview;
+  AppLifecycleListener? _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _resume);
+    unawaited(_openReminder());
+  }
+
+  @override
+  void dispose() {
+    _lifecycle?.dispose();
+    super.dispose();
+  }
+
+  void _resume() {
+    unawaited(_openReminder());
+    final snapshot = ref.read(snapshotProvider).valueOrNull;
+    if (snapshot != null) unawaited(syncTaskReminders(context, snapshot));
+  }
+
+  Future<void> _openReminder() async {
+    final taskId = await takeReminderLaunch();
+    if (taskId == null || !mounted) return;
+    final repository = ref.read(repositoryProvider);
+    final snapshot = await repository.loadSnapshot();
+    final task = snapshot.tasks.where((task) => task.id == taskId).firstOrNull;
+    final season = snapshot.bed(task?.bedId)?.seasonId;
+    if (season != null) await repository.selectSeason(season);
+    if (mounted) setState(() => tab = _View.tasks);
+  }
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(snapshotProvider, (_, next) {
+      final snapshot = next.valueOrNull;
+      if (snapshot != null) unawaited(syncTaskReminders(context, snapshot));
+    });
     final layout = LayoutBuilder(
       builder: (context, constraints) => _buildHome(context, constraints),
     );
@@ -54,19 +92,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final guide = guideValue.valueOrNull;
     final palette = snapshot?.preferences.palette;
     final theme = Theme.of(context);
+    final ornamental = snapshot?.selectedPlot?.ornamental == true;
     final titles = [
       context.t.overview,
-      context.t.gardenTitle,
+      ornamental ? context.t.ornamentalCollection : context.t.gardenTitle,
       context.t.journal,
+      context.t.tasksTitle,
       context.t.harvests,
       context.t.atlas,
+      context.t.compareTitle,
     ];
     final destinations = <GardenDestination>[
       (icon: Icons.home_outlined, label: context.t.overview),
-      (icon: Icons.grid_view_outlined, label: context.t.plan),
+      (
+        icon: Icons.grid_view_outlined,
+        label: ornamental ? context.t.plantsDock : context.t.plan,
+      ),
       (icon: Icons.menu_book_outlined, label: context.t.journal),
+      (icon: Icons.checklist_outlined, label: context.t.tasksDock),
       (icon: Icons.shopping_basket_outlined, label: context.t.harvests),
       (icon: Icons.eco_outlined, label: context.t.atlas),
+      (icon: Icons.compare_arrows, label: context.t.compareTitle),
     ];
     final rail = constraints.maxWidth >= 640 && constraints.maxHeight < 500;
     final padding = MediaQuery.paddingOf(context);
@@ -96,7 +142,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           child: Center(
             child: ConstrainedBox(
               constraints: BoxConstraints(
-                maxWidth: tab == 1 && constraints.maxWidth >= 900 ? 980 : 720,
+                maxWidth: tab == _View.plan && constraints.maxWidth >= 900
+                    ? 980
+                    : 720,
               ),
               child: ListView(
                 key: PageStorageKey((tab, snapshot.selectedSeason?.id)),
@@ -104,7 +152,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
                 children: [
                   if (snapshot.selectedPlot case final plot?
-                      when tab != guideTab)
+                      when tab != _View.guide)
                     Align(
                       alignment: Alignment.centerLeft,
                       child: TextButton.icon(
@@ -126,7 +174,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                       ),
                     ),
-                  Text(titles[tab], style: theme.textTheme.headlineMedium),
+                  Text(
+                    titles[tab.index],
+                    style: theme.textTheme.headlineMedium,
+                  ),
                   const SizedBox(height: 18),
                   _tabBody(snapshot, guide),
                 ],
@@ -159,7 +210,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               SeasonPageBackground(
                 palette: palette,
                 welcome:
-                    snapshot?.selectedPlot == null && (tab == 0 || tab == 1),
+                    snapshot?.selectedPlot == null &&
+                    (tab == _View.overview || tab == _View.plan),
               ),
             SafeArea(
               top: false,
@@ -173,10 +225,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             children: [
                               NavigationRail(
                                 labelType: NavigationRailLabelType.selected,
-                                selectedIndex: tab,
+                                selectedIndex: tab.index,
                                 scrollable: true,
                                 onDestinationSelected: (index) =>
-                                    setState(() => tab = index),
+                                    setState(() => tab = _View.values[index]),
                                 destinations: [
                                   for (final destination in destinations)
                                     NavigationRailDestination(
@@ -210,10 +262,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ListTile(
                           leading: Icon(destinations[index].icon),
                           title: Text(destinations[index].label),
-                          selected: tab == index,
+                          selected: tab.index == index,
                           onTap: () {
                             Navigator.pop(context);
-                            setState(() => tab = index);
+                            setState(() => tab = _View.values[index]);
                           },
                         ),
                     ],
@@ -227,8 +279,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 destinations: destinations,
                 visibleCount: visibleCount,
                 moreLabel: context.t.moreDestinations,
-                selected: tab,
-                onSelect: (index) => setState(() => tab = index),
+                selected: tab.index,
+                onSelect: (index) => setState(() => tab = _View.values[index]),
               ),
       ),
     );
@@ -237,18 +289,44 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget _tabBody(GardenSnapshot snapshot, CropGuide guide) {
     final season = ValueKey(snapshot.selectedSeason?.id);
     return switch (tab) {
-      0 => OverviewTab(snapshot: snapshot, guide: guide),
-      1 => PlanTab(snapshot: snapshot, guide: guide, key: season),
-      2 => JournalTab(snapshot: snapshot, key: season),
-      3 => HarvestsTab(snapshot: snapshot, guide: guide),
-      _ => GuideTab(
+      _View.overview => OverviewTab(snapshot: snapshot, guide: guide),
+      _View.plan =>
+        snapshot.selectedPlot?.ornamental == true
+            ? OrnamentalTab(snapshot: snapshot, guide: guide, key: season)
+            : PlanTab(snapshot: snapshot, guide: guide, key: season),
+      _View.journal => JournalTab(snapshot: snapshot, key: season),
+      _View.harvests => HarvestsTab(snapshot: snapshot, guide: guide),
+      _View.tasks => TasksTab(snapshot: snapshot, key: season),
+      _View.compare => ComparisonTab(
+        snapshot: snapshot,
+        guide: guide,
+        key: ValueKey(snapshot.selectedPlot?.id),
+      ),
+      _View.guide => GuideTab(
         guide: guide,
         onAddToPlace: (cropId) =>
-            showSowForm(context, ref, snapshot, guide, cropId: cropId),
+            snapshot.selectedPlot?.ornamental == true ||
+                (snapshot.selectedPlot == null &&
+                    switch (guide.byId(cropId)?.group) {
+                      CropGroup.flower ||
+                      CropGroup.ornamentalShrub ||
+                      CropGroup.fruitShrub => true,
+                      _ => false,
+                    })
+            ? showOrnamentalPlantForm(
+                context,
+                ref,
+                snapshot,
+                guide,
+                cropId: cropId,
+              )
+            : showSowForm(context, ref, snapshot, guide, cropId: cropId),
       ),
     };
   }
 }
+
+enum _View { overview, plan, journal, tasks, harvests, guide, compare }
 
 class _GardenHeader extends StatelessWidget implements PreferredSizeWidget {
   const _GardenHeader({required this.onSettings});

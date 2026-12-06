@@ -22,6 +22,7 @@ import '../common/sheets.dart';
 import '../forms/garden_forms.dart';
 import '../forms/job_form.dart';
 import '../forms/planting_forms.dart';
+import '../ornamental/ornamental_tab.dart';
 import 'overview_model.dart';
 
 final overviewTodayProvider = Provider<String>((ref) => today());
@@ -109,9 +110,15 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
           const GardenWelcome()
         else if (model.bedCount == 0)
           _FirstStep(
-            text: t.overviewNoBeds,
-            action: t.addBed,
-            onPressed: () => showBedForm(context, ref, snapshot),
+            text: snapshot.selectedPlot!.ornamental
+                ? t.emptyCollection
+                : t.overviewNoBeds,
+            action: snapshot.selectedPlot!.ornamental
+                ? t.addOrnamental
+                : t.addBed,
+            onPressed: () => snapshot.selectedPlot!.ornamental
+                ? showOrnamentalPlantForm(context, ref, snapshot, guide)
+                : showBedForm(context, ref, snapshot),
           )
         else ...[
           Text(_summary(context, model), style: theme.textTheme.titleMedium),

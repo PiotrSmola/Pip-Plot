@@ -35,11 +35,13 @@ reference values and retain their status while Polish growing guidance is under 
 | `rhs-rose-2026` | [Roses: planting](https://www.rhs.org.uk/plants/roses/planting), Royal Horticultural Society | page section |
 | `rhs-tulip-2026` | [How to grow tulips](https://www.rhs.org.uk/plants/tulip/growing-guide), Royal Horticultural Society | page section |
 | `rhs-dahlia-2026` | [How to grow dahlias](https://www.rhs.org.uk/plants/dahlia/growing-guide), Royal Horticultural Society | page section |
+| `rhs-hydrangea` | [RHS guide to shrubby hydrangeas](https://www.rhs.org.uk/plants/hydrangea/shrubby/growing-guide), Royal Horticultural Society | When to plant, Where to plant, Pruning established mopheads and lacecaps |
+| `rhs-forsythia` | [RHS guide to forsythia](https://www.rhs.org.uk/plants/forsythia/growing-guide), Royal Horticultural Society | When to plant, Quick Facts, Pruning and Training |
 
 ### Access and reuse
 
 Checked the fruit, flower and meadow sources on 5 December 2026. All ten integrated production PDFs
-from GIORiN, the ZPE meadow lesson, the Kapler article and the three RHS guides were available without
+from GIORiN, the ZPE meadow lesson, the Kapler article and the five RHS guides were available without
 payment or sign-in.
 
 - [Gov.pl's copyright notice](https://www.gov.pl/web/gov/prawa-autorskie) lists CC BY-SA 4.0 for text
@@ -49,7 +51,7 @@ payment or sign-in.
   facts from the numbered boards in original wording. The licence of a single photo concerns that photo.
 - The [archived Kapler article](https://doi.org/10.5281/zenodo.7467781) is open access under CC BY 4.0.
   The Zenodo file matches the Ojcowski Park Narodowy PDF. The guide credits the author and cites pages.
-- The RHS pages retain RHS copyright. The rose, tulip and dahlia cards summarise individual growing
+- The RHS pages retain RHS copyright. The rose, tulip, dahlia, hydrangea and forsythia cards summarise individual growing
   facts in original Polish and English wording and cite the relevant headings. Planting guidance uses
   seasons and frost conditions because the sources are for UK gardens.
 - The MIO, IOR, IUNG and COBORU sources in the carrot and wheat cards are cited for factual data.

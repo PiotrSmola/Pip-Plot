@@ -12,18 +12,30 @@ place and see what you sowed, tended and harvested in previous seasons. Availabl
 - **Overview** — see active crops, possible harvest windows and recent work for the selected season.
 - **Plot plan** — draw, move and resize places on a grid, or open them from a list. A place shows its
   active crop, variety, recent work and growing history.
+- **Ornamental plants** — keep flowers and shrubs in a collection without drawing a plot. Open their
+  atlas profiles, plan care, and see work and photos from earlier seasons.
 - **Seasons** — copy a layout while keeping earlier records. Seasons follow the harvest year, so
   winter wheat sown in autumn belongs to the following year.
 - **Journal** — record work for several places at once. Filter by place or task, and edit or delete entries.
+- **Tasks** — choose a place, work type and due date. Set an optional offline Android reminder and
+  record the work in the journal when it is done.
+- **Journal photos** — add images from the camera or system picker. The app keeps up to six per entry
+  and 16 MB of compressed photos per garden, included in backups.
 - **Harvests** — log individual pickings, varieties and optional grain moisture for wheat. Totals
   combine grams and kilograms and keep counts separate.
-- **Crop guide** — browse 30 illustrated profiles for vegetables, field crops, fruit, flowers and
-  meadows. Search by English, Polish or botanical name and add a crop to a place from its card.
+- **Compare seasons** — see when a crop was started and first harvested in two seasons. Compare
+  varieties and see mass and piece totals separately.
+- **Crop guide** — browse 32 illustrated profiles for vegetables, field crops, fruit, flowers,
+  ornamental shrubs and meadows. Search by English, Polish or botanical name and add a crop to a place from its card.
 - **Backup** — export and restore a versioned JSON file with Android's file picker. Preview the record
-  counts before confirming replacement.
+  counts before confirming replacement. Format 3 includes tasks, collections and photos and
+  can restore backups from formats 1 and 2.
 - **Appearance** — choose spring blossoms, a clover pasture or an autumn stubble field as the page
   background. Each scene has a day and a dusk version that can follow the system setting. Layouts
   support large text, portrait and landscape screens, tablets and foldables.
+
+Use **More** at the right of the dock to open Harvests, Crop guide and Compare seasons. Narrow
+screens and larger text can move more destinations into the same drawer.
 
 ## Architecture highlights
 

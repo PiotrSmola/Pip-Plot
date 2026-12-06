@@ -21,6 +21,7 @@ GardenSnapshot oneBedSnapshot({
     Plot(
       id: 1,
       name: 'Za domem',
+      ornamental: false,
       gridColumns: columns,
       gridRows: rows,
       cellCm: 50,

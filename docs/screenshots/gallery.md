@@ -7,6 +7,12 @@
 | English | <img src="phone_en_overview.png" width="185" alt="Season overview"> | <img src="phone_en_plan.png" width="185" alt="Plot plan"> | <img src="phone_en_guide.png" width="185" alt="Crop guide"> |
 | Polski | <img src="phone_pl_overview.png" width="185" alt="Przegląd sezonu"> | <img src="phone_pl_plan.png" width="185" alt="Plan działki"> | <img src="phone_pl_guide.png" width="185" alt="Atlas upraw"> |
 
+## Planning and history
+
+| Do zrobienia | Porównanie sezonów | Rośliny ozdobne |
+| --- | --- | --- |
+| <img src="phone_pl_tasks.png" width="185" alt="Zadanie z przypomnieniem"> | <img src="phone_pl_compare.png" width="185" alt="Zestawienie dat i zbiorów w dwóch sezonach"> | <img src="phone_pl_ornamental.png" width="185" alt="Kolekcja hortensji i forsycji"> |
+
 ## Atlas categories
 
 | Fruit trees | Kwiaty | Łąka kwietna, tekst 200% |
