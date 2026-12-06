@@ -35,6 +35,8 @@ const _cropBackdrops = {
   'tulip': 'flower_bed',
   'dahlia': 'flower_bed',
   'flower_meadow': 'wildflower_meadow',
+  'hydrangea': 'flower_bed',
+  'forsythia': 'flower_bed',
 };
 
 String cropIconAsset(String? id) =>

@@ -11,7 +11,15 @@ final cropGuideProvider = FutureProvider<CropGuide>(
   (ref) async => CropGuide.parse(await rootBundle.loadString(cropGuideAsset)),
 );
 
-enum CropGroup { vegetable, field, fruitTree, fruitShrub, flower, meadow }
+enum CropGroup {
+  vegetable,
+  field,
+  fruitTree,
+  fruitShrub,
+  flower,
+  meadow,
+  ornamentalShrub,
+}
 
 enum CropStatus { verified, draft }
 

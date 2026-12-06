@@ -1,5 +1,5 @@
-// Versioned JSON backup of all user data. Import reads format 2 and the older
-// format 1, checks types, dates and every relation, then replaces the data in
+// Versioned JSON backup of all user data. Import reads formats 1 through 3,
+// checks types, dates and relations, then replaces the data in
 // one transaction, so a rejected file leaves the existing garden untouched.
 import 'dart:convert';
 
@@ -13,7 +13,7 @@ import 'garden_repository.dart';
 import 'garden_snapshot.dart';
 import 'plot_size.dart';
 
-const backupFormatVersion = 2;
+const backupFormatVersion = 3;
 
 const _addedInVersion2 = {
   'plots': {
@@ -30,7 +30,7 @@ class GardenBackup {
   final GardenDatabase db;
   final GardenRepository _repository;
 
-  Future<String> exportJson() async {
+  Future<String> exportJson() => db.transaction(() async {
     final snapshot = await _repository.loadSnapshot();
     List<Map<String, dynamic>> rows(Iterable<DataClass> items) => [
       for (final item in items) item.toJson(),
@@ -47,9 +47,20 @@ class GardenBackup {
         'targets': rows(snapshot.jobTargets),
         'harvests': rows(snapshot.harvests),
         'preferences': rows([snapshot.preferences]),
+        'garden_tasks': rows(snapshot.tasks),
+        'job_photos': [
+          for (final photo in await (db.select(
+            db.jobPhotos,
+          )..orderBy([(p) => OrderingTerm(expression: p.id)])).get())
+            {
+              'id': photo.id,
+              'job': photo.jobId,
+              'jpeg': base64Encode(photo.jpeg),
+            },
+        ],
       },
     });
-  }
+  });
 
   static Future<GardenSnapshot> preview(String content) async {
     final staging = GardenDatabase(NativeDatabase.memory());
@@ -73,7 +84,7 @@ class GardenBackup {
             await db.into(table).insert(_decode(table, row));
           }
         }
-        _validate(await _repository.loadSnapshot());
+        await _validate(await _repository.loadSnapshot());
       });
     } on GardenException {
       rethrow;
@@ -85,12 +96,25 @@ class GardenBackup {
   Map<String, List<Map<String, dynamic>>> _readTables(String content) {
     final document = jsonDecode(content);
     if (document is! Map ||
-        (document['version'] != 1 && document['version'] != 2) ||
+        (!{1, 2, backupFormatVersion}.contains(document['version'])) ||
         document['tables'] is! Map) {
       _reject('format');
     }
     final tables = document['tables'] as Map;
     if (document['version'] == 1) _upgradeFromVersion1(tables);
+    if (document['version'] != backupFormatVersion) {
+      if (tables['plots'] case final List rows) {
+        for (final row in rows) {
+          if (row is! Map<String, dynamic>) continue;
+          if (row.containsKey('ornamental')) _reject('plot type');
+          row['ornamental'] = false;
+        }
+      }
+      for (final key in ['garden_tasks', 'job_photos']) {
+        if (tables.containsKey(key)) _reject('unexpected table $key');
+        tables[key] = [];
+      }
+    }
     final expected = {for (final t in db.backupTables) t.actualTableName: t};
     if (tables.length != expected.length ||
         !expected.keys.every(tables.containsKey)) {
@@ -162,10 +186,27 @@ class GardenBackup {
       'plants' => Planting.fromJson(row),
       'jobs' => Job.fromJson(row),
       'targets' => JobTarget.fromJson(row),
+      'garden_tasks' => GardenTask.fromJson(row),
+      'job_photos' => _decodePhoto(row),
       'harvests' => Harvest.fromJson(row),
       'preferences' => Preference.fromJson(row),
       final name => _reject('table $name'),
     };
+  }
+
+  JobPhotosCompanion _decodePhoto(Map<String, dynamic> row) {
+    final encoded = row['jpeg'];
+    if (encoded is! String ||
+        encoded.length > (maxJournalPhotoBytes + 2) ~/ 3 * 4) {
+      _reject('photo size');
+    }
+    final jpeg = base64Decode(encoded);
+    if (!validJournalPhoto(jpeg)) _reject('photo');
+    return JobPhotosCompanion.insert(
+      id: Value(row['id'] as int),
+      jobId: row['job'] as int,
+      jpeg: jpeg,
+    );
   }
 
   void _checkPlotSize(Map<String, dynamic> row) {
@@ -182,7 +223,7 @@ class GardenBackup {
     }
   }
 
-  void _validate(GardenSnapshot snapshot) {
+  Future<void> _validate(GardenSnapshot snapshot) async {
     if (snapshot.plots.isNotEmpty && snapshot.selectedSeason == null) {
       _reject('selected season');
     }
@@ -231,6 +272,27 @@ class GardenBackup {
           bedIds.any((id) => snapshot.bed(id)!.seasonId != job.seasonId)) {
         _reject('job');
       }
+    }
+    for (final task in snapshot.tasks) {
+      if ((task.kind == WorkKind.custom && task.note.trim().isEmpty) ||
+          (task.completedDay != null && !isValidDay(task.completedDay))) {
+        _reject('task');
+      }
+    }
+    final sizes = db.jobPhotos;
+    final total = const CustomExpression<int>('length(jpeg)').sum();
+    final bytes =
+        (await (db.selectOnly(
+          sizes,
+        )..addColumns([total])).getSingle()).read(total) ??
+        0;
+    final counts = <int, int>{};
+    for (final id in snapshot.photoJobs.values) {
+      counts.update(id, (count) => count + 1, ifAbsent: () => 1);
+    }
+    if (bytes > maxJournalPhotoTotalBytes ||
+        counts.values.any((count) => count > maxPhotosPerJob)) {
+      _reject('photo limits');
     }
     for (final harvest in snapshot.harvests) {
       final planting = snapshot.planting(harvest.plantingId)!;

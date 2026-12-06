@@ -12,13 +12,62 @@ import 'garden_snapshot.dart';
 import 'grid.dart';
 import 'plot_size.dart';
 
+const maxJournalPhotoBytes = 768 * 1024;
+const maxJournalPhotoTotalBytes = 16 * 1024 * 1024;
+const maxPhotosPerJob = 6;
+
+bool validJournalPhoto(Uint8List jpeg) {
+  if (jpeg.length < 20 ||
+      jpeg.length > maxJournalPhotoBytes ||
+      jpeg[0] != 0xff ||
+      jpeg[1] != 0xd8 ||
+      jpeg[jpeg.length - 2] != 0xff ||
+      jpeg.last != 0xd9) {
+    return false;
+  }
+  var index = 2;
+  var frame = false;
+  while (index + 4 < jpeg.length) {
+    if (jpeg[index++] != 0xff) return false;
+    while (index < jpeg.length - 3 && jpeg[index] == 0xff) {
+      index++;
+    }
+    final marker = jpeg[index++];
+    final length = (jpeg[index] << 8) | jpeg[index + 1];
+    if (length < 2 || index + length > jpeg.length - 2) return false;
+    if (marker == 0xda) return frame && index + length < jpeg.length - 2;
+    if (marker == 0xc0 || marker == 0xc2) {
+      if (length < 8) return false;
+      final height = (jpeg[index + 3] << 8) | jpeg[index + 4];
+      final width = (jpeg[index + 5] << 8) | jpeg[index + 6];
+      if (height < 1 || height > 1280 || width < 1 || width > 1280) {
+        return false;
+      }
+      frame = true;
+    }
+    index += length;
+  }
+  return false;
+}
+
 class GardenRepository {
   GardenRepository(this.db);
 
   final GardenDatabase db;
 
   Future<GardenSnapshot> loadSnapshot() => db.transaction(() async {
+    final photoTable = db.jobPhotos;
+    final photoRefs =
+        await (db.selectOnly(photoTable)
+              ..addColumns([photoTable.id, photoTable.jobId])
+              ..orderBy([OrderingTerm(expression: photoTable.id)]))
+            .get();
     return GardenSnapshot(
+      tasks: await db.select(db.gardenTasks).get(),
+      photoJobs: {
+        for (final row in photoRefs)
+          row.read(photoTable.id)!: row.read(photoTable.jobId)!,
+      },
       plots: await (db.select(
         db.plots,
       )..orderBy([(t) => OrderingTerm(expression: t.id)])).get(),
@@ -87,6 +136,7 @@ class GardenRepository {
     int columns = defaultGridColumns,
     int rows = defaultGridRows,
     int cellCm = defaultCellCm,
+    bool ornamental = false,
   }) => db.transaction(() async {
     final trimmed = _requireName(name);
     _requireYear(harvestYear);
@@ -96,6 +146,7 @@ class GardenRepository {
         .insert(
           PlotsCompanion.insert(
             name: trimmed,
+            ornamental: Value(ornamental),
             gridColumns: Value(columns),
             gridRows: Value(rows),
             cellCm: Value(cellCm),
@@ -108,6 +159,44 @@ class GardenRepository {
         );
     await selectSeason(seasonId);
     return seasonId;
+  });
+
+  Future<int> addOrnamentalPlant({
+    required int seasonId,
+    required String name,
+    required String? cropId,
+    required String? customName,
+    required String variety,
+    required String day,
+  }) => db.transaction(() async {
+    final season = await _season(seasonId);
+    final plot = await (db.select(
+      db.plots,
+    )..where((p) => p.id.equals(season.plotId))).getSingle();
+    if (!plot.ornamental) throw const GardenException(GardenProblem.invalidJob);
+    final beds = await (db.select(
+      db.beds,
+    )..where((b) => b.seasonId.equals(seasonId))).get();
+    final occupied = {for (final bed in beds) (bed.x, bed.y)};
+    for (var y = 0; y < plot.gridRows; y++) {
+      for (var x = 0; x < plot.gridColumns; x++) {
+        if (occupied.contains((x, y))) continue;
+        final bed = await saveBed(
+          seasonId: seasonId,
+          name: name,
+          rect: GridRect(x, y, 1, 1),
+        );
+        await sow(
+          bedId: bed,
+          cropId: cropId,
+          customName: customName,
+          variety: variety,
+          day: day,
+        );
+        return bed;
+      }
+    }
+    throw const GardenException(GardenProblem.plotTooSmall);
   });
 
   Future<void> updatePlot(
@@ -182,8 +271,20 @@ class GardenRepository {
     final layout = await (db.select(
       db.beds,
     )..where((t) => t.seasonId.equals(seasonId))).get();
+    final plot = await (db.select(
+      db.plots,
+    )..where((p) => p.id.equals(previous.plotId))).getSingle();
+    final activePlants = plot.ornamental
+        ? await (db.select(db.plantings)..where(
+                (p) =>
+                    p.bedId.isIn(layout.map((bed) => bed.id)) &
+                    p.endDay.isNull(),
+              ))
+              .get()
+        : <Planting>[];
+    final plantsByBed = {for (final plant in activePlants) plant.bedId: plant};
     for (final bed in layout) {
-      await db
+      final nextBed = await db
           .into(db.beds)
           .insert(
             BedsCompanion.insert(
@@ -196,6 +297,19 @@ class GardenRepository {
               height: bed.height,
             ),
           );
+      if (plantsByBed[bed.id] case final plant?) {
+        await db
+            .into(db.plantings)
+            .insert(
+              PlantingsCompanion.insert(
+                bedId: nextBed,
+                cropId: Value(plant.cropId),
+                customName: Value(plant.customName),
+                variety: plant.variety,
+                startDay: plant.startDay,
+              ),
+            );
+      }
     }
     await selectSeason(nextId);
     return nextId;
@@ -266,6 +380,14 @@ class GardenRepository {
     if (planted.isNotEmpty || worked.isNotEmpty) {
       throw const GardenException(GardenProblem.hasHistory);
     }
+    final tasks = db.gardenTasks;
+    if (await (db.select(tasks)
+              ..where((t) => t.bedId.equals(bedId))
+              ..limit(1))
+            .getSingleOrNull() !=
+        null) {
+      throw const GardenException(GardenProblem.taskUsesBed);
+    }
     await (db.delete(db.beds)..where((t) => t.id.equals(bedId))).go();
     final otherLayouts = await (db.select(
       db.beds,
@@ -313,9 +435,13 @@ class GardenRepository {
             startDay: day,
           ),
         );
+    final season = await _season(bed.seasonId);
+    final plot = await (db.select(
+      db.plots,
+    )..where((p) => p.id.equals(season.plotId))).getSingle();
     await saveJob(
       seasonId: bed.seasonId,
-      kind: WorkKind.sow,
+      kind: plot.ornamental ? WorkKind.plant : WorkKind.sow,
       day: day,
       note: '',
       bedIds: [bedId],
@@ -347,6 +473,8 @@ class GardenRepository {
     required String note,
     required List<int> bedIds,
     int? jobId,
+    List<int> removedPhotoIds = const [],
+    List<Uint8List> newPhotos = const [],
   }) => db.transaction(() async {
     final trimmed = note.trim();
     final targets = bedIds.toSet();
@@ -394,8 +522,118 @@ class GardenRepository {
           .into(db.jobTargets)
           .insert(JobTargetsCompanion.insert(jobId: id, bedId: bedId));
     }
+    if (removedPhotoIds.isNotEmpty || newPhotos.isNotEmpty) {
+      await _saveJobPhotos(id, removedPhotoIds, newPhotos);
+    }
     return id;
   });
+
+  Future<Uint8List?> loadJobPhoto(int id) async => (await (db.select(
+    db.jobPhotos,
+  )..where((t) => t.id.equals(id))).getSingleOrNull())?.jpeg;
+
+  Future<void> _saveJobPhotos(
+    int jobId,
+    List<int> removed,
+    List<Uint8List> added,
+  ) async {
+    if (!added.every(validJournalPhoto)) {
+      throw const GardenException(GardenProblem.invalidPhoto);
+    }
+    final photos = db.jobPhotos;
+    if (removed.isNotEmpty) {
+      await (db.delete(
+        photos,
+      )..where((t) => t.jobId.equals(jobId) & t.id.isIn(removed))).go();
+    }
+    final count = photos.id.count();
+    final countQuery = db.selectOnly(photos)
+      ..addColumns([count])
+      ..where(photos.jobId.equals(jobId));
+    final existing = (await countQuery.getSingle()).read(count)!;
+    final lengthSum = const CustomExpression<int>('length(jpeg)').sum();
+    final sizeQuery = db.selectOnly(photos)..addColumns([lengthSum]);
+    final used = (await sizeQuery.getSingle()).read(lengthSum) ?? 0;
+    final addedBytes = added.fold(0, (total, bytes) => total + bytes.length);
+    if (existing + added.length > maxPhotosPerJob ||
+        used + addedBytes > maxJournalPhotoTotalBytes) {
+      throw const GardenException(GardenProblem.photoLimit);
+    }
+    for (final jpeg in added) {
+      await db
+          .into(photos)
+          .insert(JobPhotosCompanion.insert(jobId: jobId, jpeg: jpeg));
+    }
+  }
+
+  Future<void> saveTask({
+    int? taskId,
+    required int seasonId,
+    required int bedId,
+    required WorkKind kind,
+    required String day,
+    required String note,
+    int? reminderMinute,
+  }) => db.transaction(() async {
+    if (!isValidDay(day)) {
+      throw const GardenException(GardenProblem.invalidDate);
+    }
+    final bed =
+        await (db.select(db.beds)
+              ..where((b) => b.id.equals(bedId) & b.seasonId.equals(seasonId)))
+            .getSingleOrNull();
+    if (bed == null ||
+        (kind == WorkKind.custom && note.trim().isEmpty) ||
+        (reminderMinute != null &&
+            (reminderMinute < 0 || reminderMinute >= 1440))) {
+      throw const GardenException(GardenProblem.invalidJob);
+    }
+    final values = GardenTasksCompanion.insert(
+      bedId: bedId,
+      kind: kind,
+      day: day,
+      note: note.trim(),
+      reminderMinute: Value(reminderMinute),
+    );
+    final tasks = db.gardenTasks;
+    if (taskId == null) {
+      await db.into(tasks).insert(values);
+    } else {
+      final current = await (db.select(
+        tasks,
+      )..where((t) => t.id.equals(taskId))).getSingle();
+      final layout = await (db.select(
+        db.beds,
+      )..where((b) => b.id.equals(current.bedId))).getSingle();
+      if (current.completedDay != null || layout.seasonId != seasonId) {
+        throw const GardenException(GardenProblem.invalidJob);
+      }
+      await (db.update(tasks)..where((t) => t.id.equals(taskId))).write(values);
+    }
+  });
+
+  Future<void> completeTask(int id, String day) => db.transaction(() async {
+    final tasks = db.gardenTasks;
+    final query = db.select(tasks)..where((t) => t.id.equals(id));
+    final task = await query.getSingleOrNull();
+    if (task == null || task.completedDay != null) return;
+    final bed = await (db.select(
+      db.beds,
+    )..where((t) => t.id.equals(task.bedId))).getSingle();
+    await saveJob(
+      seasonId: bed.seasonId,
+      kind: task.kind,
+      day: day,
+      note: task.note,
+      bedIds: [task.bedId],
+    );
+    await (db.update(tasks)..where((t) => t.id.equals(id))).write(
+      GardenTasksCompanion(completedDay: Value(day)),
+    );
+  });
+
+  Future<void> deleteTask(int id) =>
+      (db.delete(db.gardenTasks)..where((t) => t.id.equals(id))).go();
 
   Future<void> deleteJob(int jobId) =>
       (db.delete(db.jobs)..where((t) => t.id.equals(jobId))).go();

@@ -12,6 +12,8 @@ import '../ui/common/garden_palette_sheet.dart';
 import '../ui/common/localized.dart';
 import '../ui/common/measures.dart';
 import '../ui/common/sheets.dart';
+import '../ui/journal/job_photos.dart';
+import '../ui/ornamental/ornamental_tab.dart';
 import '../ui/forms/garden_forms.dart';
 
 const backupChannel = MethodChannel('pl.pipplot/backup');
@@ -48,7 +50,11 @@ Future<void> showSeasonSheet(
                         plot.name,
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
-                      Text(plotSizeLabel(context, plot)),
+                      Text(
+                        plot.ornamental
+                            ? context.t.ornamentalCollection
+                            : plotSizeLabel(context, plot),
+                      ),
                     ],
                   ),
                 ),
@@ -57,7 +63,11 @@ Future<void> showSeasonSheet(
                   icon: const Icon(Icons.edit_outlined),
                   onPressed: () {
                     Navigator.pop(sheetContext);
-                    showPlotEditForm(context, ref, plot);
+                    if (plot.ornamental) {
+                      showCollectionForm(context, ref, plot: plot);
+                    } else {
+                      showPlotEditForm(context, ref, plot);
+                    }
                   },
                 ),
               ],
@@ -102,6 +112,14 @@ Future<void> showSeasonSheet(
             },
             icon: const Icon(Icons.add),
             label: Text(context.t.newPlot),
+          ),
+          OutlinedButton.icon(
+            onPressed: () {
+              Navigator.pop(sheetContext);
+              showCollectionForm(context, ref);
+            },
+            icon: const Icon(Icons.local_florist_outlined),
+            label: Text(context.t.newCollection),
           ),
         ],
       ),
@@ -207,7 +225,8 @@ Future<void> importBackup(BuildContext context, WidgetRef ref) async {
     final counts =
         '${t.plots}: ${preview.plots.length} · ${t.beds}: ${preview.beds.length}\n'
         '${t.journal}: ${preview.jobs.length} · '
-        '${t.harvests}: ${preview.harvests.length}';
+        '${t.harvests}: ${preview.harvests.length}\n'
+        '${t.tasksDock}: ${preview.tasks.length} · ${t.photos}: ${preview.photoJobs.length}';
     if (!await confirm(
       context,
       t.importData,
@@ -217,7 +236,10 @@ Future<void> importBackup(BuildContext context, WidgetRef ref) async {
       return;
     }
     await ref.read(backupProvider).restore(content);
-    if (context.mounted) showMessage(context, t.restored);
+    if (context.mounted) {
+      ref.invalidate(jobPhotoProvider);
+      showMessage(context, t.restored);
+    }
   } catch (_) {
     if (context.mounted) showMessage(context, context.t.invalidBackup);
   }

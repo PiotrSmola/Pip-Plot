@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/providers.dart';
 import '../forms/garden_forms.dart';
+import '../ornamental/ornamental_tab.dart';
 import 'garden_palette_sheet.dart';
 import 'localized.dart';
 
@@ -31,6 +32,12 @@ class GardenWelcome extends ConsumerWidget {
           onPressed: () => showPlotForm(context, ref),
           icon: const Icon(Icons.add),
           label: Text(context.t.newPlot),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: () => showCollectionForm(context, ref),
+          icon: const Icon(Icons.local_florist_outlined),
+          label: Text(context.t.newCollection),
         ),
         const SizedBox(height: 8),
         OutlinedButton.icon(

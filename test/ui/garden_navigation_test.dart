@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pip_plot/app/garden_dock.dart';
 
-import 'app_flow_test.dart' show loadGuide, pumpApp;
+import 'app_flow_test.dart' show loadGuide, openOverflow, pumpApp;
 
 void main() {
   testWidgets('Full-width bars stay fixed during guide scrolling', (
@@ -34,10 +34,15 @@ void main() {
     expect(dockRect.bottom, 700);
     expect(tester.getTopLeft(find.text('Pip & Plot')).dy, greaterThan(24));
     expect(tester.getBottomLeft(find.text('Overview').last).dy, lessThan(680));
-    await tester.tap(
-      find.descendant(of: dock, matching: find.text('Crop guide')),
+    expect(
+      find.descendant(of: dock, matching: find.byType(InkWell)),
+      findsNWidgets(5),
     );
-    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: dock, matching: find.text('Crop guide')),
+      findsNothing,
+    );
+    await openOverflow(tester, 'Crop guide');
     final list = find.byType(ListView);
     final viewport = tester.getRect(list);
     expect(tester.widget<ListView>(list).clipBehavior, Clip.none);

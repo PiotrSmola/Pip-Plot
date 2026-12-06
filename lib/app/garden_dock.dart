@@ -63,7 +63,7 @@ class GardenDock extends StatelessWidget {
     final surfaceWidth = width.clamp(0, _maxWidth);
     return ((surfaceWidth - 2 * _innerInset) / slotWidth).floor().clamp(
       2,
-      destinations,
+      math.min(5, destinations),
     );
   }
 

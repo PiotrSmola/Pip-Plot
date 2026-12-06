@@ -71,7 +71,7 @@ class JobTools {
   Set<GardenTool> get all => {...garden, ...field};
 }
 
-const futureWorkKinds = ['plough', 'lime', 'mow', 'prune', 'protect'];
+const futureWorkKinds = ['plough', 'lime', 'mow', 'protect'];
 
 const jobToolCatalogue = <String, JobTools>{
   'sow': JobTools(

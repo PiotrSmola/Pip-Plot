@@ -10,7 +10,7 @@ import 'package:path_provider/path_provider.dart';
 
 part 'garden_database.g.dart';
 
-enum WorkKind { sow, plant, water, weed, feed, custom }
+enum WorkKind { sow, plant, water, weed, feed, prune, custom }
 
 enum HarvestUnit { g, kg, pcs }
 
@@ -28,6 +28,7 @@ class Plots extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name =>
       text().check(const CustomExpression<bool>('length(trim(name)) > 0'))();
+  BoolColumn get ornamental => boolean().withDefault(const Constant(false))();
   @JsonKey('grid_columns')
   IntColumn get gridColumns => integer()
       .named('grid_columns')
@@ -152,6 +153,31 @@ class JobTargets extends Table {
   Set<Column> get primaryKey => {jobId, bedId};
 }
 
+class GardenTasks extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  @JsonKey('bed')
+  IntColumn get bedId => integer().named('bed').references(Beds, #id)();
+  TextColumn get kind => textEnum<WorkKind>()();
+  TextColumn get day => text()();
+  TextColumn get note => text()();
+  @JsonKey('reminder_minute')
+  IntColumn get reminderMinute => integer().nullable().check(
+    const CustomExpression<bool>('reminder_minute BETWEEN 0 AND 1439'),
+  )();
+  @JsonKey('completed_day')
+  TextColumn get completedDay => text().nullable()();
+}
+
+@DataClassName('JobPhoto')
+class JobPhotos extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  @JsonKey('job')
+  IntColumn get jobId => integer()
+      .named('job')
+      .references(Jobs, #id, onDelete: KeyAction.cascade)();
+  BlobColumn get jpeg => blob()();
+}
+
 class Harvests extends Table {
   IntColumn get id => integer().autoIncrement()();
   @JsonKey('plant')
@@ -198,6 +224,8 @@ class Preferences extends Table {
     Plantings,
     Jobs,
     JobTargets,
+    GardenTasks,
+    JobPhotos,
     Harvests,
     Preferences,
   ],
@@ -215,7 +243,7 @@ class GardenDatabase extends _$GardenDatabase {
   );
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -232,6 +260,11 @@ class GardenDatabase extends _$GardenDatabase {
         await migrator.addColumn(preferences, preferences.palette);
         await migrator.addColumn(preferences, preferences.brightness);
       }
+      if (from < 3) {
+        await migrator.addColumn(plots, plots.ornamental);
+        await migrator.createTable(gardenTasks);
+        await migrator.createTable(jobPhotos);
+      }
     },
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
   );
@@ -244,6 +277,8 @@ class GardenDatabase extends _$GardenDatabase {
     plantings,
     jobs,
     jobTargets,
+    gardenTasks,
+    jobPhotos,
     harvests,
     preferences,
   ];

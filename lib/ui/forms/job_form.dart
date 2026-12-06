@@ -1,5 +1,7 @@
 // Form for recording or editing one piece of garden work that can target
 // several beds of the current season at once.
+import 'dart:typed_data';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,6 +14,7 @@ import '../common/job_tools.dart';
 import '../common/job_tools_section.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
+import '../journal/job_photos.dart';
 
 Future<void> showJobForm(
   BuildContext context,
@@ -28,6 +31,8 @@ Future<void> showJobForm(
   var kind = job?.kind ?? WorkKind.water;
   var day = job?.day ?? today();
   var note = job?.note ?? '';
+  final added = <Uint8List>[];
+  final removed = <int>{};
   final selected = <int>{
     ?bedId,
     if (job != null) ...snapshot.targetBedIds(job.id),
@@ -66,6 +71,11 @@ Future<void> showJobForm(
                 : selected.remove(bed.id),
           ),
         ),
+      JobPhotoInput(
+        existing: job == null ? const [] : snapshot.photoIdsOf(job.id),
+        removed: removed,
+        added: added,
+      ),
       JobToolsSection(key: ValueKey(kind), tools: toolsForWork(kind)),
     ],
     () => ref
@@ -77,6 +87,8 @@ Future<void> showJobForm(
           note: note,
           bedIds: selected.toList(),
           jobId: job?.id,
+          newPhotos: List.of(added),
+          removedPhotoIds: removed.toList(),
         ),
   );
 }

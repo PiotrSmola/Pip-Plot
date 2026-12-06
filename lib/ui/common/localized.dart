@@ -22,6 +22,7 @@ String workKindLabel(WorkKind kind, Strings t) => switch (kind) {
   WorkKind.water => t.water,
   WorkKind.weed => t.weed,
   WorkKind.feed => t.feed,
+  WorkKind.prune => t.pruneWork,
   WorkKind.custom => t.custom,
 };
 
@@ -40,6 +41,10 @@ String problemMessage(Object error, Strings t) => switch (error) {
   GardenException(problem: GardenProblem.cellSizeMismatch) =>
     t.cellSizeMismatch,
   GardenException(problem: GardenProblem.unknownPlot) => t.unknownPlot,
+  GardenException(problem: GardenProblem.taskUsesBed) => t.taskUsesBed,
+  GardenException(problem: GardenProblem.reminderPast) => t.reminderPast,
+  GardenException(problem: GardenProblem.photoLimit) => t.photoLimit,
+  GardenException(problem: GardenProblem.invalidPhoto) => t.photoError,
   _ => t.invalid,
 };
 

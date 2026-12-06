@@ -13,7 +13,10 @@ import '../common/sheets.dart';
 import '../forms/garden_forms.dart';
 import '../forms/job_form.dart';
 import '../forms/planting_forms.dart';
+import '../tasks/tasks_tab.dart';
+import '../journal/job_photos.dart';
 import '../../guide/crop_guide.dart';
+import '../../guide/guide_tab.dart';
 
 Future<void> showPlaceSheet(
   BuildContext context,
@@ -22,9 +25,25 @@ Future<void> showPlaceSheet(
   CropGuide guide,
   Bed bed,
 ) {
+  final plot = snapshot.plot(snapshot.season(bed.seasonId)?.plotId)!;
+  final ornamental = plot.ornamental;
   final active = snapshot.activePlanting(bed.id);
   final history = snapshot.placeHistory(bed.placeId);
-  final jobs = snapshot.jobsOfBed(bed.id);
+  final historyBeds = ornamental
+      ? snapshot.beds
+            .where((item) => item.placeId == bed.placeId)
+            .map((item) => item.id)
+      : [bed.id];
+  final jobs = {
+    for (final id in historyBeds)
+      for (final job in snapshot.jobsOfBed(id)) job.id: job,
+  }.values.toList()..sort((a, b) => b.day.compareTo(a.day));
+  final tasks = ornamental
+      ? snapshot.tasks
+            .where((task) => task.bedId == bed.id && task.completedDay == null)
+            .toList()
+      : <GardenTask>[];
+  tasks.sort((a, b) => a.day.compareTo(b.day));
   String plantingTitle(Planting planting) => [
     plantingName(planting, guide, context.lang),
     if (planting.variety.isNotEmpty) planting.variety,
@@ -54,9 +73,7 @@ Future<void> showPlaceSheet(
               ),
             if (active != null)
               Text('${context.t.sown} · ${context.dayLabel(active.startDay)}'),
-            if (snapshot.plot(snapshot.season(bed.seasonId)?.plotId)
-                case final plot?)
-              Text(bedSizeLabel(context, plot, bed.rect)),
+            if (!ornamental) Text(bedSizeLabel(context, plot, bed.rect)),
             const SizedBox(height: 12),
             if (active == null)
               FilledButton.icon(
@@ -66,7 +83,7 @@ Future<void> showPlaceSheet(
                 icon: const Icon(Icons.eco_outlined),
                 label: Text(context.t.addPlant),
               )
-            else
+            else if (!ornamental)
               FilledButton.icon(
                 onPressed: () => then(
                   () => showHarvestForm(
@@ -87,12 +104,47 @@ Future<void> showPlaceSheet(
               ),
               child: Text(context.t.addJob),
             ),
+            if (guide.byId(active?.cropId ?? '') case final crop?
+                when ornamental)
+              OutlinedButton.icon(
+                onPressed: () =>
+                    then(() => showCropCard(context, guide, crop, null)),
+                icon: const Icon(Icons.eco_outlined),
+                label: Text(context.t.atlas),
+              ),
+            if (ornamental)
+              OutlinedButton.icon(
+                onPressed: () => then(
+                  () => showTaskForm(context, ref, snapshot, bedId: bed.id),
+                ),
+                icon: const Icon(Icons.checklist),
+                label: Text(context.t.planForPlace),
+              ),
             if (active != null)
               TextButton(
                 onPressed: () =>
                     then(() => showFinishForm(context, ref, active.id)),
                 child: Text(context.t.finish),
               ),
+            if (tasks.isNotEmpty) ...[
+              const Divider(),
+              Text(context.t.tasksTitle, style: textTheme.titleMedium),
+              for (final task in tasks)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: WorkIcon(task.kind),
+                  title: Text(workKindLabel(task.kind, context.t)),
+                  subtitle: Text(
+                    [
+                      context.dayLabel(task.day),
+                      if (task.note.isNotEmpty) task.note,
+                    ].join(' · '),
+                  ),
+                  onTap: () => then(
+                    () => showTaskForm(context, ref, snapshot, task: task),
+                  ),
+                ),
+            ],
             if (jobs.isNotEmpty) ...[
               const Divider(),
               Text(context.t.recent, style: textTheme.titleMedium),
@@ -126,11 +178,21 @@ Future<void> showPlaceSheet(
                   ),
                 ),
             ],
-            TextButton(
-              onPressed: () =>
-                  then(() => showBedForm(context, ref, snapshot, bed: bed)),
-              child: Text(context.t.editBed),
-            ),
+            if (ornamental)
+              for (final job in jobs)
+                for (final photoId in snapshot.photoIdsOf(job.id))
+                  ListTile(
+                    leading: const Icon(Icons.photo_outlined),
+                    title: Text(context.t.openPhoto),
+                    subtitle: Text(context.dayLabel(job.day)),
+                    onTap: () => showJobPhoto(sheetContext, photoId),
+                  ),
+            if (!ornamental)
+              TextButton(
+                onPressed: () =>
+                    then(() => showBedForm(context, ref, snapshot, bed: bed)),
+                child: Text(context.t.editBed),
+              ),
             if (!snapshot.hasHistory(bed.id))
               TextButton(
                 onPressed: () async {

@@ -43,7 +43,7 @@ void main() {
   );
 
   test(
-    'A format 1 backup imports with default sizes and exports as format 2',
+    'A format 1 backup imports with default sizes and exports as format 3',
     () async {
       final db = GardenDatabase(NativeDatabase.memory());
       addTearDown(db.close);
@@ -55,7 +55,7 @@ void main() {
       expect(snapshot.plots.single.gridColumns, defaultGridColumns);
       expect(snapshot.harvests.single.moisture, 14);
       expect(snapshot.preferences.brightness, BrightnessMode.system);
-      expect(await backup.exportJson(), contains('"version": 2'));
+      expect(await backup.exportJson(), contains('"version": 3'));
     },
   );
 

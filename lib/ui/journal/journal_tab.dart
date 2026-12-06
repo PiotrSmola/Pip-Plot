@@ -10,6 +10,7 @@ import '../common/garden_icons.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../forms/job_form.dart';
+import 'job_photos.dart';
 
 class JournalTab extends ConsumerStatefulWidget {
   const JournalTab({required this.snapshot, super.key});
@@ -86,40 +87,72 @@ class _JobCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Card(
-    child: ListTile(
-      leading: CircleAvatar(
-        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-        child: WorkIcon(job.kind),
-      ),
-      title: Text(workKindLabel(job.kind, context.t)),
-      subtitle: Text(
-        [
-          context.dayLabel(job.day),
-          snapshot
-              .targetBedIds(job.id)
-              .map((id) => snapshot.bed(id)!.name)
-              .join(', '),
-          if (job.note.isNotEmpty) job.note,
-        ].join('\n'),
-      ),
-      onTap: () => showJobForm(context, ref, snapshot, job: job),
-      trailing: PopupMenuButton<String>(
-        onSelected: (value) async {
-          if (value == 'edit') {
-            await showJobForm(context, ref, snapshot, job: job);
-          } else if (await confirm(
-            context,
-            context.t.confirmDelete,
-            context.t.remove,
-          )) {
-            await ref.read(repositoryProvider).deleteJob(job.id);
-          }
-        },
-        itemBuilder: (context) => [
-          PopupMenuItem(value: 'edit', child: Text(context.t.edit)),
-          PopupMenuItem(value: 'delete', child: Text(context.t.remove)),
-        ],
-      ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ListTile(
+          leading: CircleAvatar(
+            backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
+            child: WorkIcon(job.kind),
+          ),
+          title: Text(workKindLabel(job.kind, context.t)),
+          subtitle: Text(
+            [
+              context.dayLabel(job.day),
+              snapshot
+                  .targetBedIds(job.id)
+                  .map((id) => snapshot.bed(id)!.name)
+                  .join(', '),
+              if (job.note.isNotEmpty) job.note,
+            ].join('\n'),
+          ),
+          onTap: () => showJobForm(context, ref, snapshot, job: job),
+          trailing: PopupMenuButton<String>(
+            onSelected: (value) async {
+              if (value == 'edit') {
+                await showJobForm(context, ref, snapshot, job: job);
+              } else if (await confirm(
+                context,
+                context.t.confirmDelete,
+                context.t.remove,
+              )) {
+                await ref.read(repositoryProvider).deleteJob(job.id);
+              }
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem(value: 'edit', child: Text(context.t.edit)),
+              PopupMenuItem(value: 'delete', child: Text(context.t.remove)),
+            ],
+          ),
+        ),
+        if (snapshot.photoIdsOf(job.id) case final photos
+            when photos.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final id in photos)
+                  Semantics(
+                    button: true,
+                    label: context.t.openPhoto,
+                    child: InkWell(
+                      onTap: () => showJobPhoto(context, id),
+                      borderRadius: BorderRadius.circular(10),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: SizedBox.square(
+                          dimension: 74,
+                          child: JobPhotoImage(id),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+      ],
     ),
   );
 }

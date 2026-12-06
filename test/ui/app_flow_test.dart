@@ -59,7 +59,7 @@ void main() {
       await tap('Add a place');
       await tester.enterText(find.byType(TextFormField).first, 'Przy płocie');
       await tap('Save');
-      await tap('Crop guide');
+      await openOverflow(tester, 'Crop guide');
       await tap('Carrot');
       await tester.scrollUntilVisible(
         find.text('Add to a place'),
@@ -117,8 +117,7 @@ void main() {
         await db.close();
       });
       expect(find.text('Załóż działkę'), findsOneWidget);
-      await tester.tap(find.text('Atlas').last);
-      await tester.pumpAndSettle();
+      await openOverflow(tester, 'Atlas', more: 'Więcej');
       await tester.enterText(find.byType(TextField), 'winter wheat');
       await tester.pumpAndSettle();
       expect(find.text('Pszenica ozima'), findsOneWidget);
@@ -148,4 +147,15 @@ void main() {
       BrightnessMode.light,
     );
   });
+}
+
+Future<void> openOverflow(
+  WidgetTester tester,
+  String label, {
+  String more = 'More',
+}) async {
+  await tester.tap(find.text(more));
+  await tester.pumpAndSettle();
+  await tester.tap(find.widgetWithText(ListTile, label));
+  await tester.pumpAndSettle();
 }
