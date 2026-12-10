@@ -2,6 +2,10 @@
 
 # Pip & Plot
 
+**[Download the latest Android beta APK · 0.2.0-beta.2](https://github.com/PiotrSmola/Pip-Plot/releases/download/v0.2.0-beta.2/pip-plot-v0.2.0-beta.2.apk)**
+
+[All releases and checksums](https://github.com/PiotrSmola/Pip-Plot/releases)
+
 An offline garden planner and growing journal for Android. Draw your beds, record what grows in each
 place and see what you sowed, tended and harvested in previous seasons. Available in Polish and English.
 
@@ -60,8 +64,7 @@ screens and larger text can move more destinations into the same drawer.
 
 ## Install the beta
 
-1. Open [Releases](https://github.com/PiotrSmola/Pip-Plot/releases) and download the latest
-   `pip-plot-v…apk` from the pre-release assets.
+1. Download the APK from the link at the top of this README.
 2. Open the APK on an Android 7.0 or newer phone. If prompted, allow your browser or file manager to
    install apps from that source.
 3. Open Pip & Plot and create your first plot.
@@ -116,7 +119,8 @@ python3 test/android/beta_smoke.py build/app/outputs/flutter-apk/app-release.apk
 
 An annotated `v*` tag matching the version before `+` in `pubspec.yaml` triggers the
 [Release workflow](.github/workflows/release.yml). It publishes a GitHub pre-release with the APK and
-its SHA-256 checksum. A manual run builds the APK as a preflight.
+its SHA-256 checksum. A manual run builds the APK as a preflight. Update the direct download
+link at the top of the README to the new tagged APK, then verify it after publication.
 
 The beta uses an Android debug key by default. To use a stable signing key, set all four Actions
 secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`). For a local signed build,
@@ -128,9 +132,9 @@ keystore and signing configuration outside version control.
 Garden records live in the app's private SQLite database. The release APK runs entirely offline and
 Android Auto Backup is disabled. The JSON backup goes to the location you choose in the system file picker.
 
-Carrot, winter wheat, fruit, flower and meadow cards include cited growing or care information. Ten
-vegetable and field crop profiles include FAO field reference values. The guide cites freely accessible
-sources and uses original illustrations.
+All 32 crop guide profiles include sourced growing or care information. The ten updated vegetable
+and cereal cards keep FAO figures as field references. The guide cites freely accessible publications,
+describes the facts in original Polish and English wording and uses original illustrations.
 
 [Guide sources](docs/guide-sources.md) · [Icon licence](assets/icons/LICENSE.txt) ·
 [DM Sans licence](assets/fonts/DM-Sans-OFL.txt) · [Source Serif licence](assets/fonts/Source-Serif-OFL.txt)

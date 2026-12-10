@@ -294,6 +294,127 @@
         "pl": "Publiczny poradnik. Fakty opisano własnymi słowami.",
         "en": "Publicly accessible guide. Facts are restated in original wording."
       }
+    },
+    {
+      "id": "io-radish-2020",
+      "title": "Instrukcja uprawy rzodkiewki na nasiona metodami ekologicznymi",
+      "publisher": "Instytut Ogrodnictwa",
+      "year": 2020,
+      "url": "https://www.inhort.pl/files/program_wieloletni/PW_2015_2020_IO/spr_2020/3.4_Janas_Metodyka_Instrukcja_rzodkiewka.pdf",
+      "licence": {
+        "pl": "Publicznie dostępne bez opłat. W karcie wykorzystano fakty opisane własnymi słowami.",
+        "en": "Publicly accessible free of charge. The card restates facts in original wording."
+      }
+    },
+    {
+      "id": "io-radish-signal-2016",
+      "title": "Poradnik sygnalizatora ochrony rzodkiewki",
+      "publisher": "Instytut Ogrodnictwa",
+      "year": 2016,
+      "url": "https://www.agrofagi.com.pl/plik,1074,poradnik-sygnalizatora-rzodkiewki.pdf",
+      "licence": {
+        "pl": "Publicznie dostępne bez opłat. W karcie wykorzystano fakty opisane własnymi słowami.",
+        "en": "Publicly accessible free of charge. The card restates facts in original wording."
+      }
+    },
+    {
+      "id": "rhs-radish-2026",
+      "title": "How to grow radishes",
+      "publisher": "Royal Horticultural Society",
+      "year": 2026,
+      "url": "https://www.rhs.org.uk/vegetables/radishes/grow-your-own",
+      "licence": {
+        "pl": "Publicznie dostępne bez opłat. W karcie wykorzystano fakty opisane własnymi słowami.",
+        "en": "Publicly accessible free of charge. The card restates facts in original wording."
+      }
+    },
+    {
+      "id": "mip-lettuce-2023",
+      "title": "Metodyka integrowanej produkcji sałaty polowej",
+      "publisher": "GIORiN",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/48f2cf7f-7d6d-41fc-afe0-7da2e702b851",
+      "licence": {
+        "pl": "Publicznie dostępne bez opłat. W karcie wykorzystano fakty opisane własnymi słowami.",
+        "en": "Publicly accessible free of charge. The card restates facts in original wording."
+      }
+    },
+    {
+      "id": "mip-bean-2024",
+      "title": "Metodyka integrowanej produkcji fasoli szparagowej i na suche ziarno",
+      "publisher": "GIORiN",
+      "year": 2024,
+      "url": "https://www.gov.pl/attachment/b4375e6b-37a6-424a-9462-8070042ceea4",
+      "licence": {
+        "pl": "Publicznie dostępne bez opłat. W karcie wykorzystano fakty opisane własnymi słowami.",
+        "en": "Publicly accessible free of charge. The card restates facts in original wording."
+      }
+    },
+    {
+      "id": "mip-pea-2025",
+      "title": "Metodyka integrowanej produkcji grochu siewnego (cukrowego i łuskowego)",
+      "publisher": "GIORiN",
+      "year": 2025,
+      "url": "https://www.gov.pl/attachment/4e251f08-e12f-4ddd-bd0e-721388200e4f",
+      "licence": {
+        "pl": "Publicznie dostępne bez opłat. W karcie wykorzystano fakty opisane własnymi słowami.",
+        "en": "Publicly accessible free of charge. The card restates facts in original wording."
+      }
+    },
+    {
+      "id": "mip-beetroot-2023",
+      "title": "Metodyka integrowanej produkcji buraków ćwikłowych",
+      "publisher": "GIORiN",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/9118f7cc-dff7-4c24-859e-115a8a984b5e",
+      "licence": {
+        "pl": "Publicznie dostępne bez opłat. W karcie wykorzystano fakty opisane własnymi słowami.",
+        "en": "Publicly accessible free of charge. The card restates facts in original wording."
+      }
+    },
+    {
+      "id": "mip-onion-2023",
+      "title": "Metodyka integrowanej produkcji cebuli",
+      "publisher": "GIORiN",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/1db21606-391b-4302-9940-789f2efbcb17",
+      "licence": {
+        "pl": "Publicznie dostępne bez opłat. W karcie wykorzystano fakty opisane własnymi słowami.",
+        "en": "Publicly accessible free of charge. The card restates facts in original wording."
+      }
+    },
+    {
+      "id": "mip-cucumber-2023",
+      "title": "Metodyka integrowanej produkcji ogórków polowych",
+      "publisher": "GIORiN",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/6a7f4f25-0ec4-4692-a494-b5813bc06984",
+      "licence": {
+        "pl": "Publicznie dostępne bez opłat. W karcie wykorzystano fakty opisane własnymi słowami.",
+        "en": "Publicly accessible free of charge. The card restates facts in original wording."
+      }
+    },
+    {
+      "id": "mip-tomato-2023",
+      "title": "Metodyka integrowanej produkcji pomidorów gruntowych",
+      "publisher": "GIORiN",
+      "year": 2023,
+      "url": "https://www.gov.pl/attachment/6b05bf5f-f4d0-47cd-92a7-2cf9128569d6",
+      "licence": {
+        "pl": "Publicznie dostępne bez opłat. W karcie wykorzystano fakty opisane własnymi słowami.",
+        "en": "Publicly accessible free of charge. The card restates facts in original wording."
+      }
+    },
+    {
+      "id": "mip-potato-2024",
+      "title": "Metodyka integrowanej produkcji ziemniaka",
+      "publisher": "GIORiN",
+      "year": 2024,
+      "url": "https://www.gov.pl/attachment/07d4d440-6a1f-44e4-a68d-ea5b34005d4e",
+      "licence": {
+        "pl": "Publicznie dostępne bez opłat. W karcie wykorzystano fakty opisane własnymi słowami.",
+        "en": "Publicly accessible free of charge. The card restates facts in original wording."
+      }
     }
   ],
   "crops": [
@@ -2747,11 +2868,180 @@
       "group": "vegetable",
       "tracksGrainMoisture": false,
       "notes": {
-        "pl": "Zapisuj kolejne partie siewu osobno. Po ostatnim zbiorze zakończ uprawę, aby zwolnić miejsce.",
-        "en": "Track sowings in separate batches. Finish the crop after the last harvest to free the bed."
+        "pl": "Zapisuj odmianę i partię siewu. Małe zgrubienia najlepiej zbierać na bieżąco.",
+        "en": "Log the cultivar and sowing batch. Pick small salad roots as they become ready."
       },
-      "status": "draft",
+      "status": "verified",
       "facts": [
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew wprost do gruntu",
+            "en": "Direct sowing"
+          },
+          "value": {
+            "pl": "Wiosną lub pod koniec lata.",
+            "en": "In spring or late summer."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Dla rzodkiewki sałatkowej. Wybierz chłodniejszy okres, bo upał i susza sprzyjają wybijaniu w pęd kwiatostanowy. W Polsce dobierz odmianę do sezonu.",
+            "en": "For salad radishes. Choose a cool spell because heat and drought encourage bolting. In Poland, match the cultivar to the season."
+          },
+          "sourceId": "rhs-radish-2026",
+          "page": "Sowing"
+        },
+        {
+          "topic": "sowingDepth",
+          "label": {
+            "pl": "Głębokość siewu",
+            "en": "Sowing depth"
+          },
+          "value": {
+            "pl": "1 cm",
+            "en": "1 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Dla rzodkiewki sałatkowej na grządce.",
+            "en": "For salad radishes in a garden bed."
+          },
+          "sourceId": "rhs-radish-2026",
+          "page": "Sowing"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa w rzędzie",
+            "en": "In-row spacing"
+          },
+          "value": {
+            "pl": "2,5–5 cm",
+            "en": "2.5–5 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Dla odmian sałatkowych. Po zbyt gęstych wschodach usuń słabsze siewki.",
+            "en": "For salad cultivars. Thin weak seedlings where the row came up too densely."
+          },
+          "sourceId": "rhs-radish-2026",
+          "page": "Sowing; Thinning seedlings"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa rzędów",
+            "en": "Row spacing"
+          },
+          "value": {
+            "pl": "15 cm",
+            "en": "15 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Rozstawa ogrodowa dla rzodkiewki sałatkowej.",
+            "en": "Garden spacing for salad radishes."
+          },
+          "sourceId": "rhs-radish-2026",
+          "page": "Sowing"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Równomierna wilgotność",
+            "en": "Even moisture"
+          },
+          "value": {
+            "pl": "Podlewaj podczas suszy, aby ziemia nie przesychała.",
+            "en": "Water during dry spells to keep the soil evenly moist."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Wahania wilgotności zwiększają ryzyko pękania zgrubień.",
+            "en": "Uneven moisture makes roots more likely to split."
+          },
+          "sourceId": "rhs-radish-2026",
+          "page": "Watering; Common problems"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór młodych zgrubień",
+            "en": "Picking young roots"
+          },
+          "value": {
+            "pl": "Zbieraj młode zgrubienia, gdy osiągną około 2,5 cm średnicy.",
+            "en": "Pick the young roots at about 2.5 cm across."
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Dla małych odmian sałatkowych. Przerośnięte zgrubienia mogą parcieć.",
+            "en": "For small salad cultivars. Oversized roots can become pithy."
+          },
+          "sourceId": "rhs-radish-2026",
+          "page": "Harvesting"
+        },
+        {
+          "topic": "daysToHarvest",
+          "label": {
+            "pl": "Dojrzałość konsumpcyjna",
+            "en": "Time to eating maturity"
+          },
+          "value": {
+            "pl": "20–50 dni od siewu.",
+            "en": "20–50 days from sowing."
+          },
+          "unit": "days",
+          "context": {
+            "pl": "Zakres dotyczy jadalnych zgrubień, a rzeczywisty termin zależy od odmiany i przebiegu uprawy.",
+            "en": "This range is for edible roots. The actual date depends on the cultivar and growing conditions."
+          },
+          "sourceId": "io-radish-2020",
+          "page": "s. 5",
+          "duration": {
+            "min": 20,
+            "max": 50,
+            "unit": "days"
+          }
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Odmiana na dany sezon",
+            "en": "Seasonal cultivar choice"
+          },
+          "value": {
+            "pl": "Na wiosnę i jesień wybieraj odmiany wczesne, a na lato odporne na parcenie i pękanie.",
+            "en": "Choose fast cultivars in spring and autumn, and cultivars less prone to pithiness and splitting in summer."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Dobór dotyczy uprawy na jadalne zgrubienia.",
+            "en": "This choice applies when growing for edible roots."
+          },
+          "sourceId": "io-radish-2020",
+          "page": "s. 6"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Pchełki",
+            "en": "Flea beetles"
+          },
+          "value": {
+            "pl": "Drobne dziurki w liściach wygryzione przez chrząszcze.",
+            "en": "Adult beetles chew many small holes in the leaves."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Młode rośliny są szczególnie wrażliwe podczas ciepłej, suchej pogody.",
+            "en": "Young plants are particularly vulnerable in warm, dry weather."
+          },
+          "sourceId": "io-radish-signal-2016",
+          "page": "s. 14",
+          "pestKind": "pest",
+          "latin": "Phyllotreta spp."
+        },
         {
           "topic": "height",
           "label": {
@@ -2818,11 +3108,167 @@
       "group": "vegetable",
       "tracksGrainMoisture": false,
       "notes": {
-        "pl": "Główki możesz liczyć w sztukach. Zebrane liście możesz ważyć i zapisywać w gramach.",
-        "en": "Count heads in pieces. Weigh loose leaves and record them in grams."
+        "pl": "Karta podaje warunki dla rozsady do gruntu i wyróżnia zalecenia dotyczące sałaty masłowej.",
+        "en": "The card covers seedlings for outdoor growing and identifies the advice specific to butterhead lettuce."
       },
-      "status": "draft",
+      "status": "verified",
       "facts": [
+        {
+          "topic": "coverSowing",
+          "label": {
+            "pl": "Wczesna rozsada pod osłoną",
+            "en": "Early seedlings under cover"
+          },
+          "value": {
+            "pl": "Luty–marzec przy ogrzewaniu i doświetlaniu.",
+            "en": "February–March with heat and supplemental light."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Dotyczy rozsady do wczesnych nasadzeń w gruncie. Dobierz typ sałaty do przeznaczenia i terminu.",
+            "en": "For seedlings headed for an early outdoor crop. Match the lettuce type to the intended use and season."
+          },
+          "months": [
+            2,
+            3
+          ],
+          "sourceId": "mip-lettuce-2023",
+          "page": "s. 8"
+        },
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Najwcześniejsze sadzenie",
+            "en": "Earliest outdoor transplanting"
+          },
+          "value": {
+            "pl": "Od marca na glebie, która szybko się ogrzewa, pod agrowłókniną.",
+            "en": "From March on warming soil under horticultural fleece."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Gdy pozwalają warunki pogodowe. Osłona chroni wczesną uprawę przy przymrozkach.",
+            "en": "When the weather permits. The cover protects early plants during light frosts."
+          },
+          "months": [
+            3
+          ],
+          "sourceId": "mip-lettuce-2023",
+          "page": "s. 10"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Sadzenie rozsady",
+            "en": "Setting out seedlings"
+          },
+          "value": {
+            "pl": "Zostaw środek rozety nad powierzchnią ziemi.",
+            "en": "Keep the centre of the rosette clear of soil."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Na wyrównanej grządce. Zasypanie liści sercowych odkształca główkę i zwiększa ryzyko gnicia.",
+            "en": "On a level bed. Burying the growing centre can distort the head and encourage rot."
+          },
+          "sourceId": "mip-lettuce-2023",
+          "page": "s. 10"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Temperatura wzrostu",
+            "en": "Growing temperature"
+          },
+          "value": {
+            "pl": "12–18°C.",
+            "en": "12–18°C."
+          },
+          "unit": "°C",
+          "context": {
+            "pl": "Korzystny zakres dla wzrostu liści. Długi dzień i upał sprzyjają przedwczesnemu kwitnieniu.",
+            "en": "Favourable for leaf growth. Long days and hot weather encourage premature flowering."
+          },
+          "sourceId": "mip-lettuce-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Podlewanie gleby",
+            "en": "Watering the soil"
+          },
+          "value": {
+            "pl": "Podlewaj przy korzeniach w miarę przesychania podłoża.",
+            "en": "Water near the roots when the soil starts to dry."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Przy uprawie w gruncie. Podlewanie przy podłożu ogranicza zwilżanie liści.",
+            "en": "For outdoor growing. Applying water near the ground keeps foliage drier."
+          },
+          "sourceId": "mip-lettuce-2023",
+          "page": "s. 12"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Pora zbioru sałaty masłowej",
+            "en": "When to pick butterhead lettuce"
+          },
+          "value": {
+            "pl": "Rano, gdy główki są najbardziej jędrne.",
+            "en": "In the morning, when the heads are firmest."
+          },
+          "unit": "time of day",
+          "context": {
+            "pl": "Dotyczy sałaty masłowej. Zbieraj ostrożnie, aby nie poobijać delikatnych liści.",
+            "en": "For butterhead lettuce. Handle the heads gently to avoid bruising the leaves."
+          },
+          "sourceId": "mip-lettuce-2023",
+          "page": "s. 43"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Koniec zbiorów sałaty masłowej",
+            "en": "End of the butterhead harvest"
+          },
+          "value": {
+            "pl": "Ostatni zbiór do połowy października.",
+            "en": "Finish picking by mid-October."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Dla jesiennej uprawy gruntowej sałaty masłowej według polskiej metodyki.",
+            "en": "For an autumn outdoor butterhead crop in the Polish methodology."
+          },
+          "months": [
+            10
+          ],
+          "sourceId": "mip-lettuce-2023",
+          "page": "s. 8"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Mączniak rzekomy sałaty",
+            "en": "Lettuce downy mildew"
+          },
+          "value": {
+            "pl": "Jasne plamy na liściach i jasny nalot od spodu.",
+            "en": "Pale leaf patches with light growth on the underside."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Uważaj przy długotrwałej wilgoci. Porażone główki mają gorszą trwałość.",
+            "en": "Watch during prolonged damp weather. Infected heads store poorly."
+          },
+          "sourceId": "mip-lettuce-2023",
+          "page": "s. 27, 43",
+          "pestKind": "disease",
+          "latin": "Bremia lactucae"
+        },
         {
           "topic": "height",
           "label": {
@@ -2889,11 +3335,167 @@
       "group": "vegetable",
       "tracksGrainMoisture": false,
       "notes": {
-        "pl": "Przy zbiorze na zielone strąki zapisz masę każdej partii oddzielnie.",
-        "en": "For green beans, record the weight of each picking separately."
+        "pl": "Terminy i zbiór dotyczą fasoli szparagowej karłowej. Dobierz późny siew do długości wegetacji odmiany.",
+        "en": "The sowing and harvest guidance is for dwarf green beans. Match late sowings to the cultivar’s growing time."
       },
-      "status": "draft",
+      "status": "verified",
       "facts": [
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew fasoli szparagowej",
+            "en": "Sowing green beans"
+          },
+          "value": {
+            "pl": "Od drugiej dekady maja do połowy lipca.",
+            "en": "From mid-May to mid-July."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Wprost do gruntu po przymrozkach. Późny siew lepiej znoszą odmiany o krótkiej wegetacji.",
+            "en": "Direct outdoors after frost. Short-season cultivars cope better with late sowing."
+          },
+          "months": [
+            5,
+            6,
+            7
+          ],
+          "sourceId": "mip-bean-2024",
+          "page": "s. 6"
+        },
+        {
+          "topic": "sowingDepth",
+          "label": {
+            "pl": "Głębokość siewu",
+            "en": "Sowing depth"
+          },
+          "value": {
+            "pl": "2–4 cm",
+            "en": "2–4 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Drobniejsze nasiona siej płycej, większe głębiej.",
+            "en": "Sow smaller seeds shallower and larger seeds deeper."
+          },
+          "sourceId": "mip-bean-2024",
+          "page": "s. 6"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa dla odmian niskich",
+            "en": "Spacing for dwarf types"
+          },
+          "value": {
+            "pl": "40–50 cm między rzędami i 6–10 cm w rzędzie.",
+            "en": "40–50 cm between rows and 6–10 cm within the row."
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Niskie odmiany szparagowe z wielokrotnym zbiorem. Odstęp w rzędzie dopasuj do odmiany.",
+            "en": "For dwarf green beans picked repeatedly. Adjust in-row distance to the cultivar."
+          },
+          "sourceId": "mip-bean-2024",
+          "page": "s. 6"
+        },
+        {
+          "topic": "sun",
+          "label": {
+            "pl": "Miejsce siewu",
+            "en": "Growing site"
+          },
+          "value": {
+            "pl": "Stanowisko bez zacienienia i poza zastoiskiem chłodnego powietrza.",
+            "en": "An unshaded site away from pockets of cold air."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Fasola jest wrażliwa na przymrozki.",
+            "en": "Beans are frost sensitive."
+          },
+          "sourceId": "mip-bean-2024",
+          "page": "s. 4–5"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Kwitnienie i wzrost strąków",
+            "en": "Flowering and pod growth"
+          },
+          "value": {
+            "pl": "Pilnuj wilgotności gleby szczególnie od kwitnienia do dorastania strąków.",
+            "en": "Watch soil moisture especially from flowering through pod growth."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Susza w tym okresie obniża jakość strąków.",
+            "en": "Dry conditions at this stage reduce pod quality."
+          },
+          "sourceId": "mip-bean-2024",
+          "page": "s. 6"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Dojrzałe strąki szparagowe",
+            "en": "Green beans ready for picking"
+          },
+          "value": {
+            "pl": "Zrywaj wyrośnięte strąki, gdy nasiona są jeszcze drobne, a strąk łatwo się przełamuje.",
+            "en": "Pick full-sized pods while the seeds are still small and the pods snap easily."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Przy zbiorze ręcznym przechodź przez grządkę co kilka dni.",
+            "en": "When hand-picking, check the bed every few days."
+          },
+          "sourceId": "mip-bean-2024",
+          "page": "s. 39"
+        },
+        {
+          "topic": "daysToHarvest",
+          "label": {
+            "pl": "Pierwsze strąki",
+            "en": "First pods"
+          },
+          "value": {
+            "pl": "Około 60–70 dni od siewu.",
+            "en": "About 60–70 days after sowing."
+          },
+          "unit": "days",
+          "context": {
+            "pl": "Fasola szparagowa. Odmiana i pogoda wpływają na termin pierwszego zbioru.",
+            "en": "For green beans. The cultivar and weather affect the first picking date."
+          },
+          "sourceId": "mip-bean-2024",
+          "page": "s. 39",
+          "duration": {
+            "min": 60,
+            "max": 70,
+            "unit": "days"
+          }
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Antraknoza fasoli",
+            "en": "Bean anthracnose"
+          },
+          "value": {
+            "pl": "Na strąkach pojawiają się ciemne, zagłębione plamy.",
+            "en": "Pods develop dark, sunken spots."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Objawy mogą też wystąpić na liściach i pędach.",
+            "en": "Symptoms can also occur on leaves and stems."
+          },
+          "sourceId": "mip-bean-2024",
+          "page": "s. 21–22",
+          "pestKind": "disease",
+          "latin": "Colletotrichum lindemuthianum"
+        },
         {
           "topic": "height",
           "label": {
@@ -2960,11 +3562,183 @@
       "group": "vegetable",
       "tracksGrainMoisture": false,
       "notes": {
-        "pl": "W notatce do zbioru zaznacz, czy ważysz strąki, czy wyłuskane nasiona.",
-        "en": "Note whether you weighed pods or shelled peas."
+        "pl": "Zapisz, czy uprawiasz groch cukrowy, czy łuskowy. Rodzaj grochu decyduje o momencie zbioru.",
+        "en": "Record whether you are growing snow peas or shelling peas. The type determines when to pick."
       },
-      "status": "draft",
+      "status": "verified",
       "facts": [
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Wczesny siew",
+            "en": "Early sowing"
+          },
+          "value": {
+            "pl": "Pod koniec marca lub na początku kwietnia.",
+            "en": "Late March or early April."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Termin dla grochu cukrowego i łuskowego. Nie odkładaj siewu poza drugą dekadę kwietnia.",
+            "en": "For snow and shelling peas. Avoid delaying sowing beyond the middle ten days of April."
+          },
+          "months": [
+            3,
+            4
+          ],
+          "sourceId": "mip-pea-2025",
+          "page": "s. 8"
+        },
+        {
+          "topic": "sowingDepth",
+          "label": {
+            "pl": "Głębokość siewu",
+            "en": "Sowing depth"
+          },
+          "value": {
+            "pl": "2–6 cm",
+            "en": "2–6 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Zakres zależy od rodzaju gleby.",
+            "en": "The range depends on the soil type."
+          },
+          "sourceId": "mip-pea-2025",
+          "page": "s. 8"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa nasion i rzędów",
+            "en": "Seed and row spacing"
+          },
+          "value": {
+            "pl": "3–4 cm w rzędzie. Między rzędami 15–20 cm dla odmian niskich i 20–25 cm dla wysokich.",
+            "en": "3–4 cm within the row. Between rows, allow 15–20 cm for short cultivars or 20–25 cm for taller cultivars."
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Odstępy dla grochu cukrowego i łuskowego.",
+            "en": "Spacing for snow and shelling peas."
+          },
+          "sourceId": "mip-pea-2025",
+          "page": "s. 8"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn gleby",
+            "en": "Soil pH"
+          },
+          "value": {
+            "pl": "pH 6,5–7,8.",
+            "en": "pH 6.5–7.8."
+          },
+          "unit": "pH",
+          "context": {
+            "pl": "Kwaśna gleba utrudnia współpracę korzeni z bakteriami brodawkowymi.",
+            "en": "Acidic soil makes it harder for roots to work with nitrogen-fixing bacteria."
+          },
+          "sourceId": "mip-pea-2025",
+          "page": "s. 8"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Woda podczas kwitnienia",
+            "en": "Water during flowering"
+          },
+          "value": {
+            "pl": "Uzupełnij niedobór wody w czasie kwitnienia i zawiązywania strąków.",
+            "en": "Water when needed during flowering and pod set."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Dla grochu w gruncie, jeśli w tym okresie brakuje opadów.",
+            "en": "For an outdoor crop when rain is insufficient at this stage."
+          },
+          "sourceId": "mip-pea-2025",
+          "page": "s. 9"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Typ grochu i dojrzałość",
+            "en": "Pea type and maturity"
+          },
+          "value": {
+            "pl": "Cukrowy zbieraj przy wyrośniętych strąkach i drobnych nasionach. Łuskowy zbieraj po wypełnieniu strąków.",
+            "en": "Pick snow peas when pods are full-sized and seeds are still small. Pick shelling peas once the pods fill."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Do jedzenia na świeżo zbieraj partiami w miarę dojrzewania.",
+            "en": "For fresh use, pick in batches as the pods ripen."
+          },
+          "sourceId": "mip-pea-2025",
+          "page": "s. 9"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Typowy miesiąc zbioru",
+            "en": "Typical picking month"
+          },
+          "value": {
+            "pl": "Wczesne odmiany zwykle w czerwcu, późne w lipcu.",
+            "en": "Early cultivars usually in June and late cultivars in July."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Polska metodyka uprawy grochu cukrowego i łuskowego. Oceń także stan strąków.",
+            "en": "From the Polish methodology for snow and shelling peas. Check pod maturity as well."
+          },
+          "months": [
+            6,
+            7
+          ],
+          "sourceId": "mip-pea-2025",
+          "page": "s. 9"
+        },
+        {
+          "topic": "fertiliserConventional",
+          "label": {
+            "pl": "Azot po wschodach",
+            "en": "Nitrogen after emergence"
+          },
+          "value": {
+            "pl": "Nie stosuj pogłównego nawożenia azotem.",
+            "en": "Avoid top-dressing with nitrogen."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Potrzeby nawozowe przed siewem ocenia się na podstawie badania gleby.",
+            "en": "Assess fertiliser needs before sowing with a soil test."
+          },
+          "sourceId": "mip-pea-2025",
+          "page": "s. 8"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Mszyca grochowa",
+            "en": "Pea aphid"
+          },
+          "value": {
+            "pl": "Skupiska mszyc na młodych pędach, kwiatach lub strąkach.",
+            "en": "Look for aphid clusters on young shoots, flowers or pods."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Silne żerowanie może odkształcać młode części roślin.",
+            "en": "Heavy feeding can distort young growth."
+          },
+          "sourceId": "mip-pea-2025",
+          "page": "s. 31–32",
+          "pestKind": "pest",
+          "latin": "Acyrthosiphon pisum"
+        },
         {
           "topic": "height",
           "label": {
@@ -3031,11 +3805,194 @@
       "group": "vegetable",
       "tracksGrainMoisture": false,
       "notes": {
-        "pl": "Zapisuj masę kolejnych partii korzeni. Liście możesz oznaczyć osobną notatką przy zbiorze.",
-        "en": "Weigh each lifting of roots. Use a harvest note to identify any leaf harvest."
+        "pl": "Ustal przeznaczenie przed siewem. Młode buraki na pęczki potrzebują mniej miejsca niż korzenie do przechowania.",
+        "en": "Choose the intended use before sowing. Bunching beets need less room than roots grown for storage."
       },
-      "status": "draft",
+      "status": "verified",
       "facts": [
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew na pęczki i do jedzenia",
+            "en": "Sowing for bunches and fresh use"
+          },
+          "value": {
+            "pl": "Na pęczki w kwietniu. Na wyrośnięte korzenie od końca kwietnia do połowy maja.",
+            "en": "Sow for bunches in April. For mature roots, sow from late April to mid-May."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Wprost do gruntu po ogrzaniu gleby do co najmniej 8°C.",
+            "en": "Direct outdoors when the soil reaches at least 8°C."
+          },
+          "months": [
+            4,
+            5
+          ],
+          "sourceId": "mip-beetroot-2023",
+          "page": "s. 10"
+        },
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew do przechowania",
+            "en": "Sowing for storage"
+          },
+          "value": {
+            "pl": "Od końca maja do początku lipca.",
+            "en": "From late May to early July."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Dla korzeni na jesienny zbiór i dłuższe przechowywanie.",
+            "en": "For roots to pick in autumn and store."
+          },
+          "months": [
+            5,
+            6,
+            7
+          ],
+          "sourceId": "mip-beetroot-2023",
+          "page": "s. 10"
+        },
+        {
+          "topic": "sowingDepth",
+          "label": {
+            "pl": "Głębokość siewu kłębków",
+            "en": "Seed cluster depth"
+          },
+          "value": {
+            "pl": "2 cm na cięższej glebie lub 3 cm na lżejszej.",
+            "en": "2 cm in heavier soil or 3 cm in lighter soil."
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Kłębki siej na równej głębokości.",
+            "en": "Sow seed clusters at an even depth."
+          },
+          "sourceId": "mip-beetroot-2023",
+          "page": "s. 10"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Przerywka w rzędzie",
+            "en": "Thinning within the row"
+          },
+          "value": {
+            "pl": "Zostaw 3–5 cm na zbiór pęczkowy lub 6–10 cm na późniejsze korzenie.",
+            "en": "Thin to 3–5 cm for bunches or 6–10 cm for later roots."
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Przy siewie wielokiełkowych kłębków przerywaj w fazie 2–4 liści.",
+            "en": "Thin seedlings from multi-seed clusters at the two- to four-leaf stage."
+          },
+          "sourceId": "mip-beetroot-2023",
+          "page": "s. 14"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn gleby",
+            "en": "Soil pH"
+          },
+          "value": {
+            "pl": "pH 6,5–7,0.",
+            "en": "pH 6.5–7.0."
+          },
+          "unit": "pH",
+          "context": {
+            "pl": "Wybierz glebę o dobrej strukturze, bez skłonności do zaskorupiania.",
+            "en": "Choose soil with good structure that does not crust readily."
+          },
+          "sourceId": "mip-beetroot-2023",
+          "page": "s. 7"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Wilgotność po wschodach",
+            "en": "Moisture after emergence"
+          },
+          "value": {
+            "pl": "Najpilniej dbaj o wodę od wschodów do wykształcenia pierwszych liści.",
+            "en": "Watch moisture most closely from emergence through early leaf growth."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Okres największej wrażliwości obejmuje wschody do fazy 2–3 liści.",
+            "en": "The most sensitive stage runs from emergence to two or three leaves."
+          },
+          "sourceId": "mip-beetroot-2023",
+          "page": "s. 14"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór pęczkowy i na świeżo",
+            "en": "Picking bunches and mature roots"
+          },
+          "value": {
+            "pl": "Na pęczki w czerwcu–lipcu, do bieżącego spożycia w lipcu–wrześniu.",
+            "en": "June–July for bunches and July–September for fresh use."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Zależnie od terminu siewu i docelowej wielkości korzenia.",
+            "en": "Depends on the sowing date and the desired root size."
+          },
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "sourceId": "mip-beetroot-2023",
+          "page": "s. 10, tab. 2"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Jesienny zbiór do przechowania",
+            "en": "Autumn harvest for storage"
+          },
+          "value": {
+            "pl": "Pod koniec września lub na początku października, przed przymrozkami.",
+            "en": "Late September or early October, before frost."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Zbieraj dobrze wyrośnięte, nieuszkodzone korzenie w suchą pogodę.",
+            "en": "Lift well-developed roots carefully in dry weather."
+          },
+          "months": [
+            9,
+            10
+          ],
+          "sourceId": "mip-beetroot-2023",
+          "page": "s. 45"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Chwościk buraka",
+            "en": "Cercospora leaf spot"
+          },
+          "value": {
+            "pl": "Okrągłe szare plamy z ciemniejszą obwódką na liściach.",
+            "en": "Round grey leaf spots with a darker edge."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Oglądaj także starsze liście.",
+            "en": "Check older foliage as well."
+          },
+          "sourceId": "mip-beetroot-2023",
+          "page": "s. 26",
+          "pestKind": "disease",
+          "latin": "Cercospora beticola"
+        },
         {
           "topic": "height",
           "label": {
@@ -3102,11 +4059,186 @@
       "group": "vegetable",
       "tracksGrainMoisture": false,
       "notes": {
-        "pl": "Oznacz odmianę i datę zbioru.",
-        "en": "Record the variety and lifting date."
+        "pl": "Wybierz siew nasion, rozsadę albo dymkę. Przy zbiorze do przechowania kieruj się stanem szczypioru.",
+        "en": "Choose seed, transplants or sets. For storage onions, use the condition of the tops to judge harvesting time."
       },
-      "status": "draft",
+      "status": "verified",
       "facts": [
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Wiosenny siew nasion",
+            "en": "Spring sowing from seed"
+          },
+          "value": {
+            "pl": "Optymalnie 5–20 kwietnia.",
+            "en": "Ideally 5–20 April."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Siew wprost do gruntu. Przy wyjątkowo wczesnej wiośnie można siać pod koniec marca, lecz chłody pogarszają wschody.",
+            "en": "Direct outdoors. An unusually early spring can allow sowing in late March, but cold spells make emergence less reliable."
+          },
+          "months": [
+            4
+          ],
+          "sourceId": "mip-onion-2023",
+          "page": "s. 9"
+        },
+        {
+          "topic": "sowingDepth",
+          "label": {
+            "pl": "Głębokość siewu nasion",
+            "en": "Sowing depth"
+          },
+          "value": {
+            "pl": "2–2,5 cm na cięższej glebie, 3–3,5 cm na lżejszej.",
+            "en": "2–2.5 cm in heavier soil, 3–3.5 cm in lighter soil."
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Dotyczy nasion, z uwzględnieniem szybszego przesychania lekkiej gleby.",
+            "en": "For seed, allowing for lighter soil drying out faster."
+          },
+          "sourceId": "mip-onion-2023",
+          "page": "s. 10"
+        },
+        {
+          "topic": "coverSowing",
+          "label": {
+            "pl": "Siew na rozsadę",
+            "en": "Sowing for transplants"
+          },
+          "value": {
+            "pl": "Pod koniec lutego lub w pierwszej dekadzie marca.",
+            "en": "Late February or the first ten days of March."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "W ogrzewanym miejscu.",
+            "en": "In a heated growing space."
+          },
+          "months": [
+            2,
+            3
+          ],
+          "sourceId": "mip-onion-2023",
+          "page": "s. 11"
+        },
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Wysadzanie rozsady",
+            "en": "Setting out transplants"
+          },
+          "value": {
+            "pl": "Od drugiej połowy kwietnia do początku maja.",
+            "en": "From the second half of April to early May."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Rozsada gruntowa powinna mieć dobrze wykształcone liście.",
+            "en": "Use well-developed transplants for outdoor growing."
+          },
+          "months": [
+            4,
+            5
+          ],
+          "sourceId": "mip-onion-2023",
+          "page": "s. 11"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Sadzenie dymki",
+            "en": "Setting out onion sets"
+          },
+          "value": {
+            "pl": "Szyjka cebulki 0,5–1 cm pod powierzchnią ziemi.",
+            "en": "Set the neck of the bulb 0.5–1 cm below the soil surface."
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Dotyczy płytkiego sadzenia dymki przeznaczonej na normalnie wyrośniętą cebulę.",
+            "en": "This is a shallow planting position for sets grown to produce bulbs."
+          },
+          "sourceId": "mip-onion-2023",
+          "page": "s. 11"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Gleba utrzymująca wilgoć",
+            "en": "Moisture-retentive soil"
+          },
+          "value": {
+            "pl": "Żyzna, próchniczna gleba bez zastoin wody i zaskorupiania.",
+            "en": "Fertile, humus-rich soil with little crusting and no standing water."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Szybko przesychająca piaszczysta ziemia utrudnia wyrównane wschody.",
+            "en": "Fast-drying sandy soil makes even emergence harder."
+          },
+          "sourceId": "mip-onion-2023",
+          "page": "s. 6"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Wschody i wzrost latem",
+            "en": "Emergence and summer growth"
+          },
+          "value": {
+            "pl": "Dbaj o wilgotność zwłaszcza w czasie wschodów i letniego wzrostu.",
+            "en": "Watch ground moisture especially at emergence and during summer growth."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Cebula korzeni się płytko i źle znosi niedobór wody na tych etapach.",
+            "en": "Onions are shallow rooted and sensitive to dry conditions at those stages."
+          },
+          "sourceId": "mip-onion-2023",
+          "page": "s. 15"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Dojrzałość cebuli do przechowania",
+            "en": "Maturity for storage onions"
+          },
+          "value": {
+            "pl": "Zbieraj, gdy szczypior załamie się u około 70–80% roślin i część liści jest jeszcze zielona.",
+            "en": "Lift when tops have flopped on about 70–80% of plants and some leaves are still green."
+          },
+          "unit": "%",
+          "context": {
+            "pl": "Dotyczy cebuli na przechowanie. Zbyt długie czekanie może uruchomić ponowne ukorzenianie.",
+            "en": "For storage onions. Waiting too long can let the bulbs root again."
+          },
+          "sourceId": "mip-onion-2023",
+          "page": "s. 39"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Śmietka cebulanka",
+            "en": "Onion fly"
+          },
+          "value": {
+            "pl": "Larwy uszkadzają młode rośliny i drążą cebule.",
+            "en": "Larvae damage young plants and tunnel into bulbs."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Młode porażone cebule mogą więdnąć.",
+            "en": "Affected young onion plants can wilt."
+          },
+          "sourceId": "mip-onion-2023",
+          "page": "s. 30",
+          "pestKind": "pest",
+          "latin": "Delia antiqua"
+        },
         {
           "topic": "height",
           "label": {
@@ -3173,11 +4305,164 @@
       "group": "vegetable",
       "tracksGrainMoisture": false,
       "notes": {
-        "pl": "Kolejne zbiory owoców z tej samej grządki dodawaj do jednego nasadzenia.",
-        "en": "Attach successive pickings from the same bed to one planting."
+        "pl": "W chłodnej wiośnie kieruj się warunkami na grządce. Zbieraj owoce w rozmiarze właściwym do ich wykorzystania.",
+        "en": "During a cold spring, judge the conditions in the bed. Pick at the size that suits how the cucumbers will be used."
       },
-      "status": "draft",
+      "status": "verified",
       "facts": [
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew do gruntu",
+            "en": "Direct sowing outdoors"
+          },
+          "value": {
+            "pl": "Zwykle w maju, przy kolejnych siewach do pierwszej dekady czerwca.",
+            "en": "Usually in May, with successive sowings into the first ten days of June."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Zależy od regionu, temperatury i gleby. Metodyka podaje średnią temperaturę dzienną około 16°C w zwykłym okresie siewu.",
+            "en": "Depends on region, temperature and soil. The methodology gives an average daytime temperature of about 16°C for the usual sowing period."
+          },
+          "months": [
+            5,
+            6
+          ],
+          "sourceId": "mip-cucumber-2023",
+          "page": "s. 8"
+        },
+        {
+          "topic": "coverSowing",
+          "label": {
+            "pl": "Siew na przyspieszoną rozsadę",
+            "en": "Sowing for an early transplant crop"
+          },
+          "value": {
+            "pl": "W ostatniej dekadzie kwietnia do osobnych doniczek.",
+            "en": "In the last ten days of April, in individual pots."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Wczesna uprawa na zewnątrz przewiduje późniejsze okrycie włókniną. Ogórek źle znosi naruszenie korzeni.",
+            "en": "The early outdoor system uses fleece later. Cucumbers tolerate root disturbance poorly."
+          },
+          "months": [
+            4
+          ],
+          "sourceId": "mip-cucumber-2023",
+          "page": "s. 8–9, tab. 2"
+        },
+        {
+          "topic": "sowingDepth",
+          "label": {
+            "pl": "Głębokość siewu",
+            "en": "Sowing depth"
+          },
+          "value": {
+            "pl": "1,5–3 cm",
+            "en": "1.5–3 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Dla nasion wysiewanych w gruncie.",
+            "en": "For seeds sown outdoors."
+          },
+          "sourceId": "mip-cucumber-2023",
+          "page": "s. 8"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa po wschodach",
+            "en": "Spacing after emergence"
+          },
+          "value": {
+            "pl": "15–20 cm między roślinami w rzędzie.",
+            "en": "15–20 cm between plants within the row."
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Dla ogórków prowadzonych rzędowo w gruncie.",
+            "en": "For outdoor cucumbers grown in rows."
+          },
+          "sourceId": "mip-cucumber-2023",
+          "page": "s. 8"
+        },
+        {
+          "topic": "sun",
+          "label": {
+            "pl": "Miejsce na grządce",
+            "en": "Growing site"
+          },
+          "value": {
+            "pl": "Słonecznie i z osłoną od wiatru.",
+            "en": "Sunny and sheltered from wind."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Gleba powinna odprowadzać nadmiar wody, a jednocześnie ją zatrzymywać między opadami.",
+            "en": "Soil should drain freely while retaining moisture between rainfalls."
+          },
+          "sourceId": "mip-cucumber-2023",
+          "page": "s. 5"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Kwitnienie i zawiązywanie owoców",
+            "en": "Flowering and fruit set"
+          },
+          "value": {
+            "pl": "Podlej po posadzeniu i kontroluj wilgotność gleby od kwitnienia do zawiązywania owoców.",
+            "en": "Water after transplanting and check soil moisture from flowering through fruit set."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Metodyka wskazuje te etapy jako szczególnie istotne dla uprawy gruntowej.",
+            "en": "The methodology identifies those stages as especially important outdoors."
+          },
+          "sourceId": "mip-cucumber-2023",
+          "page": "s. 14"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór według przeznaczenia",
+            "en": "Picking to suit the use"
+          },
+          "value": {
+            "pl": "Na świeżo zbieraj wyrośnięte, jędrne owoce przed pełnym dojrzeniem. Korniszony zrywaj częściej.",
+            "en": "For fresh use, pick full-sized, firm fruits before full maturity. Pick gherkins more often."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Dopasuj wielkość do użycia i chroń zerwane owoce przed słońcem.",
+            "en": "Match fruit size to the intended use and keep picked fruits out of the sun."
+          },
+          "sourceId": "mip-cucumber-2023",
+          "page": "s. 44"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Mączniak rzekomy dyniowatych",
+            "en": "Cucurbit downy mildew"
+          },
+          "value": {
+            "pl": "Na liściach pojawiają się kanciaste żółtawe plamy ograniczone nerwami.",
+            "en": "Watch for angular yellow patches bounded by leaf veins."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Po wilgotnych nocach sprawdź też spód liści.",
+            "en": "Check the undersides of leaves after damp nights."
+          },
+          "sourceId": "mip-cucumber-2023",
+          "page": "s. 27",
+          "pestKind": "disease",
+          "latin": "Pseudoperonospora cubensis"
+        },
         {
           "topic": "height",
           "label": {
@@ -3244,11 +4529,164 @@
       "group": "vegetable",
       "tracksGrainMoisture": false,
       "notes": {
-        "pl": "Prowadź odmiany osobno, aby porównać ich zbiory. Przy każdym zbiorze możesz dodać notatkę o dojrzałości.",
-        "en": "Track varieties separately to compare yields. Add a ripeness note to each picking."
+        "pl": "Zapisz datę wysadzenia do gruntu i sposób prowadzenia odmiany. Od nich zależy porównywanie terminów między sezonami.",
+        "en": "Log the transplant date and training method. These help when comparing growing dates across seasons."
       },
-      "status": "draft",
+      "status": "verified",
       "facts": [
+        {
+          "topic": "coverSowing",
+          "label": {
+            "pl": "Siew na rozsadę",
+            "en": "Sowing for seedlings"
+          },
+          "value": {
+            "pl": "Od końca marca do początku kwietnia.",
+            "en": "Late March to early April."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Siew pod osłoną dla rozsady przeznaczonej do sadzenia w gruncie około połowy maja.",
+            "en": "Sow under cover for transplants intended to go outside around mid-May."
+          },
+          "months": [
+            3,
+            4
+          ],
+          "sourceId": "mip-tomato-2023",
+          "page": "s. 9"
+        },
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Wysadzanie do gruntu",
+            "en": "Transplanting outdoors"
+          },
+          "value": {
+            "pl": "Zazwyczaj w drugiej połowie maja.",
+            "en": "Usually in the second half of May."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Weź pod uwagę pogodę i lokalne przymrozki. Przed wysadzeniem zahartuj rozsadę.",
+            "en": "Allow for local weather and frost. Harden the seedlings off before planting outside."
+          },
+          "months": [
+            5
+          ],
+          "sourceId": "mip-tomato-2023",
+          "page": "s. 8, 10"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Odstęp w rzędzie",
+            "en": "In-row transplant spacing"
+          },
+          "value": {
+            "pl": "50–60 cm.",
+            "en": "50–60 cm."
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "W uprawie rzędowej odmian samokończących; metodyka podaje tę samą odległość w rzędzie dla opisanych odmian wysokich przy podporach.",
+            "en": "For determinate cultivars in rows. The methodology gives the same in-row distance for the described taller cultivars grown on supports."
+          },
+          "sourceId": "mip-tomato-2023",
+          "page": "s. 8–9"
+        },
+        {
+          "topic": "sun",
+          "label": {
+            "pl": "Światło i gleba",
+            "en": "Light and soil"
+          },
+          "value": {
+            "pl": "Jasne stanowisko z żyzną, przepuszczalną ziemią.",
+            "en": "A bright site with fertile, well-drained soil."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Rośliny są wrażliwe na przymrozki, a w chłodnej glebie słabiej pobierają wodę.",
+            "en": "The plants are frost sensitive and take up less water in cold soil."
+          },
+          "sourceId": "mip-tomato-2023",
+          "page": "s. 5"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Podpory zależnie od odmiany",
+            "en": "Supports by cultivar"
+          },
+          "value": {
+            "pl": "Wysokie pomidory prowadź przy podporach. Samokończące zwykle mają krzaczasty pokrój.",
+            "en": "Grow tall tomatoes with supports. Determinate cultivars typically form bushes."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Metodyka rozróżnia odmiany wysokie i samokończące, które prowadzi się bez cięcia pędów.",
+            "en": "The methodology distinguishes tall cultivars from determinate ones grown without shoot pruning."
+          },
+          "sourceId": "mip-tomato-2023",
+          "page": "s. 8–9"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Woda dla pomidorów do jedzenia",
+            "en": "Watering fresh-use tomatoes"
+          },
+          "value": {
+            "pl": "Przy suchej pogodzie pilnuj wody od kwitnienia.",
+            "en": "In dry weather, watch moisture from flowering onward."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Dla pomidorów do bezpośredniego spożycia. Podawanie wody przy glebie ogranicza moczenie liści.",
+            "en": "For tomatoes grown for fresh use. Watering at soil level keeps the leaves drier."
+          },
+          "sourceId": "mip-tomato-2023",
+          "page": "s. 18"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór do jedzenia",
+            "en": "Picking for fresh use"
+          },
+          "value": {
+            "pl": "Do jedzenia na świeżo zbieraj dojrzałe owoce.",
+            "en": "Pick ripe fruit for fresh eating."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "W suchą pogodę po obeschnięciu rosy. Traktuj owoce delikatnie, bo dojrzałe łatwo uszkodzić.",
+            "en": "Pick in dry weather once the dew has cleared. Handle ripe fruits gently to avoid bruising."
+          },
+          "sourceId": "mip-tomato-2023",
+          "page": "s. 29"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Zaraza ziemniaka na pomidorze",
+            "en": "Late blight on tomato"
+          },
+          "value": {
+            "pl": "Brunatne plamy na liściach i twarde, ciemne zmiany na owocach.",
+            "en": "Brown patches on foliage and firm, dark lesions on fruits."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Sprawdzaj rośliny podczas wilgotnej pogody.",
+            "en": "Check plants during damp weather."
+          },
+          "sourceId": "mip-tomato-2023",
+          "page": "s. 24",
+          "pestKind": "disease",
+          "latin": "Phytophthora infestans"
+        },
         {
           "topic": "height",
           "label": {
@@ -3315,11 +4753,165 @@
       "group": "vegetable",
       "tracksGrainMoisture": false,
       "notes": {
-        "pl": "Zapisz odmianę i datę sadzenia. Próbne wykopki możesz oznaczyć jako częściowy zbiór.",
-        "en": "Record the variety and planting date. Log a trial lifting as a partial harvest."
+        "pl": "Dopasuj sadzenie do ogrzania gleby. Okno zbioru podane w karcie dotyczy ziemniaków innych niż wczesne.",
+        "en": "Let soil warming guide planting. The published calendar harvest window excludes early potatoes."
       },
-      "status": "draft",
+      "status": "verified",
       "facts": [
+        {
+          "topic": "planting",
+          "label": {
+            "pl": "Sadzenie według regionu",
+            "en": "Planting by region"
+          },
+          "value": {
+            "pl": "Przeważnie w kwietniu, na północnym krańcu kraju nawet do 10 maja.",
+            "en": "Mainly in April, extending to 10 May in the far north."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Według regionalnych terminów w metodyce. Sprawdź również temperaturę gleby i ryzyko przymrozków.",
+            "en": "Based on the regional dates in the methodology. Check soil temperature and frost risk as well."
+          },
+          "months": [
+            4,
+            5
+          ],
+          "sourceId": "mip-potato-2024",
+          "page": "s. 23, tab. 8"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Temperatura przy sadzeniu",
+            "en": "Soil temperature at planting"
+          },
+          "value": {
+            "pl": "5–6°C dla podkiełkowanych bulw; 6–8°C dla bulw bez pobudzenia.",
+            "en": "5–6°C for pre-sprouted tubers and 6–8°C for dormant tubers."
+          },
+          "unit": "°C",
+          "context": {
+            "pl": "Pomiar na głębokości 10 cm. Dotyczy warunków rozpoczynania sadzenia według metodyki.",
+            "en": "Measured at 10 cm depth. These are starting conditions in the methodology."
+          },
+          "sourceId": "mip-potato-2024",
+          "page": "s. 23"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Średnie sadzeniaki",
+            "en": "Medium seed potatoes"
+          },
+          "value": {
+            "pl": "30–40 cm w rzędzie.",
+            "en": "30–40 cm within the row."
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Dla bulw sadzeniakowych o orientacyjnej masie około 70 g.",
+            "en": "For seed tubers weighing roughly 70 g."
+          },
+          "sourceId": "mip-potato-2024",
+          "page": "s. 24, tab. 10"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Głębokość umieszczenia bulw",
+            "en": "Depth of seed tubers"
+          },
+          "value": {
+            "pl": "5–7 cm od podstawy bulwy do powierzchni pola.",
+            "en": "5–7 cm from the base of the tuber to the level soil surface."
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Na przeciętnym stanowisku, przed obsypywaniem. Nie jest to grubość ziemi nad bulwą.",
+            "en": "On an average site, before earthing up. The depth is measured from the tuber’s base."
+          },
+          "sourceId": "mip-potato-2024",
+          "page": "s. 25"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn gleby dla ziemniaka",
+            "en": "Soil pH for potatoes"
+          },
+          "value": {
+            "pl": "pH 5,5–6,5 mierzone w KCl.",
+            "en": "pH 5.5–6.5 measured in KCl."
+          },
+          "unit": "pH",
+          "context": {
+            "pl": "To wynik metody laboratoryjnej użytej w źródle. Przy wyższym odczynie wzrasta ryzyko parcha zwykłego.",
+            "en": "This is the laboratory method used in the source. Higher pH raises the risk of common scab."
+          },
+          "sourceId": "mip-potato-2024",
+          "page": "s. 13"
+        },
+        {
+          "topic": "water",
+          "label": {
+            "pl": "Wiązanie i przyrost bulw",
+            "en": "Tuber initiation and growth"
+          },
+          "value": {
+            "pl": "Kontroluj wilgotność od tworzenia pąków kwiatowych, a szczególnie podczas wzrostu bulw.",
+            "en": "Monitor soil moisture from flower-bud formation, especially while the tubers are bulking."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Susza w czasie wiązania bulw zmniejsza ich liczbę. Później rosnące bulwy mają największe potrzeby wodne.",
+            "en": "Drought during tuber initiation reduces tuber numbers. Water demand is highest later during bulking."
+          },
+          "sourceId": "mip-potato-2024",
+          "page": "s. 10–11, tab. 2"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Zbiór dojrzałych ziemniaków",
+            "en": "Lifting mature potatoes"
+          },
+          "value": {
+            "pl": "Od początku sierpnia do końca września dla odmian innych niż wczesne.",
+            "en": "Early August to late September for cultivars other than earlies."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Zależy od odmiany i pogody. Do przechowania zbieraj w pełni dojrzałe bulwy możliwie bez uszkodzeń.",
+            "en": "Depends on cultivar and weather. For storage, lift fully mature tubers with as little damage as possible."
+          },
+          "months": [
+            8,
+            9
+          ],
+          "sourceId": "mip-potato-2024",
+          "page": "s. 66"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Stonka ziemniaczana",
+            "en": "Colorado potato beetle"
+          },
+          "value": {
+            "pl": "Larwy zjadają liście, a złoża jaj znajdują się najczęściej pod spodem blaszek.",
+            "en": "Larvae eat foliage, and egg clusters are usually found on leaf undersides."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Oglądaj liście od wiosennych wschodów.",
+            "en": "Check foliage after the plants emerge in spring."
+          },
+          "sourceId": "mip-potato-2024",
+          "page": "s. 45",
+          "pestKind": "pest",
+          "latin": "Leptinotarsa decemlineata"
+        },
         {
           "topic": "height",
           "label": {
@@ -3386,11 +4978,160 @@
       "group": "field",
       "tracksGrainMoisture": true,
       "notes": {
-        "pl": "Wpisz datę wiosennego siewu i odmianę. Wilgotność ziarna zapisz jako pomiar przy konkretnym zbiorze.",
-        "en": "Record the spring sowing date and variety. Attach grain moisture readings to the harvest where they were measured."
+        "pl": "Zapisuj datę siewu i wilgotność ziarna podczas zbioru. Termin żniw oceniaj po dojrzałości ziarna.",
+        "en": "Log the sowing date and grain moisture at harvest. Judge harvest readiness by grain maturity."
       },
-      "status": "draft",
+      "status": "verified",
       "facts": [
+        {
+          "topic": "sowing",
+          "label": {
+            "pl": "Siew pszenicy jarej",
+            "en": "Spring wheat sowing"
+          },
+          "value": {
+            "pl": "Pod koniec marca lub w pierwszej dekadzie kwietnia.",
+            "en": "Late March or the first ten days of April."
+          },
+          "unit": "date",
+          "context": {
+            "pl": "Dla pszenicy jarej w polu. Opóźnianie siewu może obniżyć plon.",
+            "en": "For field-grown spring wheat. Delaying sowing can reduce yield."
+          },
+          "months": [
+            3,
+            4
+          ],
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 27"
+        },
+        {
+          "topic": "sowingDepth",
+          "label": {
+            "pl": "Głębokość siewu",
+            "en": "Sowing depth"
+          },
+          "value": {
+            "pl": "3 cm",
+            "en": "3 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Zalecenie polowe dla pszenicy jarej.",
+            "en": "Field guidance for spring wheat."
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 29"
+        },
+        {
+          "topic": "spacing",
+          "label": {
+            "pl": "Rozstawa rzędów",
+            "en": "Row spacing"
+          },
+          "value": {
+            "pl": "12–13 cm",
+            "en": "12–13 cm"
+          },
+          "unit": "cm",
+          "context": {
+            "pl": "Zalecenie polowe dla pszenicy jarej.",
+            "en": "Field guidance for spring wheat."
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 29"
+        },
+        {
+          "topic": "soil",
+          "label": {
+            "pl": "Odczyn stanowiska",
+            "en": "Field soil pH"
+          },
+          "value": {
+            "pl": "Co najmniej pH 5,7 na średnich glebach i 6,0 na dobrych.",
+            "en": "At least pH 5.7 on medium soils and 6.0 on good soils."
+          },
+          "unit": "pH",
+          "context": {
+            "pl": "Pszenica źle znosi kwaśną glebę. Kategorie gleb pochodzą z metodyki polowej.",
+            "en": "Wheat is sensitive to acidic soil. The soil categories are the field methodology’s."
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 9"
+        },
+        {
+          "topic": "tip",
+          "label": {
+            "pl": "Przedplon dla pszenicy jarej",
+            "en": "Preceding crops for spring wheat"
+          },
+          "value": {
+            "pl": "Dobrym przedplonem mogą być ziemniaki, buraki lub bobowate grubonasienne.",
+            "en": "Potatoes, beet or grain legumes can make suitable preceding crops."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Metodyka podaje te grupy roślin dla zmianowania polowego pszenicy jarej.",
+            "en": "The field methodology lists these groups for spring wheat rotations."
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 10"
+        },
+        {
+          "topic": "harvest",
+          "label": {
+            "pl": "Dojrzałość ziarna przy zbiorze",
+            "en": "Grain maturity at harvest"
+          },
+          "value": {
+            "pl": "Rozpocznij najwcześniej przy pełnej dojrzałości. Preferowany jest zbiór po zaschnięciu roślin.",
+            "en": "Begin no earlier than full maturity. Prefer to harvest after the plants have dried down."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "W pełnej dojrzałości ziarniak jest twardy i trudno go podzielić paznokciem. Decyduje stan łanu i ziarna.",
+            "en": "At full maturity, the kernel is hard and difficult to split with a fingernail. Judge the crop and grain."
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 85"
+        },
+        {
+          "topic": "grainMoistureHarvest",
+          "label": {
+            "pl": "Pomiar ziarna podczas zbioru",
+            "en": "Grain moisture at harvest"
+          },
+          "value": {
+            "pl": "Poniżej 17% w pełnej dojrzałości; poniżej 14% w dojrzałości martwej.",
+            "en": "Below 17% at full maturity and below 14% after full dry-down."
+          },
+          "unit": "%",
+          "context": {
+            "pl": "Powyżej 14,5% metodyka wymaga dosuszenia. Te wartości dotyczą momentu zbioru.",
+            "en": "The methodology calls for drying above 14.5%. These values refer to harvest."
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 85"
+        },
+        {
+          "topic": "pest",
+          "label": {
+            "pl": "Skrzypionki",
+            "en": "Cereal leaf beetles"
+          },
+          "value": {
+            "pl": "Na liściach widać podłużne ślady wyjedzonej tkanki.",
+            "en": "Look for long strips of eaten tissue on leaves."
+          },
+          "unit": "descriptive",
+          "context": {
+            "pl": "Uszkodzenia przebiegają wzdłuż nerwów.",
+            "en": "Feeding damage follows the leaf veins."
+          },
+          "sourceId": "mip-wheat-2023",
+          "page": "s. 60",
+          "pestKind": "pest"
+        },
         {
           "topic": "height",
           "label": {
