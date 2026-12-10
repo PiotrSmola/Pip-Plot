@@ -2,7 +2,7 @@
 
 # Pip & Plot
 
-**[Download the latest Android beta APK · 0.2.0-beta.2](https://github.com/PiotrSmola/Pip-Plot/releases/download/v0.2.0-beta.2/pip-plot-v0.2.0-beta.2.apk)**
+**[Download the latest Android beta APK · 0.3.0-beta.1](https://github.com/PiotrSmola/Pip-Plot/releases/download/v0.3.0-beta.1/pip-plot-v0.3.0-beta.1.apk)**
 
 [All releases and checksums](https://github.com/PiotrSmola/Pip-Plot/releases)
 
@@ -16,6 +16,8 @@ place and see what you sowed, tended and harvested in previous seasons. Availabl
 - **Overview** — see active crops, possible harvest windows and recent work for the selected season.
 - **Plot plan** — draw, move and resize places on a grid, or open them from a list. A place shows its
   active crop, variety, recent work and growing history.
+- **Crop rotation history** — open a bed to see what grew there by harvest year, with varieties,
+  planting dates and botanical families.
 - **Ornamental plants** — keep flowers and shrubs in a collection without drawing a plot. Open their
   atlas profiles, plan care, and see work and photos from earlier seasons.
 - **Seasons** — copy a layout while keeping earlier records. Seasons follow the harvest year, so
@@ -23,8 +25,12 @@ place and see what you sowed, tended and harvested in previous seasons. Availabl
 - **Journal** — record work for several places at once. Filter by place or task, and edit or delete entries.
 - **Tasks** — choose a place, work type and due date. Set an optional offline Android reminder and
   record the work in the journal when it is done.
-- **Journal photos** — add images from the camera or system picker. The app keeps up to six per entry
-  and 16 MB of compressed photos per garden, included in backups.
+- **Calendar** — view a week of planned and completed work. Schedule recurring tasks, skip a date or
+  stop a series. Start a task from growing guidance in the crop guide.
+- **Plant observations** — keep a dated timeline of budding, flowering, frost, pests and notes for a
+  bed or a plant in the collection. Browse previous seasons and filter by observation type.
+- **Photos** — attach images from the camera or system picker to journal entries and observations.
+  Both share 16 MB of compressed photo storage per garden, with up to six per entry.
 - **Harvests** — log individual pickings, varieties and optional grain moisture for wheat. Totals
   combine grams and kilograms and keep counts separate.
 - **Compare seasons** — see when a crop was started and first harvested in two seasons. Compare
@@ -32,13 +38,13 @@ place and see what you sowed, tended and harvested in previous seasons. Availabl
 - **Crop guide** — browse 32 illustrated profiles for vegetables, field crops, fruit, flowers,
   ornamental shrubs and meadows. Search by English, Polish or botanical name and add a crop to a place from its card.
 - **Backup** — export and restore a versioned JSON file with Android's file picker. Preview the record
-  counts before confirming replacement. Format 3 includes tasks, collections and photos and
-  can restore backups from formats 1 and 2.
+  counts before confirming replacement. Format 4 also includes recurring tasks, observations and
+  their photos. It accepts backups from formats 1–3.
 - **Appearance** — choose spring blossoms, a clover pasture or an autumn stubble field as the page
   background. Each scene has a day and a dusk version that can follow the system setting. Layouts
   support large text, portrait and landscape screens, tablets and foldables.
 
-Use **More** at the right of the dock to open Harvests, Crop guide and Compare seasons. Narrow
+Use **More** at the right of the dock to open Calendar, Harvests, Crop guide and Compare seasons. Narrow
 screens and larger text can move more destinations into the same drawer.
 
 ## Architecture highlights

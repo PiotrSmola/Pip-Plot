@@ -13,9 +13,10 @@ import '../common/localized.dart';
 import '../common/sheets.dart';
 
 class TasksTab extends ConsumerWidget {
-  const TasksTab({required this.snapshot, super.key});
+  const TasksTab({required this.snapshot, this.onCalendar, super.key});
 
   final GardenSnapshot snapshot;
+  final VoidCallback? onCalendar;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -41,30 +42,38 @@ class TasksTab extends ConsumerWidget {
           icon: const Icon(Icons.add),
           label: Text(context.t.addTask),
         ),
+        if (onCalendar != null)
+          OutlinedButton.icon(
+            onPressed: onCalendar,
+            icon: const Icon(Icons.calendar_month_outlined),
+            label: Text(context.t.calendarTitle),
+          ),
         const SizedBox(height: 12),
         if (pending.isEmpty)
           QuietState(Icons.checklist_outlined, context.t.noTasks),
-        for (final task in pending)
-          _taskCard(context, ref, task, beds[task.bedId]!),
+        for (final task in pending) TaskCard(snapshot: snapshot, task: task),
         if (done.isNotEmpty) ...[
           const SizedBox(height: 12),
           Text(
             context.t.completedTasks,
             style: Theme.of(context).textTheme.titleLarge,
           ),
-          for (final task in done)
-            _taskCard(context, ref, task, beds[task.bedId]!),
+          for (final task in done) TaskCard(snapshot: snapshot, task: task),
         ],
       ],
     );
   }
+}
 
-  Widget _taskCard(
-    BuildContext context,
-    WidgetRef ref,
-    GardenTask task,
-    Bed bed,
-  ) {
+class TaskCard extends ConsumerWidget {
+  const TaskCard({required this.snapshot, required this.task, super.key});
+
+  final GardenSnapshot snapshot;
+  final GardenTask task;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bed = snapshot.bed(task.bedId)!;
     final repository = ref.read(repositoryProvider);
     final completed = task.completedDay;
     final minute = task.reminderMinute;
@@ -80,6 +89,7 @@ class TasksTab extends ConsumerWidget {
         if (minute != null)
           '${context.t.taskReminder} · ${_timeOf(minute).format(context)}',
       ],
+      if (task.repeatGroup != null) context.t.taskRepeated,
       if (task.note.isNotEmpty) task.note,
     ];
     return Card(
@@ -105,21 +115,49 @@ class TasksTab extends ConsumerWidget {
                     ],
                   ),
                 ),
-                PopupMenuButton<bool>(
+                PopupMenuButton<_TaskAction>(
                   itemBuilder: (context) => [
                     if (completed == null)
-                      PopupMenuItem(value: true, child: Text(context.t.edit)),
-                    PopupMenuItem(value: false, child: Text(context.t.remove)),
+                      PopupMenuItem(
+                        value: _TaskAction.edit,
+                        child: Text(context.t.edit),
+                      ),
+                    PopupMenuItem(
+                      value: _TaskAction.remove,
+                      child: Text(
+                        task.repeatGroup != null && completed == null
+                            ? context.t.skipOccurrence
+                            : context.t.remove,
+                      ),
+                    ),
+                    if (task.repeatGroup != null && completed == null)
+                      PopupMenuItem(
+                        value: _TaskAction.stop,
+                        child: Text(context.t.stopSeries),
+                      ),
                   ],
-                  onSelected: (edit) async {
-                    if (edit) {
-                      await showTaskForm(context, ref, snapshot, task: task);
-                    } else if (await confirm(
-                      context,
-                      context.t.confirmDelete,
-                      context.t.remove,
-                    )) {
-                      await repository.deleteTask(task.id);
+                  onSelected: (action) async {
+                    switch (action) {
+                      case _TaskAction.edit:
+                        await showTaskForm(context, ref, snapshot, task: task);
+                      case _TaskAction.remove:
+                        if (task.repeatGroup != null && completed == null ||
+                            await confirm(
+                              context,
+                              context.t.confirmDelete,
+                              context.t.remove,
+                            )) {
+                          await repository.deleteTask(task.id);
+                        }
+                      case _TaskAction.stop:
+                        if (await confirm(
+                          context,
+                          context.t.stopSeries,
+                          context.t.stopSeries,
+                          body: context.t.stopSeriesBody,
+                        )) {
+                          await repository.stopTaskSeries(task.id);
+                        }
                     }
                   },
                 ),
@@ -152,6 +190,8 @@ class TasksTab extends ConsumerWidget {
   }
 }
 
+enum _TaskAction { edit, remove, stop }
+
 TimeOfDay _timeOf(int minute) =>
     TimeOfDay(hour: minute ~/ 60, minute: minute % 60);
 
@@ -161,16 +201,26 @@ Future<void> showTaskForm(
   GardenSnapshot snapshot, {
   GardenTask? task,
   int? bedId,
+  String? initialDay,
+  WorkKind? initialKind,
+  String? initialNote,
 }) {
   final repository = ref.read(repositoryProvider);
   final beds = snapshot.currentBeds;
+  if (beds.isEmpty) {
+    showMessage(context, context.t.emptyBeds);
+    return Future.value();
+  }
   final season = snapshot.selectedSeason!.id;
   var bed = task?.bedId ?? bedId ?? beds.first.id;
-  var kind = task?.kind ?? WorkKind.water;
-  var day = task?.day ?? today();
-  var note = task?.note ?? '';
+  var kind = task?.kind ?? initialKind ?? WorkKind.water;
+  var day = task?.day ?? initialDay ?? today();
+  var note = task?.note ?? initialNote ?? '';
   var remind = task?.reminderMinute != null;
   var time = _timeOf(task?.reminderMinute ?? 9 * 60);
+  var repeat = false;
+  var interval = '7';
+  var end = dayKey(shiftDay(parseDay(day), 28));
   return showFormSheet(
     context,
     task == null ? context.t.addTask : context.t.edit,
@@ -194,6 +244,32 @@ Future<void> showTaskForm(
         (value) => setState(() => day = value),
         label: context.t.dueDate,
       ),
+      if (task == null)
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(context.t.taskRepeat),
+          value: repeat,
+          onChanged: (value) => setState(() {
+            repeat = value;
+            if (value) end = dayKey(shiftDay(parseDay(day), 28));
+          }),
+        ),
+      if (repeat) ...[
+        textInput(
+          context,
+          context.t.repeatInterval,
+          (value) => interval = value,
+          value: interval,
+          numeric: true,
+          required: true,
+        ),
+        dayInput(
+          context,
+          end,
+          (value) => setState(() => end = value),
+          label: context.t.repeatUntil,
+        ),
+      ],
       textInput(
         context,
         context.t.note,
@@ -250,6 +326,10 @@ Future<void> showTaskForm(
           ).isAfter(DateTime.now())) {
         throw const GardenException(GardenProblem.reminderPast);
       }
+      final every = int.tryParse(interval.trim());
+      if (repeat && every == null) {
+        throw const GardenException(GardenProblem.invalidSeries);
+      }
       await repository.saveTask(
         taskId: task?.id,
         seasonId: season,
@@ -258,6 +338,8 @@ Future<void> showTaskForm(
         day: day,
         note: note,
         reminderMinute: remind ? time.hour * 60 + time.minute : null,
+        repeatEvery: repeat ? every : null,
+        repeatUntil: repeat ? end : null,
       );
     },
   );

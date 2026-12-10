@@ -14,15 +14,26 @@ final jobPhotoProvider = FutureProvider.autoDispose.family<Uint8List?, int>(
   (ref, id) => ref.watch(repositoryProvider).loadJobPhoto(id),
 );
 
+final observationPhotoProvider = FutureProvider.autoDispose
+    .family<Uint8List?, int>(
+      (ref, id) => ref.watch(repositoryProvider).loadObservationPhoto(id),
+    );
+
 class JobPhotoImage extends ConsumerWidget {
-  const JobPhotoImage(this.id, {this.thumbnail = true, super.key});
+  const JobPhotoImage(
+    this.id, {
+    this.thumbnail = true,
+    this.observation = false,
+    super.key,
+  });
 
   final int id;
   final bool thumbnail;
+  final bool observation;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => ref
-      .watch(jobPhotoProvider(id))
+      .watch(observation ? observationPhotoProvider(id) : jobPhotoProvider(id))
       .when(
         data: (bytes) => bytes == null
             ? const Icon(Icons.broken_image_outlined)
@@ -40,7 +51,11 @@ Widget journalImage(Uint8List jpeg, {bool thumbnail = true}) => Image.memory(
   errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined),
 );
 
-Future<void> showJobPhoto(BuildContext context, int id) => showDialog(
+Future<void> showJobPhoto(
+  BuildContext context,
+  int id, {
+  bool observation = false,
+}) => showDialog(
   context: context,
   builder: (context) => Dialog(
     clipBehavior: Clip.antiAlias,
@@ -56,7 +71,13 @@ Future<void> showJobPhoto(BuildContext context, int id) => showDialog(
           ),
         ),
         Flexible(
-          child: InteractiveViewer(child: JobPhotoImage(id, thumbnail: false)),
+          child: InteractiveViewer(
+            child: JobPhotoImage(
+              id,
+              thumbnail: false,
+              observation: observation,
+            ),
+          ),
         ),
       ],
     ),
@@ -68,12 +89,14 @@ class JobPhotoInput extends StatefulWidget {
     required this.existing,
     required this.removed,
     required this.added,
+    this.observation = false,
     super.key,
   });
 
   final List<int> existing;
   final Set<int> removed;
   final List<Uint8List> added;
+  final bool observation;
 
   @override
   State<JobPhotoInput> createState() => _JobPhotoInputState();
@@ -142,7 +165,7 @@ class _JobPhotoInputState extends State<JobPhotoInput> {
               children: [
                 for (final id in existing)
                   preview(
-                    JobPhotoImage(id),
+                    JobPhotoImage(id, observation: widget.observation),
                     () => setState(() => widget.removed.add(id)),
                   ),
                 for (final photo in widget.added)

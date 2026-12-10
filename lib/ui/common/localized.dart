@@ -45,6 +45,10 @@ String problemMessage(Object error, Strings t) => switch (error) {
   GardenException(problem: GardenProblem.reminderPast) => t.reminderPast,
   GardenException(problem: GardenProblem.photoLimit) => t.photoLimit,
   GardenException(problem: GardenProblem.invalidPhoto) => t.photoError,
+  GardenException(problem: GardenProblem.invalidSeries) => t.invalidSeries,
+  GardenException(problem: GardenProblem.repeatDayTaken) => t.repeatDayTaken,
+  GardenException(problem: GardenProblem.invalidObservation) =>
+    t.observationInvalid,
   _ => t.invalid,
 };
 

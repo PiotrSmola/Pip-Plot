@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/garden_snapshot.dart';
+import '../data/garden_database.dart' show WorkKind;
 import '../data/garden_device.dart';
 import '../data/providers.dart';
 import '../ui/common/localized.dart';
@@ -19,6 +20,7 @@ import '../ui/journal/journal_tab.dart';
 import '../ui/overview/overview_tab.dart';
 import '../ui/plan/plan_tab.dart';
 import '../ui/tasks/tasks_tab.dart';
+import '../ui/tasks/calendar_tab.dart';
 import '../ui/ornamental/ornamental_tab.dart';
 import '../ui/compare/comparison_tab.dart';
 import 'garden_dock.dart';
@@ -101,6 +103,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       context.t.harvests,
       context.t.atlas,
       context.t.compareTitle,
+      context.t.calendarTitle,
     ];
     final destinations = <GardenDestination>[
       (icon: Icons.home_outlined, label: context.t.overview),
@@ -113,6 +116,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       (icon: Icons.shopping_basket_outlined, label: context.t.harvests),
       (icon: Icons.eco_outlined, label: context.t.atlas),
       (icon: Icons.compare_arrows, label: context.t.compareTitle),
+      (icon: Icons.calendar_month_outlined, label: context.t.calendarTitle),
     ];
     final rail = constraints.maxWidth >= 640 && constraints.maxHeight < 500;
     final padding = MediaQuery.paddingOf(context);
@@ -296,7 +300,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             : PlanTab(snapshot: snapshot, guide: guide, key: season),
       _View.journal => JournalTab(snapshot: snapshot, key: season),
       _View.harvests => HarvestsTab(snapshot: snapshot, guide: guide),
-      _View.tasks => TasksTab(snapshot: snapshot, key: season),
+      _View.tasks => TasksTab(
+        snapshot: snapshot,
+        key: season,
+        onCalendar: () => setState(() => tab = _View.calendar),
+      ),
+      _View.calendar => CalendarTab(snapshot: snapshot, key: season),
       _View.compare => ComparisonTab(
         snapshot: snapshot,
         guide: guide,
@@ -304,6 +313,36 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
       _View.guide => GuideTab(
         guide: guide,
+        onPlan: (crop) {
+          final beds = snapshot.currentBeds;
+          final matchingBed = beds
+              .where(
+                (bed) => snapshot.activePlanting(bed.id)?.cropId == crop.id,
+              )
+              .firstOrNull;
+          final guidance = crop.facts
+              .where(
+                (fact) => const {
+                  FactTopic.sowing,
+                  FactTopic.coverSowing,
+                  FactTopic.planting,
+                }.contains(fact.topic),
+              )
+              .firstOrNull;
+          showTaskForm(
+            context,
+            ref,
+            snapshot,
+            bedId: matchingBed?.id,
+            initialKind: guidance?.topic == FactTopic.planting
+                ? WorkKind.plant
+                : WorkKind.sow,
+            initialNote: [
+              crop.name(context.lang),
+              if (guidance != null) guidance.value.of(context.lang),
+            ].join(' · '),
+          );
+        },
         onAddToPlace: (cropId) =>
             snapshot.selectedPlot?.ornamental == true ||
                 (snapshot.selectedPlot == null &&
@@ -326,7 +365,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 }
 
-enum _View { overview, plan, journal, tasks, harvests, guide, compare }
+enum _View {
+  overview,
+  plan,
+  journal,
+  tasks,
+  harvests,
+  guide,
+  compare,
+  calendar,
+}
 
 class _GardenHeader extends StatelessWidget implements PreferredSizeWidget {
   const _GardenHeader({required this.onSettings});

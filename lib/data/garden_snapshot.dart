@@ -36,6 +36,8 @@ class GardenSnapshot {
     required this.preferences,
     this.tasks = const [],
     this.photoJobs = const {},
+    this.observations = const [],
+    this.observationPhotos = const {},
   }) : _plots = {for (final plot in plots) plot.id: plot},
        _seasons = {for (final season in seasons) season.id: season},
        _beds = {for (final bed in beds) bed.id: bed},
@@ -53,6 +55,22 @@ class GardenSnapshot {
   final Preference preferences;
   final List<GardenTask> tasks;
   final Map<int, int> photoJobs;
+  final List<Observation> observations;
+  final Map<int, int> observationPhotos;
+
+  List<int> photoIdsOfObservation(int observationId) => [
+    for (final entry in observationPhotos.entries)
+      if (entry.value == observationId) entry.key,
+  ];
+
+  List<Observation> observationsOfPlace(int placeId) =>
+      observations
+          .where((entry) => bed(entry.bedId)?.placeId == placeId)
+          .toList()
+        ..sort((a, b) {
+          final order = b.day.compareTo(a.day);
+          return order != 0 ? order : b.id.compareTo(a.id);
+        });
 
   List<int> photoIdsOf(int jobId) => [
     for (final entry in photoJobs.entries)
@@ -148,7 +166,8 @@ class GardenSnapshot {
 
   bool hasHistory(int bedId) =>
       plantings.any((planting) => planting.bedId == bedId) ||
-      jobTargets.any((target) => target.bedId == bedId);
+      jobTargets.any((target) => target.bedId == bedId) ||
+      observations.any((entry) => entry.bedId == bedId);
 
   bool fits(int seasonId, GridRect rect, {int? exceptBedId}) =>
       (plot(season(seasonId)?.plotId)?.contains(rect) ?? false) &&

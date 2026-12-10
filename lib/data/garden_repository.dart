@@ -62,8 +62,24 @@ class GardenRepository {
               ..addColumns([photoTable.id, photoTable.jobId])
               ..orderBy([OrderingTerm(expression: photoTable.id)]))
             .get();
+    final observationTable = db.observationPhotos;
+    final observationRefs =
+        await (db.selectOnly(observationTable)
+              ..addColumns([
+                observationTable.id,
+                observationTable.observationId,
+              ])
+              ..orderBy([OrderingTerm(expression: observationTable.id)]))
+            .get();
     return GardenSnapshot(
       tasks: await db.select(db.gardenTasks).get(),
+      observations: await db.select(db.observations).get(),
+      observationPhotos: {
+        for (final row in observationRefs)
+          row.read(observationTable.id)!: row.read(
+            observationTable.observationId,
+          )!,
+      },
       photoJobs: {
         for (final row in photoRefs)
           row.read(photoTable.id)!: row.read(photoTable.jobId)!,
@@ -377,7 +393,12 @@ class GardenRepository {
     final worked = await (db.select(
       db.jobTargets,
     )..where((t) => t.bedId.equals(bedId))).get();
-    if (planted.isNotEmpty || worked.isNotEmpty) {
+    final observed =
+        await (db.select(db.observations)
+              ..where((entry) => entry.bedId.equals(bedId))
+              ..limit(1))
+            .getSingleOrNull();
+    if (planted.isNotEmpty || worked.isNotEmpty || observed != null) {
       throw const GardenException(GardenProblem.hasHistory);
     }
     final tasks = db.gardenTasks;
@@ -537,9 +558,6 @@ class GardenRepository {
     List<int> removed,
     List<Uint8List> added,
   ) async {
-    if (!added.every(validJournalPhoto)) {
-      throw const GardenException(GardenProblem.invalidPhoto);
-    }
     final photos = db.jobPhotos;
     if (removed.isNotEmpty) {
       await (db.delete(
@@ -551,20 +569,108 @@ class GardenRepository {
       ..addColumns([count])
       ..where(photos.jobId.equals(jobId));
     final existing = (await countQuery.getSingle()).read(count)!;
-    final lengthSum = const CustomExpression<int>('length(jpeg)').sum();
-    final sizeQuery = db.selectOnly(photos)..addColumns([lengthSum]);
-    final used = (await sizeQuery.getSingle()).read(lengthSum) ?? 0;
-    final addedBytes = added.fold(0, (total, bytes) => total + bytes.length);
-    if (existing + added.length > maxPhotosPerJob ||
-        used + addedBytes > maxJournalPhotoTotalBytes) {
-      throw const GardenException(GardenProblem.photoLimit);
-    }
+    await _validateNewPhotos(existing, added);
     for (final jpeg in added) {
       await db
           .into(photos)
           .insert(JobPhotosCompanion.insert(jobId: jobId, jpeg: jpeg));
     }
   }
+
+  Future<int> gardenPhotoBytes() async {
+    final total = await db
+        .customSelect(
+          'SELECT COALESCE((SELECT SUM(length(jpeg)) FROM job_photos), 0) + '
+          'COALESCE((SELECT SUM(length(jpeg)) FROM observation_photos), 0) AS bytes',
+        )
+        .getSingle();
+    return total.read<int>('bytes');
+  }
+
+  Future<void> _validateNewPhotos(int existing, List<Uint8List> added) async {
+    if (!added.every(validJournalPhoto)) {
+      throw const GardenException(GardenProblem.invalidPhoto);
+    }
+    final addedBytes = added.fold(0, (total, bytes) => total + bytes.length);
+    if (existing + added.length > maxPhotosPerJob ||
+        await gardenPhotoBytes() + addedBytes > maxJournalPhotoTotalBytes) {
+      throw const GardenException(GardenProblem.photoLimit);
+    }
+  }
+
+  Future<Uint8List?> loadObservationPhoto(int id) async => (await (db.select(
+    db.observationPhotos,
+  )..where((t) => t.id.equals(id))).getSingleOrNull())?.jpeg;
+
+  Future<void> saveObservation({
+    int? observationId,
+    required int bedId,
+    int? plantingId,
+    required String day,
+    required ObservationKind kind,
+    required String note,
+    List<int> removedPhotoIds = const [],
+    List<Uint8List> newPhotos = const [],
+  }) => db.transaction(() async {
+    if (!isValidDay(day)) {
+      throw const GardenException(GardenProblem.invalidDate);
+    }
+    if (plantingId != null) {
+      final plant = await _planting(plantingId);
+      if (plant.bedId != bedId || plant.startDay.compareTo(day) > 0) {
+        throw const GardenException(GardenProblem.invalidObservation);
+      }
+    }
+    final entries = db.observations;
+    final values = ObservationsCompanion.insert(
+      bedId: bedId,
+      plantingId: Value(plantingId),
+      day: day,
+      kind: kind,
+      note: note.trim(),
+    );
+    final int id;
+    if (observationId == null) {
+      id = await db.into(entries).insert(values);
+    } else {
+      id = observationId;
+      final updated = await (db.update(
+        entries,
+      )..where((t) => t.id.equals(id) & t.bedId.equals(bedId))).write(values);
+      if (updated != 1) {
+        throw const GardenException(GardenProblem.invalidObservation);
+      }
+    }
+    final photos = db.observationPhotos;
+    if (removedPhotoIds.isNotEmpty) {
+      await (db.delete(photos)..where(
+            (t) => t.observationId.equals(id) & t.id.isIn(removedPhotoIds),
+          ))
+          .go();
+    }
+    final count = photos.id.count();
+    final countQuery = db.selectOnly(photos)
+      ..addColumns([count])
+      ..where(photos.observationId.equals(id));
+    final existing = (await countQuery.getSingle()).read(count)!;
+    if (kind == ObservationKind.note &&
+        note.trim().isEmpty &&
+        existing + newPhotos.length == 0) {
+      throw const GardenException(GardenProblem.invalidObservation);
+    }
+    if (newPhotos.isEmpty) return;
+    await _validateNewPhotos(existing, newPhotos);
+    for (final photo in newPhotos) {
+      await db
+          .into(photos)
+          .insert(
+            ObservationPhotosCompanion.insert(observationId: id, jpeg: photo),
+          );
+    }
+  });
+
+  Future<void> deleteObservation(int id) =>
+      (db.delete(db.observations)..where((t) => t.id.equals(id))).go();
 
   Future<void> saveTask({
     int? taskId,
@@ -574,9 +680,23 @@ class GardenRepository {
     required String day,
     required String note,
     int? reminderMinute,
+    int? repeatEvery,
+    String? repeatUntil,
   }) => db.transaction(() async {
     if (!isValidDay(day)) {
       throw const GardenException(GardenProblem.invalidDate);
+    }
+    if (repeatEvery != null || repeatUntil != null) {
+      if (taskId != null ||
+          repeatEvery == null ||
+          repeatEvery < 1 ||
+          repeatEvery > 90 ||
+          !isValidDay(repeatUntil) ||
+          repeatUntil!.compareTo(dayKey(shiftDay(parseDay(day), repeatEvery))) <
+              0 ||
+          repeatUntil.compareTo(dayKey(shiftDay(parseDay(day), 365))) > 0) {
+        throw const GardenException(GardenProblem.invalidSeries);
+      }
     }
     final bed =
         await (db.select(db.beds)
@@ -597,7 +717,22 @@ class GardenRepository {
     );
     final tasks = db.gardenTasks;
     if (taskId == null) {
-      await db.into(tasks).insert(values);
+      final id = await db.into(tasks).insert(values);
+      if (repeatEvery != null) {
+        final series = Value(id);
+        await (db.update(tasks)..where((t) => t.id.equals(id))).write(
+          GardenTasksCompanion(repeatGroup: series),
+        );
+        var next = shiftDay(parseDay(day), repeatEvery);
+        while (dayKey(next).compareTo(repeatUntil!) <= 0) {
+          await db
+              .into(tasks)
+              .insert(
+                values.copyWith(day: Value(dayKey(next)), repeatGroup: series),
+              );
+          next = shiftDay(next, repeatEvery);
+        }
+      }
     } else {
       final current = await (db.select(
         tasks,
@@ -607,6 +742,18 @@ class GardenRepository {
       )..where((b) => b.id.equals(current.bedId))).getSingle();
       if (current.completedDay != null || layout.seasonId != seasonId) {
         throw const GardenException(GardenProblem.invalidJob);
+      }
+      if (current.repeatGroup case final group? when current.day != day) {
+        final duplicate =
+            await (db.select(tasks)
+                  ..where(
+                    (t) => t.repeatGroup.equals(group) & t.day.equals(day),
+                  )
+                  ..limit(1))
+                .getSingleOrNull();
+        if (duplicate != null) {
+          throw const GardenException(GardenProblem.repeatDayTaken);
+        }
       }
       await (db.update(tasks)..where((t) => t.id.equals(taskId))).write(values);
     }
@@ -634,6 +781,22 @@ class GardenRepository {
 
   Future<void> deleteTask(int id) =>
       (db.delete(db.gardenTasks)..where((t) => t.id.equals(id))).go();
+
+  Future<void> stopTaskSeries(int id) => db.transaction(() async {
+    final tasks = db.gardenTasks;
+    final task = await (db.select(
+      tasks,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
+    final group = task?.repeatGroup;
+    if (task == null || group == null || task.completedDay != null) return;
+    await (db.delete(tasks)..where(
+          (t) =>
+              t.repeatGroup.equals(group) &
+              t.day.isBiggerOrEqualValue(task.day) &
+              t.completedDay.isNull(),
+        ))
+        .go();
+  });
 
   Future<void> deleteJob(int jobId) =>
       (db.delete(db.jobs)..where((t) => t.id.equals(jobId))).go();

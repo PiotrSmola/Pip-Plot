@@ -15,6 +15,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pip_plot/app/garden_dock.dart';
+import 'package:pip_plot/data/calendar_day.dart';
 import 'package:pip_plot/data/garden_database.dart';
 import 'package:pip_plot/data/garden_repository.dart';
 import 'package:pip_plot/data/grid.dart';
@@ -75,6 +76,9 @@ final foldableBook = Device(
 enum Screen {
   welcome(Icons.home_outlined),
   tasks(Icons.checklist_outlined),
+  calendar(Icons.calendar_month_outlined),
+  rotation(Icons.grid_view_outlined),
+  observations(Icons.grid_view_outlined),
   compare(Icons.compare_arrows),
   ornamental(Icons.grid_view_outlined),
   overview(Icons.home_outlined),
@@ -132,6 +136,9 @@ final appScreens = Screen.values.where(
   (screen) => ![
     Screen.welcome,
     Screen.tasks,
+    Screen.calendar,
+    Screen.rotation,
+    Screen.observations,
     Screen.compare,
     Screen.ornamental,
   ].contains(screen),
@@ -151,6 +158,10 @@ final shots = [
     for (final screen in appScreens) Shot(phone, language, screen),
   Shot(phone, 'pl', Screen.overview, palette: GardenPalette.autumn),
   Shot(phone, 'pl', Screen.tasks),
+  Shot(phone, 'pl', Screen.calendar),
+  Shot(smallPhone, 'pl', Screen.calendar, dark: true, textScale: 2),
+  Shot(phone, 'pl', Screen.rotation),
+  Shot(phone, 'pl', Screen.observations),
   Shot(smallPhone, 'pl', Screen.tasks, dark: true, textScale: 2),
   Shot(phone, 'pl', Screen.compare),
   Shot(phone, 'pl', Screen.ornamental),
@@ -418,6 +429,66 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
         note: 'Przyciąć po kwitnieniu',
         reminderMinute: 600,
       );
+    case Screen.calendar:
+      final now = DateTime.now();
+      final monday = shiftDay(now, 1 - now.weekday);
+      final season = await repository.addPlot('Za domem', now.year);
+      final bed = await repository.saveBed(
+        seasonId: season,
+        name: 'W szklarni',
+        rect: const GridRect(0, 0, 2, 1),
+      );
+      await repository.saveTask(
+        seasonId: season,
+        bedId: bed,
+        kind: WorkKind.water,
+        day: dayKey(monday),
+        note: 'Sprawdzić wilgotność podłoża',
+        repeatEvery: 2,
+        repeatUntil: dayKey(shiftDay(monday, 6)),
+      );
+    case Screen.rotation || Screen.observations:
+      final first = await repository.addPlot('Za domem', 2025);
+      final firstBed = await repository.saveBed(
+        seasonId: first,
+        name: 'Przy płocie',
+        rect: const GridRect(0, 0, 4, 3),
+      );
+      await repository.startNextSeason(first);
+      final secondBed = (await repository.loadSnapshot()).currentBeds.single.id;
+      for (final (bed, crop, variety, date, flower, note) in [
+        (
+          firstBed,
+          'bush_bean',
+          'Saxa',
+          '2025-05-21',
+          '2025-06-26',
+          'Pierwsze białe kwiaty',
+        ),
+        (
+          secondBed,
+          'tomato',
+          'Malinowy',
+          '2026-05-18',
+          '2026-06-12',
+          'Pojawiły się pierwsze dwa kwiaty',
+        ),
+      ]) {
+        final plant = await repository.sow(
+          bedId: bed,
+          cropId: crop,
+          customName: null,
+          variety: variety,
+          day: date,
+        );
+        await repository.saveObservation(
+          bedId: bed,
+          plantingId: plant,
+          day: flower,
+          kind: ObservationKind.flowering,
+          note: note,
+        );
+      }
     case Screen.compare:
       final first = await repository.addPlot('Za domem', 2025);
       final firstBed = await repository.saveBed(
@@ -513,12 +584,27 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
     await tester.enterText(fields.at(3), '8');
     await settle(tester);
   }
-  if (shot.screen == Screen.placeSheet) {
+  if ([
+    Screen.placeSheet,
+    Screen.rotation,
+    Screen.observations,
+  ].contains(shot.screen)) {
     final bed = find.textContaining('Przy płocie').first;
     await tester.ensureVisible(bed);
     await settle(tester);
     await tester.tap(bed);
     await settle(tester);
+    if (shot.screen != Screen.placeSheet) {
+      final action = find.text(
+        shot.screen == Screen.rotation
+            ? 'Historia płodozmianu'
+            : 'Obserwacje roślin',
+      );
+      await tester.ensureVisible(action);
+      await settle(tester);
+      await tester.tap(action);
+      await settle(tester);
+    }
   }
   if (shot.guideGroup case final group?) {
     final choice = find.byType(ChoiceChip).at(group.index + 1);

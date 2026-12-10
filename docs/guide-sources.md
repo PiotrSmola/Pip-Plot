@@ -747,3 +747,10 @@ unverified Polish calendar, spacing, fertiliser and pest advice out of those car
 
 Table rows are recorded on every fact. The field assumptions and figures were cross-checked against the
 [pyfao56 transcription](https://github.com/kthorp/pyfao56/blob/1d242ee985be0edbc4946f06e7e94a487d4bc0c9/src/pyfao56/tools/tables.py).
+
+## Botanical families in crop rotation history
+
+The 31 named taxa in the guide were checked against the family in the Global Biodiversity
+Information Facility (GBIF) species matching API. The app bundles the factual family names
+and their display translations. The lookup is free and the app can show these names offline.
+[GBIF Species API](https://techdocs.gbif.org/en/openapi/v1/species)
