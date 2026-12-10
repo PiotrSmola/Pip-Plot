@@ -294,6 +294,16 @@ fence, when it was sown and how much was harvested.
   wheat harvest window. Keep radish season and maturity guidance and use grain maturity for wheat.
   See the editorial log for other values left out and the sources behind each card.
 
+### Calendar, crop rotation and plant observations
+
+- [x] Show the selected season's tasks in a weekly calendar, with recurring series and a way to skip
+      one occurrence or stop future ones. Let atlas readers turn growing guidance into dated tasks.
+- [x] Show each bed's past plantings by harvest year and botanical family from the plan.
+- [x] Record and compare dated observations with notes and photos across seasons for a stable place.
+- [x] Carry recurring tasks, observations and photos in backups. Keep imports from formats 1–3.
+- [x] Set the Android beta to 0.3.0-beta.1 and update the README and gallery.
+- [ ] Check recurring notifications and observation photo capture on a physical Android device.
+
 ### Open questions
 
 - Resolved 2026-12-04: a plot chooses its own size (see "Plots of any size").

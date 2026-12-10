@@ -92,6 +92,8 @@ void main() {
     exported['version'] = 2;
     tables.remove('garden_tasks');
     tables.remove('job_photos');
+    tables.remove('observations');
+    tables.remove('observation_photos');
     (tables['plots'] as List).single.remove('ornamental');
     await garden.backup.restore(jsonEncode(exported));
     final snapshot = await garden.repository.loadSnapshot();

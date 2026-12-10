@@ -19,3 +19,6 @@ bool isValidDay(Object? text) {
 }
 
 DateTime parseDay(String day) => DateTime.parse(day);
+
+DateTime shiftDay(DateTime day, int offset) =>
+    DateTime(day.year, day.month, day.day + offset);

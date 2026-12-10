@@ -226,7 +226,8 @@ Future<void> importBackup(BuildContext context, WidgetRef ref) async {
         '${t.plots}: ${preview.plots.length} · ${t.beds}: ${preview.beds.length}\n'
         '${t.journal}: ${preview.jobs.length} · '
         '${t.harvests}: ${preview.harvests.length}\n'
-        '${t.tasksDock}: ${preview.tasks.length} · ${t.photos}: ${preview.photoJobs.length}';
+        '${t.tasksDock}: ${preview.tasks.length} · ${t.observationsTitle}: ${preview.observations.length}\n'
+        '${t.photos}: ${preview.photoJobs.length + preview.observationPhotos.length}';
     if (!await confirm(
       context,
       t.importData,
@@ -238,6 +239,7 @@ Future<void> importBackup(BuildContext context, WidgetRef ref) async {
     await ref.read(backupProvider).restore(content);
     if (context.mounted) {
       ref.invalidate(jobPhotoProvider);
+      ref.invalidate(observationPhotoProvider);
       showMessage(context, t.restored);
     }
   } catch (_) {

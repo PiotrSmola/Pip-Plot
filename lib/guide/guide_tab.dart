@@ -9,10 +9,16 @@ import '../l10n/strings.dart';
 import 'crop_guide.dart';
 
 class GuideTab extends StatefulWidget {
-  const GuideTab({super.key, required this.guide, required this.onAddToPlace});
+  const GuideTab({
+    super.key,
+    required this.guide,
+    required this.onAddToPlace,
+    this.onPlan,
+  });
 
   final CropGuide guide;
   final void Function(String cropId) onAddToPlace;
+  final ValueChanged<CropProfile>? onPlan;
 
   @override
   State<GuideTab> createState() => _GuideTabState();
@@ -90,16 +96,22 @@ class _GuideTabState extends State<GuideTab> {
     );
   }
 
-  void _openDetails(CropProfile crop) =>
-      showCropCard(context, widget.guide, crop, widget.onAddToPlace);
+  void _openDetails(CropProfile crop) => showCropCard(
+    context,
+    widget.guide,
+    crop,
+    widget.onAddToPlace,
+    onPlan: widget.onPlan == null ? null : () => widget.onPlan!(crop),
+  );
 }
 
 Future<void> showCropCard(
   BuildContext context,
   CropGuide guide,
   CropProfile crop,
-  void Function(String cropId)? onAddToPlace,
-) => showModalBottomSheet<void>(
+  void Function(String cropId)? onAddToPlace, {
+  VoidCallback? onPlan,
+}) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
@@ -111,6 +123,21 @@ Future<void> showCropCard(
         Expanded(
           child: _CropDetails(guide: guide, crop: crop),
         ),
+        if (onPlan != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+            child: Align(
+              alignment: AlignmentDirectional.center,
+              child: OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.pop(sheetContext);
+                  onPlan();
+                },
+                icon: const Icon(Icons.event_available_outlined),
+                label: Text(Strings.of(sheetContext)!.calendarFromGuide),
+              ),
+            ),
+          ),
         if (onAddToPlace != null)
           SafeArea(
             top: false,

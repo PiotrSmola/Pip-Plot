@@ -14,6 +14,8 @@ import '../forms/garden_forms.dart';
 import '../forms/job_form.dart';
 import '../forms/planting_forms.dart';
 import '../tasks/tasks_tab.dart';
+import '../observations/observation_timeline.dart';
+import 'rotation_sheet.dart';
 import '../journal/job_photos.dart';
 import '../../guide/crop_guide.dart';
 import '../../guide/guide_tab.dart';
@@ -125,6 +127,21 @@ Future<void> showPlaceSheet(
                 onPressed: () =>
                     then(() => showFinishForm(context, ref, active.id)),
                 child: Text(context.t.finish),
+              ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () =>
+                  then(() => showObservationTimeline(context, bed, guide)),
+              icon: const Icon(Icons.notes_outlined),
+              label: Text(context.t.observationsTitle),
+            ),
+            if (!ornamental)
+              OutlinedButton.icon(
+                onPressed: () => then(
+                  () => showRotationHistory(context, snapshot, guide, bed),
+                ),
+                icon: const Icon(Icons.history),
+                label: Text(context.t.rotationTitle),
               ),
             if (tasks.isNotEmpty) ...[
               const Divider(),
