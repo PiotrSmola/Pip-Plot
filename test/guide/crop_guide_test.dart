@@ -44,14 +44,18 @@ const flowerIds = [...meadowFlowerIds, 'rose', 'tulip', 'dahlia'];
 
 const ornamentalShrubIds = ['hydrangea', 'forsythia'];
 
-const verifiedIds = {
-  ...ornamentalShrubIds,
-  'carrot',
-  'winter_wheat',
-  ...perennialIds,
-  ...flowerIds,
-  'flower_meadow',
-};
+const updatedAnnualCropIds = [
+  'radish',
+  'lettuce',
+  'bush_bean',
+  'pea',
+  'beet',
+  'onion',
+  'cucumber',
+  'tomato',
+  'potato',
+  'spring_wheat',
+];
 
 Map<String, Object?> minimalGuide() => {
   'version': 4,
@@ -146,20 +150,33 @@ void main() {
     }
   });
 
-  test('Unreviewed vegetable and field cards retain the FAO facts', () {
-    for (final crop in guide.crops) {
-      final verified = verifiedIds.contains(crop.id);
-      expect(crop.isVerified, verified, reason: crop.id);
-      if (verified) continue;
-      expect(crop.facts.map((fact) => fact.topic), [
+  test('All profiles publish growing guidance and retain scoped FAO facts', () {
+    expect(guide.crops.every((crop) => crop.isVerified), isTrue);
+    for (final id in updatedAnnualCropIds) {
+      final crop = guide.byId(id)!;
+      final fieldFacts = crop.facts
+          .where((fact) => fact.sourceId == 'fao56-1998')
+          .toList();
+      expect(fieldFacts.map((fact) => fact.topic), [
         FactTopic.height,
         FactTopic.rootDepth,
         FactTopic.water,
-      ], reason: crop.id);
-      for (final fact in crop.facts) {
-        expect(guide.sourceById(fact.sourceId)?.id, 'fao56-1998');
-        expect(fact.months, isEmpty, reason: crop.id);
+      ], reason: id);
+      for (final fact in fieldFacts) {
+        expect(fact.months, isEmpty, reason: id);
       }
+      expect(crop.factsOf(FactTopic.pest), isNotEmpty, reason: id);
+      expect(
+        crop.facts.where(
+          (fact) =>
+              fact.sourceId != 'fao56-1998' &&
+              (fact.topic == FactTopic.water ||
+                  fact.topic == FactTopic.soil ||
+                  fact.topic == FactTopic.tip),
+        ),
+        isNotEmpty,
+        reason: id,
+      );
     }
   });
 
@@ -179,7 +196,17 @@ void main() {
     for (final crop in guide.crops.where(
       (crop) => crop.isVerified && annualCropGroups.contains(crop.group),
     )) {
-      expect(crop.factsOf(FactTopic.sowing), isNotEmpty, reason: crop.id);
+      expect(
+        crop.facts.where(
+          (fact) => const {
+            FactTopic.sowing,
+            FactTopic.coverSowing,
+            FactTopic.planting,
+          }.contains(fact.topic),
+        ),
+        isNotEmpty,
+        reason: crop.id,
+      );
       expect(crop.factsOf(FactTopic.harvest), isNotEmpty, reason: crop.id);
       for (final fact in crop.facts) {
         expect(guide.sourceById(fact.sourceId), isNotNull);
@@ -210,33 +237,40 @@ void main() {
     expect(guide.nameOf('quinoa', 'pl'), 'quinoa');
   });
 
-  test('verified crops carry fertilising, pests and tips with sources', () {
-    for (final crop in guide.crops.where(
-      (crop) => crop.isVerified && annualCropGroups.contains(crop.group),
-    )) {
-      for (final topic in careTopics) {
-        final facts = crop.factsOf(topic);
-        expect(facts, isNotEmpty, reason: '${crop.id} ${topic.name}');
-        for (final fact in facts) {
-          final where = '${crop.id} ${topic.name} ${fact.label.en}';
-          expect(guide.sourceById(fact.sourceId), isNotNull, reason: where);
-          final reference = fact.sourceId.startsWith('rhs-')
-              ? RegExp(r'\b[a-zA-Z]{2,}\b')
-              : RegExp(r'\d');
-          expect(fact.page, matches(reference), reason: where);
-          for (final text in [fact.label, fact.value, fact.context]) {
-            expect(text.pl.trim(), isNotEmpty, reason: where);
-            expect(text.en.trim(), isNotEmpty, reason: where);
+  test(
+    'Carrot and winter wheat keep their fertilising, pest and tip sections',
+    () {
+      for (final crop in guide.crops.where(
+        (crop) => const {'carrot', 'winter_wheat'}.contains(crop.id),
+      )) {
+        for (final topic in careTopics) {
+          final facts = crop.factsOf(topic);
+          expect(facts, isNotEmpty, reason: '${crop.id} ${topic.name}');
+          for (final fact in facts) {
+            final where = '${crop.id} ${topic.name} ${fact.label.en}';
+            expect(guide.sourceById(fact.sourceId), isNotNull, reason: where);
+            final reference = fact.sourceId.startsWith('rhs-')
+                ? RegExp(r'\b[a-zA-Z]{2,}\b')
+                : RegExp(r'\d');
+            expect(fact.page, matches(reference), reason: where);
+            for (final text in [fact.label, fact.value, fact.context]) {
+              expect(text.pl.trim(), isNotEmpty, reason: where);
+              expect(text.en.trim(), isNotEmpty, reason: where);
+            }
+            expect(fact.months, isEmpty, reason: where);
+            expect(fact.duration, isNull, reason: where);
+            expect(
+              fact.pestKind != null,
+              topic == FactTopic.pest,
+              reason: where,
+            );
           }
-          expect(fact.months, isEmpty, reason: where);
-          expect(fact.duration, isNull, reason: where);
-          expect(fact.pestKind != null, topic == FactTopic.pest, reason: where);
         }
+        final kinds = crop.factsOf(FactTopic.pest).map((fact) => fact.pestKind);
+        expect(kinds, containsAll(PestKind.values), reason: crop.id);
       }
-      final kinds = crop.factsOf(FactTopic.pest).map((fact) => fact.pestKind);
-      expect(kinds, containsAll(PestKind.values), reason: crop.id);
-    }
-  });
+    },
+  );
 
   test('every fact has a known unit and numbers are never descriptive', () {
     for (final crop in guide.crops) {

@@ -1,6 +1,6 @@
 // Widget tests for the crop guide tab: search, the scrollable group chips (also at 200% text),
 // detail sheet facts, month bar semantics, care and calendar sections (planting, pruning,
-// mowing, protection), italic Latin names, draft cards, the "Add to a place" callback and
+// mowing, protection), italic Latin names, FAO field references, the "Add to a place" callback and
 // Polish texts.
 import 'dart:io';
 
@@ -193,16 +193,13 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('a partial card shows field values and their scope', (
+  testWidgets('Radish shows growing guidance and keeps its field reference', (
     tester,
   ) async {
     await pumpGuide(tester);
     await openCard(tester, 'Radish');
-    expect(
-      find.textContaining('Polish growing dates are still under review'),
-      findsOneWidget,
-    );
-    expect(find.text('Height in the FAO model'), findsOneWidget);
+    expect(find.text('Direct sowing'), findsOneWidget);
+    expect(find.text('In spring or late summer.'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('Effective rooting depth'),
       260,
@@ -210,7 +207,6 @@ void main() {
       continuous: true,
     );
     expect(find.text('0.3–0.5 m'), findsOneWidget);
-    expect(find.text('Sowing'), findsNothing);
   });
 
   testWidgets('Add to a place closes the sheet and reports the crop id', (

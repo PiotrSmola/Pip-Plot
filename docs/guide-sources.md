@@ -2,10 +2,10 @@
 
 This log records where each published value in `assets/guide/crops.json` comes from. Each entry gives
 the source and page so that a reviewer can check the passage; no source text is copied here or into
-the app. Card text is written in our own words. Research dates: 4–5 December 2026.
+the app. Card text is written in our own words. Research dates: 4–6 December 2026.
 
-Verified cards contain sourced growing guidance. The draft vegetable and field cards contain field
-reference values and retain their status while Polish growing guidance is under review.
+All 32 cards contain sourced growing or care guidance. The atlas labels FAO modelling values
+as field references.
 
 ## Sources
 
@@ -37,6 +37,17 @@ reference values and retain their status while Polish growing guidance is under 
 | `rhs-dahlia-2026` | [How to grow dahlias](https://www.rhs.org.uk/plants/dahlia/growing-guide), Royal Horticultural Society | page section |
 | `rhs-hydrangea` | [RHS guide to shrubby hydrangeas](https://www.rhs.org.uk/plants/hydrangea/shrubby/growing-guide), Royal Horticultural Society | When to plant, Where to plant, Pruning established mopheads and lacecaps |
 | `rhs-forsythia` | [RHS guide to forsythia](https://www.rhs.org.uk/plants/forsythia/growing-guide), Royal Horticultural Society | When to plant, Quick Facts, Pruning and Training |
+| `io-radish-2020` | [Instrukcja uprawy rzodkiewki na nasiona metodami ekologicznymi](https://www.inhort.pl/files/program_wieloletni/PW_2015_2020_IO/spr_2020/3.4_Janas_Metodyka_Instrukcja_rzodkiewka.pdf), Instytut Ogrodnictwa, 2020 | printed page = PDF page |
+| `io-radish-signal-2016` | [Poradnik sygnalizatora ochrony rzodkiewki](https://www.agrofagi.com.pl/plik,1074,poradnik-sygnalizatora-rzodkiewki.pdf), Instytut Ogrodnictwa, 2016 | printed page = PDF page |
+| `rhs-radish-2026` | [How to grow radishes](https://www.rhs.org.uk/vegetables/radishes/grow-your-own), Royal Horticultural Society, 2026 | page sections |
+| `mip-lettuce-2023` | [Metodyka integrowanej produkcji sałaty polowej](https://www.gov.pl/attachment/48f2cf7f-7d6d-41fc-afe0-7da2e702b851), GIORiN, 2023 | printed page = PDF page |
+| `mip-bean-2024` | [Metodyka integrowanej produkcji fasoli szparagowej i na suche ziarno](https://www.gov.pl/attachment/b4375e6b-37a6-424a-9462-8070042ceea4), GIORiN, 2024 | printed page = PDF page − 1 |
+| `mip-pea-2025` | [Metodyka integrowanej produkcji grochu siewnego (cukrowego i łuskowego)](https://www.gov.pl/attachment/4e251f08-e12f-4ddd-bd0e-721388200e4f), GIORiN, 2025 | printed page = PDF page |
+| `mip-beetroot-2023` | [Metodyka integrowanej produkcji buraków ćwikłowych](https://www.gov.pl/attachment/9118f7cc-dff7-4c24-859e-115a8a984b5e), GIORiN, 2023 | printed page = PDF page |
+| `mip-onion-2023` | [Metodyka integrowanej produkcji cebuli](https://www.gov.pl/attachment/1db21606-391b-4302-9940-789f2efbcb17), GIORiN, 2023 | printed page = PDF page |
+| `mip-cucumber-2023` | [Metodyka integrowanej produkcji ogórków polowych](https://www.gov.pl/attachment/6a7f4f25-0ec4-4692-a494-b5813bc06984), GIORiN, 2023 | printed page = PDF page |
+| `mip-tomato-2023` | [Metodyka integrowanej produkcji pomidorów gruntowych](https://www.gov.pl/attachment/6b05bf5f-f4d0-47cd-92a7-2cf9128569d6), GIORiN, 2023 | printed page = PDF page |
+| `mip-potato-2024` | [Metodyka integrowanej produkcji ziemniaka](https://www.gov.pl/attachment/07d4d440-6a1f-44e4-a68d-ea5b34005d4e), GIORiN, 2024 | printed page = PDF page |
 
 ### Access and reuse
 
@@ -57,6 +68,15 @@ payment or sign-in.
 - The MIO, IOR, IUNG and COBORU sources in the carrot and wheat cards are cited for factual data.
   `io-carrot-organic-2024` and `iung-wheat-organic-2016` reserve all rights. The repository bundles
   the project's own CC0 crop artwork.
+
+On 6 December 2026 the eight new GIORiN attachments, the existing wheat methodology, both
+Instytut Ogrodnictwa radish PDFs and the RHS radish guide opened without payment or sign-in.
+The 2020 radish PDF explicitly calls the copy free and reserves reproduction rights. The card
+uses only the consumption-maturity range and cultivar-season facts from that document. Its
+protocol for growing seed crops does not inform garden sowing or harvest dates. RHS covers
+salad radish sowing and garden spacing. The card uses seasonal and weather cues rather than
+transferring the UK calendar months to Poland. The app reproduces no source text, tables,
+photos or diagrams from these publications.
 
 ## Carrot (`carrot`, verified)
 
@@ -603,16 +623,39 @@ Rules applied to these cards:
 | flowering | Flowering | date | `rhs-dahlia-2026` | Quick facts; Getting started |
 | tip | Storing tubers | descriptive | `rhs-dahlia-2026` | How to store dahlia tubers inside |
 
-## Draft cards
+## Polish growing guidance for the ten updated annual profiles
 
-Radish, lettuce, bush bean, pea, beetroot, onion, outdoor cucumber, outdoor tomato, potato and spring wheat
-are `draft` while their Polish growing guidance is under review. They include the FAO field-model
-parameters documented at the end of this log.
+| Profile | Sowing or planting | Cultivation | Harvest and identification |
+| --- | --- | --- | --- |
+| Radish | RHS, Sowing and Thinning seedlings, for salad radish | RHS, Watering and Common Problems; IO 2020 p. 6 for seasonal cultivar choice | RHS, Harvesting; IO 2020 p. 5 for edible maturity; IO 2016 p. 14 for flea beetles |
+| Lettuce | pp. 8 and 10 for early seedlings and early planting under fleece | pp. 7, 10 and 12 for temperature, planting depth and water | pp. 8 and 43 for butterhead timing and handling; pp. 27 and 43 for downy mildew |
+| Dwarf green bean | p. 6 for sowing, depth and spacing for repeatedly picked dwarf cultivars | pp. 4–6 for site and water | p. 39 for pod maturity and first picking; pp. 21–22 for anthracnose |
+| Pea | p. 8 for sowing, depth and spacing | pp. 8–9 for pH, nitrogen and water | p. 9 for snow pea and shelling pea harvest; pp. 31–32 for pea aphids |
+| Beetroot | p. 10 for sowing by intended use and seed cluster depth | pp. 7 and 14 for pH, thinning and water | pp. 10 and 45 for bunching, fresh use and storage harvest; p. 26 for leaf spot |
+| Onion | pp. 9–11 for direct sowing, transplants and sets | pp. 6 and 15 for soil and water | p. 39 for storage maturity; p. 30 for onion fly |
+| Outdoor cucumber | pp. 8–9 for direct and early covered sowing, depth and spacing | pp. 5 and 14 for site and water | p. 44 for fruit maturity; p. 27 for cucurbit downy mildew |
+| Outdoor tomato | pp. 8–10 for seedlings, transplanting and cultivar spacing | pp. 5, 8–9 and 18 for site, training and water | p. 29 for fresh picking; p. 24 for late blight |
+| Potato | pp. 23–25 for regional planting, soil temperature, in-row spacing and depth | pp. 10–11 and 13 for water and pH | p. 66 for the mature harvest window; p. 45 for Colorado potato beetles |
+| Spring wheat | `mip-wheat-2023` pp. 27 and 29 for sowing, depth and spacing | pp. 9–10 for soil and preceding crops | p. 85 for crop maturity and grain moisture; p. 60 for cereal leaf beetles |
+
+Pages refer to the profile's GIORiN source unless the table specifies another document. The
+garden cards use growth stages, hand-picking criteria, planting distances independent of
+equipment and soil or weather cues. Potato row widths linked to equipment, field irrigation
+doses, seed rates per hectare, pesticide schedules and processing grades are outside the
+published guidance. Spring wheat distances and moisture are identified as field guidance.
+The existing FAO figures for each of the ten profiles remain documented below.
 
 ## Not found / omitted
 
 Not found in the sources (left out, to be recorded in `docs/PLAN.md`):
 
+- Radish: a verified Polish month-by-month schedule for outdoor salad cultivars. The card shows
+  seasonal guidance from RHS and edible maturity from Instytut Ogrodnictwa.
+- Bush bean and radish: the sources give elapsed time from sowing, which the card displays as a range.
+- Onion, cucumber, tomato and spring wheat: the cited harvest advice gives a maturity criterion
+  applicable to these entries. The app displays it without inferring a universal month range.
+- Potato: the published August–September window expressly excludes early potatoes. The chart
+  is labelled accordingly.
 - Carrot: an explicit sun requirement (full sun or hours of sun); only "avoid shaded sites" was found.
 - Carrot: in-row plant spacing or thinning distance; only seeds per m² were found.
 - Carrot: regional sowing differences.

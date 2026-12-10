@@ -115,7 +115,8 @@ fence, when it was sown and how much was harvested.
 - [x] Mass/count totals; grain moisture only for wheat
 - [x] JSON export/import through the Android document picker with validation and rollback
 - [x] 9 tests (data, editor gestures, first sowing from the guide, backup round trip)
-- [ ] Guide cards hold only FAO-56 crop height and rooting depth plus generic notes — not the planned content
+- Prototype cards started with FAO field figures and generic notes. See the later atlas stages for
+  the source review and growing guidance.
 
 ### Stage 0 — setup
 
@@ -142,7 +143,7 @@ fence, when it was sown and how much was harvested.
 - [x] Carrot card from IOR-PIB / other public sources, PL and EN
 - [x] Winter wheat card (sowing, water needs by growth stage, grain moisture at harvest vs. storage)
 - [x] 12-month bar with text equivalent; Source Serif titles
-- [x] Prototype guide removed; the other 10 crops are draft cards with names only
+- [x] Replace the prototype guide with the first verified cards and profiles for the ten other crops.
 - [ ] Owner reads both verified cards against the cited pages
 - [ ] Offline scenario on a fresh install in airplane mode (owner, phone)
 - Not found in free sources, left out of the cards: an explicit full-sun or hours-of-sun requirement,
@@ -197,7 +198,7 @@ fence, when it was sown and how much was harvested.
       zoological convention writes in roman: decide whether family names stay italic
 - [ ] MIP-P tab. 4 states 307 days to harvest but its phase durations add up to about 267–280 days; the
       card publishes the stated totals
-- [ ] Care topics for the 10 draft crops
+- [x] Add basic cultivation and pest or disease identification for the ten remaining annual profiles.
 - [x] Useful tools for each kind of work: the job form has an expandable "Useful tools" section with
       common hand tools for a home garden and, where relevant, a small field, each with a one-line use
       in PL and EN (`lib/ui/common/job_tools.dart`); general know-how, so no numbers, brands or sources
@@ -262,8 +263,6 @@ fence, when it was sown and how much was harvested.
 
 - [x] Screenshot tests (`SCREENSHOTS=1`) for PL/EN, dark theme, 200% text, landscape, tablet, foldable
       and the seasonal welcome screen
-- [ ] Verify Polish growing guidance for the remaining 10 cards. Each now has sourced FAO field values
-      for canopy height, effective root depth and mid-season water use.
 - [ ] Physical phone check of the editor (owner)
 - [x] English README with features, a screenshot gallery (PL/EN, each palette, light/dark), Android
       beta installation, build and test commands, data and privacy, sources and licences
@@ -283,6 +282,17 @@ fence, when it was sown and how much was harvested.
 - [x] Prepare the Android 0.2.0-beta.1 tagged release.
 - [ ] Phone check for 0.2 beta. Take a photo and import one from the gallery, restore a photo
       backup, then verify a local reminder with the screen locked.
+
+### Polish growing guidance for the remaining ten cards
+
+- [x] Verify public access and cite reusable facts from public sources.
+- [x] Add sourced Polish and English sowing or planting, cultivation and harvest guidance for the
+      remaining nine vegetables and spring wheat. Keep FAO figures scoped to field conditions.
+- [x] Update the atlas documentation and prepare the 0.2.0-beta.2 Android release.
+- [x] Link directly to the latest beta APK at the top of the README. Update the link for every tag.
+- Open source gaps remain for a Polish month-by-month salad radish calendar and a general spring
+  wheat harvest window. Keep radish season and maturity guidance and use grain maturity for wheat.
+  See the editorial log for other values left out and the sources behind each card.
 
 ### Open questions
 
