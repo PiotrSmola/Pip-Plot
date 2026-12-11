@@ -7,9 +7,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/garden_snapshot.dart';
-import '../data/garden_database.dart' show WorkKind;
+import '../data/garden_database.dart' show GardenPalette, WorkKind;
 import '../data/garden_device.dart';
 import '../data/providers.dart';
+import '../ui/common/botanical_art.dart';
 import '../ui/common/localized.dart';
 import '../ui/common/season_scene.dart';
 import '../ui/forms/planting_forms.dart';
@@ -94,6 +95,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final snapshot = snapshotValue.valueOrNull;
     final guide = guideValue.valueOrNull;
     final palette = snapshot?.preferences.palette;
+    final welcome =
+        snapshot != null &&
+        snapshot.selectedPlot == null &&
+        (tab == _View.overview || tab == _View.plan);
     final theme = Theme.of(context);
     final ornamental = snapshot?.selectedPlot?.ornamental == true;
     final titles = [
@@ -130,6 +135,55 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
     final visibleCount = slots < destinations.length ? slots - 1 : slots;
     final more = !rail && visibleCount < destinations.length;
+    final plot = snapshot?.selectedPlot;
+    final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+    final wide =
+        constraints.maxWidth - padding.horizontal >= 392 && scale <= 1.05;
+    final selector =
+        plot == null ||
+            tab == _View.guide ||
+            tab == _View.seeds ||
+            snapshot == null
+        ? null
+        : TextButton(
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              backgroundColor: theme.colorScheme.secondaryContainer,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(13),
+              ),
+            ),
+            onPressed: () => showSeasonSheet(context, ref, snapshot),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.location_on_outlined, size: 17),
+                const SizedBox(width: 4),
+                if (wide) ...[
+                  Flexible(
+                    child: Text(
+                      plot.name,
+                      style: const TextStyle(fontSize: 13),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  Text(
+                    ' · ${snapshot.selectedSeason!.harvestYear}',
+                    style: const TextStyle(fontSize: 13),
+                  ),
+                ] else
+                  Flexible(
+                    child: Text(
+                      '${plot.name} · ${snapshot.selectedSeason!.harvestYear}',
+                      style: const TextStyle(fontSize: 13),
+                    ),
+                  ),
+                const SizedBox(width: 3),
+                const Icon(Icons.expand_more, size: 17),
+              ],
+            ),
+          );
     final content = Builder(
       builder: (context) {
         if (snapshot == null || guide == null) {
@@ -160,40 +214,50 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               child: ListView(
                 key: PageStorageKey((tab, snapshot.selectedSeason?.id)),
                 clipBehavior: Clip.none,
-                padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
+                padding: const EdgeInsets.fromLTRB(18, 16, 18, 28),
                 children: [
-                  if (snapshot.selectedPlot case final plot?
-                      when tab != _View.guide && tab != _View.seeds)
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: TextButton.icon(
-                        style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                        onPressed: () =>
-                            showSeasonSheet(context, ref, snapshot),
-                        icon: const Icon(Icons.location_on_outlined, size: 18),
-                        label: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Flexible(
-                              child: Text(
-                                '${plot.name}  ·  '
-                                '${snapshot.selectedSeason!.harvestYear}',
+                  if (!welcome || tab == _View.plan) ...[
+                    if (!wide && selector != null)
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: selector,
+                      ),
+                    Semantics(
+                      header: true,
+                      child: LayoutBuilder(
+                        builder: (context, bounds) {
+                          final sprig =
+                              bounds.maxWidth >= 360 &&
+                              scale <= 1.05 &&
+                              !welcome;
+                          return Row(
+                            children: [
+                              Expanded(
+                                child: tab == _View.calendar
+                                    ? FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        alignment:
+                                            AlignmentDirectional.centerStart,
+                                        child: title,
+                                      )
+                                    : title,
                               ),
-                            ),
-                            const Icon(Icons.arrow_drop_down),
-                          ],
-                        ),
+                              if (sprig)
+                                SizedBox(
+                                  width: 68,
+                                  height: 46,
+                                  child: OverflowBox(
+                                    maxHeight: 76,
+                                    child: BotanicalSprig(palette, width: 64),
+                                  ),
+                                ),
+                            ],
+                          );
+                        },
                       ),
                     ),
-                  if (tab == _View.calendar)
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: AlignmentDirectional.centerStart,
-                      child: title,
-                    )
-                  else
-                    title,
-                  const SizedBox(height: 18),
+                    SizedBox(height: tab == _View.overview ? 1 : 16),
+                  ],
                   _tabBody(snapshot, guide),
                 ],
               ),
@@ -214,6 +278,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         extendBody: true,
         extendBodyBehindAppBar: true,
         appBar: _GardenHeader(
+          selector: wide ? selector : null,
           onSettings: snapshot == null
               ? null
               : () => showSettingsSheet(context, ref, snapshot),
@@ -221,13 +286,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         body: Stack(
           fit: StackFit.expand,
           children: [
-            if (palette != null)
+            if (palette != null || welcome)
               SeasonPageBackground(
-                palette: palette,
+                palette: palette ?? GardenPalette.spring,
+                revealForeground:
+                    scale <= 1.15 &&
+                    (!welcome &&
+                        switch (tab) {
+                          _View.tasks ||
+                          _View.seeds ||
+                          _View.guide ||
+                          _View.journal => true,
+                          _View.plan => ornamental,
+                          _ => false,
+                        }),
                 welcome:
-                    snapshot?.selectedPlot == null &&
-                    (tab == _View.overview || tab == _View.plan),
+                    welcome &&
+                    tab == _View.overview &&
+                    constraints.maxHeight > 700 &&
+                    MediaQuery.textScalerOf(context).scale(16) <= 19,
               ),
+            const IgnorePointer(child: CustomPaint(painter: PaperGrain())),
             SafeArea(
               top: false,
               bottom: false,
@@ -266,22 +345,82 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         endDrawer: more
             ? Drawer(
                 child: SafeArea(
-                  child: ListView(
-                    padding: const EdgeInsets.all(12),
+                  child: Column(
                     children: [
-                      for (
-                        var index = visibleCount;
-                        index < destinations.length;
-                        index++
-                      )
-                        ListTile(
-                          leading: Icon(destinations[index].icon),
-                          title: Text(destinations[index].label),
-                          selected: tab.index == index,
-                          onTap: () {
-                            Navigator.pop(context);
-                            setState(() => tab = _View.values[index]);
-                          },
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(24, 18, 12, 14),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                context.t.moreDestinations,
+                                style: theme.textTheme.headlineSmall,
+                              ),
+                            ),
+                            IconButton(
+                              onPressed: () => Navigator.pop(context),
+                              icon: const Icon(Icons.close),
+                              tooltip: MaterialLocalizations.of(context)
+                                  .closeButtonTooltip,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Divider(height: 1),
+                      Expanded(
+                        child: ListView(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 14,
+                          ),
+                          children: [
+                            for (
+                              var index = visibleCount;
+                              index < destinations.length;
+                              index++
+                            )
+                              ListTile(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                leading: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(13),
+                                    color: theme.colorScheme.secondaryContainer,
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(10),
+                                    child: Icon(
+                                      destinations[index].icon,
+                                      color: theme.colorScheme.primary,
+                                    ),
+                                  ),
+                                ),
+                                title: Text(destinations[index].label),
+                                trailing: const Icon(
+                                  Icons.chevron_right,
+                                  size: 19,
+                                ),
+                                selected: tab.index == index,
+                                selectedTileColor:
+                                    theme.colorScheme.primaryContainer,
+                                onTap: () {
+                                  Navigator.pop(context);
+                                  setState(() => tab = _View.values[index]);
+                                },
+                              ),
+                          ],
+                        ),
+                      ),
+                      if (constraints.maxHeight >= 790 &&
+                          MediaQuery.textScalerOf(context).scale(16) <= 18)
+                        SizedBox(
+                          height: 145,
+                          width: double.infinity,
+                          child: SeasonScene(
+                            palette: palette ?? GardenPalette.spring,
+                            dark: theme.brightness == Brightness.dark,
+                          ),
                         ),
                     ],
                   ),
@@ -394,7 +533,8 @@ enum _View {
 }
 
 class _GardenHeader extends StatelessWidget implements PreferredSizeWidget {
-  const _GardenHeader({required this.onSettings});
+  const _GardenHeader({required this.onSettings, required this.selector});
+  final Widget? selector;
 
   final VoidCallback? onSettings;
 
@@ -421,13 +561,18 @@ class _GardenHeader extends StatelessWidget implements PreferredSizeWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.spa_outlined, color: colors.primary),
+                          CustomPaint(
+                            painter: GardenMark(colors.primary),
+                            size: const Size.square(34),
+                          ),
                           const SizedBox(width: 8),
                           Text(
                             'Pip & Plot',
                             style: TextStyle(
                               fontFamily: serifFamily,
                               fontSize: 25,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: -.6,
                               color: colors.onSurface,
                             ),
                           ),
@@ -435,11 +580,19 @@ class _GardenHeader extends StatelessWidget implements PreferredSizeWidget {
                       ),
                     ),
                   ),
+                  if (selector != null)
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 184),
+                      child: selector,
+                    ),
                   SizedBox.square(
                     dimension: 48,
                     child: IconButton(
                       tooltip: context.t.settings,
                       onPressed: onSettings,
+                      style: IconButton.styleFrom(
+                        foregroundColor: colors.primary,
+                      ),
                       icon: const Icon(Icons.tune),
                     ),
                   ),

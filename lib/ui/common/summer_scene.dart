@@ -6,7 +6,12 @@ import 'package:material_ui/material_ui.dart';
 
 import 'scene_parts.dart';
 
-void paintSummerScene(Canvas canvas, bool dark) {
+void paintSummerScene(Canvas canvas, bool dark, {required bool portrait}) {
+  final sun = portrait
+      ? const Offset(221, 71)
+      : dark
+      ? const Offset(392, 36)
+      : const Offset(398, 34);
   final tone = SceneTone(
     dark: dark,
     night: const Color(0xff0f1c33),
@@ -27,7 +32,7 @@ void paintSummerScene(Canvas canvas, bool dark) {
       const Rect.fromLTWH(0, 0, sceneWidth, 90),
       const Color(0xfff4f1dc),
     );
-    paintMoon(canvas, const Offset(392, 36), 13, const Color(0xfff6efcf));
+    paintMoon(canvas, sun, portrait ? 10 : 13, const Color(0xfff6efcf));
   } else {
     paintSky(
       canvas,
@@ -35,7 +40,7 @@ void paintSummerScene(Canvas canvas, bool dark) {
       const [0, .55, 1],
     );
     paintCirrus(canvas, tone, seed: 27);
-    paintSun(canvas, const Offset(398, 34), 13, const Color(0xfffff0a6));
+    paintSun(canvas, sun, portrait ? 10 : 13, const Color(0xfffff0a6));
   }
   final cloud = dark ? const Color(0xff2c4265) : const Color(0xffffffff);
   final cloudShade = dark ? const Color(0xff233759) : const Color(0xffd9ecf4);
@@ -43,6 +48,11 @@ void paintSummerScene(Canvas canvas, bool dark) {
   paintCloud(canvas, const Offset(250, 22), .65, cloud, cloudShade);
   paintCloud(canvas, const Offset(330, 58), .5, cloud, cloudShade);
   if (!dark) {
+    if (portrait) {
+      paintBird(canvas, const Offset(284, 55), 3, const Color(0xff48594f));
+      paintBird(canvas, const Offset(297, 60), 2.3, const Color(0xff48594f));
+      paintBird(canvas, const Offset(285, 68), 2, const Color(0xff48594f));
+    }
     paintBird(canvas, const Offset(180, 40), 3, const Color(0xff4b5a63));
     paintBird(canvas, const Offset(192, 34), 2.4, const Color(0xff4b5a63));
     paintBird(canvas, const Offset(202, 42), 2, const Color(0xff4b5a63));
@@ -84,6 +94,27 @@ void paintSummerScene(Canvas canvas, bool dark) {
   }
   canvas.drawPath(swaths, fill(tone(const Color(0xff83af60))));
   _paintBarn(canvas, const Offset(96, 103), tone, dark);
+  canvas.save();
+  canvas.translate(228, 108);
+  canvas.scale(.59);
+  _paintBarn(canvas, Offset.zero, tone, dark);
+  canvas.restore();
+  for (final (x, y, s) in [
+    (203.0, 110.0, .38),
+    (258.0, 109.0, .24),
+    (265.0, 109.0, .36),
+  ]) {
+    paintTree(
+      canvas,
+      Offset(x, y),
+      s,
+      trunk: tone(const Color(0xff754b34)),
+      leaf: tone(const Color(0xff659853)),
+      light: tone(const Color(0xffa4c665)),
+      shadow: tone(const Color(0xff436a3b)),
+      seed: x.toInt(),
+    );
+  }
   paintTree(
     canvas,
     const Offset(312, 108),

@@ -38,7 +38,13 @@ written before that check, so the broken screen can still be inspected.
 ## Files
 
 Names follow `<device>_<language>[_dark][_<palette>][_text200]_<screen>.png`. The
-[gallery](screenshots/gallery.md) shows a selection of screens in both languages.
+[beta gallery](screenshots/gallery.md) shows the published designs. The [illustrated garden preview](preview/README.md) shows the new screens on this branch. WebP previews use the original capture dimensions. The full PNG files remain in `build/screenshots/` after a test run.
+
+For a quick check of the seasonal welcome screens, drawer and settings, run the following command.
+
+```sh
+SCREENSHOTS=1 flutter test --timeout 120s test/screenshots --name 'gallery_pl_.*welcome|phone_pl_summer_more|phone_pl_spring_(styles|seasons|settings)'
+```
 
 | Device | Size | Cases |
 | --- | --- | --- |

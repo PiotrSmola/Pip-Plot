@@ -50,27 +50,35 @@ class _JournalTabState extends ConsumerState<JournalTab> {
           label: Text(context.t.addJob),
         ),
         const SizedBox(height: 16),
-        choiceInput(context.t.beds, bedId, {
-          allBeds: context.t.allBeds,
-          for (final bed in beds) bed.id: bed.name,
-        }, (value) => setState(() => bedFilter = value)),
-        const SizedBox(height: 12),
-        choiceInput(
-          context.t.workType,
-          kindFilter?.name ?? allKinds,
-          {
-            allKinds: context.t.allKinds,
-            for (final kind in WorkKind.values)
-              kind.name: workKindLabel(kind, context.t),
-          },
-          (value) =>
-              setState(() => kindFilter = WorkKind.values.asNameMap()[value]),
-          iconFor: (value) {
-            final kind = WorkKind.values.asNameMap()[value];
-            return kind == null ? null : WorkIcon(kind, size: 24);
-          },
+        ControlPair(
+          first: choiceInput(
+            context.t.beds,
+            bedId,
+            {
+              allBeds: context.t.allBeds,
+              for (final bed in beds) bed.id: bed.name,
+            },
+            (value) => setState(() => bedFilter = value),
+            compact: true,
+          ),
+          second: choiceInput(
+            context.t.workType,
+            kindFilter?.name ?? allKinds,
+            {
+              allKinds: context.t.allKinds,
+              for (final kind in WorkKind.values)
+                kind.name: workKindLabel(kind, context.t),
+            },
+            (value) =>
+                setState(() => kindFilter = WorkKind.values.asNameMap()[value]),
+            compact: true,
+            iconFor: (value) {
+              final kind = WorkKind.values.asNameMap()[value];
+              return kind == null ? null : WorkIcon(kind, size: 24);
+            },
+          ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         if (jobs.isEmpty)
           QuietState(Icons.menu_book_outlined, context.t.noJobs),
         for (final job in jobs) _JobCard(snapshot: snapshot, job: job),
@@ -91,14 +99,21 @@ class _JobCard extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ListTile(
-          leading: CircleAvatar(
-            backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-            child: WorkIcon(job.kind),
+          leading: GardenStamp(WorkIcon(job.kind, size: 32)),
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context.dayLabel(job.day),
+                style: Theme.of(context).textTheme.labelMedium
+                    ?.copyWith(color: Theme.of(context).colorScheme.primary),
+              ),
+              const SizedBox(height: 3),
+              Text(workKindLabel(job.kind, context.t)),
+            ],
           ),
-          title: Text(workKindLabel(job.kind, context.t)),
           subtitle: Text(
             [
-              context.dayLabel(job.day),
               snapshot
                   .targetBedIds(job.id)
                   .map((id) => snapshot.bed(id)!.name)

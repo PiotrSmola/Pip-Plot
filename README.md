@@ -6,6 +6,8 @@
 
 [All releases and checksums](https://github.com/PiotrSmola/Pip-Plot/releases)
 
+**[Illustrated garden preview](docs/preview/README.md)** · Screenshots from the experimental branch with a side-by-side comparison against the published beta.
+
 An offline garden planner and growing journal for Android. Draw your beds, record what grows in each
 place and see what you sowed, tended and harvested in previous seasons. Available in Polish and English.
 

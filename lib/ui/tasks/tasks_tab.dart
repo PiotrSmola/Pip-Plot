@@ -28,19 +28,24 @@ class TasksTab extends ConsumerWidget {
     final pending = tasks.where((task) => task.completedDay == null).toList();
     final done = tasks.where((task) => task.completedDay != null).toList()
       ..sort((a, b) => b.completedDay!.compareTo(a.completedDay!));
+    final add = FilledButton.icon(
+      onPressed: () => showTaskForm(context, ref, snapshot),
+      icon: const Icon(Icons.add),
+      label: Text(context.t.addTask),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FilledButton.icon(
-          onPressed: () => showTaskForm(context, ref, snapshot),
-          icon: const Icon(Icons.add),
-          label: Text(context.t.addTask),
-        ),
-        if (onCalendar != null)
-          OutlinedButton.icon(
-            onPressed: onCalendar,
-            icon: const Icon(Icons.calendar_month_outlined),
-            label: Text(context.t.calendarTitle),
+        if (onCalendar == null)
+          add
+        else
+          ControlPair(
+            first: add,
+            second: OutlinedButton.icon(
+              onPressed: onCalendar,
+              icon: const Icon(Icons.calendar_month_outlined),
+              label: Text(context.t.calendarTitle),
+            ),
           ),
         const SizedBox(height: 12),
         if (pending.isEmpty)
@@ -78,30 +83,29 @@ class TaskCard extends ConsumerWidget {
     final completed = task.completedDay;
     final minute = task.reminderMinute;
     final due = task.day.compareTo(asOfDay ?? today());
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final overdue = completed == null && due < 0;
+    final timing = completed != null
+        ? '${context.t.completedTasks} · ${context.dayLabel(completed)}'
+        : due == 0
+        ? context.t.dueToday
+        : '${overdue ? context.t.overdueTask : context.t.dueDate} · ${context.dayLabel(task.day)}';
     final labels = [
-      bed.name,
-      if (completed != null)
-        '${context.t.completedTasks} · ${context.dayLabel(completed)}'
-      else ...[
-        '${context.t.dueDate} · ${context.dayLabel(task.day)}',
-        if (due < 0) context.t.overdueTask,
-        if (due == 0) context.t.dueToday,
-        if (minute != null)
-          '${context.t.taskReminder} · ${_timeOf(minute).format(context)}',
-      ],
+      if (completed == null && minute != null)
+        '${context.t.taskReminder} · ${_timeOf(minute).format(context)}',
       if (task.repeatGroup != null) context.t.taskRepeated,
-      if (task.note.isNotEmpty) task.note,
     ];
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.fromLTRB(14, 14, 12, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                WorkIcon(task.kind),
+                GardenStamp(WorkIcon(task.kind, size: 32)),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -111,7 +115,12 @@ class TaskCard extends ConsumerWidget {
                         workKindLabel(task.kind, context.t),
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
-                      for (final label in labels) Text(label),
+                      Text(
+                        bed.name,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -163,26 +172,70 @@ class TaskCard extends ConsumerWidget {
                 ),
               ],
             ),
-            if (completed == null)
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  icon: const Icon(Icons.check),
-                  label: Text(context.t.completeTask),
-                  onPressed: () async {
-                    try {
-                      await repository.completeTask(task.id, today());
-                      if (context.mounted) {
-                        showMessage(context, context.t.taskLogged);
-                      }
-                    } catch (error) {
-                      if (context.mounted) {
-                        showMessage(context, problemMessage(error, context.t));
-                      }
-                    }
-                  },
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    color: overdue
+                        ? colors.errorContainer
+                        : completed != null || due == 0
+                        ? colors.primaryContainer
+                        : colors.surfaceContainerHigh,
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
+                  child: Text(
+                    timing,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: overdue
+                          ? colors.onErrorContainer
+                          : colors.onSurface,
+                    ),
+                  ),
                 ),
+                for (final label in labels)
+                  Text(label, style: theme.textTheme.bodySmall),
+              ],
+            ),
+            if (task.note.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 9),
+                child: Text(task.note),
               ),
+            if (completed == null) ...[
+              const SizedBox(height: 10),
+              TextButton.icon(
+                style: TextButton.styleFrom(
+                  backgroundColor: colors.surfaceContainerHigh,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  minimumSize: const Size(48, 48),
+                ),
+                icon: const Icon(Icons.check),
+                label: Text(context.t.completeTask),
+                onPressed: () async {
+                  try {
+                    await repository.completeTask(task.id, today());
+                    if (context.mounted) {
+                      showMessage(context, context.t.taskLogged);
+                    }
+                  } catch (error) {
+                    if (context.mounted) {
+                      showMessage(context, problemMessage(error, context.t));
+                    }
+                  }
+                },
+              ),
+            ],
           ],
         ),
       ),

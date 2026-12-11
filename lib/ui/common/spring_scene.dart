@@ -16,7 +16,12 @@ const _petals = [
   Color(0xff8fb8f0),
 ];
 
-void paintSpringScene(Canvas canvas, bool dark) {
+void paintSpringScene(Canvas canvas, bool dark, {required bool portrait}) {
+  final sun = portrait
+      ? const Offset(222, 69)
+      : dark
+      ? const Offset(84, 32)
+      : const Offset(88, 34);
   final tone = SceneTone(
     dark: dark,
     night: const Color(0xff241b3d),
@@ -40,8 +45,8 @@ void paintSpringScene(Canvas canvas, bool dark) {
     );
     paintMoon(
       canvas,
-      const Offset(84, 32),
-      11,
+      sun,
+      portrait ? 10 : 11,
       const Color(0xfffbeedd),
       sky: duskSky,
     );
@@ -52,7 +57,7 @@ void paintSpringScene(Canvas canvas, bool dark) {
       const [0, .55, 1],
     );
     paintCirrus(canvas, tone, seed: 11);
-    paintSun(canvas, const Offset(88, 34), 12, const Color(0xfffff1b8));
+    paintSun(canvas, sun, portrait ? 10 : 12, const Color(0xfffff1b8));
     paintCloud(
       canvas,
       const Offset(300, 30),
@@ -120,7 +125,9 @@ void paintSpringScene(Canvas canvas, bool dark) {
   for (final (x, y, s, seed) in const [
     (54.0, 146.0, 1.15, 2),
     (222.0, 121.0, .40, 6),
-    (168.0, 124.0, .62, 4),
+    (168.0, 124.0, .72, 4),
+    (132.0, 134.0, .88, 8),
+    (246.0, 138.0, .89, 11),
     (430.0, 142.0, 1.0, 9),
   ]) {
     paintTree(
@@ -136,6 +143,27 @@ void paintSpringScene(Canvas canvas, bool dark) {
       blossomCount: 72,
     );
   }
+  final path = Path()
+    ..moveTo(195, 120)
+    ..cubicTo(242, 125, 155, 136, 208, 156)
+    ..quadraticBezierTo(239, 169, 215, 200)
+    ..lineTo(260, 200)
+    ..cubicTo(263, 157, 191, 153, 198, 140)
+    ..cubicTo(205, 129, 231, 124, 195, 120);
+  canvas.drawPath(path, stroke(tone(const Color(0xff80ae53)), 1.5));
+  canvas.drawPath(path, fill(tone(const Color(0xffefd59d))));
+  canvas.save();
+  canvas.clipPath(path);
+  final gravel = math.Random(75);
+  for (var i = 0; i < 460; i++) {
+    final y = 120 + gravel.nextDouble() * 80;
+    final w = (y - 110) * .052;
+    canvas.drawOval(
+      Rect.fromLTWH(181 + gravel.nextDouble() * 80, y, w, w * .23),
+      fill(tone(i.isEven ? const Color(0xffffebbd) : const Color(0xffd5b17a))),
+    );
+  }
+  canvas.restore();
   final petals = Path();
   for (final (baseX, baseY, spread) in const [
     (54.0, 107.0, 40.0),

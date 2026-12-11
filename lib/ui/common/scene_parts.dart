@@ -32,7 +32,7 @@ Paint stroke(Color color, double width) => Paint()
 void paintSky(Canvas canvas, List<Color> colors, List<double> stops) {
   const rect = Rect.fromLTWH(0, 0, sceneWidth, sceneHeight);
   canvas.drawRect(
-    rect,
+    Rect.fromLTRB(0, -sceneHeight, sceneWidth, sceneHeight),
     Paint()
       ..shader = LinearGradient(
         begin: Alignment.topCenter,
@@ -225,7 +225,7 @@ void paintHill(
   final random = math.Random(bounds.top.round());
   final shade = Path();
   final glints = Path();
-  for (var i = 0; i < 340; i++) {
+  for (var i = 0; i < 620; i++) {
     final x = random.nextDouble() * sceneWidth;
     final y = bounds.top + random.nextDouble() * bounds.height;
     final depth = (y - bounds.top) / bounds.height;
@@ -299,30 +299,63 @@ void paintTree(
     (8.0, -59.0, 9.0),
     (-8.0, -61.0, 8.5),
   ];
+  final bark = Path()
+    ..moveTo(-2, -.8)
+    ..quadraticBezierTo(-.8, -13, -1.2, -25)
+    ..moveTo(-1, -18)
+    ..quadraticBezierTo(-6, -23, -10, -24)
+    ..moveTo(1, -13)
+    ..quadraticBezierTo(10, -22, 14, -30);
+  canvas.drawPath(bark, stroke(trunk, 1.3));
+  canvas.drawPath(bark, stroke(Color.lerp(trunk, light, .36)!, .55));
   for (final (x, y, r) in canopy) {
-    canvas.drawCircle(Offset(x + 2, y + 2.5), r, fill(shadow));
+    canvas.drawCircle(Offset(x + 1.2, y + 2.2), r, fill(shadow));
   }
+  final specks = [Path(), Path(), Path()];
   for (final (x, y, r) in canopy) {
-    canvas.drawCircle(Offset(x, y), r, fill(leaf));
+    final bounds = Rect.fromCircle(center: Offset(x, y), radius: r);
+    final wash = Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [light, leaf, shadow],
+        stops: const [0, .5, 1],
+      ).createShader(bounds);
+    final crown = Path()..addOval(bounds.deflate(.9));
+    for (var i = 0; i < 19; i++) {
+      final a = 2 * math.pi * i / 19;
+      final center = Offset(
+        x + math.cos(a) * r * .85,
+        y + math.sin(a) * r * .85,
+      );
+      crown.addOval(
+        Rect.fromCircle(center: center, radius: 1 + random.nextDouble() * 2.5),
+      );
+    }
+    canvas.drawPath(crown, wash);
+    for (var i = 0; i < 72; i++) {
+      final angle = random.nextDouble() * math.pi * 2;
+      final distance = math.sqrt(random.nextDouble()) * r * 1.12;
+      final dx = math.cos(angle) * distance;
+      final dy = math.sin(angle) * distance;
+      final side = (dx + dy) / r + random.nextDouble() * 2 - 1;
+      final mark = specks[side < -.44 ? 0 : (side > .47 ? 2 : 1)];
+      final len = .85 + random.nextDouble() * 2.7;
+      final left = x + dx - len * .5;
+      final top = y + dy;
+      mark
+        ..moveTo(left, top)
+        ..relativeQuadraticBezierTo(.3 * len, -.7 * len, len, -.3 * len)
+        ..relativeQuadraticBezierTo(-.3 * len, .6 * len, -len, .3 * len)
+        ..close();
+    }
   }
-  for (final (x, y, r) in canopy) {
-    canvas.drawCircle(Offset(x - r * .3, y - r * .35), r * .45, fill(light));
-  }
-  for (var i = 0; i < 64; i++) {
-    final (x, y, r) = canopy[random.nextInt(canopy.length)];
-    final angle = random.nextDouble() * math.pi * 2;
-    final distance = math.sqrt(random.nextDouble()) * r * .93;
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(
-          x + math.cos(angle) * distance,
-          y + math.sin(angle) * distance,
-        ),
-        width: 3.2,
-        height: 2,
-      ),
-      fill(i.isEven ? light : shadow),
-    );
+  for (final (index, color) in [
+    Color.lerp(light, Colors.white, .24)!,
+    leaf,
+    shadow,
+  ].indexed) {
+    canvas.drawPath(specks[index], fill(color.withValues(alpha: .78)));
   }
   for (var i = 0; i < blossomCount && blossoms.isNotEmpty; i++) {
     final (x, y, r) = canopy[random.nextInt(canopy.length)];
@@ -346,26 +379,31 @@ void paintDistantTree(
   Color color,
   Color light,
 ) {
-  canvas.drawRect(
-    Rect.fromLTWH(base.dx - .5, base.dy - height * .3, 1, height * .3),
-    fill(color),
+  canvas.save();
+  canvas.translate(base.dx, base.dy);
+  canvas.scale(height / 12);
+  canvas.drawPath(
+    Path()
+      ..moveTo(0, 0)
+      ..lineTo(.3, -7)
+      ..lineTo(-2, -8),
+    stroke(color, .75),
   );
-  canvas.drawOval(
-    Rect.fromCenter(
-      center: base.translate(0, -height * .62),
-      width: height * .55,
-      height: height * .8,
-    ),
-    fill(color),
-  );
-  canvas.drawOval(
-    Rect.fromCenter(
-      center: base.translate(-height * .08, -height * .72),
-      width: height * .22,
-      height: height * .38,
-    ),
-    fill(light),
-  );
+  for (final (x, y, r) in const [
+    (0.0, -9.6, 2.4),
+    (-1.6, -7.2, 2.3),
+    (1.6, -7.5, 2.4),
+    (.1, -5.7, 2.8),
+  ]) {
+    canvas.drawCircle(Offset(x, y), r, fill(color));
+    canvas.drawCircle(
+      Offset(x - .42, y - .72),
+      r * .73,
+      fill(light.withValues(alpha: .83)),
+    );
+    canvas.drawOval(Rect.fromLTWH(x - 2, y - 1.6, 1.4, .84), fill(light));
+  }
+  canvas.restore();
 }
 
 void paintFence(

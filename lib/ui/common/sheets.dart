@@ -26,11 +26,14 @@ Future<void> showSheet(BuildContext context, String title, Widget child) =>
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                title,
-                style: Theme.of(sheetContext).textTheme.headlineSmall,
+              Semantics(
+                header: true,
+                child: Text(
+                  title,
+                  style: Theme.of(sheetContext).textTheme.headlineSmall,
+                ),
               ),
-              const SizedBox(height: 16),
+              const Divider(height: 30),
               child,
             ],
           ),
@@ -85,7 +88,7 @@ Future<void> showFormSheet(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (final field in fields(sheetContext, setState))
-              Padding(padding: const EdgeInsets.only(bottom: 12), child: field),
+              Padding(padding: const EdgeInsets.only(bottom: 16), child: field),
             if (error != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
@@ -148,6 +151,7 @@ Widget choiceInput<T extends Object>(
   Map<T, String> options,
   ValueChanged<T> onChanged, {
   Widget? Function(T value)? iconFor,
+  bool compact = false,
 }) => Builder(
   builder: (context) {
     final wrap = MediaQuery.textScalerOf(context).scale(16) >= 26;
@@ -156,7 +160,14 @@ Widget choiceInput<T extends Object>(
       isExpanded: true,
       isDense: !wrap,
       initialValue: selected,
-      decoration: InputDecoration(labelText: label),
+      decoration: InputDecoration(
+        labelText: label,
+        contentPadding: compact && !wrap
+            ? const EdgeInsets.symmetric(horizontal: 10, vertical: 16)
+            : null,
+      ),
+      style: Theme.of(context).textTheme.bodyLarge
+          ?.copyWith(fontSize: compact && !wrap ? 14 : 16),
       items: [
         for (final MapEntry(:key, :value) in options.entries)
           DropdownMenuItem(
@@ -203,6 +214,38 @@ Widget dayInput(
     if (picked != null) onChanged(dayKey(picked));
   },
 );
+
+class ControlPair extends StatelessWidget {
+  const ControlPair({
+    super.key,
+    required this.first,
+    required this.second,
+    this.minWidth = 352,
+  });
+  final Widget first;
+  final Widget second;
+  final double minWidth;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+      return constraints.maxWidth >= minWidth * scale
+          ? Row(
+              spacing: 10,
+              children: [
+                Expanded(child: first),
+                Expanded(child: second),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 12,
+              children: [first, second],
+            );
+    },
+  );
+}
 
 class QuietState extends StatelessWidget {
   const QuietState(this.icon, this.label, {super.key});

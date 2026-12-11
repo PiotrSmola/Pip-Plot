@@ -223,6 +223,7 @@ class _GardenMapState extends State<GardenMap>
                     Positioned.fill(
                       child: CustomPaint(
                         painter: GridPainter(
+                          dark: Theme.of(context).brightness == Brightness.dark,
                           columns: _columns,
                           rows: _rows,
                           cell: _cell,
@@ -591,11 +592,21 @@ class _GardenMapState extends State<GardenMap>
     final planting = widget.snapshot.activePlanting(bed.id);
     final labelHeight = MediaQuery.textScalerOf(context).scale(12) * 1.25;
     final labelFits = shown.width >= 28 && shown.height >= labelHeight + 4;
-    final labelLines = shown.height >= labelHeight * 2 + 4 ? 2 : 1;
+    final tall = shown.height >= labelHeight * 2 + 46 && shown.width >= 58;
+    final labelLines =
+        ((shown.height - (tall && planting != null ? 44 : 4)) / labelHeight)
+            .floor()
+            .clamp(1, 3);
     final showCrop =
         planting != null &&
         shown.height >= 26 &&
-        (labelFits ? shown.width >= 96 : shown.width >= 28);
+        (tall || (labelFits ? shown.width >= 96 : shown.width >= 28));
+    final radius = math.min(10.0, _cell / 2.5);
+    final swatch = bedColors[bed.placeId % bedColors.length];
+    final scheme = Theme.of(context).colorScheme;
+    final dark = scheme.brightness == Brightness.dark;
+    final color = dark ? Color.lerp(scheme.surface, swatch, .29)! : swatch;
+    final labelInk = scheme.onSurface;
     return Positioned.fromRect(
       rect: box,
       child: Semantics(
@@ -605,24 +616,50 @@ class _GardenMapState extends State<GardenMap>
         child: ExcludeSemantics(
           child: DecoratedBox(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(math.min(4, _cell / 4)),
-              color: bedColors[bed.placeId % bedColors.length],
-              border: Border.all(color: moss.withValues(alpha: .55)),
+              borderRadius: BorderRadius.circular(radius),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  dark
+                      ? Color.lerp(color, swatch, .065)!
+                      : Color.lerp(color, paper, .24)!,
+                  color,
+                ],
+              ),
+              border: Border.all(
+                color: dark
+                    ? swatch.withValues(alpha: .62)
+                    : ink.withValues(alpha: .39),
+              ),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x28273117),
+                  blurRadius: 2,
+                  offset: Offset(0, 1.8),
+                ),
+              ],
             ),
             child: Stack(
               children: [
+                if (planting != null && shown.shortestSide > 18)
+                  Positioned.fill(
+                    child: CustomPaint(painter: _Furrows(radius)),
+                  ),
                 if (labelFits || showCrop)
                   Positioned.fromRect(
                     rect: shown.shift(-box.topLeft),
                     child: Center(
                       child: Padding(
                         padding: const EdgeInsets.all(2),
-                        child: Row(
+                        child: Flex(
+                          direction: tall ? Axis.vertical : Axis.horizontal,
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             if (showCrop) ...[
-                              CropIcon(planting.cropId, size: 22),
-                              if (labelFits) const SizedBox(width: 4),
+                              CropIcon(planting.cropId, size: tall ? 36 : 24),
+                              if (labelFits)
+                                const SizedBox.square(dimension: 4),
                             ],
                             if (labelFits)
                               Flexible(
@@ -631,10 +668,11 @@ class _GardenMapState extends State<GardenMap>
                                   maxLines: labelLines,
                                   overflow: TextOverflow.ellipsis,
                                   textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w600,
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    height: 1.19,
                                     fontSize: 12,
-                                    color: ink,
+                                    color: labelInk,
                                   ),
                                 ),
                               ),
@@ -644,10 +682,10 @@ class _GardenMapState extends State<GardenMap>
                     ),
                   ),
                 if (widget.editing && shown.width >= 28 && shown.height >= 16)
-                  const Positioned(
+                  Positioned(
                     right: 0,
                     bottom: 0,
-                    child: Icon(Icons.south_east, size: 12, color: ink),
+                    child: Icon(Icons.south_east, size: 12, color: labelInk),
                   ),
               ],
             ),
@@ -684,7 +722,8 @@ class _GardenMapState extends State<GardenMap>
       preview,
       exceptBedId: _moving?.id,
     );
-    final color = fits ? moss : Colors.red;
+    final colors = Theme.of(context).colorScheme;
+    final color = fits ? colors.primary : colors.error;
     return Positioned.fromRect(
       rect: _screenRect(preview, 0),
       child: Container(
@@ -697,8 +736,51 @@ class _GardenMapState extends State<GardenMap>
   }
 }
 
+class _Furrows extends CustomPainter {
+  const _Furrows(this.radius);
+  final double radius;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final area = Offset.zero & size;
+    final visible = canvas.getLocalClipBounds().intersect(area);
+    if (visible.isEmpty) return;
+    canvas.save();
+    canvas.clipRRect(
+      RRect.fromRectAndRadius(area.deflate(1), Radius.circular(radius)),
+    );
+    final rows = Path();
+    final offset = (visible.left + visible.top * .56);
+    final end = visible.right + visible.bottom * .56;
+    for (var x = offset - offset % 16; x < end + 16; x += 16) {
+      rows
+        ..moveTo(x - visible.top * .56, visible.top)
+        ..lineTo(x - visible.bottom * .56, visible.bottom);
+    }
+    canvas.drawPath(
+      rows,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5
+        ..color = const Color(0x103e4a18),
+    );
+    canvas.translate(3, 0);
+    canvas.drawPath(
+      rows,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = const Color(0x55fffad9),
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_Furrows oldDelegate) => oldDelegate.radius != radius;
+}
+
 class GridPainter extends CustomPainter {
   const GridPainter({
+    required this.dark,
     required this.columns,
     required this.rows,
     required this.cell,
@@ -710,25 +792,29 @@ class GridPainter extends CustomPainter {
   final double cell;
   final Offset origin;
 
-  static final _minor = Paint()
-    ..color = const Color(0xffd5dac5)
-    ..strokeWidth = .8;
-  static final _fifth = Paint()
-    ..color = const Color(0xffbec5aa)
-    ..strokeWidth = 1;
-  static final _tenth = Paint()
-    ..color = const Color(0xffa5ae8e)
-    ..strokeWidth = 1.2;
-
-  Paint? _penFor(int index) {
-    if (index % 10 == 0 && cell * 10 >= _minLineGap) return _tenth;
-    if (index % 5 == 0 && cell * 5 >= _minLineGap) return _fifth;
-    return cell >= _minLineGap ? _minor : null;
-  }
+  final bool dark;
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawColor(const Color(0xffe6e5d3), BlendMode.src);
+    final minor = Paint()
+      ..color = dark ? const Color(0xff304840) : const Color(0xffdfe2d1)
+      ..strokeWidth = .8;
+    final fifth = Paint()
+      ..color = dark ? const Color(0xff435e52) : const Color(0xffc7cfb6)
+      ..strokeWidth = 1;
+    final tenth = Paint()
+      ..color = dark ? const Color(0xff597962) : const Color(0xffa5ae8e)
+      ..strokeWidth = 1.2;
+    Paint? penFor(int index) {
+      if (index % 10 == 0 && cell * 10 >= _minLineGap) return tenth;
+      if (index % 5 == 0 && cell * 5 >= _minLineGap) return fifth;
+      return cell >= _minLineGap ? minor : null;
+    }
+
+    canvas.drawColor(
+      dark ? const Color(0xff0f1e1b) : const Color(0xffe6e5d3),
+      BlendMode.src,
+    );
     if (cell <= 0) return;
     final plot = Rect.fromLTWH(
       origin.dx,
@@ -736,13 +822,16 @@ class GridPainter extends CustomPainter {
       columns * cell,
       rows * cell,
     );
-    canvas.drawRect(plot, Paint()..color = const Color(0xfff0f0df));
+    canvas.drawRect(
+      plot,
+      Paint()..color = dark ? const Color(0xff1d312a) : const Color(0xfff8f6e8),
+    );
     final visible = plot.intersect(Offset.zero & size);
     if (visible.isEmpty) return;
     final left = ((visible.left - origin.dx) / cell).floor();
     final right = ((visible.right - origin.dx) / cell).ceil();
     for (var i = math.max(0, left); i <= math.min(columns, right); i++) {
-      final pen = _penFor(i);
+      final pen = penFor(i);
       if (pen == null) continue;
       final x = origin.dx + i * cell;
       canvas.drawLine(Offset(x, visible.top), Offset(x, visible.bottom), pen);
@@ -750,7 +839,7 @@ class GridPainter extends CustomPainter {
     final top = ((visible.top - origin.dy) / cell).floor();
     final bottom = ((visible.bottom - origin.dy) / cell).ceil();
     for (var i = math.max(0, top); i <= math.min(rows, bottom); i++) {
-      final pen = _penFor(i);
+      final pen = penFor(i);
       if (pen == null) continue;
       final y = origin.dy + i * cell;
       canvas.drawLine(Offset(visible.left, y), Offset(visible.right, y), pen);
@@ -758,7 +847,7 @@ class GridPainter extends CustomPainter {
     canvas.drawRect(
       plot,
       Paint()
-        ..color = _tenth.color
+        ..color = tenth.color
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.2,
     );
@@ -766,6 +855,7 @@ class GridPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(GridPainter oldDelegate) =>
+      oldDelegate.dark != dark ||
       oldDelegate.columns != columns ||
       oldDelegate.rows != rows ||
       oldDelegate.cell != cell ||

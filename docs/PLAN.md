@@ -314,6 +314,16 @@ fence, when it was sown and how much was harvested.
 - [x] Add a seven-day strip with task counts to jump to a day in the calendar.
 - [x] Set the Android beta to 0.4.0-beta.1 and update the README and gallery.
 
+### Illustrated garden preview
+
+- [x] Refine the three seasonal page illustrations, their textures and the contrast of the content.
+- [x] Review the layout of all destinations, the dock, drawer and sheets in both languages and themes.
+- [x] Match the grid, furrows and labels on the garden plan to the dark theme.
+- [x] Capture the proposal for review on a separate branch, including [comparisons with 0.4 beta](preview/README.md).
+      The first launch previews spring before selection. The garden overview groups three counts,
+      the active season stays visible in the header when space allows, and paired controls stack
+      at large text sizes. Keep the published APK and the beta gallery unchanged during review.
+
 ### Open questions
 
 - Resolved 2026-12-04: a plot chooses its own size (see "Plots of any size").

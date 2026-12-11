@@ -59,7 +59,7 @@ class _PlanTabState extends ConsumerState<PlanTab> {
         ),
       ],
     );
-    final addPlace = OutlinedButton.icon(
+    final addPlace = FilledButton.icon(
       onPressed: () => showBedForm(context, ref, snapshot),
       icon: const Icon(Icons.add),
       label: Text(context.t.addBed),
@@ -138,13 +138,14 @@ class _PlanTabState extends ConsumerState<PlanTab> {
               }
             },
           ),
-        if (!showList && !editing) zoomControls,
         if (showList)
           for (final bed in beds)
             Card(
               child: ListTile(
                 leading: switch (snapshot.activePlanting(bed.id)) {
-                  final planting? => CropIcon(planting.cropId),
+                  final planting? => GardenStamp(
+                    CropIcon(planting.cropId, size: 34),
+                  ),
                   null => Icon(
                     Icons.crop_square_outlined,
                     color: Theme.of(context).colorScheme.primary,
@@ -161,7 +162,31 @@ class _PlanTabState extends ConsumerState<PlanTab> {
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Text(context.t.emptyBeds),
           ),
-        if (!editing) ...[const SizedBox(height: 12), addPlace],
+        if (!editing) ...[
+          const SizedBox(height: 14),
+          if (showList)
+            addPlace
+          else
+            LayoutBuilder(
+              builder: (context, constraints) {
+                if (constraints.maxWidth >=
+                    150 + MediaQuery.textScalerOf(context).scale(184)) {
+                  return Row(
+                    children: [
+                      Expanded(child: addPlace),
+                      const SizedBox(width: 8),
+                      zoomControls,
+                    ],
+                  );
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 10,
+                  children: [zoomControls, addPlace],
+                );
+              },
+            ),
+        ],
       ],
     );
   }

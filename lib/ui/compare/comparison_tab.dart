@@ -92,24 +92,25 @@ class _ComparisonTabState extends State<ComparisonTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        choiceInput(
-          t.compareFirst,
-          first,
-          Map.of(labels)..remove(second),
-          (value) => setState(() {
-            _first = value;
-            _second = second;
-          }),
-        ),
-        const SizedBox(height: 12),
-        choiceInput(
-          t.compareSecond,
-          second,
-          Map.of(labels)..remove(first),
-          (value) => setState(() {
-            _first = first;
-            _second = value;
-          }),
+        ControlPair(
+          first: choiceInput(
+            t.compareFirst,
+            first,
+            Map.of(labels)..remove(second),
+            (value) => setState(() {
+              _first = value;
+              _second = second;
+            }),
+          ),
+          second: choiceInput(
+            t.compareSecond,
+            second,
+            Map.of(labels)..remove(first),
+            (value) => setState(() {
+              _first = first;
+              _second = value;
+            }),
+          ),
         ),
         const SizedBox(height: 12),
         if (crop == null)
@@ -205,8 +206,13 @@ class _SeasonCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('$year', style: theme.headlineSmall),
-            const SizedBox(height: 10),
+            Text(
+              '$year',
+              style: theme.headlineSmall?.copyWith(
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ),
+            const Divider(height: 20),
             if (starts.isEmpty)
               Text(t.compareNoPlanting)
             else ...[
@@ -230,6 +236,7 @@ class _SeasonCard extends StatelessWidget {
                   if (totals[unit] case final value?)
                     Text(
                       '${number.format(value)} ${unit == TotalUnit.kg ? 'kg' : t.pieces}',
+                      style: theme.titleLarge,
                     ),
               ],
             ],
