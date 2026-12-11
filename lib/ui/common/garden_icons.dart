@@ -3,6 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/garden_database.dart';
+import 'botanical_art.dart';
+import 'crop_detail_painter.dart';
 
 const _cropBackdrops = {
   'carrot': 'carrot',
@@ -47,6 +49,26 @@ String cropBackdropAsset(String? id) =>
 
 String workIconAsset(WorkKind kind) => 'assets/icons/work/${kind.name}.svg';
 
+class GardenStamp extends StatelessWidget {
+  const GardenStamp(this.child, {super.key, this.color});
+  final Widget child;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Container(
+      width: 46,
+      height: 46,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: color ?? Theme.of(context).colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: child,
+    ),
+  );
+}
+
 class CropIcon extends StatelessWidget {
   const CropIcon(this.cropId, {super.key, this.size = 28});
 
@@ -71,24 +93,33 @@ class CropBackdrop extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     return IgnorePointer(
-      child: ShaderMask(
-        blendMode: BlendMode.dstIn,
-        shaderCallback: (bounds) => LinearGradient(
-          begin: AlignmentDirectional.centerStart,
-          end: AlignmentDirectional.centerEnd,
-          colors: [
-            Colors.transparent,
-            Colors.white.withValues(alpha: .10),
-            Colors.white.withValues(alpha: dark ? .31 : .41),
-            Colors.white.withValues(alpha: dark ? .62 : .86),
-          ],
-          stops: const [0, .43, .73, 1],
-        ).createShader(bounds, textDirection: Directionality.of(context)),
-        child: SvgPicture.asset(
-          cropBackdropAsset(cropId),
-          fit: BoxFit.cover,
-          alignment: AlignmentDirectional.centerEnd,
-          excludeFromSemantics: true,
+      child: RepaintBoundary(
+        child: ShaderMask(
+          blendMode: BlendMode.dstIn,
+          shaderCallback: (bounds) => LinearGradient(
+            begin: AlignmentDirectional.centerStart,
+            end: AlignmentDirectional.centerEnd,
+            colors: [
+              Colors.transparent,
+              Colors.white.withValues(alpha: .10),
+              Colors.white.withValues(alpha: dark ? .29 : .4),
+              Colors.white.withValues(alpha: dark ? .69 : .84),
+              Colors.white.withValues(alpha: dark ? .80 : .97),
+            ],
+            stops: const [0, .41, .67, .85, 1],
+          ).createShader(bounds, textDirection: Directionality.of(context)),
+          child: CustomPaint(
+            foregroundPainter: const PaperGrain(),
+            child: CustomPaint(
+              foregroundPainter: CropDetailPainter(cropId),
+              child: SvgPicture.asset(
+                cropBackdropAsset(cropId),
+                fit: BoxFit.cover,
+                alignment: AlignmentDirectional.centerEnd,
+                excludeFromSemantics: true,
+              ),
+            ),
+          ),
         ),
       ),
     );

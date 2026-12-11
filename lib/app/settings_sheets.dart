@@ -8,6 +8,7 @@ import '../data/garden_backup.dart';
 import '../data/garden_database.dart' show BrightnessMode;
 import '../data/garden_snapshot.dart';
 import '../data/providers.dart';
+import '../ui/common/garden_icons.dart';
 import '../ui/common/garden_palette_sheet.dart';
 import '../ui/common/localized.dart';
 import '../ui/common/measures.dart';
@@ -37,6 +38,7 @@ Future<void> showSeasonSheet(
     context.t.seasons,
     Builder(
       builder: (sheetContext) => Column(
+        spacing: 10,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (final plot in snapshot.plots) ...[
@@ -79,6 +81,12 @@ Future<void> showSeasonSheet(
                   ChoiceChip(
                     label: Text('${season.harvestYear}'),
                     selected: season.id == selected?.id,
+                    labelStyle: Theme.of(context).textTheme.labelLarge
+                        ?.copyWith(
+                          color: season.id == selected?.id
+                              ? Theme.of(context).colorScheme.onPrimary
+                              : Theme.of(context).colorScheme.onSurface,
+                        ),
                     onSelected: (_) async {
                       await repository.selectSeason(season.id);
                       if (sheetContext.mounted) Navigator.pop(sheetContext);
@@ -163,39 +171,62 @@ Future<void> showSettingsSheet(
             if (sheetContext.mounted) Navigator.pop(sheetContext);
           },
         ),
-        ListTile(
-          leading: const Icon(Icons.palette_outlined),
-          title: Text(context.t.gardenPalette),
-          onTap: () {
-            Navigator.pop(sheetContext);
-            showGardenPaletteSheet(context, ref, snapshot.preferences.palette);
-          },
+        const SizedBox(height: 12),
+        Card(
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            children: [
+              ListTile(
+                leading: const GardenStamp(Icon(Icons.palette_outlined)),
+                trailing: const Icon(Icons.chevron_right),
+                title: Text(context.t.gardenPalette),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  showGardenPaletteSheet(
+                    context,
+                    ref,
+                    snapshot.preferences.palette,
+                  );
+                },
+              ),
+              const Divider(height: 1, indent: 16, endIndent: 16),
+              ListTile(
+                leading: const GardenStamp(Icon(Icons.map_outlined)),
+                trailing: const Icon(Icons.chevron_right),
+                title: Text(context.t.seasons),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  showSeasonSheet(context, ref, snapshot);
+                },
+              ),
+            ],
+          ),
         ),
-        ListTile(
-          leading: const Icon(Icons.map_outlined),
-          title: Text(context.t.seasons),
-          onTap: () {
-            Navigator.pop(sheetContext);
-            showSeasonSheet(context, ref, snapshot);
-          },
-        ),
-        const Divider(),
+        const SizedBox(height: 16),
         Text(context.t.backup, style: Theme.of(context).textTheme.titleLarge),
-        ListTile(
-          leading: const Icon(Icons.file_upload_outlined),
-          title: Text(context.t.exportData),
-          onTap: () {
-            Navigator.pop(sheetContext);
-            exportBackup(context, ref);
-          },
-        ),
-        ListTile(
-          leading: const Icon(Icons.restore_outlined),
-          title: Text(context.t.importData),
-          onTap: () {
-            Navigator.pop(sheetContext);
-            importBackup(context, ref);
-          },
+        Card(
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            children: [
+              ListTile(
+                leading: const GardenStamp(Icon(Icons.file_upload_outlined)),
+                title: Text(context.t.exportData),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  exportBackup(context, ref);
+                },
+              ),
+              const Divider(height: 1, indent: 16, endIndent: 16),
+              ListTile(
+                leading: const GardenStamp(Icon(Icons.restore_outlined)),
+                title: Text(context.t.importData),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  importBackup(context, ref);
+                },
+              ),
+            ],
+          ),
         ),
       ],
     ),

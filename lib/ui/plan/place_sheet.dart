@@ -64,18 +64,36 @@ Future<void> showPlaceSheet(
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              active == null ? context.t.empty : plantingTitle(active),
-              style: textTheme.titleLarge,
+            Row(
+              children: [
+                if (active != null) ...[
+                  GardenStamp(CropIcon(active.cropId, size: 38)),
+                  const SizedBox(width: 14),
+                ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        active == null
+                            ? context.t.empty
+                            : plantingTitle(active),
+                        style: textTheme.titleLarge,
+                      ),
+                      if (active != null)
+                        Text(
+                          '${context.t.sown} · ${context.dayLabel(active.startDay)}',
+                        ),
+                      if (!ornamental)
+                        Text(
+                          bedSizeLabel(context, plot, bed.rect),
+                          style: textTheme.bodySmall,
+                        ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            if (active != null)
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: CropIcon(active.cropId, size: 36),
-              ),
-            if (active != null)
-              Text('${context.t.sown} · ${context.dayLabel(active.startDay)}'),
-            if (!ornamental) Text(bedSizeLabel(context, plot, bed.rect)),
             const SizedBox(height: 12),
             if (active == null)
               FilledButton.icon(
@@ -106,6 +124,7 @@ Future<void> showPlaceSheet(
               ),
               child: Text(context.t.addJob),
             ),
+            if (ornamental) const SizedBox(height: 8),
             if (guide.byId(active?.cropId ?? '') case final crop?
                 when ornamental)
               OutlinedButton.icon(
@@ -114,6 +133,7 @@ Future<void> showPlaceSheet(
                 icon: const Icon(Icons.eco_outlined),
                 label: Text(context.t.atlas),
               ),
+            if (ornamental) const SizedBox(height: 8),
             if (ornamental)
               OutlinedButton.icon(
                 onPressed: () => then(
@@ -129,27 +149,40 @@ Future<void> showPlaceSheet(
                 child: Text(context.t.finish),
               ),
             const SizedBox(height: 8),
-            OutlinedButton.icon(
-              onPressed: () =>
-                  then(() => showObservationTimeline(context, bed, guide)),
-              icon: const Icon(Icons.notes_outlined),
-              label: Text(context.t.observationsTitle),
-            ),
-            if (!ornamental)
-              OutlinedButton.icon(
-                onPressed: () => then(
-                  () => showRotationHistory(context, snapshot, guide, bed),
-                ),
-                icon: const Icon(Icons.history),
-                label: Text(context.t.rotationTitle),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: Column(
+                children: [
+                  ListTile(
+                    onTap: () => then(
+                      () => showObservationTimeline(context, bed, guide),
+                    ),
+                    leading: const Icon(Icons.notes_outlined),
+                    title: Text(context.t.observationsTitle),
+                    trailing: const Icon(Icons.chevron_right),
+                  ),
+                  if (!ornamental) ...[
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    ListTile(
+                      onTap: () => then(
+                        () =>
+                            showRotationHistory(context, snapshot, guide, bed),
+                      ),
+                      leading: const Icon(Icons.history),
+                      title: Text(context.t.rotationTitle),
+                      trailing: const Icon(Icons.chevron_right),
+                    ),
+                  ],
+                ],
               ),
+            ),
             if (tasks.isNotEmpty) ...[
               const Divider(),
               Text(context.t.tasksTitle, style: textTheme.titleMedium),
               for (final task in tasks)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: WorkIcon(task.kind),
+                  leading: GardenStamp(WorkIcon(task.kind, size: 31)),
                   title: Text(workKindLabel(task.kind, context.t)),
                   subtitle: Text(
                     [
@@ -168,7 +201,7 @@ Future<void> showPlaceSheet(
               for (final job in jobs.take(3))
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: WorkIcon(job.kind),
+                  leading: GardenStamp(WorkIcon(job.kind, size: 31)),
                   title: Text(workKindLabel(job.kind, context.t)),
                   subtitle: Text(
                     [

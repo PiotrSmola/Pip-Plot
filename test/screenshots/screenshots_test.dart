@@ -75,6 +75,12 @@ final foldableBook = Device(
 
 enum Screen {
   welcome(Icons.home_outlined),
+  more(Icons.more_horiz),
+  settings(Icons.home_outlined),
+  styles(Icons.home_outlined),
+  seasons(Icons.home_outlined),
+  crop(Icons.eco_outlined),
+  places(Icons.grid_view_outlined),
   tasks(Icons.checklist_outlined),
   calendar(Icons.calendar_month_outlined),
   seeds(Icons.inventory_2_outlined),
@@ -137,6 +143,12 @@ class Shot {
 final appScreens = Screen.values.where(
   (screen) => ![
     Screen.welcome,
+    Screen.more,
+    Screen.settings,
+    Screen.styles,
+    Screen.seasons,
+    Screen.crop,
+    Screen.places,
     Screen.tasks,
     Screen.calendar,
     Screen.seeds,
@@ -161,6 +173,52 @@ final shots = [
   for (final language in ['en', 'pl'])
     for (final screen in appScreens) Shot(phone, language, screen),
   Shot(phone, 'pl', Screen.overview, palette: GardenPalette.autumn),
+  Shot(phone, 'pl', Screen.more, palette: GardenPalette.summer),
+  for (final screen in [
+    Screen.settings,
+    Screen.styles,
+    Screen.seasons,
+    Screen.crop,
+    Screen.places,
+  ])
+    Shot(phone, 'pl', screen, palette: GardenPalette.spring),
+  Shot(smallPhone, 'pl', Screen.more, dark: true, textScale: 2),
+  Shot(smallPhone, 'pl', Screen.settings, dark: true, textScale: 2),
+  Shot(smallPhone, 'pl', Screen.crop, dark: true, textScale: 2),
+  for (final screen in [
+    Screen.overview,
+    Screen.more,
+    Screen.compare,
+    Screen.tasks,
+    Screen.calendar,
+    Screen.harvests,
+    Screen.seeds,
+    Screen.ornamental,
+    Screen.settings,
+    Screen.crop,
+  ])
+    Shot(phone, 'en', screen, palette: GardenPalette.autumn, dark: true),
+  Shot(phone, 'pl', Screen.plan, palette: GardenPalette.summer),
+  Shot(phone, 'pl', Screen.journal, palette: GardenPalette.spring),
+  Shot(phone, 'pl', Screen.tasks, palette: GardenPalette.summer),
+  Shot(phone, 'pl', Screen.calendar, palette: GardenPalette.spring),
+  Shot(phone, 'pl', Screen.seeds, palette: GardenPalette.autumn),
+  Shot(phone, 'pl', Screen.harvests, palette: GardenPalette.autumn),
+  Shot(phone, 'pl', Screen.ornamental, palette: GardenPalette.spring),
+  Shot(phone, 'pl', Screen.guide, palette: GardenPalette.spring),
+  Shot(phone, 'pl', Screen.overview, palette: GardenPalette.summer, dark: true),
+  Shot(phone, 'pl', Screen.calendar, palette: GardenPalette.spring, dark: true),
+  Shot(phone, 'pl', Screen.guide, palette: GardenPalette.autumn, dark: true),
+  Shot(phone, 'pl', Screen.plan, palette: GardenPalette.summer, dark: true),
+  Shot(smallPhone, 'pl', Screen.welcome, palette: GardenPalette.spring),
+  Shot(
+    smallPhone,
+    'pl',
+    Screen.welcome,
+    palette: GardenPalette.summer,
+    dark: true,
+    textScale: 2,
+  ),
   Shot(phone, 'pl', Screen.tasks),
   Shot(phone, 'pl', Screen.calendar),
   Shot(smallPhone, 'pl', Screen.calendar, dark: true, textScale: 2),
@@ -176,7 +234,9 @@ final shots = [
   Shot(phone, 'en', Screen.journal, dark: true),
   Shot(phone, 'en', Screen.guide, dark: true),
   Shot(phone, 'en', Screen.guide, guideGroup: CropGroup.fruitTree),
-  Shot(phone, 'pl', Screen.guide, dark: true, guideGroup: CropGroup.flower),
+  for (final group in CropGroup.values)
+    for (final dark in [false, true])
+      Shot(phone, 'pl', Screen.guide, dark: dark, guideGroup: group),
   Shot(
     smallPhone,
     'pl',
@@ -617,6 +677,30 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
   await tester.ensureVisible(target);
   await tester.tap(target);
   await settle(tester);
+  Future<void> tapControl(Finder control) async {
+    if (control.hitTestable().evaluate().isEmpty) {
+      await tester.ensureVisible(control);
+      await settle(tester);
+    }
+    await tester.tap(control);
+    await settle(tester);
+  }
+
+  if (shot.screen == Screen.settings || shot.screen == Screen.styles) {
+    await tapControl(find.byIcon(Icons.tune));
+    if (shot.screen == Screen.styles) {
+      await tapControl(find.byIcon(Icons.palette_outlined));
+    }
+  }
+  if (shot.screen == Screen.seasons) {
+    await tapControl(find.byIcon(Icons.location_on_outlined));
+  }
+  if (shot.screen == Screen.crop) {
+    await tapControl(find.text(shot.language == 'pl' ? 'Marchew' : 'Carrot'));
+  }
+  if (shot.screen == Screen.places) {
+    await tapControl(find.byIcon(Icons.format_list_bulleted));
+  }
   if (shot.screen == Screen.largeFieldEdit) {
     final edit = find.byIcon(Icons.edit_outlined);
     await tester.ensureVisible(edit);

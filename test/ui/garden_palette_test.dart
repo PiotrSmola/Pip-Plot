@@ -35,11 +35,21 @@ void main() {
     'A saved seasonal style paints behind the whole page across tabs',
     (tester) async {
       final db = await pumpApp(tester, await loadGuide(tester));
+      expect(
+        tester.widget<SeasonScene>(find.byType(SeasonScene)).palette,
+        GardenPalette.spring,
+      );
       final appearance = find.text('Garden style');
       await tester.ensureVisible(appearance);
       await tester.tap(appearance);
       await tester.pumpAndSettle();
-      expect(find.byType(SeasonScene), findsNWidgets(3));
+      expect(
+        find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.byType(SeasonScene),
+        ),
+        findsNWidgets(3),
+      );
       final autumn = find.text('Autumn');
       await tester.ensureVisible(autumn);
       await tester.tap(autumn);

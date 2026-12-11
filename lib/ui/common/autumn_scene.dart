@@ -15,7 +15,12 @@ const _foliage = [
   Color(0xffa8452a),
 ];
 
-void paintAutumnScene(Canvas canvas, bool dark) {
+void paintAutumnScene(Canvas canvas, bool dark, {required bool portrait}) {
+  final sun = portrait
+      ? const Offset(248, 72)
+      : dark
+      ? const Offset(360, 70)
+      : const Offset(360, 74);
   final tone = SceneTone(
     dark: dark,
     night: const Color(0xff2a1a2c),
@@ -36,13 +41,8 @@ void paintAutumnScene(Canvas canvas, bool dark) {
       const Rect.fromLTWH(0, 0, sceneWidth, 70),
       const Color(0xfffff1dc),
     );
-    paintGlow(
-      canvas,
-      const Offset(360, 70),
-      70,
-      const Color(0xfff2a65a).withValues(alpha: .35),
-    );
-    paintMoon(canvas, const Offset(360, 70), 22, const Color(0xfff5c27a));
+    paintGlow(canvas, sun, 70, const Color(0xfff2a65a).withValues(alpha: .35));
+    paintMoon(canvas, sun, portrait ? 16 : 22, const Color(0xfff5c27a));
   } else {
     paintSky(
       canvas,
@@ -50,7 +50,7 @@ void paintAutumnScene(Canvas canvas, bool dark) {
       const [0, .55, 1],
     );
     paintCirrus(canvas, tone, seed: 51);
-    paintSun(canvas, const Offset(360, 74), 18, const Color(0xfffff0c0));
+    paintSun(canvas, sun, portrait ? 15 : 18, const Color(0xfffff0c0));
     paintCloud(
       canvas,
       const Offset(110, 30),
@@ -75,7 +75,12 @@ void paintAutumnScene(Canvas canvas, bool dark) {
     (166.0, 49.0, 2.2),
     (226.0, 52.0, 1.8),
   ]) {
-    paintBird(canvas, Offset(x, y), s, birdColor);
+    paintBird(
+      canvas,
+      portrait ? Offset(317 + (x - 190) * .62, y * .65 + 41) : Offset(x, y),
+      s,
+      birdColor,
+    );
   }
   paintHill(
     canvas,
@@ -146,6 +151,18 @@ void paintAutumnScene(Canvas canvas, bool dark) {
   ]) {
     _paintStook(canvas, Offset(x, y), s, tone);
   }
+  paintTree(
+    canvas,
+    const Offset(335, 118),
+    .76,
+    trunk: tone(const Color(0xff77432b)),
+    leaf: tone(const Color(0xffd86f2d)),
+    light: tone(const Color(0xfff8b537)),
+    shadow: tone(const Color(0xffa04227)),
+    seed: 17,
+  );
+  _paintBale(canvas, const Offset(269, 124), .52, tone);
+  _paintBale(canvas, const Offset(255, 151), .89, tone);
   _paintScarecrow(canvas, const Offset(300, 140), .9, tone);
   final wheat = Path()
     ..moveTo(330, 200)

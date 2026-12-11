@@ -24,8 +24,8 @@ written before that check, so the broken screen can still be inspected.
 - Fonts: DM Sans, Source Serif 3 and MaterialIcons are loaded from `FontManifest.json` with
   `FontLoader`, so text and icons are real glyphs instead of test boxes. Characters missing from those
   fonts (for example `▾`) render as a box here, while a phone would use a system fallback font.
-- Crop and work illustrations are loaded before rendering so the captures include the same vectors as
-  the app.
+- Crop and work illustrations load before rendering. The guide adds a distinct painted foreground for each crop.
+  The phone cases cover every guide category in Polish with both light and dark themes.
 - Data: an in-memory drift database seeded through `GardenRepository`: plot "Za domem", season 2026 with
   "Przy płocie" (carrot), "Grządka 2" (radish finished, then bush bean), "Pole" (winter wheat sown
   2025-10-01, harvest with grain moisture), "Pod oknem" (outdoor tomato) and an empty "Zioła"; four jobs
@@ -38,7 +38,15 @@ written before that check, so the broken screen can still be inspected.
 ## Files
 
 Names follow `<device>_<language>[_dark][_<palette>][_text200]_<screen>.png`. The
-[gallery](screenshots/gallery.md) shows a selection of screens in both languages.
+[current gallery](preview/README.md) includes English and Polish screenshots and comparisons
+with [0.4.0-beta.1](screenshots/gallery.md). The WebP images use the original capture dimensions.
+The full PNG files remain in `build/screenshots/` after a test run.
+
+For a quick check of the seasonal welcome screens, drawer and settings, run the following command.
+
+```sh
+SCREENSHOTS=1 flutter test --timeout 120s test/screenshots --name 'gallery_pl_.*welcome|phone_pl_summer_more|phone_pl_spring_(styles|seasons|settings)'
+```
 
 | Device | Size | Cases |
 | --- | --- | --- |

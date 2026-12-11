@@ -1,4 +1,4 @@
-// Overview tab: a one-line season summary, then short lists of crops that may
+// Overview tab: a season summary, then short lists of crops that may
 // be ready, crops growing with days since sowing, free places and recent work,
 // chips for this month's sowing windows and crop notes, details on tap. The
 // current day refreshes at local midnight and when the app resumes.
@@ -113,15 +113,22 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          t.overviewToday(context.dayLabel(today)),
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
+        if (model.hasPlot) ...[
+          Text(
+            t.overviewToday(context.dayLabel(today)),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
-        ),
-        const SizedBox(height: 6),
+          const SizedBox(height: 12),
+        ],
         if (!model.hasPlot)
-          const GardenWelcome()
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: MediaQuery.sizeOf(context).height * .87,
+            ),
+            child: const GardenWelcome(),
+          )
         else if (model.bedCount == 0)
           _FirstStep(
             text: snapshot.selectedPlot!.ornamental
@@ -135,7 +142,7 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
                 : showBedForm(context, ref, snapshot),
           )
         else ...[
-          Text(_summary(context, model), style: theme.textTheme.titleMedium),
+          _SeasonSummary(model),
           _ListSection(
             key: ValueKey(('due', snapshot.selectedSeason?.id)),
             title: t.dailyGarden,
@@ -234,6 +241,7 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
         if (model.sowingNow.isNotEmpty)
           _ChipSection(
             title: t.overviewMonthTitle,
+            onLandscape: !model.hasPlot,
             chips: [
               for (final item in model.sowingNow)
                 _Chip(
@@ -284,6 +292,126 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
             ],
           ),
       ],
+    );
+  }
+}
+
+class _SeasonSummary extends StatelessWidget {
+  const _SeasonSummary(this.model);
+  final OverviewModel model;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final theme = Theme.of(context);
+    final items = [
+      (model.growingCount, t.statCrops, const CropIcon(null, size: 32)),
+      (model.ready.length, t.statReady, const CropIcon('tomato', size: 32)),
+      (
+        model.freePlaces.length,
+        t.statFree,
+        const WorkIcon(WorkKind.sow, size: 32),
+      ),
+    ];
+    return Semantics(
+      container: true,
+      label: _summary(context, model),
+      excludeSemantics: true,
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
+          child: Column(
+            children: [
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final stacked =
+                      constraints.maxWidth <
+                      MediaQuery.textScalerOf(context).scale(296);
+                  final stats = <Widget>[];
+                  for (final (count, title, icon) in items) {
+                    final number = Text(
+                      '$count',
+                      style: theme.textTheme.headlineSmall,
+                    );
+                    final label = Text(
+                      title,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                      textAlign: TextAlign.center,
+                    );
+                    stats.add(
+                      stacked
+                          ? Row(
+                              spacing: 10,
+                              children: [
+                                icon,
+                                number,
+                                Flexible(child: label),
+                              ],
+                            )
+                          : Expanded(
+                              child: Column(
+                                spacing: 3,
+                                children: [
+                                  Wrap(
+                                    alignment: WrapAlignment.center,
+                                    crossAxisAlignment:
+                                        WrapCrossAlignment.center,
+                                    spacing: 7,
+                                    children: [icon, number],
+                                  ),
+                                  label,
+                                ],
+                              ),
+                            ),
+                    );
+                  }
+                  if (stacked) return Column(spacing: 8, children: stats);
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final (index, stat) in stats.indexed) ...[
+                        if (index > 0)
+                          const SizedBox(
+                            height: 52,
+                            child: VerticalDivider(width: 6, indent: 5),
+                          ),
+                        stat,
+                      ],
+                    ],
+                  );
+                },
+              ),
+              if (model.lastJob case final job?) ...[
+                const Divider(height: 22),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.history,
+                      size: 18,
+                      color: theme.colorScheme.primary,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        toBeginningOfSentenceCase(
+                          t.overviewSummaryLastJob(
+                            _jobLabel(job, t, lowercase: true),
+                            _when(context, job.day, model.today),
+                          ),
+                          context.lang,
+                        ),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -510,7 +638,7 @@ class _Heading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 22, bottom: 2),
+    padding: const EdgeInsets.only(top: 16, bottom: 3),
     child: Wrap(
       alignment: WrapAlignment.spaceBetween,
       crossAxisAlignment: WrapCrossAlignment.center,
@@ -559,10 +687,21 @@ class _ListSectionState extends State<_ListSection> {
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: Text(widget.empty!),
           ),
-        for (final (index, row) in shown.indexed) ...[
-          if (index > 0) const Divider(height: 1),
-          row,
-        ],
+        if (shown.isNotEmpty && shown.first is! TaskCard)
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                for (final (index, row) in shown.indexed) ...[
+                  if (index > 0)
+                    const Divider(height: 1, indent: 14, endIndent: 14),
+                  row,
+                ],
+              ],
+            ),
+          )
+        else
+          ...shown,
         if (rows.length > _collapsedRows)
           Align(
             alignment: AlignmentDirectional.centerStart,
@@ -581,20 +720,35 @@ class _ListSectionState extends State<_ListSection> {
 }
 
 class _ChipSection extends StatelessWidget {
-  const _ChipSection({required this.title, required this.chips});
+  const _ChipSection({
+    required this.title,
+    required this.chips,
+    this.onLandscape = false,
+  });
+  final bool onLandscape;
 
   final String title;
   final List<Widget> chips;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      _Heading(title: title),
-      const SizedBox(height: 6),
-      Wrap(spacing: 8, runSpacing: 8, children: chips),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Heading(title: title),
+        const SizedBox(height: 6),
+        Wrap(spacing: 8, runSpacing: 8, children: chips),
+      ],
+    );
+    return onLandscape
+        ? Card(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+              child: content,
+            ),
+          )
+        : content;
+  }
 }
 
 class _Row extends StatelessWidget {
@@ -616,21 +770,10 @@ class _Row extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return ListTile(
-      contentPadding: EdgeInsets.zero,
-      minTileHeight: 56,
-      leading: ExcludeSemantics(
-        child: CircleAvatar(
-          radius: 18,
-          backgroundColor: highlighted
-              ? bedColors[1]
-              : colors.secondaryContainer,
-          child: IconTheme(
-            data: IconThemeData(
-              color: highlighted ? ink : colors.onSecondaryContainer,
-            ),
-            child: icon,
-          ),
-        ),
+      minTileHeight: 70,
+      leading: GardenStamp(
+        icon,
+        color: highlighted ? bedColors[1] : colors.secondaryContainer,
       ),
       title: Text(title),
       subtitle: subtitle.isEmpty ? null : Text(subtitle),
@@ -660,7 +803,7 @@ class _PlantingRow extends StatelessWidget {
     final span = item.span;
     final year = parseDay(today).year;
     return _Row(
-      icon: CropIcon(item.planting.cropId, size: 27),
+      icon: CropIcon(item.planting.cropId, size: 34),
       highlighted: item.mayBeReady,
       title:
           '${plantingName(item.planting, guide, context.lang)} · '

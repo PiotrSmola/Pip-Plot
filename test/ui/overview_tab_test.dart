@@ -1,5 +1,5 @@
 // Widget tests of the overview tab on an in-memory database: it is the
-// default tab with a one-line summary and short lists, details and sources
+// default tab with a season summary and short lists, details and sources
 // open on tap, lists collapse to three rows, the day follows resume and
 // midnight, sowing chips open the crop card and send winter wheat to its
 // harvest season, 200% text on a small phone fits with TalkBack labels,
@@ -155,12 +155,15 @@ void main() {
     expect(find.text('Overview'), findsWidgets);
     expect(find.text('Today, Thu, Sep 10'), findsOneWidget);
     expect(
-      find.text(
+      find.bySemanticsLabel(
         '2 crops growing · 1 may be ready to harvest · 1 free place · '
         'last work: watering, 5 days ago',
       ),
       findsOneWidget,
     );
+    expect(find.text('Crops'), findsOneWidget);
+    expect(find.text('May be ready'), findsOneWidget);
+    expect(find.text('Open spots'), findsOneWidget);
     expect(find.text('May be ready to harvest'), findsOneWidget);
     expect(find.text('Carrot · Przy płocie'), findsOneWidget);
     expect(find.text('151 days since sowing'), findsOneWidget);
@@ -347,7 +350,7 @@ void main() {
     await pumpOverview(tester, language: 'pl');
     expect(find.text('Przegląd'), findsWidgets);
     expect(
-      find.text(
+      find.bySemanticsLabel(
         '2 uprawy rosną · 1 może być do zbioru · 1 wolne miejsce · '
         'ostatnia praca: podlewanie, 5 dni temu',
       ),

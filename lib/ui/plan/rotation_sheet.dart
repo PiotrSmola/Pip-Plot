@@ -40,23 +40,24 @@ Future<void> showRotationHistory(
             ),
           ),
           for (final plant in groups[year]!)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: CropIcon(plant.cropId),
-              title: Text(
-                [
-                  plantingName(plant, guide, context.lang),
-                  if (plant.variety.isNotEmpty) plant.variety,
-                ].join(' · '),
-              ),
-              subtitle: Text(
-                [
-                  botanicalFamily(plant.cropId, context.t),
+            Card(
+              child: ListTile(
+                leading: GardenStamp(CropIcon(plant.cropId, size: 34)),
+                title: Text(
                   [
-                    context.dayLabel(plant.startDay),
-                    if (plant.endDay case final end?) context.dayLabel(end),
-                  ].join(' → '),
-                ].join('\n'),
+                    plantingName(plant, guide, context.lang),
+                    if (plant.variety.isNotEmpty) plant.variety,
+                  ].join(' · '),
+                ),
+                subtitle: Text(
+                  [
+                    botanicalFamily(plant.cropId, context.t),
+                    [
+                      context.dayLabel(plant.startDay),
+                      if (plant.endDay case final end?) context.dayLabel(end),
+                    ].join(' → '),
+                  ].join('\n'),
+                ),
               ),
             ),
         ],

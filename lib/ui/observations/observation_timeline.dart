@@ -9,6 +9,7 @@ import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
 import '../../guide/crop_guide.dart';
+import '../common/garden_icons.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../journal/job_photos.dart';
@@ -112,7 +113,12 @@ class _TimelineState extends ConsumerState<_Timeline> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ListTile(
-            leading: Icon(_kindIcon(entry.kind)),
+            leading: GardenStamp(
+              Icon(
+                _kindIcon(entry.kind),
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ),
             title: Text(_kindLabel(context, entry.kind)),
             subtitle: Text(
               [

@@ -2,14 +2,26 @@
 
 # Pip & Plot
 
-**[Download the latest Android beta APK · 0.4.0-beta.1](https://github.com/PiotrSmola/Pip-Plot/releases/download/v0.4.0-beta.1/pip-plot-v0.4.0-beta.1.apk)**
+**[Download the latest Android beta APK · 0.4.1-beta.1](https://github.com/PiotrSmola/Pip-Plot/releases/download/v0.4.1-beta.1/pip-plot-v0.4.1-beta.1.apk)**
 
-[All releases and checksums](https://github.com/PiotrSmola/Pip-Plot/releases)
+[SHA-256 checksum](https://github.com/PiotrSmola/Pip-Plot/releases/download/v0.4.1-beta.1/pip-plot-v0.4.1-beta.1.apk.sha256) · [Release notes](https://github.com/PiotrSmola/Pip-Plot/releases/tag/v0.4.1-beta.1) · [All releases](https://github.com/PiotrSmola/Pip-Plot/releases)
+
+**Upgrading from an earlier beta?** Export a garden backup before uninstalling. Each beta build can use a different Android signing key.
 
 An offline garden planner and growing journal for Android. Draw your beds, record what grows in each
 place and see what you sowed, tended and harvested in previous seasons. Available in Polish and English.
 
-<p align="center"><img src="docs/screenshots/gallery_en_spring_welcome.png" alt="Spring welcome screen" width="320"></p>
+<p align="center"><img src="docs/preview/gallery_en_spring_welcome.webp" alt="Spring welcome screen with a flowering orchard" width="300"></p>
+
+## What's new in 0.4.1
+
+- See active crops, possible harvests and free places together at the top of the overview.
+- Choose a spring orchard, summer pasture or autumn field. The new illustrations fill the screen in light and dark modes.
+- Identify all 32 guide plants by the foreground of each landscape, from leaf veins and grain heads to fruit clusters and layered petals.
+- Spot planted beds by their furrows. The grid and labels now follow dark mode too.
+- Check due dates in the calendar, scan stock labels in the seed inventory and filter journal entries side by side when space allows.
+
+[Browse the new screens](docs/preview/README.md) · [Crop illustrations](docs/preview/README.md#crop-illustrations) · [Compare with 0.4.0](docs/preview/README.md#before-and-after)
 
 ## Features
 
@@ -79,8 +91,9 @@ Compare seasons. Narrow screens and larger text can move more destinations into 
    install apps from that source.
 3. Open Pip & Plot and create your first plot.
 
-Android requires matching signing keys for upgrades. If Android refuses an update, export a backup
-from the installed app, uninstall it, install the new APK and restore the file.
+If Android refuses an update, open **Settings → Backup** in the installed app. Export the garden
+to a file outside the app and check that the file is saved. Then uninstall the old APK, install
+the new one and restore your backup.
 
 For a quick offline check, turn on airplane mode, create a plot and sow a crop from the guide. Reopen
 the app to check the sowing, record work and a harvest, then copy the layout into the next season.
@@ -153,10 +166,10 @@ describes the facts in original Polish and English wording and uses original ill
 
 | Overview | Plot plan | Crop guide |
 | --- | --- | --- |
-| <img src="docs/screenshots/phone_en_overview.png" width="205" alt="Season overview"> | <img src="docs/screenshots/phone_en_plan.png" width="205" alt="Plot plan"> | <img src="docs/screenshots/phone_en_guide.png" width="205" alt="Crop guide"> |
+| <img src="docs/preview/phone_en_overview.webp" width="205" alt="Season overview"> | <img src="docs/preview/phone_en_plan.webp" width="205" alt="Plot plan"> | <img src="docs/preview/phone_en_guide.webp" width="205" alt="Crop guide"> |
 
 | Polish overview | Polish plot plan | Autumn in dark mode |
 | --- | --- | --- |
-| <img src="docs/screenshots/phone_pl_overview.png" width="205" alt="Przegląd sezonu"> | <img src="docs/screenshots/phone_pl_plan.png" width="205" alt="Plan działki"> | <img src="docs/screenshots/gallery_pl_dark_autumn_welcome.png" width="205" alt="Jesienny ekran w trybie ciemnym"> |
+| <img src="docs/preview/phone_pl_autumn_overview.webp" width="205" alt="Przegląd sezonu"> | <img src="docs/preview/phone_pl_summer_plan.webp" width="205" alt="Plan działki"> | <img src="docs/preview/gallery_pl_dark_autumn_welcome.webp" width="205" alt="Jesienny ekran w trybie ciemnym"> |
 
-[Full screenshot gallery](docs/screenshots/gallery.md) · [Screenshot test instructions](docs/screenshots.md)
+[Full screenshot gallery](docs/preview/README.md) · [Screenshot test instructions](docs/screenshots.md)

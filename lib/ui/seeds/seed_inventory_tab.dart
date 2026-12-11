@@ -12,6 +12,36 @@ import '../common/localized.dart';
 import '../common/sheets.dart';
 import '../forms/planting_forms.dart' show customCropOption;
 
+class _StockBadge extends StatelessWidget {
+  const _StockBadge(this.stock);
+  final SeedStock stock;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final (ink, background) = switch (stock) {
+      SeedStock.inStock => (colors.onPrimaryContainer, colors.primaryContainer),
+      SeedStock.low =>
+        colors.brightness == Brightness.dark
+            ? (const Color(0xffffdc9c), const Color(0xff58411a))
+            : (const Color(0xff724015), const Color(0xffffe6af)),
+      SeedStock.out => (colors.onErrorContainer, colors.errorContainer),
+    };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Text(
+        seedStockLabel(stock, context.t),
+        style: Theme.of(context).textTheme.labelMedium
+            ?.copyWith(color: ink, fontWeight: FontWeight.w600),
+      ),
+    );
+  }
+}
+
 class SeedInventoryTab extends ConsumerStatefulWidget {
   const SeedInventoryTab({
     required this.snapshot,
@@ -53,7 +83,7 @@ class _SeedInventoryTabState extends ConsumerState<SeedInventoryTab> {
           label: Text(t.seedAddLot),
         ),
         if (lots.isNotEmpty) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: 18),
           choiceInput(
             t.seedStock,
             _filter == null ? 0 : _filter!.index + 1,
@@ -76,16 +106,25 @@ class _SeedInventoryTabState extends ConsumerState<SeedInventoryTab> {
         for (final lot in visible)
           Card(
             child: ListTile(
-              leading: CropIcon(lot.cropId),
+              leading: GardenStamp(CropIcon(lot.cropId, size: 35)),
               title: Text(nameOf(lot)),
-              subtitle: Text(
-                [
-                  if (lot.variety.isNotEmpty) lot.variety,
-                  seedStockLabel(lot.stock, t),
-                  if (lot.purchaseYear case final year?)
-                    '${t.seedYear} · $year',
-                  if (lot.note.isNotEmpty) lot.note,
-                ].join('\n'),
+              subtitle: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (lot.variety.isNotEmpty ||
+                      lot.purchaseYear != null ||
+                      lot.note.isNotEmpty)
+                    Text(
+                      [
+                        if (lot.variety.isNotEmpty) lot.variety,
+                        if (lot.purchaseYear case final year?)
+                          '${t.seedYear} · $year',
+                        if (lot.note.isNotEmpty) lot.note,
+                      ].join('\n'),
+                    ),
+                  const SizedBox(height: 7),
+                  _StockBadge(lot.stock),
+                ],
               ),
               onTap: () => _edit(context, lot),
               trailing: PopupMenuButton<bool>(

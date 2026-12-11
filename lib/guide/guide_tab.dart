@@ -69,6 +69,11 @@ class _GuideTabState extends State<GuideTab> {
                 ChoiceChip(
                   materialTapTargetSize: MaterialTapTargetSize.padded,
                   selected: _filter == filter,
+                  labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: _filter == filter
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).colorScheme.onSurface,
+                  ),
                   onSelected: (_) => setState(() => _filter = filter),
                   label: Text(switch (filter) {
                     null => t.guideFilterAll,
@@ -161,10 +166,10 @@ Future<void> showCropCard(
 );
 
 class _CropCard extends StatelessWidget {
-  const _CropCard({required this.crop, required this.onTap});
+  const _CropCard({required this.crop, this.onTap});
 
   final CropProfile crop;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -177,8 +182,14 @@ class _CropCard extends StatelessWidget {
       children: [
         Text(crop.name(language), style: theme.textTheme.titleLarge),
         if (crop.latin case final latin?)
-          Text(latin, style: const TextStyle(fontStyle: FontStyle.italic)),
-        if (!crop.isVerified)
+          Text(
+            latin,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontStyle: FontStyle.italic,
+              color: colors.onSurfaceVariant,
+            ),
+          ),
+        if (onTap != null && !crop.isVerified)
           Text(
             t.guideDraftBadge,
             style: theme.textTheme.labelMedium?.copyWith(
@@ -217,7 +228,7 @@ class _CropCard extends StatelessWidget {
               onTap: onTap,
               child: Padding(
                 padding: const EdgeInsetsDirectional.fromSTEB(
-                  iconWidth + 10,
+                  iconWidth + 13,
                   14,
                   8,
                   14,
@@ -229,9 +240,21 @@ class _CropCard extends StatelessWidget {
                     return Row(
                       children: [
                         Expanded(child: cropTitle),
-                        if (constraints.maxWidth >= titleSize * 8 + 28) ...[
+                        if (onTap != null &&
+                            constraints.maxWidth >= titleSize * 8 + 28) ...[
                           const SizedBox(width: 4),
-                          const Icon(Icons.chevron_right),
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: colors.surfaceContainerLow.withValues(
+                                alpha: .85,
+                              ),
+                            ),
+                            child: const Padding(
+                              padding: EdgeInsets.all(3),
+                              child: Icon(Icons.chevron_right, size: 19),
+                            ),
+                          ),
                         ],
                       ],
                     );
@@ -261,21 +284,8 @@ class _CropDetails extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
       children: [
-        Row(
-          children: [
-            CropIcon(crop.id, size: 30),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                crop.name(language),
-                style: theme.textTheme.titleLarge,
-              ),
-            ),
-          ],
-        ),
-        if (crop.latin case final latin?)
-          Text(latin, style: const TextStyle(fontStyle: FontStyle.italic)),
-        const Divider(height: 28),
+        _CropCard(crop: crop),
+        const SizedBox(height: 16),
         Text(t.guideNotes, style: theme.textTheme.titleLarge),
         const SizedBox(height: 4),
         Text(crop.notes.of(language)),

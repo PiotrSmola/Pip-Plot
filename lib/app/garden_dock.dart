@@ -20,17 +20,17 @@ class GardenBarSurface extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: colors.shadow.withValues(
-              alpha: theme.brightness == Brightness.dark ? .40 : .17,
+              alpha: theme.brightness == Brightness.dark ? .46 : .12,
             ),
-            blurRadius: 9,
+            blurRadius: 13,
             offset: Offset(0, bottom ? -3 : 3),
           ),
         ],
       ),
       child: Material(
         color: Color.alphaBlend(
-          colors.secondaryContainer.withValues(alpha: .48),
-          colors.surfaceContainerHigh,
+          colors.secondaryContainer.withValues(alpha: .45),
+          colors.surfaceContainerLow,
         ),
         child: child,
       ),
@@ -170,6 +170,9 @@ class _DockButton extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.labelMedium?.copyWith(
                         color: foreground,
+                        fontWeight: selected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
                       ),
                     ),
                   ],

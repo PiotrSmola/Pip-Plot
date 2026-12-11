@@ -62,87 +62,99 @@ class _CalendarTabState extends ConsumerState<CalendarTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            IconButton(
-              tooltip: context.t.calendarPrevious,
-              onPressed: isValidDay(dayKey(shiftDay(_week, -7)))
-                  ? () => _goTo(shiftDay(_week, -7))
-                  : null,
-              icon: const Icon(Icons.chevron_left),
-            ),
-            Expanded(
-              child: Text(
-                '${context.dayLabel(dates.first)} – ${context.dayLabel(dates.last)}',
-                textAlign: TextAlign.center,
-                style: theme.textTheme.titleMedium,
-              ),
-            ),
-            IconButton(
-              tooltip: context.t.calendarNext,
-              onPressed: isValidDay(dayKey(shiftDay(_week, 7)))
-                  ? () => _goTo(shiftDay(_week, 7))
-                  : null,
-              icon: const Icon(Icons.chevron_right),
-            ),
-          ],
-        ),
-        Wrap(
-          spacing: 8,
-          children: [
-            TextButton(
-              onPressed: () => _goTo(DateTime.now()),
-              child: Text(context.t.calendarToday),
-            ),
-            TextButton.icon(
-              icon: const Icon(Icons.event_outlined),
-              label: Text(context.t.calendarPickWeek),
-              onPressed: () async {
-                final picked = await showDatePicker(
-                  context: context,
-                  initialDate: isValidDay(dayKey(_week))
-                      ? _week
-                      : DateTime(1800),
-                  firstDate: DateTime(1800),
-                  lastDate: DateTime(2250, 12, 31),
-                );
-                if (mounted && picked != null) _goTo(picked);
-              },
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final width = math.max(
-              constraints.maxWidth / 7,
-              MediaQuery.textScalerOf(context).scale(52),
-            );
-            return SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  for (final (index, day) in dates.indexed)
-                    SizedBox(
-                      width: width,
-                      child: _DayButton(
-                        weekday: weekday.format(parseDay(day)),
-                        day: day,
-                        count: agenda[day]!.length,
-                        selected: day == _selectedDay,
-                        onTap: isValidDay(day)
-                            ? () => _showDay(day, index)
-                            : null,
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    IconButton(
+                      tooltip: context.t.calendarPrevious,
+                      onPressed: isValidDay(dayKey(shiftDay(_week, -7)))
+                          ? () => _goTo(shiftDay(_week, -7))
+                          : null,
+                      icon: const Icon(Icons.chevron_left),
+                    ),
+                    Expanded(
+                      child: Text(
+                        '${context.dayLabel(dates.first)} – ${context.dayLabel(dates.last)}',
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.titleMedium,
                       ),
                     ),
-                ],
-              ),
-            );
-          },
+                    IconButton(
+                      tooltip: context.t.calendarNext,
+                      onPressed: isValidDay(dayKey(shiftDay(_week, 7)))
+                          ? () => _goTo(shiftDay(_week, 7))
+                          : null,
+                      icon: const Icon(Icons.chevron_right),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final width = math.max(
+                      constraints.maxWidth / 7,
+                      MediaQuery.textScalerOf(context).scale(48),
+                    );
+                    return SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          for (final (index, day) in dates.indexed)
+                            SizedBox(
+                              width: width,
+                              child: _DayButton(
+                                weekday: weekday.format(parseDay(day)),
+                                day: day,
+                                count: agenda[day]!.length,
+                                selected: day == _selectedDay,
+                                onTap: isValidDay(day)
+                                    ? () => _showDay(day, index)
+                                    : null,
+                              ),
+                            ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+                const Divider(height: 18, indent: 8, endIndent: 8),
+                Wrap(
+                  alignment: WrapAlignment.spaceAround,
+                  spacing: 8,
+                  children: [
+                    TextButton(
+                      onPressed: () => _goTo(DateTime.now()),
+                      child: Text(context.t.calendarToday),
+                    ),
+                    TextButton.icon(
+                      icon: const Icon(Icons.event_outlined),
+                      label: Text(context.t.calendarPickWeek),
+                      onPressed: () async {
+                        final picked = await showDatePicker(
+                          context: context,
+                          initialDate: isValidDay(dayKey(_week))
+                              ? _week
+                              : DateTime(1800),
+                          firstDate: DateTime(1800),
+                          lastDate: DateTime(2250, 12, 31),
+                        );
+                        if (mounted && picked != null) _goTo(picked);
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         for (final (index, day) in dates.indexed) ...[
-          const Divider(),
+          if (index > 0) const Divider(height: 18),
           Row(
             key: _headings[index],
             children: [
@@ -155,6 +167,10 @@ class _CalendarTabState extends ConsumerState<CalendarTab> {
                 ),
               ),
               IconButton(
+                style: IconButton.styleFrom(
+                  backgroundColor: theme.colorScheme.secondaryContainer,
+                  foregroundColor: theme.colorScheme.primary,
+                ),
                 tooltip: context.t.addTask,
                 icon: const Icon(Icons.add),
                 onPressed: isValidDay(day)
@@ -257,7 +273,7 @@ class _DayButton extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 6),
                       child: Text(
-                        '$count',
+                        count == 0 ? '' : '$count',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.labelSmall?.copyWith(

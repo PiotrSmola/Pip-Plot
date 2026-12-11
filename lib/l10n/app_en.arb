@@ -335,6 +335,9 @@
   "guidePestKindPest": "Pest",
   "guidePestKindDisease": "Disease",
   "overview": "Overview",
+  "statCrops": "Crops",
+  "statReady": "May be ready",
+  "statFree": "Open spots",
   "overviewToday": "Today, {date}",
   "@overviewToday": {
     "placeholders": {

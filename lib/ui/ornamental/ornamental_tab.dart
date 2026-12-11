@@ -34,7 +34,9 @@ class OrnamentalTab extends ConsumerWidget {
       for (final bed in snapshot.currentBeds)
         Card(
           child: ListTile(
-            leading: CropIcon(snapshot.activePlanting(bed.id)?.cropId),
+            leading: GardenStamp(
+              CropIcon(snapshot.activePlanting(bed.id)?.cropId, size: 36),
+            ),
             title: Text(bed.name),
             subtitle: switch (snapshot.activePlanting(bed.id)) {
               final plant? => Text(
