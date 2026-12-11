@@ -13,6 +13,10 @@
 | --- | --- | --- |
 | <img src="phone_pl_calendar.png" width="185" alt="Tygodniowy kalendarz z cyklicznym podlewaniem"> | <img src="phone_pl_rotation.png" width="185" alt="Rodziny botaniczne upraw z dwóch sezonów na tej samej grządce"> | <img src="phone_pl_observations.png" width="185" alt="Porównanie dat kwitnienia w dwóch sezonach"> |
 
+| Podgląd przed siewem | Magazyn nasion |
+| --- | --- |
+| <img src="phone_pl_rotationPreview.png" width="185" alt="Podgląd rodziny poprzedniej uprawy i zapasu nasion przy siewie"> | <img src="phone_pl_seeds.png" width="185" alt="Partie nasion z odmianą, rokiem zakupu i stanem zapasu"> |
+
 | Do zrobienia | Porównanie sezonów | Rośliny ozdobne |
 | --- | --- | --- |
 | <img src="phone_pl_tasks.png" width="185" alt="Zadanie z przypomnieniem"> | <img src="phone_pl_compare.png" width="185" alt="Zestawienie dat i zbiorów w dwóch sezonach"> | <img src="phone_pl_ornamental.png" width="185" alt="Kolekcja hortensji i forsycji"> |

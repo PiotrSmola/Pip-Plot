@@ -617,5 +617,53 @@
   "familyLiliaceae": "Liliaceae · lily family",
   "familyHydrangeaceae": "Hydrangeaceae · hydrangea family",
   "familyOleaceae": "Oleaceae · olive family",
-  "repeatDayTaken": "This series already has a task on that day."
+  "repeatDayTaken": "This series already has a task on that day.",
+  "rotationReference": "A crop from the same family grew in this bed in the {year} season. {crop} · {family}",
+  "@rotationReference": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "family": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyGarden": "Today in the garden",
+  "dailyGardenEmpty": "No work due today and no overdue tasks.",
+  "seedInventory": "Seed inventory",
+  "seedAddLot": "Add seed lot",
+  "seedEmpty": "No seeds recorded yet.",
+  "seedFilterEmpty": "No seed lots at this stock level.",
+  "seedYear": "Purchase year",
+  "seedInvalidYear": "Enter a four-digit purchase year.",
+  "seedStock": "Stock",
+  "seedAllStock": "All stock levels",
+  "seedInStock": "In stock",
+  "seedLowStock": "Running low",
+  "seedOutOfStock": "Out of stock",
+  "seedUnspecifiedVariety": "Unspecified variety",
+  "seedMatching": "Seeds for this crop",
+  "seedAvailable": "{available} of {total} lots in stock",
+  "@seedAvailable": {
+    "placeholders": {
+      "available": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarTaskCount": "{count, plural, =0{No tasks} one{1 task} other{{count} tasks}}",
+  "@calendarTaskCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

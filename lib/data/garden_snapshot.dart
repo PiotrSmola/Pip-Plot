@@ -38,6 +38,7 @@ class GardenSnapshot {
     this.photoJobs = const {},
     this.observations = const [],
     this.observationPhotos = const {},
+    this.seedLots = const [],
   }) : _plots = {for (final plot in plots) plot.id: plot},
        _seasons = {for (final season in seasons) season.id: season},
        _beds = {for (final bed in beds) bed.id: bed},
@@ -57,6 +58,7 @@ class GardenSnapshot {
   final Map<int, int> photoJobs;
   final List<Observation> observations;
   final Map<int, int> observationPhotos;
+  final List<SeedLot> seedLots;
 
   List<int> photoIdsOfObservation(int observationId) => [
     for (final entry in observationPhotos.entries)
@@ -106,6 +108,13 @@ class GardenSnapshot {
 
   List<Bed> bedsOfSeason(int? seasonId) =>
       beds.where((bed) => bed.seasonId == seasonId).toList();
+
+  List<GardenTask> tasksOfSeason(int? seasonId) =>
+      tasks.where((task) => bed(task.bedId)?.seasonId == seasonId).toList()
+        ..sort((a, b) {
+          final order = a.day.compareTo(b.day);
+          return order != 0 ? order : a.id.compareTo(b.id);
+        });
 
   List<Planting> plantingsOfBed(int bedId) =>
       plantings.where((planting) => planting.bedId == bedId).toList()

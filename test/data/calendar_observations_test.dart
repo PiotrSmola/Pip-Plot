@@ -108,6 +108,7 @@ void main() {
     final tables = legacy['tables'] as Map<String, dynamic>;
     tables.remove('observations');
     tables.remove('observation_photos');
+    tables.remove('seed_lots');
     (tables['garden_tasks'] as List).single.remove('repeat_group');
     await garden.backup.restore(jsonEncode(legacy));
     final snapshot = await garden.repository.loadSnapshot();

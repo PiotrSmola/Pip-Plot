@@ -204,6 +204,30 @@ class ObservationPhotos extends Table {
   BlobColumn get jpeg => blob()();
 }
 
+enum SeedStock { inStock, low, out }
+
+@DataClassName('SeedLot')
+class SeedLots extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  @JsonKey('crop')
+  TextColumn get cropId => text().named('crop').nullable()();
+  @JsonKey('custom_name')
+  TextColumn get customName => text().nullable()();
+  TextColumn get variety => text()();
+  @JsonKey('purchase_year')
+  IntColumn get purchaseYear => integer().nullable().check(
+    const CustomExpression<bool>('purchase_year BETWEEN 1000 AND 9999'),
+  )();
+  TextColumn get stock => textEnum<SeedStock>()();
+  TextColumn get note => text()();
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK ((crop IS NOT NULL AND length(trim(crop)) > 0 AND custom_name IS NULL) OR '
+        '(crop IS NULL AND custom_name IS NOT NULL AND length(trim(custom_name)) > 0))',
+  ];
+}
+
 class Harvests extends Table {
   IntColumn get id => integer().autoIncrement()();
   @JsonKey('plant')
@@ -254,6 +278,7 @@ class Preferences extends Table {
     JobPhotos,
     Observations,
     ObservationPhotos,
+    SeedLots,
     Harvests,
     Preferences,
   ],
@@ -271,7 +296,7 @@ class GardenDatabase extends _$GardenDatabase {
   );
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -300,6 +325,7 @@ class GardenDatabase extends _$GardenDatabase {
         await migrator.createTable(observations);
         await migrator.createTable(observationPhotos);
       }
+      if (from < 5) await migrator.createTable(seedLots);
     },
     beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
   );
@@ -316,6 +342,7 @@ class GardenDatabase extends _$GardenDatabase {
     jobPhotos,
     observations,
     observationPhotos,
+    seedLots,
     harvests,
     preferences,
   ];

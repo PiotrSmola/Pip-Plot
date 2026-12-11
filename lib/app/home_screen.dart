@@ -19,6 +19,7 @@ import '../ui/harvests/harvests_tab.dart';
 import '../ui/journal/journal_tab.dart';
 import '../ui/overview/overview_tab.dart';
 import '../ui/plan/plan_tab.dart';
+import '../ui/seeds/seed_inventory_tab.dart';
 import '../ui/tasks/tasks_tab.dart';
 import '../ui/tasks/calendar_tab.dart';
 import '../ui/ornamental/ornamental_tab.dart';
@@ -104,6 +105,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       context.t.atlas,
       context.t.compareTitle,
       context.t.calendarTitle,
+      context.t.seedInventory,
     ];
     final destinations = <GardenDestination>[
       (icon: Icons.home_outlined, label: context.t.overview),
@@ -117,6 +119,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       (icon: Icons.eco_outlined, label: context.t.atlas),
       (icon: Icons.compare_arrows, label: context.t.compareTitle),
       (icon: Icons.calendar_month_outlined, label: context.t.calendarTitle),
+      (icon: Icons.inventory_2_outlined, label: context.t.seedInventory),
     ];
     final rail = constraints.maxWidth >= 640 && constraints.maxHeight < 500;
     final padding = MediaQuery.paddingOf(context);
@@ -141,6 +144,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           );
         }
         final insets = MediaQuery.paddingOf(context);
+        final title = Text(
+          titles[tab.index],
+          style: theme.textTheme.headlineMedium,
+        );
         return Padding(
           padding: EdgeInsets.only(top: insets.top, bottom: insets.bottom),
           child: Center(
@@ -156,7 +163,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
                 children: [
                   if (snapshot.selectedPlot case final plot?
-                      when tab != _View.guide)
+                      when tab != _View.guide && tab != _View.seeds)
                     Align(
                       alignment: Alignment.centerLeft,
                       child: TextButton.icon(
@@ -178,10 +185,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                       ),
                     ),
-                  Text(
-                    titles[tab.index],
-                    style: theme.textTheme.headlineMedium,
-                  ),
+                  if (tab == _View.calendar)
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: title,
+                    )
+                  else
+                    title,
                   const SizedBox(height: 18),
                   _tabBody(snapshot, guide),
                 ],
@@ -293,7 +304,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget _tabBody(GardenSnapshot snapshot, CropGuide guide) {
     final season = ValueKey(snapshot.selectedSeason?.id);
     return switch (tab) {
-      _View.overview => OverviewTab(snapshot: snapshot, guide: guide),
+      _View.overview => OverviewTab(
+        snapshot: snapshot,
+        guide: guide,
+        onCalendar: () => setState(() => tab = _View.calendar),
+      ),
       _View.plan =>
         snapshot.selectedPlot?.ornamental == true
             ? OrnamentalTab(snapshot: snapshot, guide: guide, key: season)
@@ -306,6 +321,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         onCalendar: () => setState(() => tab = _View.calendar),
       ),
       _View.calendar => CalendarTab(snapshot: snapshot, key: season),
+      _View.seeds => SeedInventoryTab(snapshot: snapshot, guide: guide),
       _View.compare => ComparisonTab(
         snapshot: snapshot,
         guide: guide,
@@ -374,6 +390,7 @@ enum _View {
   guide,
   compare,
   calendar,
+  seeds,
 }
 
 class _GardenHeader extends StatelessWidget implements PreferredSizeWidget {

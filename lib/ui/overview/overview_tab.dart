@@ -23,6 +23,7 @@ import '../forms/garden_forms.dart';
 import '../forms/job_form.dart';
 import '../forms/planting_forms.dart';
 import '../ornamental/ornamental_tab.dart';
+import '../tasks/tasks_tab.dart';
 import 'overview_model.dart';
 
 final overviewTodayProvider = Provider<String>((ref) => today());
@@ -31,10 +32,16 @@ const _collapsedRows = 3;
 const _recentDays = 6;
 
 class OverviewTab extends ConsumerStatefulWidget {
-  const OverviewTab({required this.snapshot, required this.guide, super.key});
+  const OverviewTab({
+    required this.snapshot,
+    required this.guide,
+    this.onCalendar,
+    super.key,
+  });
 
   final GardenSnapshot snapshot;
   final CropGuide guide;
+  final VoidCallback? onCalendar;
 
   @override
   ConsumerState<OverviewTab> createState() => _OverviewTabState();
@@ -85,6 +92,13 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
     final t = context.t;
     final theme = Theme.of(context);
     final today = model.today;
+    final pending = snapshot
+        .tasksOfSeason(snapshot.selectedSeason?.id)
+        .where((task) => task.completedDay == null);
+    final due = [
+      ...pending.where((task) => task.day == today),
+      ...pending.where((task) => task.day.compareTo(today) < 0),
+    ];
     void sow({Bed? bed, String? cropId}) => showSowForm(
       context,
       ref,
@@ -122,6 +136,27 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
           )
         else ...[
           Text(_summary(context, model), style: theme.textTheme.titleMedium),
+          _ListSection(
+            key: ValueKey(('due', snapshot.selectedSeason?.id)),
+            title: t.dailyGarden,
+            action: widget.onCalendar == null
+                ? null
+                : TextButton.icon(
+                    onPressed: widget.onCalendar,
+                    icon: const Icon(Icons.calendar_month_outlined),
+                    label: Text(t.calendarTitle),
+                  ),
+            rows: [
+              for (final task in due)
+                TaskCard(
+                  key: ValueKey(task.id),
+                  snapshot: snapshot,
+                  task: task,
+                  asOfDay: today,
+                ),
+            ],
+            empty: t.dailyGardenEmpty,
+          ),
           if (model.growingCount == 0)
             _FirstStep(
               text: t.overviewNothingGrowing,
@@ -496,6 +531,7 @@ class _ListSection extends StatefulWidget {
     required this.rows,
     this.action,
     this.empty,
+    super.key,
   });
 
   final String title;
