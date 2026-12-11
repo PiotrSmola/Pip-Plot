@@ -1,4 +1,4 @@
-// Versioned JSON backup of all user data. Import reads formats 1 through 4,
+// Versioned JSON backup of all user data. Import reads formats 1 through 5,
 // checks types, dates and relations, then replaces the data in
 // one transaction, so a rejected file leaves the existing garden untouched.
 import 'dart:convert';
@@ -13,7 +13,7 @@ import 'garden_repository.dart';
 import 'garden_snapshot.dart';
 import 'plot_size.dart';
 
-const backupFormatVersion = 4;
+const backupFormatVersion = 5;
 
 const _addedInVersion2 = {
   'plots': {
@@ -48,6 +48,7 @@ class GardenBackup {
         'harvests': rows(snapshot.harvests),
         'preferences': rows([snapshot.preferences]),
         'garden_tasks': rows(snapshot.tasks),
+        'seed_lots': rows(snapshot.seedLots),
         'observations': rows(snapshot.observations),
         'observation_photos': [
           for (final photo in await (db.select(
@@ -107,13 +108,14 @@ class GardenBackup {
   Map<String, List<Map<String, dynamic>>> _readTables(String content) {
     final document = jsonDecode(content);
     if (document is! Map ||
-        (!{1, 2, 3, backupFormatVersion}.contains(document['version'])) ||
+        (!{1, 2, 3, 4, backupFormatVersion}.contains(document['version'])) ||
         document['tables'] is! Map) {
       _reject('format');
     }
     final tables = document['tables'] as Map;
-    if (document['version'] == 1) _upgradeFromVersion1(tables);
-    if (document['version'] == 1 || document['version'] == 2) {
+    final version = document['version'] as num;
+    if (version == 1) _upgradeFromVersion1(tables);
+    if (version < 3) {
       if (tables['plots'] case final List rows) {
         for (final row in rows) {
           if (row is! Map<String, dynamic>) continue;
@@ -126,7 +128,7 @@ class GardenBackup {
         tables[key] = [];
       }
     }
-    if (document['version'] != backupFormatVersion) {
+    if (version < 4) {
       for (final key in ['observations', 'observation_photos']) {
         if (tables.containsKey(key)) _reject('unexpected table $key');
         tables[key] = [];
@@ -138,6 +140,12 @@ class GardenBackup {
           row['repeat_group'] = null;
         }
       }
+    }
+    if (version < 5) {
+      if (tables.containsKey('seed_lots')) {
+        _reject('unexpected table seed_lots');
+      }
+      tables['seed_lots'] = [];
     }
     final expected = {for (final t in db.backupTables) t.actualTableName: t};
     if (tables.length != expected.length ||
@@ -219,6 +227,7 @@ class GardenBackup {
         jpeg: _decodePhoto(row['jpeg']),
       ),
       'observations' => Observation.fromJson(row),
+      'seed_lots' => SeedLot.fromJson(row),
       'observation_photos' => ObservationPhotosCompanion.insert(
         id: Value(row['id'] as int),
         observationId: row['observation'] as int,
@@ -330,6 +339,11 @@ class GardenBackup {
               snapshot.photoIdsOfObservation(entry.id).isEmpty)) {
         _reject('observation');
       }
+    }
+    if (snapshot.seedLots.any(
+      (lot) => (lot.cropId ?? lot.customName)!.trim().isEmpty,
+    )) {
+      _reject('seed name');
     }
     if (await _repository.gardenPhotoBytes() > maxJournalPhotoTotalBytes) {
       _reject('photo limits');

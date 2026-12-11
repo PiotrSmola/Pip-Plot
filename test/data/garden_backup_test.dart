@@ -46,7 +46,7 @@ void main() {
         await file.writeAsString(await garden.backup.exportJson());
         final content = await file.readAsString();
         final document = jsonDecode(content) as Map<String, dynamic>;
-        expect(document['version'], 4);
+        expect(document['version'], 5);
         expect((document['tables'] as Map).keys, [
           'plots',
           'seasons',
@@ -58,6 +58,7 @@ void main() {
           'harvests',
           'preferences',
           'garden_tasks',
+          'seed_lots',
           'observations',
           'observation_photos',
           'job_photos',
@@ -86,7 +87,7 @@ void main() {
       await garden.repository.startNextSeason(garden.season);
       final before = await garden.backup.exportJson();
       for (final corrupt in <void Function(dynamic)>[
-        (d) => d['version'] = 5,
+        (d) => d['version'] = 6,
         (d) => d['tables']['targets'][0]['bed'] = 999,
         (d) => d['tables']['targets'][0]['bed'] = 3,
         (d) => d['tables']['plants'][0]['start'] = '2026-02-31',

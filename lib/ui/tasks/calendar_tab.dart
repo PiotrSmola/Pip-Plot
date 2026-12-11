@@ -1,9 +1,12 @@
 // A weekly agenda using the same editable tasks and reminders as the task list.
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/calendar_day.dart';
+import '../../data/garden_database.dart';
 import '../../data/garden_snapshot.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
@@ -21,8 +24,26 @@ class CalendarTab extends ConsumerStatefulWidget {
 class _CalendarTabState extends ConsumerState<CalendarTab> {
   static DateTime _weekOf(DateTime date) => shiftDay(date, 1 - date.weekday);
   DateTime _week = _weekOf(DateTime.now());
+  String _selectedDay = today();
+  final _headings = List.generate(7, (_) => GlobalKey());
 
-  void _goTo(DateTime day) => setState(() => _week = _weekOf(day));
+  void _goTo(DateTime day) => setState(() {
+    _week = _weekOf(day);
+    _selectedDay = dayKey(day);
+  });
+
+  Future<void> _showDay(String day, int index) async {
+    setState(() => _selectedDay = day);
+    if (_headings[index].currentContext case final heading?) {
+      await Scrollable.ensureVisible(
+        heading,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 220),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,15 +51,13 @@ class _CalendarTabState extends ConsumerState<CalendarTab> {
     if (snapshot.currentBeds.isEmpty) {
       return QuietState(Icons.calendar_month_outlined, context.t.emptyBeds);
     }
-    final bedIds = snapshot.currentBeds.map((bed) => bed.id).toSet();
     final dates = List.generate(7, (i) => dayKey(shiftDay(_week, i)));
-    final agenda = {
-      for (final day in dates)
-        day: snapshot.tasks.where(
-          (task) => task.day == day && bedIds.contains(task.bedId),
-        ),
-    };
+    final agenda = {for (final day in dates) day: <GardenTask>[]};
+    for (final task in snapshot.tasksOfSeason(snapshot.selectedSeason?.id)) {
+      agenda[task.day]?.add(task);
+    }
     final dateHeading = DateFormat.MMMMEEEEd(context.lang);
+    final weekday = DateFormat.E(context.lang);
     final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -92,9 +111,40 @@ class _CalendarTabState extends ConsumerState<CalendarTab> {
             ),
           ],
         ),
-        for (final day in dates) ...[
+        const SizedBox(height: 8),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final width = math.max(
+              constraints.maxWidth / 7,
+              MediaQuery.textScalerOf(context).scale(52),
+            );
+            return SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (final (index, day) in dates.indexed)
+                    SizedBox(
+                      width: width,
+                      child: _DayButton(
+                        weekday: weekday.format(parseDay(day)),
+                        day: day,
+                        count: agenda[day]!.length,
+                        selected: day == _selectedDay,
+                        onTap: isValidDay(day)
+                            ? () => _showDay(day, index)
+                            : null,
+                      ),
+                    ),
+                ],
+              ),
+            );
+          },
+        ),
+        const SizedBox(height: 8),
+        for (final (index, day) in dates.indexed) ...[
           const Divider(),
           Row(
+            key: _headings[index],
             children: [
               Expanded(
                 child: Text(
@@ -123,9 +173,108 @@ class _CalendarTabState extends ConsumerState<CalendarTab> {
               ),
             ),
           for (final task in agenda[day]!)
-            TaskCard(snapshot: snapshot, task: task),
+            TaskCard(key: ValueKey(task.id), snapshot: snapshot, task: task),
         ],
       ],
+    );
+  }
+}
+
+class _DayButton extends StatelessWidget {
+  const _DayButton({
+    required this.weekday,
+    required this.day,
+    required this.count,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String weekday;
+  final String day;
+  final int count;
+  final bool selected;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final current = day == today();
+    final foreground = selected
+        ? colors.onPrimary
+        : current
+        ? colors.onPrimaryContainer
+        : colors.onSurface;
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(12),
+    );
+    final date = parseDay(day);
+    return Semantics(
+      label: '${context.dayLabel(day)} · ${context.t.calendarTaskCount(count)}',
+      button: true,
+      selected: selected,
+      enabled: onTap != null,
+      onTap: onTap,
+      excludeSemantics: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2),
+        child: Material(
+          color: selected
+              ? colors.primary
+              : current
+              ? colors.primaryContainer
+              : colors.surfaceContainerLow,
+          shape: shape,
+          child: InkWell(
+            customBorder: shape,
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 2),
+              child: Column(
+                children: [
+                  Text(
+                    weekday,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: foreground,
+                    ),
+                  ),
+                  Text(
+                    '${date.day}',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: foreground,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: count == 0
+                          ? Colors.transparent
+                          : foreground.withValues(alpha: .14),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      child: Text(
+                        '$count',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: foreground,
+                          fontWeight: count == 0
+                              ? FontWeight.normal
+                              : FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

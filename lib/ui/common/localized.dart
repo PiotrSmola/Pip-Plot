@@ -32,6 +32,12 @@ String unitLabel(HarvestUnit unit, Strings t) => switch (unit) {
   HarvestUnit.kg => 'kg',
 };
 
+String seedStockLabel(SeedStock stock, Strings t) => switch (stock) {
+  SeedStock.inStock => t.seedInStock,
+  SeedStock.low => t.seedLowStock,
+  SeedStock.out => t.seedOutOfStock,
+};
+
 String problemMessage(Object error, Strings t) => switch (error) {
   GardenException(problem: GardenProblem.layoutOccupied) => t.occupied,
   GardenException(problem: GardenProblem.hasHistory) => t.bedHasHistory,
@@ -49,6 +55,8 @@ String problemMessage(Object error, Strings t) => switch (error) {
   GardenException(problem: GardenProblem.repeatDayTaken) => t.repeatDayTaken,
   GardenException(problem: GardenProblem.invalidObservation) =>
     t.observationInvalid,
+  GardenException(problem: GardenProblem.invalidPurchaseYear) =>
+    t.seedInvalidYear,
   _ => t.invalid,
 };
 

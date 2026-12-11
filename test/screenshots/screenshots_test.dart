@@ -77,7 +77,9 @@ enum Screen {
   welcome(Icons.home_outlined),
   tasks(Icons.checklist_outlined),
   calendar(Icons.calendar_month_outlined),
+  seeds(Icons.inventory_2_outlined),
   rotation(Icons.grid_view_outlined),
+  rotationPreview(Icons.grid_view_outlined),
   observations(Icons.grid_view_outlined),
   compare(Icons.compare_arrows),
   ornamental(Icons.grid_view_outlined),
@@ -137,7 +139,9 @@ final appScreens = Screen.values.where(
     Screen.welcome,
     Screen.tasks,
     Screen.calendar,
+    Screen.seeds,
     Screen.rotation,
+    Screen.rotationPreview,
     Screen.observations,
     Screen.compare,
     Screen.ornamental,
@@ -160,7 +164,10 @@ final shots = [
   Shot(phone, 'pl', Screen.tasks),
   Shot(phone, 'pl', Screen.calendar),
   Shot(smallPhone, 'pl', Screen.calendar, dark: true, textScale: 2),
+  Shot(phone, 'pl', Screen.seeds),
+  Shot(smallPhone, 'pl', Screen.seeds, dark: true, textScale: 2),
   Shot(phone, 'pl', Screen.rotation),
+  Shot(phone, 'pl', Screen.rotationPreview),
   Shot(phone, 'pl', Screen.observations),
   Shot(smallPhone, 'pl', Screen.tasks, dark: true, textScale: 2),
   Shot(phone, 'pl', Screen.compare),
@@ -447,6 +454,54 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
         repeatEvery: 2,
         repeatUntil: dayKey(shiftDay(monday, 6)),
       );
+    case Screen.overview:
+      await seedGarden(repository);
+      final snapshot = await repository.loadSnapshot();
+      await repository.saveTask(
+        seasonId: snapshot.selectedSeason!.id,
+        bedId: snapshot.currentBeds.first.id,
+        kind: WorkKind.water,
+        day: '2026-09-10',
+        note: 'Sprawdzić wilgotność podłoża',
+      );
+    case Screen.seeds:
+      for (final (crop, variety, stock, year) in [
+        ('carrot', 'Nantejska', SeedStock.inStock, 2026),
+        ('tomato', 'Malinowy', SeedStock.low, 2025),
+        ('bush_bean', 'Saxa', SeedStock.out, 2026),
+      ]) {
+        await repository.saveSeedLot(
+          cropId: crop,
+          customName: null,
+          variety: variety,
+          purchaseYear: year,
+          stock: stock,
+          note: '',
+        );
+      }
+    case Screen.rotationPreview:
+      final first = await repository.addPlot('Za domem', 2025);
+      final bed = await repository.saveBed(
+        seasonId: first,
+        name: 'Przy płocie',
+        rect: const GridRect(0, 0, 4, 3),
+      );
+      await repository.sow(
+        bedId: bed,
+        cropId: 'carrot',
+        customName: null,
+        variety: 'Nantejska',
+        day: '2025-04-04',
+      );
+      await repository.startNextSeason(first);
+      await repository.saveSeedLot(
+        cropId: 'carrot',
+        customName: null,
+        variety: 'Nantejska',
+        purchaseYear: 2026,
+        stock: SeedStock.inStock,
+        note: '',
+      );
     case Screen.rotation || Screen.observations:
       final first = await repository.addPlot('Za domem', 2025);
       final firstBed = await repository.saveBed(
@@ -587,6 +642,7 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
   if ([
     Screen.placeSheet,
     Screen.rotation,
+    Screen.rotationPreview,
     Screen.observations,
   ].contains(shot.screen)) {
     final bed = find.textContaining('Przy płocie').first;
@@ -595,11 +651,11 @@ Future<void> renderShot(WidgetTester tester, Shot shot) async {
     await tester.tap(bed);
     await settle(tester);
     if (shot.screen != Screen.placeSheet) {
-      final action = find.text(
-        shot.screen == Screen.rotation
-            ? 'Historia płodozmianu'
-            : 'Obserwacje roślin',
-      );
+      final action = find.text(switch (shot.screen) {
+        Screen.rotation => 'Historia płodozmianu',
+        Screen.rotationPreview => 'Zapisz siew',
+        _ => 'Obserwacje roślin',
+      });
       await tester.ensureVisible(action);
       await settle(tester);
       await tester.tap(action);

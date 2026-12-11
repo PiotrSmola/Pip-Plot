@@ -2,7 +2,7 @@
 
 # Pip & Plot
 
-**[Download the latest Android beta APK · 0.3.0-beta.1](https://github.com/PiotrSmola/Pip-Plot/releases/download/v0.3.0-beta.1/pip-plot-v0.3.0-beta.1.apk)**
+**[Download the latest Android beta APK · 0.4.0-beta.1](https://github.com/PiotrSmola/Pip-Plot/releases/download/v0.4.0-beta.1/pip-plot-v0.4.0-beta.1.apk)**
 
 [All releases and checksums](https://github.com/PiotrSmola/Pip-Plot/releases)
 
@@ -14,10 +14,12 @@ place and see what you sowed, tended and harvested in previous seasons. Availabl
 ## Features
 
 - **Overview** — see active crops, possible harvest windows and recent work for the selected season.
+  In Today in the garden, complete tasks due today and overdue tasks.
 - **Plot plan** — draw, move and resize places on a grid, or open them from a list. A place shows its
   active crop, variety, recent work and growing history.
 - **Crop rotation history** — open a bed to see what grew there by harvest year, with varieties,
-  planting dates and botanical families.
+  planting dates and botanical families. While recording a sowing, see the most recent planting
+  from the same family on the chosen bed.
 - **Ornamental plants** — keep flowers and shrubs in a collection without drawing a plot. Open their
   atlas profiles, plan care, and see work and photos from earlier seasons.
 - **Seasons** — copy a layout while keeping earlier records. Seasons follow the harvest year, so
@@ -25,8 +27,10 @@ place and see what you sowed, tended and harvested in previous seasons. Availabl
 - **Journal** — record work for several places at once. Filter by place or task, and edit or delete entries.
 - **Tasks** — choose a place, work type and due date. Set an optional offline Android reminder and
   record the work in the journal when it is done.
-- **Calendar** — view a week of planned and completed work. Schedule recurring tasks, skip a date or
-  stop a series. Start a task from growing guidance in the crop guide.
+- **Calendar** — tap any day in the week strip to jump to its tasks. Schedule recurring tasks, skip
+  a date or stop a series. Start a task from growing guidance in the crop guide.
+- **Seed inventory** — track seed lots by crop, variety, purchase year and stock status. Check
+  supplies for the chosen crop when recording a sowing.
 - **Plant observations** — keep a dated timeline of budding, flowering, frost, pests and notes for a
   bed or a plant in the collection. Browse previous seasons and filter by observation type.
 - **Photos** — attach images from the camera or system picker to journal entries and observations.
@@ -38,14 +42,14 @@ place and see what you sowed, tended and harvested in previous seasons. Availabl
 - **Crop guide** — browse 32 illustrated profiles for vegetables, field crops, fruit, flowers,
   ornamental shrubs and meadows. Search by English, Polish or botanical name and add a crop to a place from its card.
 - **Backup** — export and restore a versioned JSON file with Android's file picker. Preview the record
-  counts before confirming replacement. Format 4 also includes recurring tasks, observations and
-  their photos. It accepts backups from formats 1–3.
+  counts before confirming replacement. Format 5 includes seed lots, recurring tasks, observations
+  and their photos. It accepts backups from formats 1–4.
 - **Appearance** — choose spring blossoms, a clover pasture or an autumn stubble field as the page
   background. Each scene has a day and a dusk version that can follow the system setting. Layouts
   support large text, portrait and landscape screens, tablets and foldables.
 
-Use **More** at the right of the dock to open Calendar, Harvests, Crop guide and Compare seasons. Narrow
-screens and larger text can move more destinations into the same drawer.
+Use **More** at the right of the dock to open Calendar, Seed inventory, Harvests, Crop guide and
+Compare seasons. Narrow screens and larger text can move more destinations into the same drawer.
 
 ## Architecture highlights
 

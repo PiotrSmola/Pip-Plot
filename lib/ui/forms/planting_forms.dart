@@ -11,10 +11,11 @@ import '../../data/garden_database.dart';
 import '../../data/garden_repository.dart';
 import '../../data/garden_snapshot.dart';
 import '../../data/providers.dart';
+import '../../guide/botanical_families.dart';
+import '../../guide/crop_guide.dart';
 import '../common/garden_icons.dart';
 import '../common/localized.dart';
 import '../common/sheets.dart';
-import '../../guide/crop_guide.dart';
 
 const customCropOption = 'custom';
 
@@ -112,9 +113,15 @@ Future<void> _sowForm(
         textInput(
           context,
           context.t.ownCrop,
-          (v) => customName = v,
+          (v) => setState(() => customName = v),
+          value: customName,
           required: true,
         ),
+      if (_rotationReference(context, snapshot, guide, bedId, crop, sowOn)
+          case final reference?)
+        reference,
+      if (_matchingSeeds(context, snapshot, crop, customName) case final seeds?)
+        seeds,
       textInput(context, context.t.variety, (v) => variety = v, value: variety),
       dayInput(context, sowOn, (v) => setState(() => sowOn = v)),
     ],
@@ -125,6 +132,87 @@ Future<void> _sowForm(
       variety: variety,
       day: sowOn,
     ),
+  );
+}
+
+Widget? _rotationReference(
+  BuildContext context,
+  GardenSnapshot snapshot,
+  CropGuide guide,
+  int bedId,
+  String cropId,
+  String day,
+) {
+  final bed = snapshot.bed(bedId)!;
+  final season = snapshot.season(bed.seasonId)!;
+  if (snapshot.plot(season.plotId)!.ornamental) return null;
+  for (final planting in snapshot.placeHistory(bed.placeId)) {
+    final year = snapshot
+        .season(snapshot.bed(planting.bedId)!.seasonId)!
+        .harvestYear;
+    if (year <= season.harvestYear &&
+        planting.startDay.compareTo(day) <= 0 &&
+        sameBotanicalFamily(cropId, planting.cropId)) {
+      final colors = Theme.of(context).colorScheme;
+      return Semantics(
+        liveRegion: true,
+        child: Card(
+          margin: EdgeInsets.zero,
+          color: colors.secondaryContainer,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Text(
+              context.t.rotationReference(
+                '$year',
+                plantingName(planting, guide, context.lang),
+                botanicalFamily(cropId, context.t),
+              ),
+              style: TextStyle(color: colors.onSecondaryContainer),
+            ),
+          ),
+        ),
+      );
+    }
+  }
+  return null;
+}
+
+Widget? _matchingSeeds(
+  BuildContext context,
+  GardenSnapshot snapshot,
+  String cropId,
+  String name,
+) {
+  final custom = name.trim().toLowerCase();
+  final matching = snapshot.seedLots
+      .where(
+        (lot) => cropId == customCropOption
+            ? lot.customName?.toLowerCase() == custom
+            : lot.cropId == cropId,
+      )
+      .toList();
+  if (matching.isEmpty) return null;
+  final t = context.t;
+  final available = matching.where((lot) => lot.stock != SeedStock.out).length;
+  return ExpansionTile(
+    tilePadding: EdgeInsets.zero,
+    title: Text(t.seedMatching),
+    subtitle: Text(t.seedAvailable(available, matching.length)),
+    children: [
+      for (final lot in matching)
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(
+            lot.variety.isEmpty ? t.seedUnspecifiedVariety : lot.variety,
+          ),
+          subtitle: Text(
+            [
+              seedStockLabel(lot.stock, t),
+              if (lot.purchaseYear case final year?) '$year',
+            ].join(' · '),
+          ),
+        ),
+    ],
   );
 }
 

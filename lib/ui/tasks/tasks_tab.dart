@@ -20,17 +20,11 @@ class TasksTab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final beds = {for (final bed in snapshot.currentBeds) bed.id: bed};
-    if (beds.isEmpty) {
+    if (snapshot.currentBeds.isEmpty) {
       return QuietState(Icons.checklist_outlined, context.t.emptyBeds);
     }
 
-    final tasks =
-        snapshot.tasks.where((task) => beds.containsKey(task.bedId)).toList()
-          ..sort((a, b) {
-            final dayOrder = a.day.compareTo(b.day);
-            return dayOrder != 0 ? dayOrder : a.id.compareTo(b.id);
-          });
+    final tasks = snapshot.tasksOfSeason(snapshot.selectedSeason?.id);
     final pending = tasks.where((task) => task.completedDay == null).toList();
     final done = tasks.where((task) => task.completedDay != null).toList()
       ..sort((a, b) => b.completedDay!.compareTo(a.completedDay!));
@@ -66,10 +60,16 @@ class TasksTab extends ConsumerWidget {
 }
 
 class TaskCard extends ConsumerWidget {
-  const TaskCard({required this.snapshot, required this.task, super.key});
+  const TaskCard({
+    required this.snapshot,
+    required this.task,
+    this.asOfDay,
+    super.key,
+  });
 
   final GardenSnapshot snapshot;
   final GardenTask task;
+  final String? asOfDay;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -77,7 +77,7 @@ class TaskCard extends ConsumerWidget {
     final repository = ref.read(repositoryProvider);
     final completed = task.completedDay;
     final minute = task.reminderMinute;
-    final due = task.day.compareTo(today());
+    final due = task.day.compareTo(asOfDay ?? today());
     final labels = [
       bed.name,
       if (completed != null)

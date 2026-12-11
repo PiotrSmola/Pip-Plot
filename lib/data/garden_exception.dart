@@ -12,6 +12,7 @@ enum GardenProblem {
   invalidSeries,
   repeatDayTaken,
   invalidObservation,
+  invalidPurchaseYear,
   photoLimit,
   invalidPhoto,
   invalidHarvest,

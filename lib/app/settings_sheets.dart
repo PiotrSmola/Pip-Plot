@@ -227,6 +227,7 @@ Future<void> importBackup(BuildContext context, WidgetRef ref) async {
         '${t.journal}: ${preview.jobs.length} · '
         '${t.harvests}: ${preview.harvests.length}\n'
         '${t.tasksDock}: ${preview.tasks.length} · ${t.observationsTitle}: ${preview.observations.length}\n'
+        '${t.seedInventory}: ${preview.seedLots.length}\n'
         '${t.photos}: ${preview.photoJobs.length + preview.observationPhotos.length}';
     if (!await confirm(
       context,

@@ -304,6 +304,16 @@ fence, when it was sown and how much was harvested.
 - [x] Set the Android beta to 0.3.0-beta.1 and update the README and gallery.
 - [ ] Check recurring notifications and observation photo capture on a physical Android device.
 
+### Daily garden work, rotation preview and seed inventory (0.4 beta)
+
+- [x] Show the most recent matching crop family for the selected bed before sowing or planting.
+- [x] Show today's and overdue tasks in the season overview and complete them from there.
+- [x] Keep a garden-wide seed inventory with an atlas or custom crop, variety, purchase year,
+      stock status and notes. Show matching seed lots while sowing and restore them from backups.
+      Keep imports from formats 1–4.
+- [x] Add a seven-day strip with task counts to jump to a day in the calendar.
+- [x] Set the Android beta to 0.4.0-beta.1 and update the README and gallery.
+
 ### Open questions
 
 - Resolved 2026-12-04: a plot chooses its own size (see "Plots of any size").

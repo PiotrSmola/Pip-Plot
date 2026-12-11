@@ -42,48 +42,66 @@ void main() {
     },
   );
 
-  test('A schema 3 database upgrades with its existing tasks', () async {
-    final directory = await Directory.systemTemp.createTemp('pip-plot-v3-');
-    addTearDown(() => directory.delete(recursive: true));
-    final file = File('${directory.path}/garden.sqlite');
-    final previous = GardenDatabase(NativeDatabase(file));
-    try {
-      final repository = GardenRepository(previous);
-      final season = await repository.addPlot('Garden', 2026);
-      final bed = await repository.saveBed(
-        seasonId: season,
-        name: 'Bed',
-        rect: const GridRect(0, 0, 2, 1),
-      );
-      await repository.saveTask(
-        seasonId: season,
-        bedId: bed,
-        kind: WorkKind.water,
-        day: '2026-07-14',
-        note: 'Greenhouse',
-        reminderMinute: 600,
-      );
-      await previous.customStatement('DROP TABLE observation_photos');
-      await previous.customStatement('DROP TABLE observations');
-      await previous.customStatement(
-        'ALTER TABLE garden_tasks DROP COLUMN repeat_group',
-      );
-      await previous.customStatement('PRAGMA user_version = 3');
-    } finally {
-      await previous.close();
-    }
+  for (final version in [3, 4]) {
+    test(
+      'A schema $version database upgrades with its existing tasks',
+      () async {
+        final directory = await Directory.systemTemp.createTemp(
+          'pip-plot-v$version-',
+        );
+        addTearDown(() => directory.delete(recursive: true));
+        final file = File('${directory.path}/garden.sqlite');
+        final previous = GardenDatabase(NativeDatabase(file));
+        try {
+          final repository = GardenRepository(previous);
+          final season = await repository.addPlot('Garden', 2026);
+          final bed = await repository.saveBed(
+            seasonId: season,
+            name: 'Bed',
+            rect: const GridRect(0, 0, 2, 1),
+          );
+          await repository.saveTask(
+            seasonId: season,
+            bedId: bed,
+            kind: WorkKind.water,
+            day: '2026-07-14',
+            note: 'Greenhouse',
+            reminderMinute: 600,
+          );
+          await previous.customStatement('DROP TABLE seed_lots');
+          if (version == 3) {
+            await previous.customStatement('DROP TABLE observation_photos');
+            await previous.customStatement('DROP TABLE observations');
+            await previous.customStatement(
+              'ALTER TABLE garden_tasks DROP COLUMN repeat_group',
+            );
+          } else {
+            await repository.saveObservation(
+              bedId: bed,
+              day: '2026-07-14',
+              kind: ObservationKind.flowering,
+              note: '',
+            );
+          }
+          await previous.customStatement('PRAGMA user_version = $version');
+        } finally {
+          await previous.close();
+        }
 
-    final db = GardenDatabase(NativeDatabase(file));
-    addTearDown(db.close);
-    final snapshot = await GardenRepository(db).loadSnapshot();
-    expect(snapshot.tasks.single.note, 'Greenhouse');
-    expect(snapshot.tasks.single.reminderMinute, 600);
-    expect(snapshot.tasks.single.repeatGroup, isNull);
-    expect(snapshot.observations, isEmpty);
-  });
+        final db = GardenDatabase(NativeDatabase(file));
+        addTearDown(db.close);
+        final snapshot = await GardenRepository(db).loadSnapshot();
+        expect(snapshot.tasks.single.note, 'Greenhouse');
+        expect(snapshot.tasks.single.reminderMinute, 600);
+        expect(snapshot.tasks.single.repeatGroup, isNull);
+        expect(snapshot.observations, hasLength(version == 3 ? 0 : 1));
+        expect(snapshot.seedLots, isEmpty);
+      },
+    );
+  }
 
   test(
-    'A format 1 backup imports with default sizes and exports as format 4',
+    'A format 1 backup imports with default sizes and exports as format 5',
     () async {
       final db = GardenDatabase(NativeDatabase.memory());
       addTearDown(db.close);
@@ -95,7 +113,7 @@ void main() {
       expect(snapshot.plots.single.gridColumns, defaultGridColumns);
       expect(snapshot.harvests.single.moisture, 14);
       expect(snapshot.preferences.brightness, BrightnessMode.system);
-      expect(await backup.exportJson(), contains('"version": 4'));
+      expect(await backup.exportJson(), contains('"version": 5'));
     },
   );
 

@@ -74,6 +74,9 @@ class GardenRepository {
     return GardenSnapshot(
       tasks: await db.select(db.gardenTasks).get(),
       observations: await db.select(db.observations).get(),
+      seedLots: await (db.select(
+        db.seedLots,
+      )..orderBy([(lot) => OrderingTerm(expression: lot.id)])).get(),
       observationPhotos: {
         for (final row in observationRefs)
           row.read(observationTable.id)!: row.read(
@@ -671,6 +674,47 @@ class GardenRepository {
 
   Future<void> deleteObservation(int id) =>
       (db.delete(db.observations)..where((t) => t.id.equals(id))).go();
+
+  Future<void> saveSeedLot({
+    int? lotId,
+    required String? cropId,
+    required String? customName,
+    required String variety,
+    required int? purchaseYear,
+    required SeedStock stock,
+    required String note,
+  }) async {
+    final crop = cropId?.trim();
+    final name = customName?.trim();
+    if (crop == null
+        ? name == null || name.isEmpty
+        : crop.isEmpty || name != null) {
+      throw const GardenException(GardenProblem.invalidName);
+    }
+    if (purchaseYear != null && (purchaseYear < 1000 || purchaseYear > 9999)) {
+      throw const GardenException(GardenProblem.invalidPurchaseYear);
+    }
+    final lots = db.seedLots;
+    final values = SeedLotsCompanion.insert(
+      cropId: Value(crop),
+      customName: Value(name),
+      variety: variety.trim(),
+      purchaseYear: Value(purchaseYear),
+      stock: stock,
+      note: note.trim(),
+    );
+    if (lotId == null) {
+      await db.into(lots).insert(values);
+    } else if (await (db.update(
+          lots,
+        )..where((lot) => lot.id.equals(lotId))).write(values) !=
+        1) {
+      throw const GardenException(GardenProblem.invalidName);
+    }
+  }
+
+  Future<void> deleteSeedLot(int id) =>
+      (db.delete(db.seedLots)..where((lot) => lot.id.equals(id))).go();
 
   Future<void> saveTask({
     int? taskId,
