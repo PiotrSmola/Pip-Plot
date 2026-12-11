@@ -1,4 +1,6 @@
-# Pip & Plot screenshots
+# Pip & Plot screenshots · 0.4.0-beta.1
+
+[View the current gallery](../preview/README.md) · [Compare the two layouts](../preview/README.md#before-and-after)
 
 ## The garden through the season
 

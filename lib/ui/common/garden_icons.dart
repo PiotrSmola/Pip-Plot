@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/garden_database.dart';
 import 'botanical_art.dart';
+import 'crop_detail_painter.dart';
 
 const _cropBackdrops = {
   'carrot': 'carrot',
@@ -92,26 +93,32 @@ class CropBackdrop extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     return IgnorePointer(
-      child: ShaderMask(
-        blendMode: BlendMode.dstIn,
-        shaderCallback: (bounds) => LinearGradient(
-          begin: AlignmentDirectional.centerStart,
-          end: AlignmentDirectional.centerEnd,
-          colors: [
-            Colors.transparent,
-            Colors.white.withValues(alpha: .10),
-            Colors.white.withValues(alpha: dark ? .31 : .41),
-            Colors.white.withValues(alpha: dark ? .72 : .96),
-          ],
-          stops: const [0, .41, .70, 1],
-        ).createShader(bounds, textDirection: Directionality.of(context)),
-        child: CustomPaint(
-          foregroundPainter: const PaperGrain(),
-          child: SvgPicture.asset(
-            cropBackdropAsset(cropId),
-            fit: BoxFit.cover,
-            alignment: AlignmentDirectional.centerEnd,
-            excludeFromSemantics: true,
+      child: RepaintBoundary(
+        child: ShaderMask(
+          blendMode: BlendMode.dstIn,
+          shaderCallback: (bounds) => LinearGradient(
+            begin: AlignmentDirectional.centerStart,
+            end: AlignmentDirectional.centerEnd,
+            colors: [
+              Colors.transparent,
+              Colors.white.withValues(alpha: .10),
+              Colors.white.withValues(alpha: dark ? .29 : .4),
+              Colors.white.withValues(alpha: dark ? .69 : .84),
+              Colors.white.withValues(alpha: dark ? .80 : .97),
+            ],
+            stops: const [0, .41, .67, .85, 1],
+          ).createShader(bounds, textDirection: Directionality.of(context)),
+          child: CustomPaint(
+            foregroundPainter: const PaperGrain(),
+            child: CustomPaint(
+              foregroundPainter: CropDetailPainter(cropId),
+              child: SvgPicture.asset(
+                cropBackdropAsset(cropId),
+                fit: BoxFit.cover,
+                alignment: AlignmentDirectional.centerEnd,
+                excludeFromSemantics: true,
+              ),
+            ),
           ),
         ),
       ),

@@ -234,7 +234,9 @@ final shots = [
   Shot(phone, 'en', Screen.journal, dark: true),
   Shot(phone, 'en', Screen.guide, dark: true),
   Shot(phone, 'en', Screen.guide, guideGroup: CropGroup.fruitTree),
-  Shot(phone, 'pl', Screen.guide, dark: true, guideGroup: CropGroup.flower),
+  for (final group in CropGroup.values)
+    for (final dark in [false, true])
+      Shot(phone, 'pl', Screen.guide, dark: dark, guideGroup: group),
   Shot(
     smallPhone,
     'pl',

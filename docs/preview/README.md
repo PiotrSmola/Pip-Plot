@@ -1,8 +1,18 @@
-# Pip & Plot · Illustrated garden
+# Pip & Plot · 0.4.1-beta.1
 
-This branch explores a new layout for the 0.4 beta. The pictures come from Flutter screenshot tests with sample garden data. Select an image to see the full screen.
+These screenshots show the illustrated garden layout in English and Polish. Flutter renders each screen with sample garden data. Select an image to see the full screen.
 
-[Compare with the published beta](#before-and-after) · [How to reproduce the screenshots](../screenshots.md)
+[Compare with 0.4.0-beta.1](#before-and-after) · [How to reproduce the screenshots](../screenshots.md)
+
+## English
+
+| Overview | Plot plan | Crop guide |
+| --- | --- | --- |
+| <a href="phone_en_overview.webp"><img src="phone_en_overview.webp" width="240" alt="Overview with crop counts"></a> | <a href="phone_en_plan.webp"><img src="phone_en_plan.webp" width="240" alt="Plot plan and zoom controls"></a> | <a href="phone_en_guide.webp"><img src="phone_en_guide.webp" width="240" alt="Crop guide"></a> |
+
+| Spring | Summer | Autumn |
+| --- | --- | --- |
+| <a href="gallery_en_spring_welcome.webp"><img src="gallery_en_spring_welcome.webp" width="240" alt="Spring orchard"></a> | <a href="gallery_en_summer_welcome.webp"><img src="gallery_en_summer_welcome.webp" width="240" alt="Summer pasture"></a> | <a href="gallery_en_autumn_welcome.webp"><img src="gallery_en_autumn_welcome.webp" width="240" alt="Autumn field"></a> |
 
 ## The three seasons
 
@@ -27,6 +37,18 @@ This branch explores a new layout for the 0.4 beta. The pictures come from Flutt
 | Atlas | Marchew | Rośliny ozdobne |
 | --- | --- | --- |
 | <a href="phone_pl_spring_guide.webp"><img src="phone_pl_spring_guide.webp" width="240" alt="Atlas"></a> | <a href="phone_pl_spring_crop.webp"><img src="phone_pl_spring_crop.webp" width="240" alt="Marchew"></a> | <a href="phone_pl_spring_ornamental.webp"><img src="phone_pl_spring_ornamental.webp" width="240" alt="Rośliny ozdobne"></a> |
+
+## Crop illustrations
+
+Each of the 32 plants has its own foreground, painted over the field, orchard or flower bed. The illustrations stay on the device and scale with the card.
+
+| Warzywa | Drzewa owocowe | Owoce jagodowe |
+| --- | --- | --- |
+| <a href="phone_pl_guide_vegetable.webp"><img src="phone_pl_guide_vegetable.webp" width="240" alt="Warzywa"></a> | <a href="phone_pl_guide_fruitTree.webp"><img src="phone_pl_guide_fruitTree.webp" width="240" alt="Drzewa owocowe"></a> | <a href="phone_pl_guide_fruitShrub.webp"><img src="phone_pl_guide_fruitShrub.webp" width="240" alt="Owoce jagodowe"></a> |
+
+| Kwiaty | Krzewy ozdobne | Uprawy polowe |
+| --- | --- | --- |
+| <a href="phone_pl_guide_flower.webp"><img src="phone_pl_guide_flower.webp" width="240" alt="Kwiaty"></a> | <a href="phone_pl_dark_guide_ornamentalShrub.webp"><img src="phone_pl_dark_guide_ornamentalShrub.webp" width="240" alt="Krzewy ozdobne"></a> | <a href="phone_pl_dark_guide_field.webp"><img src="phone_pl_dark_guide_field.webp" width="240" alt="Uprawy polowe"></a> |
 
 ## Inventory and yields
 
@@ -60,12 +82,12 @@ This branch explores a new layout for the 0.4 beta. The pictures come from Flutt
 
 ## Before and after
 
-| 0.4.0-beta.1 | Preview |
+| 0.4.0-beta.1 | 0.4.1-beta.1 |
 | --- | --- |
-| <img src="../screenshots/gallery_pl_summer_welcome.png" width="285" alt="Summer welcome in 0.4"> | <img src="gallery_pl_summer_welcome.webp" width="285" alt="Summer welcome on the preview branch"> |
-| <img src="../screenshots/phone_pl_autumn_overview.png" width="285" alt="Autumn overview in 0.4"> | <img src="phone_pl_autumn_overview.webp" width="285" alt="Autumn overview on the preview branch"> |
-| <img src="../screenshots/phone_pl_plan.png" width="285" alt="Plot plan in 0.4"> | <img src="phone_pl_plan.webp" width="285" alt="Plot plan on the preview branch"> |
-| <img src="../screenshots/phone_pl_guide.png" width="285" alt="Crop guide in 0.4"> | <img src="phone_pl_guide.webp" width="285" alt="Crop guide on the preview branch"> |
-| <img src="../screenshots/phone_pl_calendar.png" width="285" alt="Calendar in 0.4"> | <img src="phone_pl_calendar.webp" width="285" alt="Calendar on the preview branch"> |
+| <img src="../screenshots/gallery_pl_summer_welcome.png" width="285" alt="Summer welcome in 0.4.0"> | <img src="gallery_pl_summer_welcome.webp" width="285" alt="Summer welcome in 0.4.1"> |
+| <img src="../screenshots/phone_pl_autumn_overview.png" width="285" alt="Autumn overview in 0.4.0"> | <img src="phone_pl_autumn_overview.webp" width="285" alt="Autumn overview in 0.4.1"> |
+| <img src="../screenshots/phone_pl_plan.png" width="285" alt="Plot plan in 0.4.0"> | <img src="phone_pl_plan.webp" width="285" alt="Plot plan in 0.4.1"> |
+| <img src="../screenshots/phone_pl_guide.png" width="285" alt="Crop guide in 0.4.0"> | <img src="phone_pl_guide.webp" width="285" alt="Crop guide in 0.4.1"> |
+| <img src="../screenshots/phone_pl_calendar.png" width="285" alt="Calendar in 0.4.0"> | <img src="phone_pl_calendar.webp" width="285" alt="Calendar in 0.4.1"> |
 
 The first launch uses the spring orchard until a seasonal style is chosen. After the first plot is created, the neutral paper background remains available by leaving the seasonal style unset. On narrow screens and at enlarged text sizes, the plot selector moves below the header and paired fields stack vertically.
